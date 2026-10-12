@@ -22,7 +22,9 @@ option(MSVC_PARALLELBUILD         "Add /MP flag for parallel compilation"    ON)
 # C++ standard
 # -----------------------------------------------------------------------
 if(NOT DEFINED CMAKE_CXX_STANDARD)
-    set(CMAKE_CXX_STANDARD 17)
+    set(CMAKE_CXX_STANDARD 20)
+elseif(CMAKE_CXX_STANDARD LESS 20)
+    message(FATAL_ERROR "Please specify CMAKE_CXX_STANDARD of 20 or higher")
 endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT DEFINED CMAKE_CXX_EXTENSIONS)

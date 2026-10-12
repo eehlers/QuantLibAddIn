@@ -32,12 +32,15 @@
 
 namespace ObjectHandler {
 
+    template <class T>
+    void vectorToOper(T begin, T end, OPER &xVector);
+
     //! Wrapper for the other vectorToOper.
     /*! Extracts the begin and end iterators of the input vector.
     */
     template <class T>
     void vectorToOper(const std::vector<T> &v, OPER &xVector) {
-        vectorToOper<std::vector<T>::const_iterator>(v.begin(), v.end(), xVector);
+        vectorToOper<typename std::vector<T>::const_iterator>(v.begin(), v.end(), xVector);
     }
 
     //! Convert type std::vector<T> to an Excel OPER.

@@ -31,6 +31,11 @@
 
 namespace ObjectHandler {
 
+    template <class T>
+    std::vector<T> operToVectorImpl(
+        const ConvertOper &xVector,
+        const std::string &paramName);
+
     //! Helper template wrapper for operToVectorImpl
     /*! \li Accept an OPER as input and wrap this in class ConvertOper
         \li Specify VariantToScalar as the algorithm to be used
@@ -41,32 +46,6 @@ namespace ObjectHandler {
     std::vector<T> operToVector(const OPER &xVector, const std::string &paramName) {
         return operToVectorImpl<T>(ConvertOper(xVector, false), paramName);
     }
-
-    //! Helper template wrapper for operToVectorImpl
-    /*! \li Accept an OPER as input and wrap this in class ConvertOper
-        \li Specify VariantToScalarObject as the algorithm to be used
-
-        This simplifies syntax in client applications.
-    */
-    template <class LibraryClass, class ObjectClass>
-    std::vector<boost::shared_ptr<LibraryClass> >
-    operToObjectVector(
-        const OPER &xVector, 
-        const std::string &paramName) {
-
-        return operToVectorImpl<
-            boost::shared_ptr<LibraryClass>, 
-            VariantToScalarObject<ConvertOper, LibraryClass, ObjectClass> >
-                (ConvertOper(xVector, false), paramName);
-    }
-
-    //template <class T>
-    //std::vector<T> operToEnumVector(
-    //    const OPER &xVector, 
-    //    const std::string &paramName) {
-
-    //    return operToVectorImpl<T, Create<T> >(xVector, paramName);
-    //}
 
     struct X {
         OPER o;

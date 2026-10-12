@@ -33,7 +33,7 @@ void FreeAllTempMemory(void);
 void __cdecl Excel(int xlfn, LPXLOPER pxResult, int count, ...);
 LPXLOPER TempNum(double d);
 //LPXLOPER TempStr(LPSTR lpstr);
-LPXLOPER TempStrNoSize(LPSTR lpstr);
+LPXLOPER TempStrNoSize(LPCSTR lpstr);
 LPXLOPER TempStrStl(const std::string &s);
 LPXLOPER TempBool(int b);
 LPXLOPER TempInt(short int i);

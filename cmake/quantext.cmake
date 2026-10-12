@@ -54,13 +54,8 @@ set(PROJECT_SOURCE_DIR "${_qle_saved_project_source_dir}")
 # Provide the QuantExt::QuantExt alias used by the QuantLibAddin wiring, to sit
 # alongside the Ore::QuantExt alias that qle already defines.
 if(NOT TARGET QuantExt::QuantExt)
-	add_library(QuantExt::QuantExt ALIAS QuantExt)
-endif()
-
-# ORE mandates C++20 for its sources; the rest of this build uses the QuantLib
-# default (C++17).  Confine the C++20 requirement to the QuantExt target so the
-# QuantExt sources compile while the remainder of the build is unaffected.
-set_target_properties(QuantExt PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
+	  add_library(QuantExt::QuantExt ALIAS QuantExt)
+	endif()
 
 # QuantExt has several very large translation units that overflow the default
 # object-file section limit under MSVC; ORE's commonSettings adds /bigobj

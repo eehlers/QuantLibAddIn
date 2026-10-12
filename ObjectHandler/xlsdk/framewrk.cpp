@@ -250,7 +250,7 @@ LPXLOPER TempStr(LPSTR lpstr)
     TempStr function which is broken under VC7's altered
     handling of string literals
 */
-LPXLOPER TempStrNoSize(LPSTR lpstr)
+LPXLOPER TempStrNoSize(LPCSTR lpstr)
 {
     LPXLOPER lpx;
 
@@ -262,7 +262,7 @@ LPXLOPER TempStrNoSize(LPSTR lpstr)
     //}
 
     lpx->xltype = xltypeStr;
-    lpx->val.str = lpstr;
+    lpx->val.str = const_cast<LPSTR>(lpstr);
 
     return lpx;
 }
