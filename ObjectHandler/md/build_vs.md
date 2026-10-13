@@ -155,7 +155,6 @@ Create `ObjectHandler\boost.props`, adjusting the paths to your Boost build:
   <ItemDefinitionGroup>
     <ClCompile>
       <AdditionalIncludeDirectories>C:\repos\boost_1_83_0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
@@ -179,9 +178,9 @@ Notes:
   compiled `.lib` files. Boost auto-linking selects the correct `.lib` from that
   directory, so you do not list individual libraries. The path is split per
   platform; fill in the `Win32` block only if you build Win32.
-- `<LanguageStandard>stdcpp17</LanguageStandard>` is required: the Boost headers
-  used by ObjectHandler need C++17, and the ObjectHandler projects do not set it
-  themselves.
+- The projects set `<LanguageStandard>stdcpp20</LanguageStandard>` themselves
+  (C++20 is the minimum, the same as ORE), so `boost.props` does not need to set a
+  language standard.
 
 ---
 

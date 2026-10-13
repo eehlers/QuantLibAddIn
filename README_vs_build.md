@@ -101,9 +101,9 @@ configurations):
 `quantlib.Win32.user.props` is the same, with `LibraryPath` pointing at your
 32-bit Boost libraries (or any valid content if you build x64 only).
 
-`ObjectHandler\boost.props` (used by ObjectHandler, QuantLibAddin and
-QuantLibXL) also sets `<LanguageStandard>stdcpp17</LanguageStandard>`, which is
-required by the QuantLib headers:
+`ObjectHandler\boost.props` is used by ObjectHandler, QuantLibAddin and
+QuantLibXL.  It does not set the language standard: the projects themselves set
+`<LanguageStandard>stdcpp20</LanguageStandard>` (C++20 is the minimum):
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -111,7 +111,6 @@ required by the QuantLib headers:
   <ItemDefinitionGroup>
     <ClCompile>
       <AdditionalIncludeDirectories>C:\repos\boost_1_83_0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">

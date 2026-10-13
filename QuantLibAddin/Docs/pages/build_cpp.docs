@@ -171,7 +171,6 @@ First create <tt>ObjectHandler\\boost.props</tt> - used by ObjectHandler and
   <ItemDefinitionGroup>
     <ClCompile>
       <AdditionalIncludeDirectories>C:\path\to\boost;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">

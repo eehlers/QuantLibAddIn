@@ -112,7 +112,7 @@ them without needing Python.
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
   workload. The cmake build is **x64 only**.
-- **Linux (including WSL):** a C++17 compiler - **gcc/g++** (tested with gcc 11)
+- **Linux (including WSL):** a C++20 compiler - **gcc/g++** (tested with gcc 11)
   - and CMake 3.15 or later. The `linux-gcc` preset uses the **Unix Makefiles**
   generator. WSL is a Linux environment, so the Windows presets above do not
   apply to it; use `linux-gcc` instead (section 6.1).
@@ -325,7 +325,7 @@ omitted entirely and the shared presets will work as-is.
 ### 5.1 Linux / WSL preset (optional)
 
 The shared `CMakePresets.json` already defines a ready-to-use **`linux-gcc`**
-configure preset (Unix Makefiles + gcc + C++17) that finds Boost via
+configure preset (Unix Makefiles + gcc + C++20) that finds Boost via
 `find_package`. On a distro where Boost is installed system-wide you need
 nothing more - skip to section 6.1 and use `--preset linux-gcc`.
 
