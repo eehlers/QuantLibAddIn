@@ -1,0 +1,3627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ad">
+      <UniqueIdentifier>{4e4a5799-3cfe-2055-fcaf-0ed7db5aa37e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="calendars">
+      <UniqueIdentifier>{f79f5cb4-7ae9-9819-be0b-7ecd7679e746}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cashflows">
+      <UniqueIdentifier>{7332c4d9-73bb-9962-0add-57bd12cc9a69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="currencies">
+      <UniqueIdentifier>{c1342d0b-e819-bce0-9479-c0a427c08c11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="indexes">
+      <UniqueIdentifier>{99b4c9dd-f152-8e16-17d5-508e4454f843}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="indexes\ibor">
+      <UniqueIdentifier>{8a5c5534-4a6d-8afd-562c-24d92cda804e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instruments">
+      <UniqueIdentifier>{e3524418-9873-a214-7e9b-9eeb120cc723}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="interpolators">
+      <UniqueIdentifier>{b0511026-4733-6930-c20c-b5e3f2fcef16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="math">
+      <UniqueIdentifier>{a53a7040-5c46-6822-b6a6-648624963c95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="methods">
+      <UniqueIdentifier>{a40f4ec6-c338-3449-bba8-2254b246c278}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="models">
+      <UniqueIdentifier>{0c3fc22a-cfed-6619-abf1-e19c295186d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="pricingengines">
+      <UniqueIdentifier>{bb3cef94-8250-89dc-7ee5-5e9a62f6adaa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="processes">
+      <UniqueIdentifier>{c85facbc-ef06-bbfb-a2c4-4f592adb1798}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="python_integration">
+      <UniqueIdentifier>{fc05a6ba-d7c2-ded2-5e7b-3aded044e3a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="quotes">
+      <UniqueIdentifier>{5abfb9f5-3533-e172-f7a3-839f4270f711}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="termstructures">
+      <UniqueIdentifier>{ccc7d398-a0aa-f8d1-a60b-50ec881a3718}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="termstructures\credit">
+      <UniqueIdentifier>{5dcdf13f-47f3-6540-44cb-51362120b45b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="termstructures\inflation">
+      <UniqueIdentifier>{2e81b87f-bea6-591f-4b7e-b00b71168749}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="time">
+      <UniqueIdentifier>{530e9a06-9d73-0b19-0005-31bceb3e7f49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="utilities">
+      <UniqueIdentifier>{0f6302e8-4589-431a-1fd5-16fcfe9b185e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\ore\QuantExt\qle\ad\computationgraph.cpp">
+      <Filter>ad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\ad\external_randomvariable_ops.cpp">
+      <Filter>ad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\ad\ssaform.cpp">
+      <Filter>ad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\amendedcalendar.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\austria.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\belgium.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\cme.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\colombia.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\cyprus.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\france.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\greece.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\ice.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\ireland.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\islamicweekendsonly.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\luxembourg.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\malaysia.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\mauritius.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\netherlands.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\peru.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\philippines.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\russia.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\spain.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\switzerland.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\unitedarabemirates.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\calendars\wmr.cpp">
+      <Filter>calendars</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\averageonindexedcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\averageonindexedcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\blackaveragebmacouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\blackovernightindexedcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\bondtrscashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\brlcdicouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\cappedflooredaveragebmacoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\cashflows.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\cashflowtable.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\cmbcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\commoditycashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\commodityindexedaveragecashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\commodityindexedcashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\couponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\cpicoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\cpicouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\durationadjustedcmscoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\durationadjustedcmscoupontsrpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\equitycoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\equitycouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\equitymargincoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\equitymargincouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\fixedratefxlinkednotionalcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\floatingannuitycoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\floatingannuitynominal.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\formulabasedcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\fxlinkedcashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\iborfracoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\indexedcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\interpolatediborcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\interpolatediborcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\intradaypowercashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\jyyoyinflationcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\lognormalcmsspreadpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\mcgaussianformulabasedcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\nettedcommoditycashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\nonstandardcapflooredyoyinflationcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\nonstandardinflationcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\nonstandardyoyinflationcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\overnightindexedcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\overnightindexedcouponbase.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\quantocouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\rangeaccrualcouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\strippedcapflooredcpicoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\strippedcapflooredyoyinflationcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\subperiodscoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\subperiodscouponpricer.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\trscashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\typedcashflow.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\yoyinflationcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\cashflows\zerofixedcoupon.cpp">
+      <Filter>cashflows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\currencies\africa.cpp">
+      <Filter>currencies</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\currencies\america.cpp">
+      <Filter>currencies</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\currencies\asia.cpp">
+      <Filter>currencies</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\currencies\configurablecurrency.cpp">
+      <Filter>currencies</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\currencies\europe.cpp">
+      <Filter>currencies</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\currencies\metals.cpp">
+      <Filter>currencies</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\bondindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\commoditybasisfutureindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\commodityindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\intradaypowerindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\compoequityindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\compositeindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\dividendmanager.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\equityindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\fallbackiborindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\fallbackovernightindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\formulabasedindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\fxindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\genericiborindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\ameribor.cpp">
+      <Filter>indexes\ibor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\boebaserate.cpp">
+      <Filter>indexes\ibor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\brlcdi.cpp">
+      <Filter>indexes\ibor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\primeindex.cpp">
+      <Filter>indexes\ibor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\sofr.cpp">
+      <Filter>indexes\ibor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\sonia.cpp">
+      <Filter>indexes\ibor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\inflationindexwrapper.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\interpolatediborindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\offpeakpowerindex.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\region.cpp">
+      <Filter>indexes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\ascot.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\averageois.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\balanceguaranteedswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\bondbasket.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\bondfuture.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\bondoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\bondrepo.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\bondtotalreturnswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\brlcdiswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\callablebond.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\cashflowresults.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\cashsettledamericanoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\cashsettledeuropeanoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\cbo.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\cdsoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\cliquetoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\commodityapo.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\commodityforward.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\commodityspreadoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\convertiblebond.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\convertiblebond2.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\creditlinkedswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\crossccybasismtmresetswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\crossccybasisswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\crossccyfixfloatmtmresetswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\crossccyfixfloatswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\crossccyswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\currencyswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\deposit.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\equityautodeltahedgedoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\equityforward.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\fixedbmaswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\flexiswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\flexiswapreplication.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\forwardbond.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\fxforward.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\fxforwardoptimized.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\genericswaption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\impliedbondspread.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\indexcdsoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\indexcreditdefaultswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\makeaverageois.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\makecds.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\makeoiscapfloor.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\moneymarketfuture.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\multiccycompositeinstrument.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\multilegoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\outperformanceoption.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\pairwisevarianceswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\partialbermudanreplication.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\payment.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\rebatedexercise.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\riskparticipationagreement.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\riskparticipationagreement_tlock.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\subperiodsswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\swapoptimized.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\syntheticcdo.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\tenorbasisswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\varianceswap.cpp">
+      <Filter>instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\basiccpuenvironment.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\blockmatrixinverse.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\bucketeddistribution.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\compiledformula.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\computeenvironment.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\cudaenvironment.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\deltagammavar.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\differentialevolution_mt.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\discretedistribution.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\fillemptymatrix.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\gpucodegenerator.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\gpuqrsolve.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\matrixfunctions.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\openclenvironment.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\randomvariable.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\randomvariable_io.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\randomvariable_ops.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\randomvariable_regressioncache.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\randomvariablelsmbasissystem.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\math\stoplightbounds.cpp">
+      <Filter>math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\brownianbridgepathinterpolator.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\cclgmfxoptionvegaparconverter.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmblackscholesmesher.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmblackscholesop.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmdefaultableequityjumpdiffusionfokkerplanckop.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmdefaultableequityjumpdiffusionop.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmhestonop.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmlgmop.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\fdmquantohelper.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\irdeltaparconverter.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\lgmswaptionvegaparconverter.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\multipathgeneratorbase.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\multipathvariategenerator.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\projectedbufferedmultipathgenerator.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\methods\projectedvariatemultipathgenerator.cpp">
+      <Filter>methods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\annuitymapping.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\assetmodelwrapper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\basket.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\carrmadanarbitragecheck.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\cdsoptionhelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\cirppimplieddefaulttermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\cmscaphelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzconstantparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzpiecewiseconstantparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\cpicapfloorhelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\crcirpp.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\crossassetanalytics.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\crossassetmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\crossassetmodelimpliedeqvoltermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\crossassetmodelimpliedfxvoltermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\crossassetmodelimpliedswaptionvoltermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\defaultableequityjumpdiffusionmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\dkimpliedyoyinflationtermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\dkimpliedzeroinflationtermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqbsconstantparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqbsparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqbspiecewiseconstantparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\exactbachelierimpliedvolatility.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\futureoptionhelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxbsconstantparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxbsparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxbspiecewiseconstantparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxhestonparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxeqoptionhelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxhestonmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxlvmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxlvparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\gaussian1dcrossassetadaptor.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\gaussianlhplossmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\generichestonmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\hullwhitebucketing.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\hwhistoricalcalibrationmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\hwmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\infdkvectorised.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\infjyparameterization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\irmodelcalibrationinfo.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\jyimpliedyoyinflationtermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\jyimpliedzeroinflationtermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\kienitzlawsonswaynesabrpdedensity.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\lgm.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\lgmconvolutionsolver2.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\lgmfdsolver.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\lgmimplieddefaulttermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\lgmimpliedyieldtermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\lgmvectorised.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\linearannuitymapping.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\linkablecalibratedmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\modelimpliedpricetermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\modelimpliedyieldtermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\normalsabr.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\normalsabrsmilesection.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\parametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\piecewiseconstanthelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\projectedcrossassetmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\qgmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\representativefxoption.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\representativeswaption.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\transitionmatrix.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\yoycapfloorhelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\yoyinflationmodeltermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\yoyswaphelper.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\zeroinflationmodeltermstructure.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\accrualbondrepoengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticbarrierengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticcashsettledeuropeanengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticcclgmfxoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticdigitalamericanengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticdkcpicapfloorengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticdoublebarrierbinaryengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticdoublebarrierengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanengineautodeltahedge.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanenginedeltagamma.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanforwardengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analytichwswaptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticjycpicapfloorengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticjyyoycapfloorengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticlgmcdsoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticlgmswaptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticoutperformanceoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticqgswaptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\analyticxassetlgmeqoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\baroneadesiwhaleyengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\binomialconvertibleengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackbondoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackcdsoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackindexcdsoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackmultilegoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackswaptionenginedeltagamma.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cashsettledamericanengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cboengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cbomcengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityapoengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commoditybachelierspreadoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityschwartzfutureoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityspreadoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityswaptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cpibacheliercapfloorengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cpiblackcapfloorengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cpicapfloorengines.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\crossccyswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\depositengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondfutureengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondrepoengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondtrsengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingcommoditycurrencyswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingcommodityforwardengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingcreditlinkedswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingcurrencyswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingcurrencyswapenginedeltagamma.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingequityforwardengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingforwardbondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingfxforwardengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingfxforwardenginedeltagamma.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingriskybondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingriskybondenginemultistate.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingswapenginedeltagamma.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discretizedconvertible.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\fdblackscholesvanillaengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\fxdigitalcallspreadengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\fdcallablebondevents.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\fdconvertiblebondevents.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\fddefaultableequityjumpdiffusionconvertiblebondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\forwardenabledbondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\forwardriskyannuitystrike.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\genericmcirfxoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\indexcdsoptionbaseengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\indexcdstrancheengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\inflationcapfloorengines.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\intrinsicascotengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\lgmconvolutionsolver.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccamcallablebondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccamcurrencyswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccamequityforwardengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccamfxforwardengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccamfxoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcenginecashflowinfo.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcengineregression.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mclgmbondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mclgmfwdbondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mclgmswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mclgmswaptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcmultilegbaseengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcmultilegoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\midpointcdoengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\midpointcdsenginemultistate.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\midpointindexcdsengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\numericalintegrationindexcdsoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\numericlgmbgsflexiswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\numericlgmcallablebondengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\numericlgmflexiswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\numericlgmmultilegoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\pairwisevarianceswapengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\paymentdiscountingengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\ratedigitalcallspreadengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapbaseengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapanalyticalhestonengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapgeneralreplicationengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\commodityschwartzstateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\crcirppstateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\crossassetstateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\hestonprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\irhwstateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\irlgm1fstateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\irlgm1fbastateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\irqgstateprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\multiassetquantohestonprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\ptdhestonprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\quantohestonprocess.cpp">
+      <Filter>processes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\python_integration\pythonfunctions.cpp">
+      <Filter>python_integration</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\quotes\bondfuturequote.cpp">
+      <Filter>quotes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\quotes\logquote.cpp">
+      <Filter>quotes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\aposurface.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\averagefuturepricehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\averageoffpeakpowerhelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\averageoisratehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\averagespotpricehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\basistwoswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackdeltautilities.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvariancecurve3.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvariancesurfacemoneyness.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvariancesurfacesparse.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvariancesurfacestddevs.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolconstantspread.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolsurfaceabsolute.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacebfrr.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacedelta.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolsurfaceproxy.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacesvi.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacewithatm.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\bondfuturevolstripper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\brlcdiratehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\calendarspreadfuturepricetermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\capfloorhelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\capfloortermvolsurface.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\correlationtermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\credit\basecorrelationstructure.cpp">
+      <Filter>termstructures\credit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\credit\spreadedbasecorrelationcurve.cpp">
+      <Filter>termstructures\credit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\creditcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\creditvolcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\crossccybasismtmresetswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\crossccybasisswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\crossccyfixfloatmtmresetswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\crossccyfixfloatswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\crosscurrencypricetermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\datedstrippedoptionlet.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\datedstrippedoptionletadapter.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\discountratiomodifiedcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\dynamiccpivolatilitystructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\dynamicoptionletvolatilitystructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\dynamicstype.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\dynamicswaptionvolmatrix.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\dynamicyoyoptionletvolatilitystructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\eqcommoptionsurfacestripper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\equityforwardcurvestripper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\flatcorrelation.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\flatforwarddividendcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\futurepricehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\fxblackvolsurface.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\fxvannavolgasmilesection.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\fxvoltimeweighting.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\generatordefaulttermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\hazardspreadeddefaulttermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\iborfallbackcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\intradaypowerloadtermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\intradaypowerpricetermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\intradayshapetermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\immfraratehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\indexcdsvolstripper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\inflation\constantcpivolatility.cpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\inflation\cpicurve.cpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\inflation\cpivolatilitystructure.cpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\interpolateddiscountcurve2.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\oiscapfloorhelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\oisratehelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\optionletstripper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\optionletstripper1.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\optionletstripper2.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\parametricvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\parametricvolatilitysmilesection.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\pricetermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\pricetermstructureadapter.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\proxyoptionletvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\proxyswaptionvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\sabrparametricvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\scenario.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\simplemclocalvolstochasticratescorrection.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedblackvolatilitycurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedblackvolatilitysurfacemoneyness.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedcorrelationcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedcpivolatilitysurface.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadeddiscountcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedinflationcurve.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedoptionletvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedoptionletvolatility2.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedpricetermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedsmilesection.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedsmilesection2.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedsurvivalprobabilitytermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedswaptionvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\spreadedyoyvolsurface.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\strippedoptionletadapter2.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\strippedoptionletbasebumped.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\strippedyoyinflationoptionletvol.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\subperiodsswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\svimodeltraits.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\sviparametricvolatility.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\swaptionsabrcube.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\swaptionvolatilityconverter.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\swaptionvolconstantspread.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\swaptionvolcube2.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\tenorbasisswaphelper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\yoyoptionletsolver.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\yoyoptionletsurfacestripper.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\yoypricesurfacefromvols.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\time\dateutilities.cpp">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\time\futureexpirycalculator.cpp">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\time\fxdategeneration.cpp">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\time\monthcounter.cpp">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\time\yearcounter.cpp">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\barrier.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\callablebond.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\cashflows.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\commodity.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\creditcurves.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\creditindexconstituentcurvecalibration.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\fairrate.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\inflation.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\intradaypower.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\ratehelpers.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\time.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\ore\QuantExt\qle\ad\backwardderivatives.hpp">
+      <Filter>ad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\ad\computationgraph.hpp">
+      <Filter>ad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\ad\external_randomvariable_ops.hpp">
+      <Filter>ad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\ad\forwardderivatives.hpp">
+      <Filter>ad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\ad\forwardevaluation.hpp">
+      <Filter>ad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\ad\ssaform.hpp">
+      <Filter>ad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\auto_link.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\amendedcalendar.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\austria.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\belgium.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\cme.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\colombia.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\cyprus.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\france.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\greece.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\ice.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\ireland.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\islamicweekendsonly.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\luxembourg.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\malaysia.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\mauritius.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\netherlands.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\peru.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\philippines.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\russia.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\spain.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\switzerland.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\unitedarabemirates.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\calendars\wmr.hpp">
+      <Filter>calendars</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\averageonindexedcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\averageonindexedcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\blackaveragebmacouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\blackovernightindexedcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\bondtrscashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\brlcdicouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\cappedflooredaveragebmacoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\cashflows.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\cashflowtable.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\cmbcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\commoditycashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\commodityindexedaveragecashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\commodityindexedcashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\couponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\cpicoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\cpicouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\durationadjustedcmscoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\durationadjustedcmscoupontsrpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\equitycashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\equitycoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\equitycouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\equitymargincoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\equitymargincouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\fixedratefxlinkednotionalcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\floatingannuitycoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\floatingannuitynominal.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\floatingratefxlinkednotionalcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\formulabasedcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\fxlinkedcashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\iborfracoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\indexedcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\interpolatediborcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\interpolatediborcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\intradaypowercashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\jyyoyinflationcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\lognormalcmsspreadpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\mcgaussianformulabasedcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\nettedcommoditycashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\nonstandardcapflooredyoyinflationcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\nonstandardinflationcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\nonstandardyoyinflationcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\overnightindexedcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\overnightindexedcouponbase.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\quantocouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\rangeaccrualcouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\scaledcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\strippedcapflooredcpicoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\strippedcapflooredyoyinflationcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\subperiodscoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\subperiodscouponpricer.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\trscashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\typedcashflow.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\yoyinflationcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\cashflows\zerofixedcoupon.hpp">
+      <Filter>cashflows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\africa.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\america.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\asia.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\configurablecurrency.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\currencycomparator.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\europe.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\currencies\metals.hpp">
+      <Filter>currencies</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\behicp.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\bmaindexwrapper.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\bondindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\cacpi.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\commoditybasisfutureindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\commodityindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\compoequityindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\compositeindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\decpi.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\dividendmanager.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\dkcpi.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\eqfxindexbase.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\equityindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\escpi.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\fallbackiborindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\fallbackovernightindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\formulabasedindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\frcpi.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\fxindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\genericiborindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\genericindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\ambor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\ameribor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\boebaserate.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\brlcdi.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\chfsaron.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\chftois.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\clpcamara.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\cnhhibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\cnhshibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\cnyrepofix.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\copibr.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\corra.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\czkpribor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\demlibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\dkkcibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\dkkcita.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\dkkois.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\hkdhibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\hkdhonia.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\hufbubor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\idridrfix.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\idrjibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\ilstelbor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\inrmiborois.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\inrmifor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\jpyeytibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\krwcd.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\krwkoribor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\mxntiie.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\myrklibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\noknibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\nowa.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\nzdbkbm.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\phpphiref.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\plnpolonia.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\primeindex.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\rubkeyrate.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\saibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\seksior.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sekstibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sekstina.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sgdsibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sgdsor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\skkbribor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sofr.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sonia.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\sora.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\termrateindex.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\thbbibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\thor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\tonar.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\ibor\twdtaibor.hpp">
+      <Filter>indexes\ibor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\iborindexfixingoverride.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\inflationindexobserver.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\inflationindexwrapper.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\interpolatediborindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\offpeakpowerindex.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\region.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\secpi.hpp">
+      <Filter>indexes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\ascot.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\averageois.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\balanceguaranteedswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\bondbasket.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\bondfuture.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\bondfutureoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\bondoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\bondrepo.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\bondtotalreturnswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\brlcdiswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\callablebond.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cashflowresults.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cashposition.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cashsettledamericanoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cashsettledeuropeanoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cbo.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cdsoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\cliquetoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\commodityapo.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\commodityforward.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\commodityspreadoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\convertiblebond.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\convertiblebond2.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\creditlinkedswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\crossccybasismtmresetswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\crossccybasisswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\crossccyfixfloatmtmresetswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\crossccyfixfloatswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\crossccyswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\currencyswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\deposit.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\equityautodeltahedgedoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\equityforward.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\fixedbmaswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\flexiswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\flexiswapreplication.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\forwardbond.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\fxforward.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\fxforwardoptimized.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\genericswaption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\impliedbondspread.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\indexcdsoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\indexcreditdefaultswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\makeaverageois.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\makecds.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\makeoiscapfloor.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\moneymarketfuture.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\multiccycompositeinstrument.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\multilegoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\nullinstrument.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\outperformanceoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\pairwisevarianceswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\partialbermudanreplication.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\pathlevelresult.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\payment.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\rebatedexercise.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\replicationhelpers.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\riskparticipationagreement.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\riskparticipationagreement_tlock.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\subperiodsswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\swapoptimized.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\syntheticcdo.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\tenorbasisswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\vanillaforwardoption.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\varianceswap.hpp">
+      <Filter>instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\interpolators\optioninterpolator2d.hpp">
+      <Filter>interpolators</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\basiccpuenvironment.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\blockmatrixinverse.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\bucketeddistribution.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\compiledformula.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\computeenvironment.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\constantinterpolation.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\cudaenvironment.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\deltagammavar.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\differentialevolution_mt.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\discretedistribution.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\distributioncount.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\fillemptymatrix.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\flatextrapolation.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\flatextrapolation2d.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\gpucodegenerator.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\gpuqrsolve.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\kendallrankcorrelation.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\logquadraticinterpolation.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\matrixfunctions.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\method_mt.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\nadarayawatson.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\openclenvironment.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\problem_mt.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\quadraticinterpolation.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\randomvariable.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\randomvariable_io.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\randomvariable_opcodes.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\randomvariable_ops.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\randomvariable_regressioncache.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\randomvariablelsmbasissystem.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\stabilisedglls.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\stoplightbounds.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\math\trace.hpp">
+      <Filter>math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\brownianbridgepathinterpolator.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\cclgmfxoptionvegaparconverter.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmblackscholesmesher.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmblackscholesop.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmdefaultableequityjumpdiffusionfokkerplanckop.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmdefaultableequityjumpdiffusionop.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmhestonop.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmlgmop.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\fdmquantohelper.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\irdeltaparconverter.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\lgmswaptionvegaparconverter.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\multipathgeneratorbase.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\multipathvariategenerator.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\pathgeneratorfactory.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\projectedbufferedmultipathgenerator.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\projectedbufferedmultipathgeneratorfactory.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\projectedvariatemultipathgenerator.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\methods\projectedvariatepathgeneratorfactory.hpp">
+      <Filter>methods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\annuitymapping.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\assetmodelwrapper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\basket.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\carrmadanarbitragecheck.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cdsoptionhelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cirppconstantfellerparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cirppconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cirppimplieddefaulttermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cirppparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cmscaphelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commoditymodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartzconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartzmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartzparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartzpiecewiseconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\constantlosslatentmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\cpicapfloorhelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crcirpp.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crlgm1fparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crlgmvectorised.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crossassetanalytics.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crossassetanalyticsbase.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crossassetmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crossassetmodelimpliedeqvoltermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crossassetmodelimpliedfxvoltermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crossassetmodelimpliedswaptionvoltermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\crstateparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\defaultableequityjumpdiffusionmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\defaultlossmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\defaultprobabilitylatentmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\dkimpliedyoyinflationtermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\dkimpliedzeroinflationtermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqbsconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqbsparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqbspiecewiseconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\exactbachelierimpliedvolatility.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\extendedconstantlosslatentmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\futureoptionhelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxbsconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxbsmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxbsparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxbspiecewiseconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxeqoptionhelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxhestonparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxhestonmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxlvmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxlvparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\fxmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\gaussian1dcrossassetadaptor.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\gaussianlhplossmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\generichestonmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\homogeneouspooldef.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hullwhitebucketing.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hwconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hwhistoricalcalibrationmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hwmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hwparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hwpiecewiseparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\hwpiecewisestatisticalparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\infdkparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\infdkvectorised.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\infjyparameterization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\inhomogeneouspooldef.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irlgm1fconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irlgm1fparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irlgm1fpiecewiseconstanthullwhiteadaptor.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irlgm1fpiecewiseconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irlgm1fpiecewiselinearparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\irmodelcalibrationinfo.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\jyimpliedyoyinflationtermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\jyimpliedzeroinflationtermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\kienitzlawsonswaynesabrpdedensity.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgm.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgmbackwardsolver.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgmconvolutionsolver2.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgmfdsolver.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgmimplieddefaulttermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgmimpliedyieldtermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\lgmvectorised.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\linearannuitymapping.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\linkablecalibratedmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\marketobserver.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\mcdefaultlossmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\modelbuilder.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\modelimpliedpricetermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\modelimpliedyieldtermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\normalsabr.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\normalsabrinterpolation.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\normalsabrsmilesection.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\parametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\piecewiseconstanthelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\poollossmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\projectedcrossassetmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\pseudoparameter.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\qgconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\qgmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\qgparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\qgpiecewiseparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\qgpiecewisestatisticalparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\representativefxoption.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\representativeswaption.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\transitionmatrix.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\yoycapfloorhelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\yoyinflationmodeltermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\yoyswaphelper.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\zeroinflationmodeltermstructure.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\accrualbondrepoengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\amccalculator.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticbarrierengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticcashsettledeuropeanengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticcclgmfxoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticdigitalamericanengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticdkcpicapfloorengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticdoublebarrierbinaryengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticdoublebarrierengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanengineautodeltahedge.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanenginedeltagamma.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticeuropeanforwardengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analytichwswaptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticjycpicapfloorengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticjyyoycapfloorengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticlgmcdsoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticlgmswaptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticoutperformanceoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticqgswaptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\analyticxassetlgmeqoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\baroneadesiwhaleyengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\binomialconvertibleengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackbondoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackcdsoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackindexcdsoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackmultilegoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackswaptionenginedeltagamma.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cashpositionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cashsettledamericanengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cboengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cbomcengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityapoengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commoditybachelierspreadoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityschwartzfutureoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityspreadoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityswaptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cpibacheliercapfloorengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cpiblackcapfloorengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cpicapfloorengines.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\crossccyswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\depositengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondfutureengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondrepoengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondtrsengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingcommoditycurrencyswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingcommodityforwardengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingcreditlinkedswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingcurrencyswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingcurrencyswapenginedeltagamma.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingequityforwardengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingforwardbondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingfxforwardengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingfxforwardenginedeltagamma.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingriskybondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingriskybondenginemultistate.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingswapenginedeltagamma.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discretizedconvertible.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\fdblackscholesvanillaengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\fdcallablebondevents.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\fdconvertiblebondevents.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\fddefaultableequityjumpdiffusionconvertiblebondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\forwardenabledbondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\forwardriskyannuitystrike.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\genericmcirfxoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\indexcdsoptionbaseengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\indexcdstrancheengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\inflationcapfloorengines.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\intrinsicascotengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\lgmconvolutionsolver.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccamcallablebondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccamcurrencyswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccamequityforwardengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccamfxforwardengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccamfxoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcenginecashflowinfo.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcengineregression.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mclgmbondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mclgmfwdbondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mclgmswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mclgmswaptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcmultilegbaseengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcmultilegoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\midpointcdoengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\midpointcdsenginemultistate.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\midpointindexcdsengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\numericalintegrationindexcdsoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\numericlgmbgsflexiswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\numericlgmcallablebondengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\numericlgmflexiswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\fxdigitalcallspreadengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\numericlgmmultilegoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\pairwisevarianceswapengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\paymentdiscountingengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\ratedigitalcallspreadengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\tflattice.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\varianceswapbaseengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\varianceswapanalyticalhestonengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\varianceswapgeneralreplicationengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\commodityschwartzstateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\crcirppstateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\crossassetstateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\hestonprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\irhwstateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\irlgm1fstateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\irlgm1fbastateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\irqgstateprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\multiassetquantohestonprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\ptdhestonprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\quantohestonprocess.hpp">
+      <Filter>processes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\python_integration\pythonfunctions.hpp">
+      <Filter>python_integration</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\quotes\basecorrelationquote.hpp">
+      <Filter>quotes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\quotes\bondfuturequote.hpp">
+      <Filter>quotes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\quotes\compositevectorquote.hpp">
+      <Filter>quotes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\quotes\derivedquote.hpp">
+      <Filter>quotes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\quotes\exceptionquote.hpp">
+      <Filter>quotes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\quotes\logquote.hpp">
+      <Filter>quotes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\adjusteddefaultcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\aposurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\atmadjustedsmilesection.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\averagefuturepricehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\averageoffpeakpowerhelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\averageoisratehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\averagespotpricehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\basistwoswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackdeltautilities.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackinvertedvoltermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackmonotonevarvoltermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blacktriangulationatmvol.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvariancecurve3.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvariancesurfacemoneyness.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvariancesurfacesparse.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvariancesurfacestddevs.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolconstantspread.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolsurfaceabsolute.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacebfrr.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacedelta.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolsurfaceproxy.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacesvi.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\blackvolsurfacewithatm.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\bondfuturevolstripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\bondyieldshiftedcurvetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\brlcdiratehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\calendarspreadfuturepricetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\capfloorhelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\capfloortermvolcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\capfloortermvolsurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\capfloortermvolsurfacesparse.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\commodityaveragebasispricecurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\commoditybasispricecurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\commoditybasispricecurvewrapper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\commoditybasispricetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\correlationtermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\credit\basecorrelationstructure.hpp">
+      <Filter>termstructures\credit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\credit\spreadedbasecorrelationcurve.hpp">
+      <Filter>termstructures\credit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\creditcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\creditvolcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\crossccybasismtmresetswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\crossccybasisswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\crossccyfixfloatmtmresetswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\crossccyfixfloatswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\crosscurrencypricetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\datedstrippedoptionlet.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\datedstrippedoptionletadapter.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\datedstrippedoptionletbase.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\discountratiomodifiedcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\dynamicblackvoltermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\dynamiccpivolatilitystructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\dynamicoptionletvolatilitystructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\dynamicstype.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\dynamicswaptionvolmatrix.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\dynamicyoyoptionletvolatilitystructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\effectivebonddiscountcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\eqcommoptionsurfacestripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\equityannounceddividendcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\equityforwardcurvestripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\flatcorrelation.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\flatforwarddividendcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\futurepricehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\fxblackvolsurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\fxsmilesection.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\fxvannavolgasmilesection.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\fxvoltimeweighting.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\generatordefaulttermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\hazardspreadeddefaulttermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\iborfallbackcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\immfraratehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\implieddefaulttermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\impliedtermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\indexcdsvolstripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\constantcpivolatility.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\cpicurve.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\cpipricevolatilitysurface.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\cpivolatilitystructure.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\inflationtraits.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\interpolatedcpiinflationcurve.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\inflation\piecewisecpiinflationcurve.hpp">
+      <Filter>termstructures\inflation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\interpolatedcorrelationcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\interpolatedcpivolatilitysurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\interpolateddiscountcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\interpolateddiscountcurve2.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\interpolatedhazardratecurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\interpolatedyoycapfloortermpricesurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\intradayshapetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\intradaypowerloadtermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\intradaypowerpricetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\iterativebootstrap.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\kinterpolatedyoyoptionletvolatilitysurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\multisectiondefaultcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\oiscapfloorhelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\oisratehelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\optionletcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\optionletstripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\optionletstripper1.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\optionletstripper2.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\optionletstripperwithatm.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\optionpricesurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\parametricvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\parametricvolatilitysmilesection.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\piecewiseatmoptionletcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\piecewiseoptionletcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\piecewiseoptionletstripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\piecewisepricecurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\pricecurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\pricetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\pricetermstructureadapter.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\probabilitytraits.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\proxyoptionletvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\proxyswaptionvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\sabrparametricvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\sabrstrippedoptionletadapter.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\scenario.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\simplemclocalvolstochasticratescorrection.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedblackvolatilitycurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedblackvolatilitysurfacemoneyness.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedcorrelationcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedcpivolatilitysurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadeddiscountcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedinflationcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedoptionletvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedoptionletvolatility2.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedpricetermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedsmilesection.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedsmilesection2.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedsurvivalprobabilitytermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedswaptionvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\spreadedyoyvolsurface.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\strippedcpivolatilitystructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\strippedoptionletadapter.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\strippedoptionletadapter2.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\strippedoptionletbasebumped.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\strippedyoyinflationoptionletvol.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\subperiodsswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\survivalprobabilitycurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\survivalprobabilitycurvefromyield.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\svimodeltraits.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\sviparametricvolatility.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\swaptionsabrcube.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\swaptionvolatilityconverter.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\swaptionvolconstantspread.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\swaptionvolcube2.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\swaptionvolcubewithatm.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\tenorbasisswaphelper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\terminterpolateddefaultcurve.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\weightedyieldtermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\yieldplusdefaultyieldtermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\yoyinflationcurveobservermoving.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\yoyoptionletsolver.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\yoyoptionletsurfacestripper.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\yoypricesurfacefromvols.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\zeroinflationcurveobservermoving.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\time\dateutilities.hpp">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\time\futureexpirycalculator.hpp">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\time\fxdategeneration.hpp">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\time\monthcounter.hpp">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\time\yearcounter.hpp">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\barrier.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\callablebond.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\cashflows.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\commodity.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\creditcurves.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\creditindexconstituentcurvecalibration.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\fairrate.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\inflation.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\interpolation.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\intradaypower.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\localiborcouponsettings.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\mcstats.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\ratehelpers.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\savedobservablesettings.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\scenarioinformation.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\serializationdate.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\serializationperiod.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\solvers.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\time.hpp">
+      <Filter>utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\version.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\quantext.hpp" />
+  </ItemGroup>
+</Project>

@@ -34,7 +34,7 @@ have changed the gensrc metadata (the XML files under
 
 VS 2026 (v145 toolset) or VS 2022 (v143 toolset) is required. The
 "Desktop development with C++" workload must be installed. The platform
-toolset is selected automatically from QuantLib\QuantLib.props based on
+toolset is selected automatically from ore\QuantLib\QuantLib.props based on
 the `VisualStudioVersion` environment variable.
 
 | Visual Studio version | VisualStudioVersion | Toolset tag |
@@ -75,15 +75,19 @@ both are git-ignored:
 
 | Layer | File you create | Used by |
 |---|---|---|
-| QuantLib | `QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props` | QuantLib only |
-| Add-in stack | `ObjectHandler\boost.props` | ObjectHandler, QuantLibAddin, QuantLibXL |
+| QuantLib | `ore\QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props` | QuantLib only |
+| Add-in stack | `ObjectHandler\boost.props` | QuantExt, ObjectHandler, QuantLibAddin, QuantLibXL |
 
 The add-in sheet lives under `ObjectHandler` (not at the repository root)
 because QuantLibAddin and QuantLibXL already depend on ObjectHandler; importing
 `..\ObjectHandler\boost.props` adds no new cross-project dependency, and no
 project references the repository root.
 
-`QuantLib.vcxproj` imports both `QuantLib\MSVC` sheets **unconditionally**, so
+The QuantLib sheets live inside the `ore` submodule but are untracked there
+(they show up as untracked content in `git status`); nothing in `ore` is
+modified by this build.
+
+`QuantLib.vcxproj` imports both `ore\QuantLib\MSVC` sheets **unconditionally**, so
 both must exist even if you build x64 only (an absent file triggers an `MSB4019`
 error before compilation). `quantlib.x64.user.props` (used for both **x64**
 configurations):
@@ -101,9 +105,10 @@ configurations):
 `quantlib.Win32.user.props` is the same, with `LibraryPath` pointing at your
 32-bit Boost libraries (or any valid content if you build x64 only).
 
-`ObjectHandler\boost.props` is used by ObjectHandler, QuantLibAddin and
-QuantLibXL.  It does not set the language standard: the projects themselves set
-`<LanguageStandard>stdcpp20</LanguageStandard>` (C++20 is the minimum):
+`ObjectHandler\boost.props` is used by QuantExt, ObjectHandler, QuantLibAddin
+and QuantLibXL.  It does not set the language standard: C++20 (the minimum) is
+enforced for every project, including `ore\QuantLib`, by
+`Directory.Build.targets` at the repository root:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -159,25 +164,34 @@ expected layout after cloning this repository is:
 QuantLibAddin\
   gensrc\               # code-generation framework
   ObjectHandler\        # object repository (also holds boost.props — see section 2.2)
-  QuantLib\             # QuantLib C++ analytics library (cloned separately — see below)
+  ore\                  # ORE git submodule: ore\QuantLib and ore\QuantExt sources
+  QuantExt\             # Visual Studio project for ore\QuantExt (generated, see below)
   QuantLibAddin\        # QuantLib C++ wrapper
   QuantLibXL\           # Excel XLL
 ```
 
-QuantLib is maintained as a **separate** repository and is deliberately excluded
-from the main repository (it is listed in `.gitignore`). Clone it yourself into
-a sub-folder named exactly `QuantLib` inside the working tree:
+QuantLib and QuantExt come from the `ore` submodule, the same as the cmake
+build. Initialise it after cloning:
 
 ```
-cd QuantLibAddin
-git clone <repo-host>/<owner>/QuantLib QuantLib
+git submodule update --init ore
 ```
 
-The folder name `QuantLib` **is case sensitive** and must be spelled exactly as
-shown — `QuantLib`, not `quantlib` or `QUANTLIB`, and with no version suffix —
-because the solution files reference `..\QuantLib` explicitly. The explicit
-`QuantLib` argument on the `git clone` command above ensures this; without it
-git would create a folder named `quantlib` from the URL.
+The solutions build `ore\QuantLib\QuantLib.vcxproj` (shipped by ORE) and
+`QuantExt\QuantExt.vcxproj`. ORE does not ship a Visual Studio project for
+QuantExt, so `QuantExt.vcxproj` is generated from the source lists in
+`ore\QuantExt\qle\CMakeLists.txt`. After updating the `ore` submodule,
+regenerate it and commit the result:
+
+```
+powershell -NoProfile -File QuantExt\generate_vcxproj.ps1
+```
+
+A pre-build step (`QuantExt\gitversion.ps1`) writes `qle\gitversion.hpp` (the
+ORE commit hash) into the intermediate directory. The QuantExt libraries are
+written to `QuantExt\lib` and are named as `qle\auto_link.hpp` expects
+(e.g. `QuantExt-x64-mt-s.lib`); QuantLibObjects defines
+`QLA_AUTOLINK_QUANTEXT` so the XLL links them automatically.
 
 ---
 
@@ -188,10 +202,10 @@ git would create a folder named `quantlib` from the URL.
 Create the two machine-local Boost property sheets described in section 2.2,
 pointing them at your Boost build:
 
-- `QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props`
+- `ore\QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props`
   (used by QuantLib).
-- `ObjectHandler\boost.props` (used by ObjectHandler, QuantLibAddin and
-  QuantLibXL).
+- `ObjectHandler\boost.props` (used by QuantExt, ObjectHandler, QuantLibAddin
+  and QuantLibXL).
 
 Both files are git-ignored and are not part of the clone.
 
@@ -223,7 +237,7 @@ Choose **Build > Build Solution** (`Ctrl+Shift+B`).
 For the Full build, the gensrc projects (`ohgensrc`, `qlgensrc`) run first,
 invoking `nmake` and Python to regenerate source files. Compilation of all
 other projects follows automatically in dependency order:
-`QuantLib` → `xlsdk`, `apr`, `aprutil`, `log4cxx`, `ohxllib` →
+`QuantLib` → `QuantExt` → `xlsdk`, `apr`, `aprutil`, `log4cxx`, `ohxllib` →
 `QuantLibObjects` → `QuantLibXLStatic`.
 
 ---
@@ -249,7 +263,7 @@ Visual Studio version used to open the solution. Building with VS 2022
 produces separate XLL files (v143-tagged) that coexist with the VS 2026
 builds (v145-tagged) in the same xll\ directory.
 
-The intermediate static libraries (QuantLib, QuantLibObjects,
+The intermediate static libraries (QuantLib, QuantExt, QuantLibObjects,
 ObjectHandler-xllib, xlsdk) do **not** include a toolset tag in their
 filenames. A v143 build therefore overwrites the v145 intermediates and
 vice versa. This is harmless provided both toolset versions are not built
@@ -261,9 +275,9 @@ other. Build full only when gensrc metadata has changed; use basic otherwise.
 
 > **Win32 (32-bit) build.** Both solutions declare the four Win32
 > configurations alongside the x64 ones (hence the Win32 rows in the table
-> above). The Win32 build has been verified: the `Release (static runtime)`
-> configuration of both the basic and full solutions builds successfully with
-> VS 2026 (v145), producing a genuine 32-bit (PE32) XLL. x64 nonetheless
+> above). The Win32 build was verified (`Release (static runtime)`, basic and
+> full solutions, VS 2026 / v145) before QuantExt was added; the Win32 build
+> with QuantExt has not yet been verified. x64 nonetheless
 > remains the default this project uses in practice. Two caveats if you build
 > Win32:
 >
@@ -316,9 +330,9 @@ while a clean static-runtime build can take far longer:
 | Configuration | Basic | Full |
 |---|---|---|
 | Release / Debug | ~30 s (incremental) | ~1 min (incremental) |
-| Release (static) / Debug (static) | ~20 min (clean) | ~40 min (clean) |
+| Release (static) / Debug (static) | ~25 min (clean) | ~45 min (clean) |
 
-Static-runtime clean builds are slow because QuantLib itself must be
+Static-runtime clean builds are slow because QuantLib and QuantExt must be
 recompiled from scratch for the new runtime library setting.
 
 ---

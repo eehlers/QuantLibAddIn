@@ -180,6 +180,9 @@
     <ClCompile Include="functions\swap.cpp">
       <Filter>functions</Filter>
     </ClCompile>
+    <ClCompile Include="functions\quantext.cpp">
+      <Filter>functions</Filter>
+    </ClCompile>
     <ClCompile Include="functions\swaption.cpp">
       <Filter>functions</Filter>
     </ClCompile>
@@ -370,6 +373,9 @@
       <Filter>register</Filter>
     </ClCompile>
     <ClCompile Include="register\register_swap.cpp">
+      <Filter>register</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_quantext.cpp">
       <Filter>register</Filter>
     </ClCompile>
     <ClCompile Include="register\register_swaption.cpp">

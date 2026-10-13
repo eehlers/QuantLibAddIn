@@ -34,7 +34,7 @@ Unless you are editing the add-in's metadata, use the **Basic** build.
 
 Any recent version of Visual Studio with the **"Desktop development with C++"**
 workload installed will work. The platform toolset is selected automatically by
-`QuantLib\QuantLib.props` from the `VisualStudioVersion` of the Visual Studio
+`ore\QuantLib\QuantLib.props` from the `VisualStudioVersion` of the Visual Studio
 instance that opens the solution:
 
 | Visual Studio | `VisualStudioVersion` | Platform toolset |
@@ -117,7 +117,8 @@ anything you like):
 QuantLibAddin\
   gensrc\         (required for the Full build only)
   ObjectHandler\
-  QuantLib\       (cloned separately - see below)
+  ore\            (git submodule: ore\QuantLib and ore\QuantExt)
+  QuantExt\       (Visual Studio project for ore\QuantExt)
   QuantLibAddin\
   QuantLibXL\
 ```
@@ -133,23 +134,20 @@ git clone <repo-host>/<owner>/QuantLibAddIn
 
 This creates the `QuantLibAddin` folder containing the four sub-projects above.
 
-### 3.2 Clone QuantLib into the working tree
+### 3.2 Initialise the ore submodule
 
-QuantLib is maintained as a **separate** repository and is deliberately
-excluded from the main repository (it is listed in `.gitignore`). You must
-clone it yourself into a sub-folder named exactly `QuantLib` inside the working
-tree you just cloned:
+QuantLib and QuantExt come from the `ore` git submodule, the same as the cmake
+build:
 
 ```
 cd QuantLibAddin
-git clone <repo-host>/<owner>/QuantLib QuantLib
+git submodule update --init ore
 ```
 
-The folder name `QuantLib` **is case sensitive** and must be spelled exactly as
-shown - `QuantLib`, not `quantlib` or `QUANTLIB`, and with no version suffix -
-because the solution files reference `..\QuantLib` explicitly.  So if you are
-cloning a repo named anything other than 'QuantLib', then you need that final
-argument in order to create the subdirectory name correctly.
+The solutions build `ore\QuantLib\QuantLib.vcxproj` (shipped by ORE) and
+`QuantExt\QuantExt.vcxproj`, which is generated from
+`ore\QuantExt\qle\CMakeLists.txt` by `QuantExt\generate_vcxproj.ps1` (re-run it
+after updating the submodule). See `README_vs_build.md` section 3.
 
 After this step the layout in section 3 should be in place.
 
@@ -164,7 +162,7 @@ file is part of the clone - you create both by hand - and both are git-ignored.
 
 | Layer | File you create | Used by |
 |---|---|---|
-| QuantLib | `QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props` | QuantLib only |
+| QuantLib | `ore\QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props` | QuantLib only |
 | Add-in stack | `ObjectHandler\boost.props` | ObjectHandler, QuantLibAddin, QuantLibXL |
 
 The add-in sheet lives under `ObjectHandler` (not at the repository root) on
@@ -178,19 +176,19 @@ sits below ObjectHandler - never references it either.
 `QuantLib.vcxproj` imports two per-platform property sheets **unconditionally**:
 
 ```
-QuantLib\MSVC\quantlib.Win32.user.props
-QuantLib\MSVC\quantlib.x64.user.props
+ore\QuantLib\MSVC\quantlib.Win32.user.props
+ore\QuantLib\MSVC\quantlib.x64.user.props
 ```
 
-The `MSVC` folder is not part of the QuantLib clone, so if the files are absent
+The `MSVC` folder is not part of the ore submodule, so if the files are absent
 the build stops immediately - before any compilation - with:
 
 ```
-error MSB4019: The imported project "...\QuantLib\MSVC\quantlib.x64.user.props"
+error MSB4019: The imported project "...\ore\QuantLib\MSVC\quantlib.x64.user.props"
 was not found.
 ```
 
-Create the `QuantLib\MSVC` folder and both files, pointing them at your Boost
+Create the `ore\QuantLib\MSVC` folder and both files, pointing them at your Boost
 build. `quantlib.x64.user.props` (used for both **x64** configurations):
 
 ```xml
@@ -334,7 +332,7 @@ section 4.2: the file must be named `boost.props`, sit in the `ObjectHandler`
 directory, and its `AdditionalIncludeDirectories` must point at the folder that
 contains the `boost\` sub-directory.
 
-**`error MSB4019: The imported project "...\QuantLib\MSVC\quantlib.x64.user.props"
+**`error MSB4019: The imported project "...\ore\QuantLib\MSVC\quantlib.x64.user.props"
 was not found`** before compilation starts. The QuantLib Boost sheets are
 missing. Create them as described in section 4.1.
 

@@ -28,6 +28,11 @@
 #if defined BOOST_MSVC       // Microsoft Visual C++
 #  define BOOST_LIB_DIAGNOSTIC
 #  include <ql/auto_link.hpp>
+// The Visual Studio solution build names QuantExt libraries per auto_link.hpp;
+// the cmake build links QuantExt explicitly, so auto-linking is opt-in.
+#  if defined(QLA_AUTOLINK_QUANTEXT)
+#    include <qle/auto_link.hpp>
+#  endif
 #  undef BOOST_LIB_DIAGNOSTIC
 #  include <qlo/vcconfig.hpp>
 #else

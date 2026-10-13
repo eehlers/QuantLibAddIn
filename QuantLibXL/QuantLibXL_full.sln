@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Express 2012 for Windows Desktop
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ohgensrc", "..\ObjectHandler\gensrc\ohgensrc.vcxproj", "{88BE5568-6E55-41C5-A251-670FAFB44336}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "QuantLib", "..\QuantLib\QuantLib.vcxproj", "{AD0A27DA-91DA-46A2-ACBD-296C419ED3AA}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "QuantLib", "..\ore\QuantLib\QuantLib.vcxproj", "{AD0A27DA-91DA-46A2-ACBD-296C419ED3AA}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "QuantExt", "..\QuantExt\QuantExt.vcxproj", "{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "qlgensrc", "..\QuantLibAddin\gensrc\qlgensrc.vcxproj", "{C8A6BB98-75CA-4EB9-A750-8BA3B3AA5969}"
 EndProject
@@ -68,6 +70,26 @@ Global
 		{AD0A27DA-91DA-46A2-ACBD-296C419ED3AA}.Release|Win32.Build.0 = Release|Win32
 		{AD0A27DA-91DA-46A2-ACBD-296C419ED3AA}.Release|x64.ActiveCfg = Release|x64
 		{AD0A27DA-91DA-46A2-ACBD-296C419ED3AA}.Release|x64.Build.0 = Release|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.All|Win32.ActiveCfg = Release|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.All|Win32.Build.0 = Release|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.All|x64.ActiveCfg = Debug (static runtime)|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.All|x64.Build.0 = Debug (static runtime)|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug (static runtime)|Win32.ActiveCfg = Debug (static runtime)|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug (static runtime)|Win32.Build.0 = Debug (static runtime)|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug (static runtime)|x64.ActiveCfg = Debug (static runtime)|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug (static runtime)|x64.Build.0 = Debug (static runtime)|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug|Win32.ActiveCfg = Debug|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug|Win32.Build.0 = Debug|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug|x64.ActiveCfg = Debug|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Debug|x64.Build.0 = Debug|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release (static runtime)|Win32.ActiveCfg = Release (static runtime)|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release (static runtime)|Win32.Build.0 = Release (static runtime)|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release (static runtime)|x64.ActiveCfg = Release (static runtime)|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release (static runtime)|x64.Build.0 = Release (static runtime)|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release|Win32.ActiveCfg = Release|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release|Win32.Build.0 = Release|Win32
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release|x64.ActiveCfg = Release|x64
+		{5B6E2C1A-7D3F-4E8B-9A41-0C2D7E6F8A13}.Release|x64.Build.0 = Release|x64
 		{C8A6BB98-75CA-4EB9-A750-8BA3B3AA5969}.All|Win32.ActiveCfg = All|Win32
 		{C8A6BB98-75CA-4EB9-A750-8BA3B3AA5969}.All|Win32.Build.0 = All|Win32
 		{C8A6BB98-75CA-4EB9-A750-8BA3B3AA5969}.All|x64.ActiveCfg = All|x64

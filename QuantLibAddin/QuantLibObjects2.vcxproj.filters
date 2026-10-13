@@ -240,6 +240,9 @@
     <ClCompile Include="qlo\valueobjects\vo_swap.cpp">
       <Filter>valueobjects</Filter>
     </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_quantext.cpp">
+      <Filter>valueobjects</Filter>
+    </ClCompile>
     <ClCompile Include="qlo\valueobjects\vo_swaption.cpp">
       <Filter>valueobjects</Filter>
     </ClCompile>
@@ -346,6 +349,12 @@
       <Filter>Instruments</Filter>
     </ClCompile>
     <ClCompile Include="qlo\swap.cpp">
+      <Filter>Instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\quantext.cpp">
+      <Filter>Instruments</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qxratehelpers.cpp">
       <Filter>Instruments</Filter>
     </ClCompile>
     <ClCompile Include="qlo\swaption.cpp">
@@ -594,6 +603,9 @@
     <ClCompile Include="qlo\serialization\create\create_swap.cpp">
       <Filter>serialization\create</Filter>
     </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_quantext.cpp">
+      <Filter>serialization\create</Filter>
+    </ClCompile>
     <ClCompile Include="qlo\serialization\create\create_swaption.cpp">
       <Filter>serialization\create</Filter>
     </ClCompile>
@@ -760,6 +772,9 @@
       <Filter>serialization\register</Filter>
     </ClCompile>
     <ClCompile Include="qlo\serialization\register\serialization_swap.cpp">
+      <Filter>serialization\register</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_quantext.cpp">
       <Filter>serialization\register</Filter>
     </ClCompile>
     <ClCompile Include="qlo\serialization\register\serialization_swaption.cpp">
@@ -1037,6 +1052,9 @@
     <ClInclude Include="qlo\valueobjects\vo_swap.hpp">
       <Filter>valueobjects</Filter>
     </ClInclude>
+    <ClInclude Include="qlo\valueobjects\vo_quantext.hpp">
+      <Filter>valueobjects</Filter>
+    </ClInclude>
     <ClInclude Include="qlo\valueobjects\vo_swaption.hpp">
       <Filter>valueobjects</Filter>
     </ClInclude>
@@ -1149,6 +1167,12 @@
       <Filter>Instruments</Filter>
     </ClInclude>
     <ClInclude Include="qlo\swap.hpp">
+      <Filter>Instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="qlo\quantext.hpp">
+      <Filter>Instruments</Filter>
+    </ClInclude>
+    <ClInclude Include="qlo\qxratehelpers.hpp">
       <Filter>Instruments</Filter>
     </ClInclude>
     <ClInclude Include="qlo\swaption.hpp">
@@ -1475,6 +1499,9 @@
     <ClInclude Include="qlo\serialization\create\create_swap.hpp">
       <Filter>serialization\create</Filter>
     </ClInclude>
+    <ClInclude Include="qlo\serialization\create\create_quantext.hpp">
+      <Filter>serialization\create</Filter>
+    </ClInclude>
     <ClInclude Include="qlo\serialization\create\create_swaption.hpp">
       <Filter>serialization\create</Filter>
     </ClInclude>
@@ -1647,6 +1674,9 @@
       <Filter>serialization\register</Filter>
     </ClInclude>
     <ClInclude Include="qlo\serialization\register\serialization_swap.hpp">
+      <Filter>serialization\register</Filter>
+    </ClInclude>
+    <ClInclude Include="qlo\serialization\register\serialization_quantext.hpp">
       <Filter>serialization\register</Filter>
     </ClInclude>
     <ClInclude Include="qlo\serialization\register\serialization_swaption.hpp">

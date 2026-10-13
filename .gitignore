@@ -36,6 +36,8 @@ QuantLibAddin/qlo/valueobjects/vo_*.cpp
 QuantLibAddin/qlo/valueobjects/vo_*.hpp
 !QuantLibAddin/qlo/valueobjects/vo_group.hpp
 !QuantLibAddin/qlo/valueobjects/vo_range.hpp
+QuantExt/build/
+QuantExt/lib/
 QuantLibXL/build/
 QuantLibXL/qlxl/buildstatic/
 QuantLibXL/qlxl/functions/*.cpp
