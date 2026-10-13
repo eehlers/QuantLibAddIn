@@ -25,6 +25,13 @@
 
 <strong>Release X.YZ - MMMM YYYY</strong>
 
+- C++20 is now the minimum language standard (the same as ORE); the XLL builds
+  under strict standard conformance (no /permissive)
+
+- Fixed the recalculation order of the USD-LIBOR-6M tenor basis helpers in the
+  XccySwapRebalancing example workbook: they now wait for the USD-LIBOR-3M curve
+  as well as the USD-FedFunds curve
+
 - Added QuantExt support via a nested ORE submodule, with a new quantext
   function category for QuantExt exports
 

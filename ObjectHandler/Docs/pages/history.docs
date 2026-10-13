@@ -23,6 +23,14 @@
 
 /*! \page history Version History
 
+<strong>Release X.YZ - MMMM YYYY</strong>
+
+- C++20 is now the minimum language standard (the same as ORE), on Windows and
+  Linux; the code now compiles under strict standard conformance (no /permissive)
+
+- Removed the unused operToObjectVector template, which referred to the undefined
+  VariantToScalarObject
+
 <strong>Release 1.42 - September 2026</strong>
 
 - Added a cmake build that sits alongside the existing build using the manually maintained Visual Studio solution files

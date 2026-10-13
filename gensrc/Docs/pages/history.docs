@@ -25,6 +25,14 @@
 
 <strong>Release X.YZ - MMMM YYYY</strong>
 
+- C++20 is now the minimum language standard (the same as ORE); the cmake build
+  defaults to C++20 and rejects older standards at configure time, including in
+  the linux-gcc preset
+
+- Generated Excel addin sources now include the QuantLibXL conversions before the
+  function category headers, so that they compile under strict standard
+  conformance
+
 - Excel vector parameters of libToHandle type other than Quote now generate a
   vector of Handles (as the C++ and serialization addins already did) instead
   of a vector of shared pointers
