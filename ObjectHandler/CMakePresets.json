@@ -93,7 +93,7 @@
 								"CMAKE_BUILD_TYPE": "Release",
 								"CMAKE_C_COMPILER": "gcc",
 								"CMAKE_CXX_COMPILER": "g++",
-								"CMAKE_CXX_STANDARD": "17",
+								"CMAKE_CXX_STANDARD": "20",
 								"BUILD_EXAMPLES": true,
 								"Boost_USE_STATIC_LIBS": false
 						},

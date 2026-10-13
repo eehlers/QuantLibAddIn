@@ -167,7 +167,7 @@
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_C_COMPILER": "gcc",
                 "CMAKE_CXX_COMPILER": "g++",
-                "CMAKE_CXX_STANDARD": "17",
+                "CMAKE_CXX_STANDARD": "20",
                 "QL_BUILD_EXAMPLES": false,
                 "QL_BUILD_TEST_SUITE": false,
                 "QL_ENABLE_SESSIONS": true,
