@@ -84,9 +84,12 @@ if os.name == 'posix':
         (re.compile(r"(HAVE_DOT\s*=).*"), r"\1 YES"),
         (re.compile(r"(GENERATE_HTMLHELP\s*=).*"), r"\1 NO")
     ])
-#elif os.name == 'nt':
-#    SUBSTITUTIONS.extend([
-#    ])
+
+# GENERATE_HTMLHELP is YES on Windows; newer doxygen versions report these
+# options as errors when they conflict with it, so override them.
+APPEND = ''
+if os.name == 'nt':
+    APPEND = '\nHTML_DYNAMIC_MENUS = NO\nHTML_CODE_FOLDING = NO\nHTML_COLORSTYLE = LIGHT\n'
 
 inFileName = args[0]
 outFileName = args[1]
@@ -100,6 +103,7 @@ buf = f.read()
 for sub in SUBSTITUTIONS:
     r, repl = sub
     buf = r.sub(repl, buf)
+buf += APPEND
 
 f = open(outFileName, 'w')
 f.write(buf)

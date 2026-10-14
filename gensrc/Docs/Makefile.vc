@@ -12,6 +12,9 @@ DOXYGEN=doxygen.exe
 DOXY_CONFIG=$(PROJECTNAME).doxy
 DOXY_CONFIG_TEMP=.$(DOXY_CONFIG)
 SCRIPT=..\..\ObjectHandler\Docs\preprocess_doxyfile.py
+!IFNDEF PYTHON
+PYTHON=python
+!ENDIF
 
 DEPENDENCIES = \
 	$(INPUTS) \
@@ -36,7 +39,7 @@ $(BUILDFLAG) : $(DEPENDENCIES) $(BUILD_DIR) $(IMG_DIR) $(DOXY_CONFIG)
     copy /Y tabs.css $(HTML_DIR)
     copy /Y ql.css $(HTML_DIR)
     copy /Y images\* $(IMG_DIR)
-    $(SCRIPT) $(DOXY_CONFIG) $(DOXY_CONFIG_TEMP)
+    "$(PYTHON)" $(SCRIPT) $(DOXY_CONFIG) $(DOXY_CONFIG_TEMP)
 	$(DOXYGEN) $(DOXY_CONFIG_TEMP)
     del $(DOXY_CONFIG_TEMP)
 	echo flagged > $@
