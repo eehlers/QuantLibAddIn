@@ -17,12 +17,12 @@
  FOR A PARTICULAR PURPOSE.  See the license for more details.
 */
 
-/*! \file qxratehelpers.hpp
+/*! \file qle/ratehelpers.hpp
 		\brief QuantLibAddin wrappers for QuantExt rate helpers.
 */
 
-#ifndef qla_qxratehelpers_hpp
-#define qla_qxratehelpers_hpp
+#ifndef qla_qle_ratehelpers_hpp
+#define qla_qle_ratehelpers_hpp
 
 #include <qlo/ratehelpers.hpp>
 

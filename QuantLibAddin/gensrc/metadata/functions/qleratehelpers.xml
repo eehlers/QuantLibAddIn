@@ -1,0 +1,919 @@
+<Category name='qleratehelpers'>
+	<description>Functions to construct QuantExt rate helpers.</description>
+	<displayName>QuantExt RateHelpers</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/ratehelpers</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/ratehelpers.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/indexes/ibor/euribor.hpp</include>
+		<include>ql/indexes/swapindex.hpp</include>
+		<include>ql/indexes/ibor/euribor.hpp</include>
+		<include>ql/termstructures/yieldtermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/ratehelpers.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/indexes/ibor/euribor.hpp</include>
+		<include>ql/indexes/swapindex.hpp</include>
+		<include>ql/indexes/ibor/euribor.hpp</include>
+		<include>ql/termstructures/yieldtermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+    <Constructor name='qleImmFraRateHelper'>
+      <libraryFunction>ImmFraRateHelper</libraryFunction>
+      <SupportedPlatforms>
+        <!--SupportedPlatform name='Excel' calcInWizard='false'/-->
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='Rate' exampleValue='0.036565'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>FRA quote.</description>
+          </Parameter>
+          <Parameter name='Imm1' exampleValue='1'>
+            <type>QuantLib::Size</type>
+            <tensorRank>scalar</tensorRank>
+            <description>index of the IMM date at which the FRA starts (1 for the next IMM date).</description>
+          </Parameter>
+          <Parameter name='Imm2' exampleValue='2'>
+            <type>QuantLib::Size</type>
+            <tensorRank>scalar</tensorRank>
+            <description>index of the IMM date at which the FRA ends (must be greater than Imm1).</description>
+          </Parameter>
+          <Parameter name='IborIndex' exampleValue='Euribor6M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>IborIndex object ID.</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleOISRateHelper'>
+      <libraryFunction>QxOISRateHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='SettlDays' exampleValue='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap settlement days.</description>
+          </Parameter>
+          <Parameter name='Tenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length (e.g. 5Y for five years).</description>
+          </Parameter>
+          <Parameter name='FixedRate' exampleValue='0.00423'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed rate quote.</description>
+          </Parameter>
+          <Parameter name='ONIndex' exampleValue='Eonia'>
+            <type>QuantLib::OvernightIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg OvernightIndex object ID.</description>
+          </Parameter>
+          <Parameter name='FixedDayCounter' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='FixedCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg holiday calendar.</description>
+          </Parameter>
+          <Parameter name='PaymentLag' exampleValue='0' default='0'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>lag to payment.</description>
+          </Parameter>
+          <Parameter name='PaymentFrequency' exampleValue='Annual' default='"Annual"'>
+            <type>QuantLib::Frequency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment frequency.</description>
+          </Parameter>
+          <Parameter name='FixedConvention' exampleValue='Following' default='"Following"'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='PaymentAdjustment' exampleValue='Following' default='"Following"'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment business day convention.</description>
+          </Parameter>
+          <Parameter name='Rule' exampleValue='Backward' default='"Backward"'>
+            <type>QuantLib::DateGeneration::Rule</type>
+            <tensorRank>scalar</tensorRank>
+            <description>date generation rule.</description>
+          </Parameter>
+          <Parameter name='DiscountingCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='TelescopicValueDates' exampleValue='true' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>Telescope value dates?</description>
+          </Parameter>
+          <Parameter name='OnIndexGiven' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>TRUE if the overnight index already has a forecast term structure; FALSE to let the helper forecast off the curve being bootstrapped (self-discounting OIS curve).</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleDatedOISRateHelper'>
+      <libraryFunction>QxDatedOISRateHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='StartDate' exampleValue='39508'>
+            <type>QuantLib::Date</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap start date.</description>
+          </Parameter>
+          <Parameter name='EndDate' exampleValue='43160'>
+            <type>QuantLib::Date</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap end date.</description>
+          </Parameter>
+          <Parameter name='FixedRate' exampleValue='0.00423'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed rate quote.</description>
+          </Parameter>
+          <Parameter name='ONIndex' exampleValue='Eonia'>
+            <type>QuantLib::OvernightIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg OvernightIndex object ID.</description>
+          </Parameter>
+          <Parameter name='FixedDayCounter' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='FixedCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg holiday calendar.</description>
+          </Parameter>
+          <Parameter name='PaymentLag' exampleValue='0' default='0'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>lag to payment.</description>
+          </Parameter>
+          <Parameter name='PaymentFrequency' exampleValue='Annual' default='"Annual"'>
+            <type>QuantLib::Frequency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment frequency.</description>
+          </Parameter>
+          <Parameter name='FixedConvention' exampleValue='Following' default='"Following"'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='PaymentAdjustment' exampleValue='Following' default='"Following"'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment business day convention.</description>
+          </Parameter>
+          <Parameter name='Rule' exampleValue='Backward' default='"Backward"'>
+            <type>QuantLib::DateGeneration::Rule</type>
+            <tensorRank>scalar</tensorRank>
+            <description>date generation rule.</description>
+          </Parameter>
+          <Parameter name='DiscountingCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='TelescopicValueDates' exampleValue='true' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>Telescope value dates?</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleAverageOISRateHelper'>
+      <libraryFunction>AverageOISRateHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='FixedRate' exampleValue='0.00423'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed rate quote.</description>
+          </Parameter>
+          <Parameter name='SpotLagTenor' exampleValue='2D'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>spot lag tenor.</description>
+          </Parameter>
+          <Parameter name='SwapTenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='FixedTenor' exampleValue='1Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg payment tenor.</description>
+          </Parameter>
+          <Parameter name='FixedDayCounter' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='FixedCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg holiday calendar.</description>
+          </Parameter>
+          <Parameter name='FixedConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='FixedPaymentAdjustment' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg payment business day convention.</description>
+          </Parameter>
+          <Parameter name='ONIndex' exampleValue='Eonia'>
+            <type>QuantLib::OvernightIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>overnight OvernightIndex object ID.</description>
+          </Parameter>
+          <Parameter name='ONTenor' exampleValue='1Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>overnight leg payment tenor.</description>
+          </Parameter>
+          <Parameter name='ONSpread' exampleValue='0.0'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spread over the overnight leg.</description>
+          </Parameter>
+          <Parameter name='RateCutoff' exampleValue='0' default='0'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>rate cutoff days.</description>
+          </Parameter>
+          <Parameter name='DiscountingCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='OnIndexGiven' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>TRUE if the overnight index already has a forecast term structure; FALSE to let the helper forecast off the curve being bootstrapped (self-discounting OIS curve).</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleBasisTwoSwapHelper'>
+      <libraryFunction>BasisTwoSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='Spread' exampleValue='0.001'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>basis spread quote.</description>
+          </Parameter>
+          <Parameter name='SwapTenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='Calendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>holiday calendar.</description>
+          </Parameter>
+          <Parameter name='LongFixedFreq' exampleValue='Annual'>
+            <type>QuantLib::Frequency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>long swap fixed leg frequency.</description>
+          </Parameter>
+          <Parameter name='LongFixedConv' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>long swap fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='LongFixedDC' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>long swap fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='LongIndex' exampleValue='Euribor6M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>long swap IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='ShortFixedFreq' exampleValue='Annual'>
+            <type>QuantLib::Frequency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>short swap fixed leg frequency.</description>
+          </Parameter>
+          <Parameter name='ShortFixedConv' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>short swap fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='ShortFixedDC' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>short swap fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='ShortIndex' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>short swap IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='LongMinusShort' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>spread applied to long minus short swap?</description>
+          </Parameter>
+          <Parameter name='DiscountingCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='LongIndexGiven' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>TRUE if the long index already has a forecast term structure; FALSE to let the helper forecast the long index off the curve being bootstrapped.</description>
+          </Parameter>
+          <Parameter name='ShortIndexGiven' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>TRUE if the short index already has a forecast term structure; FALSE to let the helper forecast the short index off the curve being bootstrapped.</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleSubPeriodsSwapHelper'>
+      <libraryFunction>SubPeriodsSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='Spread' exampleValue='0.001'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spread quote.</description>
+          </Parameter>
+          <Parameter name='SwapTenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='FixedTenor' exampleValue='1Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg payment tenor.</description>
+          </Parameter>
+          <Parameter name='FixedCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg holiday calendar.</description>
+          </Parameter>
+          <Parameter name='FixedDayCount' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='FixedConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='FloatPayTenor' exampleValue='3M'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg payment tenor.</description>
+          </Parameter>
+          <Parameter name='IborIndex' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='FloatDayCount' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='DiscountingCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='CouponType' exampleValue='Compounding' default='"Compounding"'>
+            <type>QuantExt::SubPeriodsCoupon1::Type</type>
+            <tensorRank>scalar</tensorRank>
+            <description>sub-period coupon type (Averaging or Compounding).</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleTenorBasisSwapHelper'>
+      <libraryFunction>TenorBasisSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='Spread' exampleValue='0.001'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>basis spread quote.</description>
+          </Parameter>
+          <Parameter name='SwapTenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='PayIndex' exampleValue='Euribor6M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>pay leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='ReceiveIndex' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>receive leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='DiscountingCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='SpreadOnRec' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>spread applied on the receive leg?</description>
+          </Parameter>
+          <Parameter name='IncludeSpread' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>include the spread in the compounding/averaging?</description>
+          </Parameter>
+          <Parameter name='PayFrequency' exampleValue='6M'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>pay leg payment frequency.</description>
+          </Parameter>
+          <Parameter name='RecFrequency' exampleValue='3M'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>receive leg payment frequency.</description>
+          </Parameter>
+          <Parameter name='TelescopicValueDates' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>Telescope value dates?</description>
+          </Parameter>
+          <Parameter name='CouponType' exampleValue='Compounding' default='"Compounding"'>
+            <type>QuantExt::SubPeriodsCoupon1::Type</type>
+            <tensorRank>scalar</tensorRank>
+            <description>sub-period coupon type (Averaging or Compounding).</description>
+          </Parameter>
+          <Parameter name='PayIndexGiven' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>TRUE if the pay index already has a forecast term structure; FALSE to let the helper forecast the pay index off the curve being bootstrapped.</description>
+          </Parameter>
+          <Parameter name='ReceiveIndexGiven' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>TRUE if the receive index already has a forecast term structure; FALSE to let the helper forecast the receive index off the curve being bootstrapped.</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleCrossCcyBasisSwapHelper'>
+      <libraryFunction>CrossCcyBasisSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='SpreadQuote' exampleValue='0.001'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>basis spread quote.</description>
+          </Parameter>
+          <Parameter name='SpotFX' exampleValue='1.25'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spot FX quote.</description>
+          </Parameter>
+          <Parameter name='SettlementDays' exampleValue='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>settlement days.</description>
+          </Parameter>
+          <Parameter name='SettlementCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>settlement holiday calendar.</description>
+          </Parameter>
+          <Parameter name='SwapTenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='RollConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>roll business day convention.</description>
+          </Parameter>
+          <Parameter name='FlatIndex' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>flat leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='SpreadIndex' exampleValue='UsdLibor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>spread leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='FlatDiscountCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>flat leg discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='SpreadDiscountCurve' exampleValue='USDYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spread leg discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='EndOfMonth' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>end of month rule?</description>
+          </Parameter>
+          <Parameter name='FlatIsDomestic' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>is the flat leg the domestic leg?</description>
+          </Parameter>
+          <Parameter name='FxDays' exampleValue='2' default='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>FX spot settlement days.</description>
+          </Parameter>
+          <Parameter name='FxCal' exampleValue='TARGET' default='"NullCalendar"'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>FX spot settlement calendar.</description>
+          </Parameter>
+          <Parameter name='Telescopic' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>use telescopic value dates?</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleCrossCcyBasisMtMResetSwapHelper'>
+      <libraryFunction>CrossCcyBasisMtMResetSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='SpreadQuote' exampleValue='0.001'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>basis spread quote.</description>
+          </Parameter>
+          <Parameter name='SpotFX' exampleValue='1.25'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spot FX quote.</description>
+          </Parameter>
+          <Parameter name='SettlementDays' exampleValue='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>settlement days.</description>
+          </Parameter>
+          <Parameter name='SettlementCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>settlement holiday calendar.</description>
+          </Parameter>
+          <Parameter name='SwapTenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='RollConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>roll business day convention.</description>
+          </Parameter>
+          <Parameter name='ForIndex' exampleValue='UsdLibor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>foreign currency IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='DomIndex' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>domestic currency IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='ForDiscCurve' exampleValue='USDYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>foreign currency discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='DomDiscCurve' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>domestic currency discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='EndOfMonth' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>end of month rule?</description>
+          </Parameter>
+          <Parameter name='SpreadOnForeignCcy' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>is the spread on the foreign currency leg?</description>
+          </Parameter>
+          <Parameter name='FxDays' exampleValue='2' default='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>FX spot settlement days.</description>
+          </Parameter>
+          <Parameter name='FxCal' exampleValue='TARGET' default='"NullCalendar"'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>FX spot settlement calendar.</description>
+          </Parameter>
+          <Parameter name='Telescopic' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>use telescopic value dates?</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleCrossCcyFixFloatSwapHelper'>
+      <libraryFunction>CrossCcyFixFloatSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='Rate' exampleValue='0.02'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed rate quote.</description>
+          </Parameter>
+          <Parameter name='SpotFx' exampleValue='1.25'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spot FX quote.</description>
+          </Parameter>
+          <Parameter name='SettlementDays' exampleValue='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>settlement days.</description>
+          </Parameter>
+          <Parameter name='PaymentCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment holiday calendar.</description>
+          </Parameter>
+          <Parameter name='PaymentConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment business day convention.</description>
+          </Parameter>
+          <Parameter name='Tenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='FixedCurrency' exampleValue='USD'>
+            <type>QuantLib::Currency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg currency.</description>
+          </Parameter>
+          <Parameter name='FixedFrequency' exampleValue='Annual'>
+            <type>QuantLib::Frequency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg frequency.</description>
+          </Parameter>
+          <Parameter name='FixedConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='FixedDayCount' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='Index' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='FloatDiscount' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='Spread' exampleValue='0.0'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg spread quote.</description>
+          </Parameter>
+          <Parameter name='EndOfMonth' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>end of month rule?</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+    <Constructor name='qleCrossCcyFixFloatMtMResetSwapHelper'>
+      <libraryFunction>CrossCcyFixFloatMtMResetSwapHelper</libraryFunction>
+      <SupportedPlatforms>
+        <SupportedPlatform name='Excel'/>
+        <SupportedPlatform name='Calc'/>
+        <SupportedPlatform name='Cpp'/>
+      </SupportedPlatforms>
+      <ParameterList>
+        <Parameters>
+          <Parameter name='Rate' exampleValue='0.02'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed rate quote.</description>
+          </Parameter>
+          <Parameter name='SpotFx' exampleValue='1.25'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>spot FX quote.</description>
+          </Parameter>
+          <Parameter name='SettlementDays' exampleValue='2'>
+            <type>QuantLib::Natural</type>
+            <tensorRank>scalar</tensorRank>
+            <description>settlement days.</description>
+          </Parameter>
+          <Parameter name='PaymentCalendar' exampleValue='TARGET'>
+            <type>QuantLib::Calendar</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment holiday calendar.</description>
+          </Parameter>
+          <Parameter name='PaymentConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>payment business day convention.</description>
+          </Parameter>
+          <Parameter name='Tenor' exampleValue='10Y'>
+            <type>QuantLib::Period</type>
+            <tensorRank>scalar</tensorRank>
+            <description>swap length.</description>
+          </Parameter>
+          <Parameter name='FixedCurrency' exampleValue='USD'>
+            <type>QuantLib::Currency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg currency.</description>
+          </Parameter>
+          <Parameter name='FixedFrequency' exampleValue='Annual'>
+            <type>QuantLib::Frequency</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg frequency.</description>
+          </Parameter>
+          <Parameter name='FixedConvention' exampleValue='Following'>
+            <type>QuantLib::BusinessDayConvention</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg business day convention.</description>
+          </Parameter>
+          <Parameter name='FixedDayCount' exampleValue='Actual/360'>
+            <type>QuantLib::DayCounter</type>
+            <tensorRank>scalar</tensorRank>
+            <description>fixed leg DayCounter ID.</description>
+          </Parameter>
+          <Parameter name='Index' exampleValue='Euribor3M'>
+            <type>QuantLib::IborIndex</type>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg IborIndex object ID.</description>
+          </Parameter>
+          <Parameter name='FloatDiscount' exampleValue='EURYC' default='""'>
+            <type>QuantLib::YieldTermStructure</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg discounting YieldTermStructure object ID.</description>
+          </Parameter>
+          <Parameter name='Spread' exampleValue='0.0'>
+            <type>QuantLib::Quote</type>
+            <superType>libToHandle</superType>
+            <tensorRank>scalar</tensorRank>
+            <description>floating leg spread quote.</description>
+          </Parameter>
+          <Parameter name='EndOfMonth' exampleValue='false' default='false'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>end of month rule?</description>
+          </Parameter>
+          <Parameter name='ResetsOnFloatLeg' exampleValue='true' default='true'>
+            <type>bool</type>
+            <tensorRank>scalar</tensorRank>
+            <description>does the notional reset on the floating leg?</description>
+          </Parameter>
+        </Parameters>
+      </ParameterList>
+    </Constructor>
+
+	</Functions>
+</Category>

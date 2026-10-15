@@ -1,0 +1,56 @@
+<Category name='qlepricingengines'>
+	<description>Functions to construct QuantExt pricing engines.</description>
+	<displayName>QuantExt Pricing Engines</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/pricingengines</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/pricingengines.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/pricingengines.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<Constructor name='qleDiscountingCurrencySwapEngine'>
+			<libraryFunction>DiscountingCurrencySwapEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurves'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>discounting yield term structure object IDs, one per currency.</description>
+					</Parameter>
+					<Parameter name='FxQuotes'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>FX spot quote object IDs, one per currency, each giving units of NpvCurrency per unit of that currency (use a quote of 1 for NpvCurrency itself).</description>
+					</Parameter>
+					<Parameter name='Currencies' exampleValue='EUR,USD'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>vector</tensorRank>
+						<description>currencies (e.g. EUR) matching DiscountCurves and FxQuotes.</description>
+					</Parameter>
+					<Parameter name='NpvCurrency' exampleValue='USD'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency in which the swap NPV is reported.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+	</Functions>
+</Category>

@@ -1,0 +1,87 @@
+<Category name='qlecashflows'>
+	<description>Functions to construct and use QuantExt cashflows and legs.</description>
+	<displayName>QuantExt CashFlows</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/cashflows</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/cashflows.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qle/indexes/fxindex.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/cashflows.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qle/indexes/fxindex.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<Constructor name='qleFXLinkedCashFlowLeg'>
+			<libraryFunction>FXLinkedCashFlowLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='CashFlowDates' exampleValue='43866,44047'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>payment dates, one per QuantExt::FXLinkedCashFlow.</description>
+					</Parameter>
+					<Parameter name='FixingDates' exampleValue='43678,43864'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>FX fixing dates, one per cashflow.</description>
+					</Parameter>
+					<Parameter name='ForeignAmounts' exampleValue='-100000000,100000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>amounts in the FX index source (foreign) currency, one per cashflow; each cashflow pays ForeignAmount x FxIndex fixing.</description>
+					</Parameter>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID converting the foreign amounts into the leg currency.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFloatingRateFXLinkedNotionalLeg'>
+			<libraryFunction>FloatingRateFXLinkedNotionalLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingLeg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>floating rate Leg object ID (e.g. from qlIborLeg); every cashflow must be a floating rate coupon. Its nominals are ignored.</description>
+					</Parameter>
+					<Parameter name='FxFixingDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>FX fixing dates, one per coupon of the underlying leg.</description>
+					</Parameter>
+					<Parameter name='ForeignAmount' exampleValue='100000000'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional in the FX index source (foreign) currency; each coupon nominal is ForeignAmount x FxIndex fixing.</description>
+					</Parameter>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID converting the foreign notional into the leg currency.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+	</Functions>
+</Category>

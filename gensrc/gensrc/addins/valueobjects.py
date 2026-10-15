@@ -108,6 +108,7 @@ class ValueObjects(addin.Addin):
 
         self.bufferIncludesInline_.set({
             'categoryName' : cat.name(),
+            'libraryHeader' : cat.libraryHeader(),
             'functions' : bufFunc,
             'headers' : bufHeader,
             'libRoot' : environment.config().libRootDirectory(),
@@ -165,6 +166,7 @@ class ValueObjects(addin.Addin):
 
         self.bufferIncludes_.set({
             'categoryName' : cat.name(),
+            'libraryHeader' : cat.libraryHeader(),
             'functions' : bufFunc,
             'libRoot' : environment.config().libRootDirectory(),
             'namespaceObjects' : environment.config().namespaceObjects() })

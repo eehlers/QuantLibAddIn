@@ -21,7 +21,7 @@
 #include <qlo/config.hpp>
 #endif
 
-#include <qlo/qxratehelpers.hpp>
+#include <qlo/qle/ratehelpers.hpp>
 
 #include <ql/indexes/iborindex.hpp>
 #include <ql/currency.hpp>

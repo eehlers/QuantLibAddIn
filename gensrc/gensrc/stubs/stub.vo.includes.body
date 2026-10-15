@@ -1,5 +1,5 @@
 #include <oh/ohdefines.hpp>
-#include <%(libRoot)s/%(categoryName)s.hpp>
+#include <%(libRoot)s/%(libraryHeader)s.hpp>
 #include <%(libRoot)s/valueobjects/vo_%(categoryName)s.hpp>
 #include <string>
 

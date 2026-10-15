@@ -32,41 +32,42 @@
   XccySwapRebalancing example workbook: they now wait for the USD-LIBOR-3M curve
   as well as the USD-FedFunds curve
 
-- Added QuantExt support via a nested ORE submodule, with a new quantext
-  function category for QuantExt exports
+- Added QuantExt support via a nested ORE submodule, with QuantExt exports in
+  qle-prefixed function categories (qleindexes, qlecashflows, qleinstruments,
+  qlepricingengines, qleratehelpers); all QuantExt functions use the qle prefix
 
-- Exported QuantExt rate helpers: qlImmFraRateHelper; the overnight-indexed-swap
-  helpers qlQxOISRateHelper, qlQxDatedOISRateHelper and qlAverageOISRateHelper;
-  the basis helpers qlBasisTwoSwapHelper, qlSubPeriodsSwapHelper and
-  qlTenorBasisSwapHelper; and the cross-currency helpers
-  qlCrossCcyBasisSwapHelper, qlCrossCcyBasisMtMResetSwapHelper,
-  qlCrossCcyFixFloatSwapHelper and qlCrossCcyFixFloatMtMResetSwapHelper
+- Exported QuantExt rate helpers: qleImmFraRateHelper; the overnight-indexed-swap
+  helpers qleOISRateHelper, qleDatedOISRateHelper and qleAverageOISRateHelper;
+  the basis helpers qleBasisTwoSwapHelper, qleSubPeriodsSwapHelper and
+  qleTenorBasisSwapHelper; and the cross-currency helpers
+  qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
+  qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
 - Added optional index-given flags to the QuantExt rate helpers
-  (OnIndexGiven for qlQxOISRateHelper and qlAverageOISRateHelper,
-  PayIndexGiven/ReceiveIndexGiven for qlTenorBasisSwapHelper,
-  LongIndexGiven/ShortIndexGiven for qlBasisTwoSwapHelper); the default TRUE
+  (OnIndexGiven for qleOISRateHelper and qleAverageOISRateHelper,
+  PayIndexGiven/ReceiveIndexGiven for qleTenorBasisSwapHelper,
+  LongIndexGiven/ShortIndexGiven for qleBasisTwoSwapHelper); the default TRUE
   preserves prior behaviour, FALSE lets the helper forecast the index off the
   curve being bootstrapped (e.g. self-discounting OIS curves)
 
 - Added optional FxDays, FxCal and Telescopic parameters to
-  qlCrossCcyBasisSwapHelper and qlCrossCcyBasisMtMResetSwapHelper
+  qleCrossCcyBasisSwapHelper and qleCrossCcyBasisMtMResetSwapHelper
 
-- Breaking change for named arguments: renamed the qlBasisTwoSwapHelper
+- Breaking change for named arguments: renamed the qleBasisTwoSwapHelper
   fixed-leg parameters to LongFixedFreq/Conv/DC and ShortFixedFreq/Conv/DC, and
-  the qlCrossCcyBasisMtMResetSwapHelper index and curve parameters to ForIndex,
+  the qleCrossCcyBasisMtMResetSwapHelper index and curve parameters to ForIndex,
   DomIndex, ForDiscCurve and DomDiscCurve
 
 - Added the 30/360 (USA) day counter
 
-- Exported QuantExt FX and cross-currency swap functionality: qlFxIndex (FX
+- Exported QuantExt FX and cross-currency swap functionality: qleFxIndex (FX
   spot quote, optional source/target discount curves for forecasting; fixings
-  managed with the existing qlIndex functions) with the qlFxIndexSourceCurrency
-  and qlFxIndexTargetCurrency inspectors; qlFXLinkedCashFlowLeg and
-  qlFloatingRateFXLinkedNotionalLeg; qlCurrencySwap (multi-leg, with physical
-  settlement and resettable flags) with the qlCurrencySwapLegNPV,
-  qlCurrencySwapInCcyLegNPV and qlCurrencySwapLegCurrency inspectors; and
-  qlDiscountingCurrencySwapEngine
+  managed with the existing qlIndex functions) with the qleFxIndexSourceCurrency
+  and qleFxIndexTargetCurrency inspectors; qleFXLinkedCashFlowLeg and
+  qleFloatingRateFXLinkedNotionalLeg; qleCurrencySwap (multi-leg, with physical
+  settlement and resettable flags) with the qleCurrencySwapLegNPV,
+  qleCurrencySwapInCcyLegNPV and qleCurrencySwapLegCurrency inspectors; and
+  qleDiscountingCurrencySwapEngine
 
 <strong>Release 1.42
 

@@ -47,7 +47,11 @@
     <categoryName>pricingengines</categoryName>
     <categoryName>processes</categoryName>
     <categoryName>products</categoryName>
-    <categoryName>quantext</categoryName>
+    <categoryName>qlecashflows</categoryName>
+    <categoryName>qleindexes</categoryName>
+    <categoryName>qleinstruments</categoryName>
+    <categoryName>qlepricingengines</categoryName>
+    <categoryName>qleratehelpers</categoryName>
     <categoryName>randomsequencegenerator</categoryName>
     <categoryName>rangeaccrual</categoryName>
     <categoryName>ratehelpers</categoryName>

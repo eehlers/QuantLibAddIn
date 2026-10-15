@@ -90,6 +90,14 @@ class Category(serializable.Serializable):
     def serializationIncludes(self):
         return self.serializationIncludeList_
 
+    def libraryHeader(self):
+        """Header, relative to the library root directory and without
+        extension, declaring the objects of this category.  Defaults to the
+        category name."""
+        if self.libraryHeader_:
+            return self.libraryHeader_
+        return self.name_
+
     #############################################
     # serializer interface
     #############################################
@@ -104,6 +112,7 @@ class Category(serializable.Serializable):
         serializer.serializeList(self, common.ADDIN_INCLUDES, common.INCLUDE, True)
         serializer.serializeList(self, common.SERIALIZATION_INCLUDES, common.INCLUDE, True)
         serializer.serializeProperty(self, common.COPYRIGHT)
+        serializer.serializeProperty(self, 'libraryHeader')
 
     def postSerialize(self):
         """Perform post serialization initialization."""
