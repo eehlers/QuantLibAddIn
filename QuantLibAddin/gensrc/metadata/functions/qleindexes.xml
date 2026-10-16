@@ -5,15 +5,39 @@
 	<libraryHeader>qle/indexes</libraryHeader>
 	<serializationIncludes>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/iborindexes.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
 		<include>qle/indexes/fxindex.hpp</include>
+		<include>qle/indexes/equityindex.hpp</include>
+		<include>qle/indexes/bondindex.hpp</include>
+		<include>qle/indexes/fallbackiborindex.hpp</include>
+		<include>qle/indexes/interpolatediborindex.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/iborindexes.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
 		<include>qle/indexes/fxindex.hpp</include>
+		<include>qle/indexes/equityindex.hpp</include>
+		<include>qle/indexes/bondindex.hpp</include>
+		<include>qle/indexes/fallbackiborindex.hpp</include>
+		<include>qle/indexes/interpolatediborindex.hpp</include>
 	</addinIncludes>
 	<copyright>
 		Copyright (C) 2026
@@ -110,6 +134,1968 @@
 				<tensorRank>scalar</tensorRank>
 			</ReturnValue>
 		</Member>
+
+		<!-- QuantExt ibor, overnight and term-rate indexes -->
+
+		<Constructor name='qleUSDAmbor'>
+			<libraryFunction>QleUSDAmbor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleUSDAmeribor'>
+			<libraryFunction>QleUSDAmeribor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBOEBaseRateIndex'>
+			<libraryFunction>QleBOEBaseRateIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBRLCdi'>
+			<libraryFunction>QleBRLCdi</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCHFSaron'>
+			<libraryFunction>QleCHFSaron</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCHFTois'>
+			<libraryFunction>QleCHFTois</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCLPCamara'>
+			<libraryFunction>QleCLPCamara</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCNHHibor'>
+			<libraryFunction>QleCNHHibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCNHShibor'>
+			<libraryFunction>QleCNHShibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCNYRepoFix'>
+			<libraryFunction>QleCNYRepoFix</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCOPIbr'>
+			<libraryFunction>QleCOPIbr</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCORRA'>
+			<libraryFunction>QleCORRA</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCORRATerm'>
+			<libraryFunction>QleCORRATerm</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCZKPribor'>
+			<libraryFunction>QleCZKPribor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDEMLibor'>
+			<libraryFunction>QleDEMLibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDKKCibor'>
+			<libraryFunction>QleDKKCibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDKKCita'>
+			<libraryFunction>QleDKKCita</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDKKOis'>
+			<libraryFunction>QleDKKOis</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleHKDHibor'>
+			<libraryFunction>QleHKDHibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleHKDHonia'>
+			<libraryFunction>QleHKDHonia</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleHUFBubor'>
+			<libraryFunction>QleHUFBubor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIDRIdrfix'>
+			<libraryFunction>QleIDRIdrfix</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIDRJibor'>
+			<libraryFunction>QleIDRJibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleILSTelbor'>
+			<libraryFunction>QleILSTelbor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleINRMiborOis'>
+			<libraryFunction>QleINRMiborOis</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleINRMifor'>
+			<libraryFunction>QleINRMifor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleJPYEYTIBOR'>
+			<libraryFunction>QleJPYEYTIBOR</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleKRWCd'>
+			<libraryFunction>QleKRWCd</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleKRWKoribor'>
+			<libraryFunction>QleKRWKoribor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMXNTiie'>
+			<libraryFunction>QleMXNTiie</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMYRKlibor'>
+			<libraryFunction>QleMYRKlibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleNOKNibor'>
+			<libraryFunction>QleNOKNibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleNowa'>
+			<libraryFunction>QleNowa</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleNZDBKBM'>
+			<libraryFunction>QleNZDBKBM</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePHPPhiref'>
+			<libraryFunction>QlePHPPhiref</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePLNPolonia'>
+			<libraryFunction>QlePLNPolonia</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePrimeIndex'>
+			<libraryFunction>QlePrimeIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleRUBKeyRate'>
+			<libraryFunction>QleRUBKeyRate</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSAibor'>
+			<libraryFunction>QleSAibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSEKSior'>
+			<libraryFunction>QleSEKSior</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSEKStibor'>
+			<libraryFunction>QleSEKStibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSEKStina'>
+			<libraryFunction>QleSEKStina</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSGDSibor'>
+			<libraryFunction>QleSGDSibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSGDSor'>
+			<libraryFunction>QleSGDSor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSKKBribor'>
+			<libraryFunction>QleSKKBribor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSofrTerm'>
+			<libraryFunction>QleSofrTerm</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSoniaTerm'>
+			<libraryFunction>QleSoniaTerm</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSora'>
+			<libraryFunction>QleSora</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTHBBibor'>
+			<libraryFunction>QleTHBBibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTHBThor'>
+			<libraryFunction>QleTHBThor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTonarTerm'>
+			<libraryFunction>QleTonarTerm</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTWDTaibor'>
+			<libraryFunction>QleTWDTaibor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<!-- QuantExt generic, fallback and interpolated interest-rate indexes -->
+
+		<Constructor name='qleGenericIborIndex'>
+			<libraryFunction>GenericIborIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Currency' exampleValue='EUR'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index currency.</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecasting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIborIndexWithFixingOverride'>
+			<libraryFunction>IborIndexWithFixingOverride</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='OverrideDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixing dates to override.</description>
+					</Parameter>
+					<Parameter name='OverrideFixings'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixings used on the override dates.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFallbackIborIndex'>
+			<libraryFunction>FallbackIborIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OriginalIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>original IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='RfrIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>risk-free rate OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spread'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fallback spread.</description>
+					</Parameter>
+					<Parameter name='SwitchDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date from which the fallback rate is used.</description>
+					</Parameter>
+					<Parameter name='UseRfrCurve' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to project with the RFR curve, FALSE to use the original index curve.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFallbackOvernightIndex'>
+			<libraryFunction>FallbackOvernightIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OriginalIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>original OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='RfrIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>risk-free rate OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spread'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fallback spread.</description>
+					</Parameter>
+					<Parameter name='SwitchDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date from which the fallback rate is used.</description>
+					</Parameter>
+					<Parameter name='UseRfrCurve' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to project with the RFR curve, FALSE to use the original index curve.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Member name='qleFallbackIborIndexSpread' type='QuantExt::FallbackIborIndex'>
+			<description>Returns the fallback spread.</description>
+			<libraryFunction>spread</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Member>
+
+		<Member name='qleFallbackIborIndexSwitchDate' type='QuantExt::FallbackIborIndex'>
+			<description>Returns the fallback switch date.</description>
+			<libraryFunction>switchDate</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Member>
+
+		<Constructor name='qleInterpolatedIborIndex'>
+			<libraryFunction>InterpolatedIborIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ShortIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shorter tenor IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='LongIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>longer tenor IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='CalendarDays'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of calendar days of the interpolated tenor.</description>
+					</Parameter>
+					<Parameter name='OverwriteEstimationCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>optional estimation curve overriding the curves of the two indexes.</description>
+					</Parameter>
+					<Parameter name='ParCouponMode' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>par coupon mode for the forecast.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Member name='qleInterpolatedIborIndexShortWeight' type='QuantExt::InterpolatedIborIndex'>
+			<description>Returns the weight of the short index for a fixing date.</description>
+			<libraryFunction>shortWeight</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Member>
+
+		<Member name='qleInterpolatedIborIndexLongWeight' type='QuantExt::InterpolatedIborIndex'>
+			<description>Returns the weight of the long index for a fixing date.</description>
+			<libraryFunction>longWeight</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Member>
+
+		<Constructor name='qleBMAIndexWrapper'>
+			<libraryFunction>BMAIndexWrapper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BMAIndex'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BMAIndex object ID (see qlBMAIndex).</description>
+					</Parameter>
+					<Parameter name='YieldCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>optional forwarding YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<!-- QuantExt generic, composite, equity and bond indexes -->
+
+		<Constructor name='qleGenericIndex'>
+			<libraryFunction>GenericIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Name' exampleValue='GENERIC-IDX'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index name.</description>
+					</Parameter>
+					<Parameter name='Expiry' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>optional expiry date after which no fixings are valid.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCompositeIndex'>
+			<libraryFunction>CompositeIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Name' exampleValue='BASKET'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index name.</description>
+					</Parameter>
+					<Parameter name='Indexes'>
+						<type>QuantLib::Index</type>
+						<tensorRank>vector</tensorRank>
+						<description>Index object IDs.</description>
+					</Parameter>
+					<Parameter name='Weights'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>weights of the indexes.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleEquityIndex'>
+			<libraryFunction>EquityIndex2</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FamilyName' exampleValue='SP5'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity name.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' exampleValue='UnitedStates::NYSE'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+					<Parameter name='Currency' exampleValue='USD'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity currency.</description>
+					</Parameter>
+					<Parameter name='Spot' exampleValue='4500'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='RateCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity forecasting (rate) YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DividendCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleEquityIndexAddDividend'>
+			<description>Adds a dividend to an equity index.</description>
+			<alias>QuantLibAddin::equityIndexAddDividend</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ExDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ex-dividend date.</description>
+					</Parameter>
+					<Parameter name='Rate'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend amount.</description>
+					</Parameter>
+					<Parameter name='PayDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date (defaults to ex date).</description>
+					</Parameter>
+					<Parameter name='AnnouncementDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>announcement date (defaults to ex date).</description>
+					</Parameter>
+					<Parameter name='ForceOverwrite' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>overwrite an existing dividend (TRUE keeps recalculation idempotent).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndexDividendsBetweenDates'>
+			<description>Returns the sum of dividends with ex date in [StartDate, EndDate].</description>
+			<alias>QuantLibAddin::equityIndexDividendsBetweenDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='EndDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Constructor name='qleCompoEquityIndex'>
+			<libraryFunction>CompoEquityIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SourceIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>source EquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID converting to the target currency.</description>
+					</Parameter>
+					<Parameter name='DividendCutoffDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend cutoff date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondIndex'>
+			<libraryFunction>BondIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SecurityName' exampleValue='BOND1'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>security name.</description>
+					</Parameter>
+					<Parameter name='Dirty' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for dirty prices.</description>
+					</Parameter>
+					<Parameter name='Relative' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for prices relative to the notional.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+					<Parameter name='Bond'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bond object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DefaultCurve' default='""'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='RecoveryRate' exampleValue='0.4'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='SecuritySpread' exampleValue='0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>security spread quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='IncomeCurve' default='""' exampleValue='EURYC'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>income YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ConditionalOnSurvival' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to forecast conditional on survival.</description>
+					</Parameter>
+					<Parameter name='IssueDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>issue date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondFuturesIndex'>
+			<libraryFunction>BondFuturesIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FutureContract' exampleValue='FGBL'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>future contract name.</description>
+					</Parameter>
+					<Parameter name='ExpiryDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>future expiry date.</description>
+					</Parameter>
+					<Parameter name='CtdBond'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cheapest-to-deliver Bond object ID.</description>
+					</Parameter>
+					<Parameter name='ConversionFactor'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>conversion factor of the CTD bond.</description>
+					</Parameter>
+					<Parameter name='Dirty' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for dirty prices.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondFutureQuote'>
+			<libraryFunction>BondFutureQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantExt::BondFuturesIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleConstantMaturityBondIndex'>
+			<libraryFunction>ConstantMaturityBondIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FamilyName' exampleValue='CMB'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index family name.</description>
+					</Parameter>
+					<Parameter name='Tenor' exampleValue='3M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Currency' exampleValue='EUR'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' exampleValue='TARGET'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+					<Parameter name='DayCounter' exampleValue='Actual/Actual (ISMA)'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Convention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='EndOfMonth' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end of month flag.</description>
+					</Parameter>
+					<Parameter name='Bond'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bond object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<!-- QuantExt inflation and commodity indexes (term structures follow in phase 4b) -->
+
+		<Constructor name='qleBEHICP'>
+			<libraryFunction>QleBEHICP</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCACPI'>
+			<libraryFunction>QleCACPI</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDECPI'>
+			<libraryFunction>QleDECPI</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDKCPI'>
+			<libraryFunction>QleDKCPI</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleESCPI'>
+			<libraryFunction>QleESCPI</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFRCPI'>
+			<libraryFunction>QleFRCPI</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSECPI'>
+			<libraryFunction>QleSECPI</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommoditySpotIndex'>
+			<libraryFunction>CommoditySpotIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingName' exampleValue='PM:XAUUSD'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity name.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' exampleValue='UnitedStates::Settlement'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommodityFuturesIndex'>
+			<libraryFunction>CommodityFuturesIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingName' exampleValue='NYMEX:CL'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity name.</description>
+					</Parameter>
+					<Parameter name='ExpiryDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>future expiry date.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' exampleValue='UnitedStates::Settlement'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+					<Parameter name='KeepDays' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>keep the day of the expiry date in the index name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
 
 	</Functions>
 </Category>

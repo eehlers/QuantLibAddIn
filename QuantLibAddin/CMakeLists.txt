@@ -188,6 +188,7 @@ add_library(QuantLibObjects STATIC
     qlo/piecewiseyieldcurve.cpp
     qlo/ratehelpers.cpp
     qlo/qle/cashflows.cpp
+    qlo/qle/iborindexes.cpp
     qlo/qle/indexes.cpp
     qlo/qle/instruments.cpp
     qlo/qle/pricingengines.cpp

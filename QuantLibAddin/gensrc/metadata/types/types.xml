@@ -104,6 +104,10 @@
     <DataType defaultSuperType='libraryClass'>QuantLib::FxForward</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::FxSwapRateHelper</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::FxIndex</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantExt::InterpolatedIborIndex</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantExt::FallbackIborIndex</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantExt::BondFuturesIndex</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantExt::EquityIndex2</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::FxSettlementConvention</DataType>
     <DataType defaultSuperType='objectClass'>QuantLibAddin::FxCurrencySettlementRule</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::CurrencySwap</DataType>

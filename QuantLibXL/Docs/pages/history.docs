@@ -43,6 +43,18 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt indexes (qleindexes): the 52 QuantExt ibor, overnight and
+  term-rate indexes (qleCHFSaron, qleCORRA, qleSofrTerm, qleSoniaTerm,
+  qleSEKStibor, qleBRLCdi, ...), qleGenericIborIndex,
+  qleIborIndexWithFixingOverride, qleFallbackIborIndex,
+  qleFallbackOvernightIndex, qleInterpolatedIborIndex, qleBMAIndexWrapper,
+  qleGenericIndex, qleCompositeIndex, qleEquityIndex,
+  qleEquityIndexAddDividend, qleEquityIndexDividendsBetweenDates,
+  qleCompoEquityIndex, qleBondIndex, qleBondFuturesIndex, qleBondFutureQuote,
+  qleConstantMaturityBondIndex, the QuantExt CPI indexes (qleBEHICP, qleCACPI,
+  qleDECPI, qleDKCPI, qleESCPI, qleFRCPI, qleSECPI), qleCommoditySpotIndex and
+  qleCommodityFuturesIndex; new example workbook QuantExt/QuantExtIndexes.xlsx
+
 - Exported QuantExt calendars, currencies, time utilities and quotes
   (qlecalendars, qlequotes, qletime): qleFxCurrencySettlementRule,
   qleFxSettlementConvention, qleFxSpotDate, qleFxShortDates,
