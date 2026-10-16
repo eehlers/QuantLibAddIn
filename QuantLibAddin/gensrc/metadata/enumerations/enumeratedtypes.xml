@@ -614,6 +614,139 @@
           <string>weekends only</string>
           <value>QuantLib::WeekendsOnly()</value>
         </EnumeratedType>
+        <!-- QuantExt -->
+        <EnumeratedType>
+          <string>Austria::Settlement</string>
+          <value>QuantExt::Austria()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Belgium::Settlement</string>
+          <value>QuantExt::Belgium()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>CME</string>
+          <value>QuantExt::CME()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Colombia::CSE</string>
+          <value>QuantLib::Colombia()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Cyprus</string>
+          <value>QuantExt::Cyprus()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>France::Settlement</string>
+          <value>QuantExt::France()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Greece</string>
+          <value>QuantExt::Greece()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Ireland::IrishStockExchange</string>
+          <value>QuantExt::Ireland(QuantExt::Ireland::IrishStockExchange)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Ireland::BankHolidays</string>
+          <value>QuantExt::Ireland(QuantExt::Ireland::BankHolidays)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>IslamicWeekendsOnly</string>
+          <value>QuantExt::IslamicWeekendsOnly()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Luxembourg::Settlement</string>
+          <value>QuantExt::Luxembourg()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Malaysia::MYX</string>
+          <value>QuantLib::Malaysia()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Mauritius::SEM</string>
+          <value>QuantExt::Mauritius()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Netherlands::Settlement</string>
+          <value>QuantExt::Netherlands()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Peru::LSE</string>
+          <value>QuantExt::Peru()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Philippines::PHE</string>
+          <value>QuantExt::Philippines()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>RussiaModified::Settlement</string>
+          <value>QuantExt::RussiaModified(QuantLib::Russia::Settlement)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>RussiaModified::MOEX</string>
+          <value>QuantExt::RussiaModified(QuantLib::Russia::MOEX)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Spain::Settlement</string>
+          <value>QuantExt::Spain()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Switzerland::Settlement</string>
+          <value>QuantExt::Switzerland(QuantExt::Switzerland::Settlement)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Switzerland::SIX</string>
+          <value>QuantExt::Switzerland(QuantExt::Switzerland::SIX)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>UnitedArabEmirates</string>
+          <value>QuantExt::UnitedArabEmirates()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>WMR</string>
+          <value>QuantExt::Wmr()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::FuturesUS</string>
+          <value>QuantExt::ICE(QuantExt::ICE::FuturesUS)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::FuturesUS_1</string>
+          <value>QuantExt::ICE(QuantExt::ICE::FuturesUS_1)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::FuturesUS_2</string>
+          <value>QuantExt::ICE(QuantExt::ICE::FuturesUS_2)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::FuturesEU</string>
+          <value>QuantExt::ICE(QuantExt::ICE::FuturesEU)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::FuturesEU_1</string>
+          <value>QuantExt::ICE(QuantExt::ICE::FuturesEU_1)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::EndexEnergy</string>
+          <value>QuantExt::ICE(QuantExt::ICE::EndexEnergy)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::EndexEquities</string>
+          <value>QuantExt::ICE(QuantExt::ICE::EndexEquities)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::SwapTradeUS</string>
+          <value>QuantExt::ICE(QuantExt::ICE::SwapTradeUS)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::SwapTradeUK</string>
+          <value>QuantExt::ICE(QuantExt::ICE::SwapTradeUK)</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ICE::FuturesSingapore</string>
+          <value>QuantExt::ICE(QuantExt::ICE::FuturesSingapore)</value>
+        </EnumeratedType>
       </EnumeratedTypes>
     </EnumeratedTypeGroup>
 
@@ -830,6 +963,15 @@
         <EnumeratedType>
           <string>Business252</string>
           <value>QuantLib::Business252()</value>
+        </EnumeratedType>
+        <!-- QuantExt -->
+        <EnumeratedType>
+          <string>Month</string>
+          <value>QuantExt::MonthCounter()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Year</string>
+          <value>QuantExt::YearCounter()</value>
         </EnumeratedType>
 
       </EnumeratedTypes>
@@ -1410,6 +1552,67 @@
         <EnumeratedType>
           <string>ZAR</string>
           <value>QuantLib::ZARCurrency()</value>
+        </EnumeratedType>
+        <!-- QuantExt -->
+        <EnumeratedType>
+          <string>AOA</string>
+          <value>QuantLib::AOACurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>EGP</string>
+          <value>QuantLib::EGPCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ETB</string>
+          <value>QuantLib::ETBCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>GHS</string>
+          <value>QuantLib::GHSCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>KES</string>
+          <value>QuantLib::KESCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>MAD</string>
+          <value>QuantLib::MADCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>MUR</string>
+          <value>QuantLib::MURCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>TND</string>
+          <value>QuantLib::TNDCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>UGX</string>
+          <value>QuantLib::UGXCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>XOF</string>
+          <value>QuantLib::XOFCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ZMW</string>
+          <value>QuantLib::ZMWCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>XAU</string>
+          <value>QuantExt::XAUCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>XAG</string>
+          <value>QuantExt::XAGCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>XPT</string>
+          <value>QuantExt::XPTCurrency()</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>XPD</string>
+          <value>QuantExt::XPDCurrency()</value>
         </EnumeratedType>
       </EnumeratedTypes>
     </EnumeratedTypeGroup>

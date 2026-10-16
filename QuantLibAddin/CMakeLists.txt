@@ -164,6 +164,10 @@ add_library(QuantLibObjects STATIC
     qlo/valueobjects/vo_qleinstruments.cpp
     qlo/valueobjects/vo_qlepricingengines.cpp
     qlo/valueobjects/vo_qleratehelpers.cpp
+    qlo/valueobjects/vo_qlequotes.cpp
+    qlo/valueobjects/vo_qletime.cpp
+    qlo/valueobjects/vo_qlequotes.cpp
+    qlo/valueobjects/vo_qletime.cpp
     qlo/valueobjects/vo_quotes.cpp
     qlo/valueobjects/vo_randomsequencegenerator.cpp
     qlo/valueobjects/vo_rangeaccrual.cpp
@@ -188,6 +192,9 @@ add_library(QuantLibObjects STATIC
     qlo/qle/instruments.cpp
     qlo/qle/pricingengines.cpp
     qlo/qle/ratehelpers.cpp
+    qlo/qle/calendars.cpp
+    qlo/qle/quotes.cpp
+    qlo/qle/time.cpp
     qlo/yieldtermstructures.cpp
     qlo/extrapolator.cpp
     qlo/getcovariance.cpp
@@ -294,6 +301,10 @@ add_library(QuantLibObjects STATIC
     qlo/serialization/create/create_qleinstruments.cpp
     qlo/serialization/create/create_qlepricingengines.cpp
     qlo/serialization/create/create_qleratehelpers.cpp
+    qlo/serialization/create/create_qlequotes.cpp
+    qlo/serialization/create/create_qletime.cpp
+    qlo/serialization/create/create_qlequotes.cpp
+    qlo/serialization/create/create_qletime.cpp
     qlo/serialization/create/create_quotes.cpp
     qlo/serialization/create/create_randomsequencegenerator.cpp
     qlo/serialization/create/create_rangeaccrual.cpp
@@ -356,6 +367,10 @@ add_library(QuantLibObjects STATIC
     qlo/serialization/register/serialization_qleinstruments.cpp
     qlo/serialization/register/serialization_qlepricingengines.cpp
     qlo/serialization/register/serialization_qleratehelpers.cpp
+    qlo/serialization/register/serialization_qlequotes.cpp
+    qlo/serialization/register/serialization_qletime.cpp
+    qlo/serialization/register/serialization_qlequotes.cpp
+    qlo/serialization/register/serialization_qletime.cpp
     qlo/serialization/register/serialization_quotes.cpp
     qlo/serialization/register/serialization_randomsequencegenerator.cpp
     qlo/serialization/register/serialization_rangeaccrual.cpp

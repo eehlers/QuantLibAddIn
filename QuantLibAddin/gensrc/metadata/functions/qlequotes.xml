@@ -1,0 +1,59 @@
+<Category name='qlequotes'>
+	<description>Functions to construct QuantExt quotes.</description>
+	<displayName>QuantExt Quotes</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/quotes</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/quotes.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qle/quotes/logquote.hpp</include>
+		<include>qle/quotes/exceptionquote.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/quotes.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qle/quotes/logquote.hpp</include>
+		<include>qle/quotes/exceptionquote.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<Constructor name='qleLogQuote'>
+			<libraryFunction>LogQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Quote' exampleValue='Quote1'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>quote whose log is returned.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleExceptionQuote'>
+			<libraryFunction>ExceptionQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Message' default='"ExceptionQuote"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>exception message thrown when the quote is used.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+	</Functions>
+</Category>

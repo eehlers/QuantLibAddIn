@@ -170,6 +170,9 @@ set(QLXL_SRC
     qlxl/register/register_qleinstruments.cpp
     qlxl/register/register_qlepricingengines.cpp
     qlxl/register/register_qleratehelpers.cpp
+    qlxl/register/register_qlecalendars.cpp
+    qlxl/register/register_qlequotes.cpp
+    qlxl/register/register_qletime.cpp
     qlxl/register/register_quotes.cpp
     qlxl/register/register_randomsequencegenerator.cpp
     qlxl/register/register_rangeaccrual.cpp
@@ -241,6 +244,9 @@ set(QLXL_SRC
     qlxl/functions/qleinstruments.cpp
     qlxl/functions/qlepricingengines.cpp
     qlxl/functions/qleratehelpers.cpp
+    qlxl/functions/qlecalendars.cpp
+    qlxl/functions/qlequotes.cpp
+    qlxl/functions/qletime.cpp
     qlxl/functions/quotes.cpp
     qlxl/functions/randomsequencegenerator.cpp
     qlxl/functions/rangeaccrual.cpp

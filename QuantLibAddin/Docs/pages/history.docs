@@ -40,6 +40,18 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt calendars, currencies, time utilities and quotes
+  (qlecalendars, qlequotes, qletime): qleFxCurrencySettlementRule,
+  qleFxSettlementConvention, qleFxSpotDate, qleFxShortDates,
+  qleFxSettlementConventionMaxLag, qlePeriodToTime, qleImplyIndexTerm,
+  qleLowerDate, qleTenorFromLength, qleDaylightSavingCorrection,
+  qleDateFromTime, qleLastWeekday, qleLogQuote, qleExceptionQuote,
+  qleAmendedCalendar and qleConfigurableCurrency; added the QuantExt calendars
+  (including ICE, CME, WMR, Switzerland::SIX and RussiaModified), the
+  currencies AOA, EGP, ETB, GHS, KES, MAD, MUR, TND, UGX, XOF, ZMW, XAU, XAG,
+  XPT and XPD, and the Month and Year day counters; new example workbook
+  QuantExt/QuantExtTimeCalendars.xlsx
+
 - Added optional index-given flags to the QuantExt rate helpers
   (OnIndexGiven for qleOISRateHelper and qleAverageOISRateHelper,
   PayIndexGiven/ReceiveIndexGiven for qleTenorBasisSwapHelper,

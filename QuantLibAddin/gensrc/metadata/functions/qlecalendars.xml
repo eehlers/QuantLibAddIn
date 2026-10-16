@@ -1,0 +1,100 @@
+<Category name='qlecalendars'>
+	<description>Functions for QuantExt calendars and currencies.</description>
+	<displayName>QuantExt Calendars and Currencies</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/calendars</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/calendars.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/calendars.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<Procedure name='qleAmendedCalendar'>
+			<description>Registers a new calendar, a copy of the base calendar with its own holiday list, under the given name, and returns the name. Use qlCalendarAddHoliday/qlCalendarRemoveHoliday on the name to amend it.</description>
+			<alias>QuantLibAddin::amendedCalendar</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseCalendar' exampleValue='TARGET'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>base calendar (e.g. TARGET).</description>
+					</Parameter>
+					<Parameter name='Name' exampleValue='MyTARGET'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>name of the new calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleConfigurableCurrency'>
+			<description>Registers a currency under the given code (usable wherever a currency is expected), and returns the code.</description>
+			<alias>QuantLibAddin::configurableCurrency</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency name (e.g. Bitcoin).</description>
+					</Parameter>
+					<Parameter name='Code'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ISO-style code (e.g. XBT).</description>
+					</Parameter>
+					<Parameter name='NumericCode' default='0'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>numeric code.</description>
+					</Parameter>
+					<Parameter name='Symbol' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>symbol.</description>
+					</Parameter>
+					<Parameter name='FractionSymbol' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fraction symbol.</description>
+					</Parameter>
+					<Parameter name='FractionsPerUnit' default='100'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fractions per unit (e.g. 100).</description>
+					</Parameter>
+					<Parameter name='RoundingPrecision' default='-1'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>closest-rounding precision; negative for no rounding.</description>
+					</Parameter>
+					<Parameter name='CurrencyType' default='"Major"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Major, Metal or Crypto.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>

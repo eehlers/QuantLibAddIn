@@ -1,0 +1,344 @@
+<Category name='qletime'>
+	<description>Functions for QuantExt date and time utilities.</description>
+	<displayName>QuantExt Time</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/time</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/time.hpp</include>
+		<include>qle/time/fxdategeneration.hpp</include>
+		<include>qle/utilities/time.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>ql/termstructures/yieldtermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/time.hpp</include>
+		<include>qle/time/fxdategeneration.hpp</include>
+		<include>qle/utilities/time.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>ql/termstructures/yieldtermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<Constructor name='qleFxCurrencySettlementRule'>
+			<libraryFunction>FxCurrencySettlementRule</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency' exampleValue='USD'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency to which the rule applies (e.g. USD).</description>
+					</Parameter>
+					<Parameter name='Lag' exampleValue='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement lag in business days (e.g. 2).</description>
+					</Parameter>
+					<Parameter name='Calendar' exampleValue='UnitedStates::Settlement'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>holiday calendar of the currency (e.g. UnitedStates::Settlement).</description>
+					</Parameter>
+					<Parameter name='DelaysIfIntervening' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if a holiday in this currency between trade and spot date delays spot.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxSettlementConvention'>
+			<libraryFunction>FxSettlementConvention</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementCalendar' exampleValue='UnitedStates::Settlement'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar that the settlement date must be a good business day in.</description>
+					</Parameter>
+					<Parameter name='Rules'>
+						<type>QuantLibAddin::FxCurrencySettlementRule</type>
+						<tensorRank>vector</tensorRank>
+						<description>FxCurrencySettlementRule object IDs, one per currency.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleFxSpotDate'>
+			<description>Returns the FX spot date for the given settlement convention and trade date.</description>
+			<alias>QuantLibAddin::fxSpotDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Convention'>
+						<type>QuantExt::FxSettlementConvention</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxSettlementConvention object ID.</description>
+					</Parameter>
+					<Parameter name='Date' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>trade date (default: evaluation date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxShortDates'>
+			<description>Returns the short FX swap dates: spot, tom, ON start/end (0 if not available), TN start/end, SN start/end.</description>
+			<alias>QuantLibAddin::fxShortDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Convention'>
+						<type>QuantExt::FxSettlementConvention</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxSettlementConvention object ID.</description>
+					</Parameter>
+					<Parameter name='Date' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>trade date (default: evaluation date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxSettlementConventionMaxLag'>
+			<description>Returns the maximum settlement lag over the rules of the given convention.</description>
+			<alias>QuantLibAddin::fxSettlementConventionMaxLag</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Convention'>
+						<type>QuantExt::FxSettlementConvention</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxSettlementConvention object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Natural</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qlePeriodToTime'>
+			<description>Converts a period to a time in years (1D = 1/365, 1W = 7/365, 1M = 1/12, 1Y = 1).</description>
+			<alias>QuantExt::periodToTime</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Period' exampleValue='6M'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>period (e.g. 6M).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Real</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImplyIndexTerm'>
+			<description>Implies an index term (in months or years) from a start and end date.</description>
+			<alias>QuantExt::implyIndexTerm</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='EndDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Period</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLowerDate'>
+			<description>Returns the largest date d with dc.yearFraction(refDate, d) &amp;lt;= t.</description>
+			<alias>QuantExt::lowerDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Time'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time in years.</description>
+					</Parameter>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='DayCounter' exampleValue='Actual/365 (Fixed)'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter (e.g. Actual/365 (Fixed)).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleTenorFromLength'>
+			<description>Returns a tenor (period) approximating a length in years.</description>
+			<alias>QuantExt::tenorFromLength</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Length'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>length in years (e.g. 0.5).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Period</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDaylightSavingCorrection'>
+			<description>Returns the daylight saving correction in hours between two dates for a location (Null or US).</description>
+			<alias>QuantExt::daylightSavingCorrection</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Location' exampleValue='US'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>location: Null or US.</description>
+					</Parameter>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='EndDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Integer</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDateFromTime'>
+			<description>Returns the date corresponding to a time on a term structure.</description>
+			<alias>QuantLibAddin::dateFromTime</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>QuantLib::Real</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time in years.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLastWeekday'>
+			<description>Returns the last given weekday of a month (e.g. last Friday of March 2026).</description>
+			<alias>QuantLibAddin::lastWeekday</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Weekday' exampleValue='Friday'>
+						<type>QuantLib::Weekday</type>
+						<tensorRank>scalar</tensorRank>
+						<description>weekday (e.g. Friday).</description>
+					</Parameter>
+					<Parameter name='Month' exampleValue='March'>
+						<type>QuantLib::Month</type>
+						<tensorRank>scalar</tensorRank>
+						<description>month (e.g. March).</description>
+					</Parameter>
+					<Parameter name='Year' exampleValue='2026'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>year (e.g. 2026).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
