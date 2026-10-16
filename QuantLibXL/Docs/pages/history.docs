@@ -43,6 +43,16 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt yield term structures (qleyieldtermstructures):
+  qleDiscountRatioModifiedCurve, qleInterpolatedDiscountCurve,
+  qleInterpolatedDiscountCurve2, qleSpreadedDiscountCurve,
+  qleWeightedYieldTermStructure, qleBondYieldShiftedCurve,
+  qleEffectiveBondDiscountCurve, qleSpreadedIndexYieldCurve,
+  qleIborFallbackCurve, qleImpliedTermStructure, qleFlatForwardDividendCurve
+  and qleEquityAnnouncedDividends; added BRL CDI rate helpers
+  qleBRLCdiRateHelper and qleDatedBRLCdiRateHelper to qleratehelpers; new
+  example workbook QuantExt/QuantExtYieldCurves.xlsx
+
 - Exported QuantExt cashflows, legs and coupon pricers (qlecashflows):
   qleOvernightLeg, qleAverageONLeg, qleSubPeriodsLeg, qleCmbLeg,
   qleDurationAdjustedCmsLeg, qleEquityLeg, qleEquityMarginLeg, qleTRSLeg,

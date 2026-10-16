@@ -170,6 +170,7 @@ set(QLXL_SRC
     qlxl/register/register_qleinstruments.cpp
     qlxl/register/register_qlepricingengines.cpp
     qlxl/register/register_qleratehelpers.cpp
+    qlxl/register/register_qleyieldtermstructures.cpp
     qlxl/register/register_qlecalendars.cpp
     qlxl/register/register_qlequotes.cpp
     qlxl/register/register_qletime.cpp
@@ -244,6 +245,7 @@ set(QLXL_SRC
     qlxl/functions/qleinstruments.cpp
     qlxl/functions/qlepricingengines.cpp
     qlxl/functions/qleratehelpers.cpp
+    qlxl/functions/qleyieldtermstructures.cpp
     qlxl/functions/qlecalendars.cpp
     qlxl/functions/qlequotes.cpp
     qlxl/functions/qletime.cpp

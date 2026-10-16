@@ -1,0 +1,459 @@
+<Category name='qleyieldtermstructures'>
+	<description>Functions to construct QuantExt yield term structures.</description>
+	<displayName>QuantExt Yield Term Structures</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/yieldtermstructures</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt yield term structures -->
+
+		<Constructor name='qleDiscountRatioModifiedCurve'>
+			<libraryFunction>QleDiscountRatioModifiedCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='NumCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>numerator YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DenCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>denominator YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedDiscountCurve'>
+			<libraryFunction>QleInterpolatedDiscountCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates.</description>
+					</Parameter>
+					<Parameter name='Quotes' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>discount factor quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days (floating reference date).</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='DayCounter' exampleValue='Actual/365 (Fixed)'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"LogLinear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LogLinear, LinearZero or LogCubic.</description>
+					</Parameter>
+					<Parameter name='Extrapolation' default='"FlatFwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FlatFwd or FlatZero.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedDiscountCurve2'>
+			<libraryFunction>QleInterpolatedDiscountCurve2</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates.</description>
+					</Parameter>
+					<Parameter name='Quotes' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>discount factor quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='DayCounter' exampleValue='Actual/365 (Fixed)'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"LogLinear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LogLinear, LinearZero or LogCubic.</description>
+					</Parameter>
+					<Parameter name='Extrapolation' default='"FlatFwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FlatFwd or FlatZero.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedDiscountCurve'>
+			<libraryFunction>QleSpreadedDiscountCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates.</description>
+					</Parameter>
+					<Parameter name='Quotes' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>discount factor ratio quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"LogLinear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LogLinear, LinearZero or LogCubic.</description>
+					</Parameter>
+					<Parameter name='Extrapolation' default='"FlatFwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FlatFwd or FlatZero.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleWeightedYieldTermStructure'>
+			<libraryFunction>QleWeightedYieldTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve1'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>first YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Curve2'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>second YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Weight1'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>weight of the first curve.</description>
+					</Parameter>
+					<Parameter name='Weight2'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>weight of the second curve.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondYieldShiftedCurve'>
+			<libraryFunction>QleBondYieldShiftedCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OriginalCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>original YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='BondYields'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bond yields.</description>
+					</Parameter>
+					<Parameter name='BondDurations'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bond durations.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleEffectiveBondDiscountCurve'>
+			<libraryFunction>QleEffectiveBondDiscountCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='CreditCurve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SecuritySpread' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>security spread quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='RecoveryRate' exampleValue='0.4'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate quote (ID or number).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedIndexYieldCurve'>
+			<libraryFunction>QleSpreadedIndexYieldCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OriginalIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>original IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ReferenceIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spread'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spread.</description>
+					</Parameter>
+					<Parameter name='SpreadOnReference' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the spread is applied to the reference index.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIborFallbackCurve'>
+			<libraryFunction>QleIborFallbackCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OriginalIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>original IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='RfrIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>RFR OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spread'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fallback spread.</description>
+					</Parameter>
+					<Parameter name='SwitchDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fallback switch date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleImpliedTermStructure'>
+			<libraryFunction>QleImpliedTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>new reference date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFlatForwardDividendCurve'>
+			<libraryFunction>QleFlatForwardDividendCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='AsOf'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>as of date.</description>
+					</Parameter>
+					<Parameter name='DividendCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ForecastCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecast YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleEquityAnnouncedDividends'>
+			<description>Discounted future announced dividends (EquityAnnouncedDividendCurve) at the given dates.</description>
+			<alias>QuantLibAddin::qleEquityAnnouncedDividends</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='ExDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>dividend ex dates.</description>
+					</Parameter>
+					<Parameter name='PayDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>dividend payment dates.</description>
+					</Parameter>
+					<Parameter name='Amounts'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>dividend amounts.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>

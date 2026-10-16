@@ -49,6 +49,33 @@ namespace QuantLib {
 
 namespace QuantLibAddin {
 
+		//! Wrapper for QuantExt::BRLCdiRateHelper.
+		class QleBRLCdiRateHelper : public RateHelper {
+			public:
+				QleBRLCdiRateHelper(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Period& swapTenor,
+						const QuantLib::Handle<QuantLib::Quote>& fixedRate,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& brlCdiIndex,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountingCurve,
+						bool telescopicValueDates,
+						bool permanent);
+		};
+
+		//! Wrapper for QuantExt::DatedBRLCdiRateHelper.
+		class QleDatedBRLCdiRateHelper : public RateHelper {
+			public:
+				QleDatedBRLCdiRateHelper(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Date& startDate,
+						const QuantLib::Date& endDate,
+						const QuantLib::Handle<QuantLib::Quote>& fixedRate,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& brlCdiIndex,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountingCurve,
+						bool telescopicValueDates,
+						bool permanent);
+		};
+
 		//! Wrapper for QuantExt::ImmFraRateHelper.
 		/*! QuantExt::ImmFraRateHelper derives from QuantLib::RateHelper
 				(BootstrapHelper<YieldTermStructure>), so it slots into the existing

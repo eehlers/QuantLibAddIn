@@ -27,6 +27,8 @@
 #include <ql/currency.hpp>
 
 #include <qle/termstructures/immfraratehelper.hpp>
+#include <qle/termstructures/brlcdiratehelper.hpp>
+#include <qle/indexes/ibor/brlcdi.hpp>
 #include <qle/termstructures/oisratehelper.hpp>
 #include <qle/termstructures/averageoisratehelper.hpp>
 #include <qle/termstructures/basistwoswaphelper.hpp>
@@ -55,6 +57,45 @@ namespace QuantLibAddin {
 								return std::string();
 						}
 				}
+		}
+
+		namespace {
+				boost::shared_ptr<QuantExt::BRLCdi> toBRLCdi(const shared_ptr<QuantLib::OvernightIndex>& i) {
+						auto b = boost::dynamic_pointer_cast<QuantExt::BRLCdi>(i);
+						QL_REQUIRE(b, "index must be a BRLCdi index (see qleBRLCdi)");
+						return b;
+				}
+		}
+
+		QleBRLCdiRateHelper::QleBRLCdiRateHelper(
+						const shared_ptr<ValueObject>& properties,
+						const QuantLib::Period& swapTenor,
+						const QuantLib::Handle<QuantLib::Quote>& fixedRate,
+						const shared_ptr<QuantLib::OvernightIndex>& brlCdiIndex,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountingCurve,
+						bool telescopicValueDates,
+						bool permanent)
+		: RateHelper(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::RateHelper>(new
+						QuantExt::BRLCdiRateHelper(swapTenor, fixedRate, toBRLCdi(brlCdiIndex), !brlCdiIndex->forwardingTermStructure().empty(),
+								discountingCurve, !discountingCurve.empty(), telescopicValueDates));
+				quoteName_ = quoteId(properties->getSystemProperty("FixedRate"));
+		}
+
+		QleDatedBRLCdiRateHelper::QleDatedBRLCdiRateHelper(
+						const shared_ptr<ValueObject>& properties,
+						const QuantLib::Date& startDate,
+						const QuantLib::Date& endDate,
+						const QuantLib::Handle<QuantLib::Quote>& fixedRate,
+						const shared_ptr<QuantLib::OvernightIndex>& brlCdiIndex,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountingCurve,
+						bool telescopicValueDates,
+						bool permanent)
+		: RateHelper(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::RateHelper>(new
+						QuantExt::DatedBRLCdiRateHelper(startDate, endDate, fixedRate, toBRLCdi(brlCdiIndex), !brlCdiIndex->forwardingTermStructure().empty(),
+								discountingCurve, !discountingCurve.empty(), telescopicValueDates));
+				quoteName_ = quoteId(properties->getSystemProperty("FixedRate"));
 		}
 
 		ImmFraRateHelper::ImmFraRateHelper(

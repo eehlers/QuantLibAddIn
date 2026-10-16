@@ -164,6 +164,7 @@ add_library(QuantLibObjects STATIC
     qlo/valueobjects/vo_qleinstruments.cpp
     qlo/valueobjects/vo_qlepricingengines.cpp
     qlo/valueobjects/vo_qleratehelpers.cpp
+    qlo/valueobjects/vo_qleyieldtermstructures.cpp
     qlo/valueobjects/vo_qlequotes.cpp
     qlo/valueobjects/vo_qletime.cpp
     qlo/valueobjects/vo_qlequotes.cpp
@@ -193,6 +194,7 @@ add_library(QuantLibObjects STATIC
     qlo/qle/instruments.cpp
     qlo/qle/pricingengines.cpp
     qlo/qle/ratehelpers.cpp
+    qlo/qle/yieldtermstructures.cpp
     qlo/qle/calendars.cpp
     qlo/qle/quotes.cpp
     qlo/qle/time.cpp
@@ -302,6 +304,7 @@ add_library(QuantLibObjects STATIC
     qlo/serialization/create/create_qleinstruments.cpp
     qlo/serialization/create/create_qlepricingengines.cpp
     qlo/serialization/create/create_qleratehelpers.cpp
+    qlo/serialization/create/create_qleyieldtermstructures.cpp
     qlo/serialization/create/create_qlequotes.cpp
     qlo/serialization/create/create_qletime.cpp
     qlo/serialization/create/create_qlequotes.cpp
@@ -368,6 +371,7 @@ add_library(QuantLibObjects STATIC
     qlo/serialization/register/serialization_qleinstruments.cpp
     qlo/serialization/register/serialization_qlepricingengines.cpp
     qlo/serialization/register/serialization_qleratehelpers.cpp
+    qlo/serialization/register/serialization_qleyieldtermstructures.cpp
     qlo/serialization/register/serialization_qlequotes.cpp
     qlo/serialization/register/serialization_qletime.cpp
     qlo/serialization/register/serialization_qlequotes.cpp
