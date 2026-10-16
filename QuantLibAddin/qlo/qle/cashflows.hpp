@@ -4,36 +4,384 @@
 #define qla_qle_cashflows_hpp
 
 #include <qlo/leg.hpp>
+#include <qlo/couponvectors.hpp>
 #include <ql/time/date.hpp>
+#include <ql/time/daycounter.hpp>
+#include <ql/time/calendar.hpp>
+#include <ql/time/businessdayconvention.hpp>
+#include <ql/compounding.hpp>
+#include <ql/handle.hpp>
 #include <vector>
+#include <string>
+
+namespace QuantLib {
+		class Schedule;
+		class Index;
+		class IborIndex;
+		class OvernightIndex;
+		class SwapIndex;
+		class Quote;
+		class YieldTermStructure;
+		class OptionletVolatilityStructure;
+		class SwaptionVolatilityStructure;
+		class BlackVolTermStructure;
+}
 
 namespace QuantExt {
-    class FxIndex;
+		class FxIndex;
+		class EquityIndex2;
+		class ConstantMaturityBondIndex;
+		class InterpolatedIborIndex;
 }
 
 namespace QuantLibAddin {
 
-    class FXLinkedCashFlowLeg : public Leg {
-      public:
-        FXLinkedCashFlowLeg(
-            const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-            const std::vector<QuantLib::Date>& cashFlowDates,
-            const std::vector<QuantLib::Date>& fixingDates,
-            const std::vector<QuantLib::Real>& foreignAmounts,
-            const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
-            bool permanent);
-    };
+		class FXLinkedCashFlowLeg : public Leg {
+			public:
+				FXLinkedCashFlowLeg(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const std::vector<QuantLib::Date>& cashFlowDates,
+						const std::vector<QuantLib::Date>& fixingDates,
+						const std::vector<QuantLib::Real>& foreignAmounts,
+						const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
+						bool permanent);
+		};
 
-    class FloatingRateFXLinkedNotionalLeg : public Leg {
-      public:
-        FloatingRateFXLinkedNotionalLeg(
-            const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-            const QuantLib::Leg& underlying,
-            const std::vector<QuantLib::Date>& fxFixingDates,
-            QuantLib::Real foreignAmount,
-            const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
-            bool permanent);
-    };
+		class FloatingRateFXLinkedNotionalLeg : public Leg {
+			public:
+				FloatingRateFXLinkedNotionalLeg(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Leg& underlying,
+						const std::vector<QuantLib::Date>& fxFixingDates,
+						QuantLib::Real foreignAmount,
+						const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
+						bool permanent);
+		};
+
+		// legs
+
+		class QleOvernightLeg : public Leg {
+			public:
+				QleOvernightLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+												const boost::shared_ptr<QuantLib::Schedule>& schedule,
+												const boost::shared_ptr<QuantLib::OvernightIndex>& index,
+												const std::vector<QuantLib::Real>& nominals,
+												const QuantLib::DayCounter& paymentDayCounter,
+												QuantLib::BusinessDayConvention paymentConvention,
+												const QuantLib::Calendar& paymentCalendar,
+												QuantLib::Natural paymentLag,
+												const std::vector<QuantLib::Real>& gearings,
+												const std::vector<QuantLib::Real>& spreads,
+												QuantLib::Natural lookbackDays,
+												QuantLib::Natural rateCutoff,
+												QuantLib::Natural fixingDays,
+												const std::vector<QuantLib::Real>& caps,
+												const std::vector<QuantLib::Real>& floors,
+												bool nakedOption,
+												bool localCapFloor,
+												bool inArrears,
+												bool telescopicValueDates,
+												bool observationShift,
+												bool permanent);
+		};
+
+		class QleAverageONLeg : public Leg {
+			public:
+				QleAverageONLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+												const boost::shared_ptr<QuantLib::Schedule>& schedule,
+												const boost::shared_ptr<QuantLib::OvernightIndex>& index,
+												const std::vector<QuantLib::Real>& nominals,
+												const QuantLib::DayCounter& paymentDayCounter,
+												QuantLib::BusinessDayConvention paymentConvention,
+												const QuantLib::Calendar& paymentCalendar,
+												QuantLib::Natural paymentLag,
+												const std::vector<QuantLib::Real>& gearings,
+												const std::vector<QuantLib::Real>& spreads,
+												QuantLib::Natural lookbackDays,
+												QuantLib::Natural rateCutoff,
+												QuantLib::Natural fixingDays,
+												const std::vector<QuantLib::Real>& caps,
+												const std::vector<QuantLib::Real>& floors,
+												bool nakedOption,
+												bool localCapFloor,
+												bool inArrears,
+												bool telescopicValueDates,
+												bool observationShift,
+												bool permanent);
+		};
+
+		class QleSubPeriodsLeg : public Leg {
+			public:
+				QleSubPeriodsLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+												 const boost::shared_ptr<QuantLib::Schedule>& schedule,
+												 const boost::shared_ptr<QuantLib::IborIndex>& index,
+												 const std::vector<QuantLib::Real>& nominals,
+												 const QuantLib::DayCounter& paymentDayCounter,
+												 QuantLib::BusinessDayConvention paymentConvention,
+												 const std::string& type,
+												 const std::vector<QuantLib::Real>& gearings,
+												 const std::vector<QuantLib::Real>& spreads,
+												 const QuantLib::Calendar& paymentCalendar,
+												 QuantLib::Natural paymentLag,
+												 bool permanent);
+		};
+
+		class QleCmbLeg : public Leg {
+			public:
+				QleCmbLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+									const boost::shared_ptr<QuantLib::Schedule>& schedule,
+									const std::vector<boost::shared_ptr<QuantLib::Index> >& bondIndexes,
+									const std::vector<QuantLib::Real>& nominals,
+									const QuantLib::DayCounter& paymentDayCounter,
+									QuantLib::BusinessDayConvention paymentConvention,
+									const std::vector<QuantLib::Natural>& fixingDays,
+									const std::vector<QuantLib::Real>& gearings,
+									const std::vector<QuantLib::Real>& spreads,
+									bool permanent);
+		};
+
+		class QleDurationAdjustedCmsLeg : public Leg {
+			public:
+				QleDurationAdjustedCmsLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																	const boost::shared_ptr<QuantLib::Schedule>& schedule,
+																	const boost::shared_ptr<QuantLib::SwapIndex>& swapIndex,
+																	QuantLib::Size duration,
+																	const std::vector<QuantLib::Real>& nominals,
+																	const QuantLib::DayCounter& paymentDayCounter,
+																	QuantLib::BusinessDayConvention paymentConvention,
+																	const std::vector<QuantLib::Natural>& fixingDays,
+																	const std::vector<QuantLib::Real>& gearings,
+																	const std::vector<QuantLib::Real>& spreads,
+																	const std::vector<QuantLib::Real>& caps,
+																	const std::vector<QuantLib::Real>& floors,
+																	bool permanent);
+		};
+
+		class QleEquityLeg : public Leg {
+			public:
+				QleEquityLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+										 const boost::shared_ptr<QuantLib::Schedule>& schedule,
+										 const boost::shared_ptr<QuantExt::EquityIndex2>& equityIndex,
+										 const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
+										 const std::vector<QuantLib::Real>& notionals,
+										 const QuantLib::DayCounter& paymentDayCounter,
+										 QuantLib::BusinessDayConvention paymentConvention,
+										 const std::string& returnType,
+										 QuantLib::Real dividendFactor,
+										 QuantLib::Real initialPrice,
+										 QuantLib::Natural fixingDays,
+										 bool notionalReset,
+										 QuantLib::Real quantity,
+										 bool permanent);
+		};
+
+		class QleEquityMarginLeg : public Leg {
+			public:
+				QleEquityMarginLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+													 const boost::shared_ptr<QuantLib::Schedule>& schedule,
+													 const boost::shared_ptr<QuantExt::EquityIndex2>& equityIndex,
+													 const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
+													 QuantLib::Real couponRate,
+													 QuantLib::Real marginFactor,
+													 const std::vector<QuantLib::Real>& notionals,
+													 const QuantLib::DayCounter& paymentDayCounter,
+													 QuantLib::BusinessDayConvention paymentConvention,
+													 bool totalReturn,
+													 QuantLib::Real dividendFactor,
+													 QuantLib::Real initialPrice,
+													 QuantLib::Natural fixingDays,
+													 bool notionalReset,
+													 QuantLib::Real quantity,
+													 QuantLib::Real multiplier,
+													 bool permanent);
+		};
+
+		class QleTRSLeg : public Leg {
+			public:
+				QleTRSLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+									const std::vector<QuantLib::Date>& valuationDates,
+									const std::vector<QuantLib::Date>& paymentDates,
+									QuantLib::Real notional,
+									const boost::shared_ptr<QuantLib::Index>& index,
+									const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
+									QuantLib::Real initialPrice,
+									bool bond,
+									bool permanent);
+		};
+
+		class QleIndexedCouponLeg : public Leg {
+			public:
+				QleIndexedCouponLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+														const QuantLib::Leg& underlying,
+														QuantLib::Real quantity,
+														const boost::shared_ptr<QuantLib::Index>& index,
+														QuantLib::Real initialFixing,
+														QuantLib::Size fixingDays,
+														const QuantLib::Calendar& fixingCalendar,
+														QuantLib::BusinessDayConvention fixingConvention,
+														bool permanent);
+		};
+
+		class QleScaledLeg : public Leg {
+			public:
+				QleScaledLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+										 const QuantLib::Leg& underlying,
+										 QuantLib::Real multiplier,
+										 bool permanent);
+		};
+
+		class QleTypedCashFlowLeg : public Leg {
+			public:
+				QleTypedCashFlowLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+														const std::vector<QuantLib::Real>& amounts,
+														const std::vector<QuantLib::Date>& dates,
+														const std::string& type,
+														bool permanent);
+		};
+
+		class QleZeroFixedCouponLeg : public Leg {
+			public:
+				QleZeroFixedCouponLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+															const QuantLib::Date& paymentDate,
+															QuantLib::Real notional,
+															QuantLib::Real rate,
+															const QuantLib::DayCounter& dayCounter,
+															const std::vector<QuantLib::Date>& dates,
+															QuantLib::Compounding compounding,
+															bool subtractNotional,
+															bool permanent);
+		};
+
+		class QleIborFraCouponLeg : public Leg {
+			public:
+				QleIborFraCouponLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+														const QuantLib::Date& startDate,
+														const QuantLib::Date& endDate,
+														QuantLib::Real nominal,
+														const boost::shared_ptr<QuantLib::IborIndex>& index,
+														QuantLib::Real strikeRate,
+														bool permanent);
+		};
+
+		class QleInterpolatedIborLeg : public Leg {
+			public:
+				QleInterpolatedIborLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+															 const boost::shared_ptr<QuantLib::Schedule>& schedule,
+															 const boost::shared_ptr<QuantExt::InterpolatedIborIndex>& index,
+															 QuantLib::Real nominal,
+															 const QuantLib::DayCounter& paymentDayCounter,
+															 QuantLib::BusinessDayConvention paymentConvention,
+															 QuantLib::Natural fixingDays,
+															 QuantLib::Real gearing,
+															 QuantLib::Real spread,
+															 bool inArrears,
+															 bool permanent);
+		};
+
+		class QleFixedRateFXLinkedNotionalLeg : public Leg {
+			public:
+				QleFixedRateFXLinkedNotionalLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																				const QuantLib::Leg& underlying,
+																				const std::vector<QuantLib::Date>& fxFixingDates,
+																				QuantLib::Real foreignAmount,
+																				const boost::shared_ptr<QuantExt::FxIndex>& fxIndex,
+																				bool permanent);
+		};
+
+		// coupon pricers
+
+		class QleOvernightIndexedCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleOvernightIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, bool permanent);
+		};
+
+		class QleAverageONIndexedCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleAverageONIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																				const std::string& approximation, bool permanent);
+		};
+
+		class QleBlackOvernightIndexedCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleBlackOvernightIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																						 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
+																						 bool permanent);
+		};
+
+		class QleBlackAverageONIndexedCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleBlackAverageONIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																						 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
+																						 bool permanent);
+		};
+
+		class QleBlackAverageBMACouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleBlackAverageBMACouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																			 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
+																			 bool permanent);
+		};
+
+		class QleSubPeriodsCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleSubPeriodsCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, bool permanent);
+		};
+
+		class QleBRLCdiCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleBRLCdiCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, bool permanent);
+		};
+
+		class QleCmbCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleCmbCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, bool permanent);
+		};
+
+		class QleBlackInterpolatedIborCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleBlackInterpolatedIborCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																						 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
+																						 const std::string& timingAdjustment,
+																						 const QuantLib::Handle<QuantLib::Quote>& correlation,
+																						 bool permanent);
+		};
+
+		class QleBlackIborQuantoCouponPricer : public FloatingRateCouponPricer {
+			public:
+				QleBlackIborQuantoCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																			 const QuantLib::Handle<QuantLib::BlackVolTermStructure>& fxVol,
+																			 const QuantLib::Handle<QuantLib::Quote>& correlation,
+																			 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& capletVol,
+																			 bool permanent);
+		};
+
+		class QleRangeAccrualPricerByCallSpread : public FloatingRateCouponPricer {
+			public:
+				QleRangeAccrualPricerByCallSpread(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																					const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
+																					QuantLib::Real eps, bool permanent);
+		};
+
+		class QleDurationAdjustedCmsCouponTsrPricer : public FloatingRateCouponPricer {
+			public:
+				QleDurationAdjustedCmsCouponTsrPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+																							const QuantLib::Handle<QuantLib::SwaptionVolatilityStructure>& vol,
+																							const QuantLib::Handle<QuantLib::Quote>& meanReversion,
+																							QuantLib::Real lowerBound,
+																							QuantLib::Real upperBound,
+																							bool permanent);
+		};
+
+		// QuantExt::CashFlows utilities
+
+		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate);
+		std::vector<QuantLib::Real> cashFlowsCouponRates(const QuantLib::Leg& leg);
+		std::vector<QuantLib::Real> cashFlowsCouponDcfRates(const QuantLib::Leg& leg);
+		QuantLib::Real cashFlowsSpreadNpv(const QuantLib::Leg& leg,
+																			const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve,
+																			bool includeSettlementDateFlows,
+																			const QuantLib::Date& settlementDate,
+																			const QuantLib::Date& npvDate);
 
 }
 

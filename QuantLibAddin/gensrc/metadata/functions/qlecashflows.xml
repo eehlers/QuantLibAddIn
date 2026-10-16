@@ -6,12 +6,52 @@
 	<serializationIncludes>
 		<include>qlo/qle/cashflows.hpp</include>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/couponvectors.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/capletvolstructure.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/volatilities.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
 		<include>qle/indexes/fxindex.hpp</include>
+		<include>qle/indexes/equityindex.hpp</include>
+		<include>qle/indexes/interpolatediborindex.hpp</include>
+		<include>ql/indexes/swapindex.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/termstructures/volatility/optionlet/optionletvolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/cashflows.hpp</include>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/couponvectors.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/capletvolstructure.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/volatilities.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
 		<include>qle/indexes/fxindex.hpp</include>
+		<include>qle/indexes/equityindex.hpp</include>
+		<include>qle/indexes/interpolatediborindex.hpp</include>
+		<include>ql/indexes/swapindex.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/termstructures/volatility/optionlet/optionletvolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
 	</addinIncludes>
 	<copyright>
 		Copyright (C) 2026
@@ -82,6 +122,1231 @@
 				</Parameters>
 			</ParameterList>
 		</Constructor>
+
+		<!-- QuantExt legs, coupons and coupon pricers -->
+
+		<Constructor name='qleOvernightLeg'>
+			<libraryFunction>QleOvernightLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='ONIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment calendar (defaults to the schedule calendar).</description>
+					</Parameter>
+					<Parameter name='PaymentLag' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment lag in business days.</description>
+					</Parameter>
+					<Parameter name='Gearings' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearings (one, or one per period; default 1).</description>
+					</Parameter>
+					<Parameter name='Spreads' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spreads (one, or one per period; default 0).</description>
+					</Parameter>
+					<Parameter name='Lookback' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lookback in days.</description>
+					</Parameter>
+					<Parameter name='RateCutoff' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rate cutoff in days.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days (default from the index).</description>
+					</Parameter>
+					<Parameter name='Caps' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>caps (optional).</description>
+					</Parameter>
+					<Parameter name='Floors' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floors (optional).</description>
+					</Parameter>
+					<Parameter name='NakedOption' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to return the embedded option only.</description>
+					</Parameter>
+					<Parameter name='LocalCF' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to cap/floor each daily rate.</description>
+					</Parameter>
+					<Parameter name='InArrears' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for in-arrears cap/floor.</description>
+					</Parameter>
+					<Parameter name='Telescopic' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>telescopic value dates optimisation.</description>
+					</Parameter>
+					<Parameter name='ObsShift' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation shift (as opposed to lookback without shift).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAverageONLeg'>
+			<libraryFunction>QleAverageONLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='ONIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment calendar (defaults to the schedule calendar).</description>
+					</Parameter>
+					<Parameter name='PaymentLag' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment lag in business days.</description>
+					</Parameter>
+					<Parameter name='Gearings' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearings (one, or one per period; default 1).</description>
+					</Parameter>
+					<Parameter name='Spreads' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spreads (one, or one per period; default 0).</description>
+					</Parameter>
+					<Parameter name='Lookback' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lookback in days.</description>
+					</Parameter>
+					<Parameter name='RateCutoff' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rate cutoff in days.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days (default from the index).</description>
+					</Parameter>
+					<Parameter name='Caps' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>caps (optional).</description>
+					</Parameter>
+					<Parameter name='Floors' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floors (optional).</description>
+					</Parameter>
+					<Parameter name='NakedOption' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to return the embedded option only.</description>
+					</Parameter>
+					<Parameter name='LocalCF' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to cap/floor each daily rate.</description>
+					</Parameter>
+					<Parameter name='InArrears' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for in-arrears cap/floor.</description>
+					</Parameter>
+					<Parameter name='Telescopic' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>telescopic value dates optimisation.</description>
+					</Parameter>
+					<Parameter name='ObsShift' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation shift (as opposed to lookback without shift).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSubPeriodsLeg'>
+			<libraryFunction>QleSubPeriodsLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>sub-period IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='SubPeriodsType' default='"Compounding"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>sub-period aggregation: Averaging or Compounding.</description>
+					</Parameter>
+					<Parameter name='Gearings' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearings (one, or one per period; default 1).</description>
+					</Parameter>
+					<Parameter name='Spreads' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spreads (one, or one per period; default 0).</description>
+					</Parameter>
+					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment calendar (defaults to the schedule calendar).</description>
+					</Parameter>
+					<Parameter name='PaymentLag' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment lag in business days.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCmbLeg'>
+			<libraryFunction>QleCmbLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='BondIndexes'>
+						<type>QuantLib::Index</type>
+						<tensorRank>vector</tensorRank>
+						<description>ConstantMaturityBondIndex object IDs (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='std::vector&lt;QuantLib::Natural&gt;()'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixing days (optional; default from the index).</description>
+					</Parameter>
+					<Parameter name='Gearings' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearings (one, or one per period; default 1).</description>
+					</Parameter>
+					<Parameter name='Spreads' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spreads (one, or one per period; default 0).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDurationAdjustedCmsLeg'>
+			<libraryFunction>QleDurationAdjustedCmsLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='SwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SwapIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Duration' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>duration in years used for the adjustment (0 = no adjustment).</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='std::vector&lt;QuantLib::Natural&gt;()'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixing days (optional; default from the index).</description>
+					</Parameter>
+					<Parameter name='Gearings' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearings (one, or one per period; default 1).</description>
+					</Parameter>
+					<Parameter name='Spreads' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spreads (one, or one per period; default 0).</description>
+					</Parameter>
+					<Parameter name='Caps' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>caps (optional).</description>
+					</Parameter>
+					<Parameter name='Floors' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floors (optional).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleEquityLeg'>
+			<libraryFunction>QleEquityLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='EquityIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FxIndex' default='""'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>optional FxIndex object ID converting to the leg currency.</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='ReturnType' default='"Total"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Price, Total, Absolute or Dividend.</description>
+					</Parameter>
+					<Parameter name='DividendFactor' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend factor.</description>
+					</Parameter>
+					<Parameter name='InitialPrice' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial price (0 = use the fixing).</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days.</description>
+					</Parameter>
+					<Parameter name='NotionalReset' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to reset the notional each period.</description>
+					</Parameter>
+					<Parameter name='Quantity' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>quantity (0 = derive from notional).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleEquityMarginLeg'>
+			<libraryFunction>QleEquityMarginLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='EquityIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FxIndex' default='""'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>optional FxIndex object ID converting to the leg currency.</description>
+					</Parameter>
+					<Parameter name='CouponRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>margin coupon rate.</description>
+					</Parameter>
+					<Parameter name='MarginFactor'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial margin factor.</description>
+					</Parameter>
+					<Parameter name='Nominals' exampleValue='1000000'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>nominals (one, or one per period).</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='TotalReturn' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for total return.</description>
+					</Parameter>
+					<Parameter name='DividendFactor' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend factor.</description>
+					</Parameter>
+					<Parameter name='InitialPrice' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial price (0 = use the fixing).</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days.</description>
+					</Parameter>
+					<Parameter name='NotionalReset' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to reset the notional each period.</description>
+					</Parameter>
+					<Parameter name='Quantity' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>quantity (0 = derive from notional).</description>
+					</Parameter>
+					<Parameter name='Multiplier' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>multiplier (0 = 1).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTRSLeg'>
+			<libraryFunction>QleTRSLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ValuationDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>valuation dates (n+1).</description>
+					</Parameter>
+					<Parameter name='PaymentDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>payment dates (n).</description>
+					</Parameter>
+					<Parameter name='Notional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional (quantity for non-bond indexes, bond notional for bond indexes).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Index object ID (e.g. equity or bond index).</description>
+					</Parameter>
+					<Parameter name='FxIndex' default='""'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>optional FxIndex object ID converting to the leg currency.</description>
+					</Parameter>
+					<Parameter name='InitialPrice' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial price (0 = use the fixing).</description>
+					</Parameter>
+					<Parameter name='Bond' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to build a BondTRSLeg (Index must be a BondIndex).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIndexedCouponLeg'>
+			<libraryFunction>QleIndexedCouponLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingLeg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Leg object ID.</description>
+					</Parameter>
+					<Parameter name='Quantity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>quantity multiplying the index fixing.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Index object ID.</description>
+					</Parameter>
+					<Parameter name='InitialFixing' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial fixing for the first coupon (0 = none).</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days before the accrual start.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+					<Parameter name='FixingBDC' default='"Preceding"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing business day convention.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleScaledLeg'>
+			<libraryFunction>QleScaledLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingLeg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Leg object ID.</description>
+					</Parameter>
+					<Parameter name='Multiplier'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>multiplier applied to every cashflow.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTypedCashFlowLeg'>
+			<libraryFunction>QleTypedCashFlowLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Amounts'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>amounts.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>payment dates.</description>
+					</Parameter>
+					<Parameter name='FlowType' default='"Unspecified"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Interest, Notional, Fee, Premium or Unspecified.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleZeroFixedCouponLeg'>
+			<libraryFunction>QleZeroFixedCouponLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='Notional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional.</description>
+					</Parameter>
+					<Parameter name='Rate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed rate.</description>
+					</Parameter>
+					<Parameter name='DayCounter' exampleValue='Actual/365 (Fixed)'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>accrual dates (at least two).</description>
+					</Parameter>
+					<Parameter name='Compounding' default='"Compounded"'>
+						<type>QuantLib::Compounding</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compounding.</description>
+					</Parameter>
+					<Parameter name='SubtractNotional' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to subtract the notional from the amount.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIborFraCouponLeg'>
+			<libraryFunction>QleIborFraCouponLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FRA start date.</description>
+					</Parameter>
+					<Parameter name='EndDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FRA end date.</description>
+					</Parameter>
+					<Parameter name='Nominal'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='StrikeRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FRA strike rate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedIborLeg'>
+			<libraryFunction>QleInterpolatedIborLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='InterpolatedIborIndex'>
+						<type>QuantExt::InterpolatedIborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>InterpolatedIborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Nominal'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' exampleValue='Actual/360'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days.</description>
+					</Parameter>
+					<Parameter name='Gearing' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>gearing.</description>
+					</Parameter>
+					<Parameter name='Spread' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spread.</description>
+					</Parameter>
+					<Parameter name='InArrears' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for in-arrears fixing.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFixedRateFXLinkedNotionalLeg'>
+			<libraryFunction>QleFixedRateFXLinkedNotionalLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingLeg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed rate Leg object ID (e.g. from qlFixedRateLeg).</description>
+					</Parameter>
+					<Parameter name='FxFixingDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>FX fixing dates, one per coupon.</description>
+					</Parameter>
+					<Parameter name='ForeignAmount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional in the FX index source currency.</description>
+					</Parameter>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleOvernightIndexedCouponPricer'>
+			<libraryFunction>QleOvernightIndexedCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAverageONIndexedCouponPricer'>
+			<libraryFunction>QleAverageONIndexedCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Approximation' default='"Takada"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Takada or None.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackOvernightIndexedCouponPricer'>
+			<libraryFunction>QleBlackOvernightIndexedCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>caplet volatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackAverageONIndexedCouponPricer'>
+			<libraryFunction>QleBlackAverageONIndexedCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>caplet volatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackAverageBMACouponPricer'>
+			<libraryFunction>QleBlackAverageBMACouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>caplet volatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSubPeriodsCouponPricer'>
+			<libraryFunction>QleSubPeriodsCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBRLCdiCouponPricer'>
+			<libraryFunction>QleBRLCdiCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCmbCouponPricer'>
+			<libraryFunction>QleCmbCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters/>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackInterpolatedIborCouponPricer'>
+			<libraryFunction>QleBlackInterpolatedIborCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>caplet volatility object ID.</description>
+					</Parameter>
+					<Parameter name='TimingAdjustment' default='"Black76"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Black76 or BivariateLognormal.</description>
+					</Parameter>
+					<Parameter name='Correlation' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>correlation quote (ID or number).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackIborQuantoCouponPricer'>
+			<libraryFunction>QleBlackIborQuantoCouponPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxVolatility'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Correlation' exampleValue='0.5'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying/FX correlation quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>caplet volatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleRangeAccrualPricerByCallSpread'>
+			<libraryFunction>QleRangeAccrualPricerByCallSpread</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>caplet volatility object ID.</description>
+					</Parameter>
+					<Parameter name='Eps' default='1.0e-4'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>call spread width.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDurationAdjustedCmsCouponTsrPricer'>
+			<libraryFunction>QleDurationAdjustedCmsCouponTsrPricer</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>swaption volatility object ID.</description>
+					</Parameter>
+					<Parameter name='MeanReversion' exampleValue='0.01'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>mean reversion of the linear annuity mapping (ID or number).</description>
+					</Parameter>
+					<Parameter name='LowerBound' default='-0.3'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lower integration bound.</description>
+					</Parameter>
+					<Parameter name='UpperBound' default='0.3'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upper integration bound.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCashFlowsSumCashflows'>
+			<description>Sum of cashflow amounts with payment date in (StartDate, EndDate].</description>
+			<alias>QuantLibAddin::cashFlowsSumCashflows</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Leg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Leg object ID.</description>
+					</Parameter>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='EndDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCashFlowsCouponRates'>
+			<description>Coupon rates of a leg.</description>
+			<alias>QuantLibAddin::cashFlowsCouponRates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Leg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Leg object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCashFlowsCouponDcfRates'>
+			<description>Coupon rates times accrual period of a leg.</description>
+			<alias>QuantLibAddin::cashFlowsCouponDcfRates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Leg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Leg object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCashFlowsSpreadNpv'>
+			<description>NPV of the spread component of the floating coupons of a leg.</description>
+			<alias>QuantLibAddin::cashFlowsSpreadNpv</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Leg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Leg object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='IncludeSettlementDateFlows' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>include flows on the settlement date.</description>
+					</Parameter>
+					<Parameter name='SettlementDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement date.</description>
+					</Parameter>
+					<Parameter name='NpvDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>NPV date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
 
 	</Functions>
 </Category>

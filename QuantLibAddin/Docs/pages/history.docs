@@ -40,6 +40,22 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt cashflows, legs and coupon pricers (qlecashflows):
+  qleOvernightLeg, qleAverageONLeg, qleSubPeriodsLeg, qleCmbLeg,
+  qleDurationAdjustedCmsLeg, qleEquityLeg, qleEquityMarginLeg, qleTRSLeg,
+  qleIndexedCouponLeg, qleScaledLeg, qleTypedCashFlowLeg,
+  qleZeroFixedCouponLeg, qleIborFraCouponLeg, qleInterpolatedIborLeg,
+  qleFixedRateFXLinkedNotionalLeg, the coupon pricers
+  qleOvernightIndexedCouponPricer, qleAverageONIndexedCouponPricer,
+  qleBlackOvernightIndexedCouponPricer, qleBlackAverageONIndexedCouponPricer,
+  qleBlackAverageBMACouponPricer, qleSubPeriodsCouponPricer,
+  qleBRLCdiCouponPricer, qleCmbCouponPricer,
+  qleBlackInterpolatedIborCouponPricer, qleBlackIborQuantoCouponPricer,
+  qleRangeAccrualPricerByCallSpread, qleDurationAdjustedCmsCouponTsrPricer,
+  and qleCashFlowsSumCashflows, qleCashFlowsCouponRates,
+  qleCashFlowsCouponDcfRates, qleCashFlowsSpreadNpv; new example workbook
+  QuantExt/QuantExtCashFlows.xlsx
+
 - Exported QuantExt indexes (qleindexes): the 52 QuantExt ibor, overnight and
   term-rate indexes (qleCHFSaron, qleCORRA, qleSofrTerm, qleSoniaTerm,
   qleSEKStibor, qleBRLCdi, ...), qleGenericIborIndex,
