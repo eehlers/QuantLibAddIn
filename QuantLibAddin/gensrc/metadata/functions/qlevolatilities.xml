@@ -1,0 +1,598 @@
+<Category name='qlevolatilities'>
+	<description>Functions to construct QuantExt volatility term structures.</description>
+	<displayName>QuantExt Volatilities</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/volatilities</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
+		<include>ql/termstructures/volatility/optionlet/optionletvolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
+		<include>ql/termstructures/volatility/optionlet/optionletvolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt volatility term structures -->
+
+		<Constructor name='qleBlackInvertedVol'>
+			<libraryFunction>QleBlackInvertedVol</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Vol'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID (e.g. FX vol to invert).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackMonotoneVarVol'>
+			<libraryFunction>QleBlackMonotoneVarVol</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Vol'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='TimePoints'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>time points at which variance is made monotone.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVolConstantSpread'>
+			<libraryFunction>QleBlackVolConstantSpread</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Atm'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Surface'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure surface object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVarianceCurve3'>
+			<libraryFunction>QleBlackVarianceCurve3</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>times.</description>
+					</Parameter>
+					<Parameter name='Vols' exampleValue='0.2'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>Black volatility quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='RequireMonotoneVariance' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to require monotone variance.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVarianceSurfaceMoneynessSpot'>
+			<libraryFunction>QleBlackVarianceSurfaceMoneynessSpot</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot' exampleValue='100.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times.</description>
+					</Parameter>
+					<Parameter name='Moneyness'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>moneyness levels (rows).</description>
+					</Parameter>
+					<Parameter name='Vols' exampleValue='0.2'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol quote matrix, rows moneyness, columns times.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='StickyStrike' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for sticky strike.</description>
+					</Parameter>
+					<Parameter name='FlatExtrapMoneyness' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for flat moneyness extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVarianceSurfaceMoneynessForward'>
+			<libraryFunction>QleBlackVarianceSurfaceMoneynessForward</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot' exampleValue='100.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times.</description>
+					</Parameter>
+					<Parameter name='Moneyness'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>moneyness levels (rows).</description>
+					</Parameter>
+					<Parameter name='Vols' exampleValue='0.2'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol quote matrix, rows moneyness, columns times.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ForTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign/dividend YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DomTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic/risk-free YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='StickyStrike' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for sticky strike.</description>
+					</Parameter>
+					<Parameter name='FlatExtrapMoneyness' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for flat moneyness extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVarianceSurfaceSparse'>
+			<libraryFunction>QleBlackVarianceSurfaceSparse</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry date of each point.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strike of each point.</description>
+					</Parameter>
+					<Parameter name='Vols'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>volatility of each point.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxBlackVannaVolgaSurface'>
+			<libraryFunction>QleFxBlackVannaVolgaSurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry dates.</description>
+					</Parameter>
+					<Parameter name='AtmVols'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>ATM vols.</description>
+					</Parameter>
+					<Parameter name='RiskReversals'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>25D risk reversals.</description>
+					</Parameter>
+					<Parameter name='Butterflies'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>25D butterflies.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='FxSpot' exampleValue='1.1'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='DomesticTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ForeignTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FirstApprox' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for first-order Vanna-Volga approximation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedBlackVolatilityCurve'>
+			<libraryFunction>QleSpreadedBlackVolatilityCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceVol'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>times.</description>
+					</Parameter>
+					<Parameter name='VolSpreads' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>vol spread quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='UseAtmReferenceVolsOnly' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to use ATM reference vols only.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVolatilityWithATM'>
+			<libraryFunction>QleBlackVolatilityWithATM</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Surface'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Spot' exampleValue='100.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='Yield1' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>first (foreign/dividend) YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Yield2' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>second (domestic) YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedOptionletVolatility'>
+			<libraryFunction>QleSpreadedOptionletVolatility</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseVol'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base OptionletVolatilityStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Spread' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>vol spread quote (ID or number).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleOptionletCurve'>
+			<libraryFunction>QleOptionletCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>optionlet dates (first is the reference date).</description>
+					</Parameter>
+					<Parameter name='Vols'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>optionlet volatilities.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"Normal"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal vols.</description>
+					</Parameter>
+					<Parameter name='FlatFirstPeriod' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for flat vol in the first period.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleProxyOptionletVolatility'>
+			<libraryFunction>QleProxyOptionletVolatility</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseVol'>
+						<type>QuantLib::OptionletVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base OptionletVolatilityStructure object ID.</description>
+					</Parameter>
+					<Parameter name='BaseIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>base IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='TargetIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>target IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ScalingFactor' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>vol scaling factor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSwaptionVolatilityConstantSpread'>
+			<libraryFunction>QleSwaptionVolatilityConstantSpread</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Atm'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM SwaptionVolatilityStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Cube'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>cube SwaptionVolatilityStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+	</Functions>
+</Category>

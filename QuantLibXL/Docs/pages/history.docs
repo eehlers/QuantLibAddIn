@@ -43,6 +43,21 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt credit and volatility term structures
+  (qledefaulttermstructures, qlevolatilities): qleAdjustedDefaultCurve,
+  qleHazardSpreadedDefaultCurve, qleImpliedDefaultCurve,
+  qleTermInterpolatedDefaultCurve, qleInterpolatedHazardRateCurve,
+  qleSurvivalProbabilityCurve, qleSurvivalProbabilityCurveFromYield,
+  qleSpreadedSurvivalProbabilityCurve, qleMultiSectionDefaultCurve,
+  qleGeneratorDefaultCurve, qleBlackInvertedVol, qleBlackMonotoneVarVol,
+  qleBlackVolConstantSpread, qleBlackVarianceCurve3,
+  qleBlackVarianceSurfaceMoneynessSpot, qleBlackVarianceSurfaceMoneynessForward,
+  qleBlackVarianceSurfaceSparse, qleFxBlackVannaVolgaSurface,
+  qleSpreadedBlackVolatilityCurve, qleBlackVolatilityWithATM,
+  qleSpreadedOptionletVolatility, qleOptionletCurve,
+  qleProxyOptionletVolatility and qleSwaptionVolatilityConstantSpread; new
+  example workbook QuantExt/QuantExtVolCredit.xlsx
+
 - Exported QuantExt yield term structures (qleyieldtermstructures):
   qleDiscountRatioModifiedCurve, qleInterpolatedDiscountCurve,
   qleInterpolatedDiscountCurve2, qleSpreadedDiscountCurve,

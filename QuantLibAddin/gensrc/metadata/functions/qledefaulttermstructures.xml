@@ -1,0 +1,365 @@
+<Category name='qledefaulttermstructures'>
+	<description>Functions to construct QuantExt default probability term structures.</description>
+	<displayName>QuantExt Default Term Structures</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/volatilities</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
+		<include>ql/termstructures/volatility/optionlet/optionletvolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
+		<include>ql/termstructures/volatility/optionlet/optionletvolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt credit term structures -->
+
+		<Constructor name='qleAdjustedDefaultCurve'>
+			<libraryFunction>QleAdjustedDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Source'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Multiplier' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>hazard rate multiplier quote (ID or number).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleHazardSpreadedDefaultCurve'>
+			<libraryFunction>QleHazardSpreadedDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Source'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Spread' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>hazard rate spread quote (ID or number).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleImpliedDefaultCurve'>
+			<libraryFunction>QleImpliedDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Source'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>new reference date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTermInterpolatedDefaultCurve'>
+			<libraryFunction>QleTermInterpolatedDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve1'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>first DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Curve2'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>second DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>weight of the first curve (hazard rates are interpolated).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedHazardRateCurve'>
+			<libraryFunction>QleInterpolatedHazardRateCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates.</description>
+					</Parameter>
+					<Parameter name='HazardRates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>hazard rates.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"BackwardFlat"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BackwardFlat or Linear.</description>
+					</Parameter>
+					<Parameter name='AllowNegativeRates' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to allow negative hazard rates.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSurvivalProbabilityCurve'>
+			<libraryFunction>QleSurvivalProbabilityCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates.</description>
+					</Parameter>
+					<Parameter name='Quotes' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>survival probability quotes (IDs or numbers), the first one for the reference date.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"LogLinear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LogLinear or Linear.</description>
+					</Parameter>
+					<Parameter name='Extrapolation' default='"FlatFwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FlatFwd or FlatZero.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSurvivalProbabilityCurveFromYield'>
+			<libraryFunction>QleSurvivalProbabilityCurveFromYield</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>risky YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='RecoveryRate' exampleValue='0.4'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate quote (ID or number).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedSurvivalProbabilityCurve'>
+			<libraryFunction>QleSpreadedSurvivalProbabilityCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCurve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates.</description>
+					</Parameter>
+					<Parameter name='Spreads' exampleValue='1.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>survival probability ratio quotes (IDs or numbers); the first date must be the reference date.</description>
+					</Parameter>
+					<Parameter name='Extrapolation' default='"FlatFwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FlatFwd or FlatZero.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMultiSectionDefaultCurve'>
+			<libraryFunction>QleMultiSectionDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SourceCurves'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>DefaultProbabilityTermStructure object IDs.</description>
+					</Parameter>
+					<Parameter name='RecoveryRates' exampleValue='0.4'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>recovery rates of the source curves (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='SwitchDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>switch dates (one less than curves).</description>
+					</Parameter>
+					<Parameter name='RecoveryRate' exampleValue='0.4'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>target recovery rate (ID or number).</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Extrapolate' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to allow extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleGeneratorDefaultCurve'>
+			<libraryFunction>QleGeneratorDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='MatrixType' default='"Generator"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Generator, or Transition (annual; requires ORE built with Eigen).</description>
+					</Parameter>
+					<Parameter name='Matrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>transition or generator matrix; the last state is default.</description>
+					</Parameter>
+					<Parameter name='InitialState'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial rating state (0-based).</description>
+					</Parameter>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+	</Functions>
+</Category>
