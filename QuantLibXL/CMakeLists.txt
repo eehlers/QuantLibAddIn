@@ -176,6 +176,7 @@ set(QLXL_SRC
     qlxl/register/register_qlecorrelation.cpp
     qlxl/register/register_qlepricecurves.cpp
     qlxl/register/register_qleinflation.cpp
+    qlxl/register/register_qlebasicinstruments.cpp
     qlxl/register/register_qlecalendars.cpp
     qlxl/register/register_qlequotes.cpp
     qlxl/register/register_qletime.cpp
@@ -256,6 +257,7 @@ set(QLXL_SRC
     qlxl/functions/qlecorrelation.cpp
     qlxl/functions/qlepricecurves.cpp
     qlxl/functions/qleinflation.cpp
+    qlxl/functions/qlebasicinstruments.cpp
     qlxl/functions/qlecalendars.cpp
     qlxl/functions/qlequotes.cpp
     qlxl/functions/qletime.cpp

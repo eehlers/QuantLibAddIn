@@ -40,6 +40,16 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt basic instruments (qlebasicinstruments): qleDeposit,
+  qleFxForward, qlePayment, qleCashPosition, qleNullInstrument, qleEquityForward,
+  qleCommodityForward, qleVarianceSwap2, qleVanillaForwardOption,
+  qleCashSettledEuropeanOption, qleTenorBasisSwap, qleSubPeriodsSwap,
+  qleCrossCcySwap, qleCrossCcyBasisSwap, qleCrossCcyFixFloatSwap,
+  qleCrossCcyBasisMtMResetSwap, qleCrossCcyFixFloatMtMResetSwap, qleAverageOIS,
+  qleFixedBMASwap, qleBRLCdiSwap, qleDepositDates, qleFxForwardNominals,
+  qleCashPositionAmount and qleForwardQuantityStrike; new example workbook
+  QuantExt/QuantExtBasicInstruments.xlsx
+
 - Exported QuantExt inflation term structures and volatilities (qleinflation):
   qleInterpolatedZeroInflationCurve, qleInterpolatedYoYInflationCurve,
   qleSpreadedZeroInflationCurve, qleSpreadedYoYInflationCurve,
