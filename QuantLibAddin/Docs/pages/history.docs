@@ -40,6 +40,17 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt inflation term structures and volatilities (qleinflation):
+  qleInterpolatedZeroInflationCurve, qleInterpolatedYoYInflationCurve,
+  qleSpreadedZeroInflationCurve, qleSpreadedYoYInflationCurve,
+  qleZeroInflationCurveObserverMoving, qleYoYInflationCurveObserverMoving,
+  qleConstantCPIVolatility, qleInterpolatedCPIVolatilitySurface,
+  qleSpreadedCPIVolatilitySurface, qleConstantYoYOptionletVolatility,
+  qleSpreadedYoYVolatilitySurface, qleDynamicYoYOptionletVolatilitySurface,
+  qleStrippedYoYInflationOptionletVol, qleZeroInflationTSZeroRate,
+  qleYoYInflationTSYoYRate, qleCPIVolatility and qleYoYOptionletVolatility; new
+  example workbook QuantExt/QuantExtInflation.xlsx
+
 - Exported QuantExt correlation and price term structures (qlecorrelation,
   qlepricecurves): qleFlatCorrelation, qleInterpolatedCorrelationCurve,
   qleSpreadedCorrelationCurve, qleNegativeCorrelation, qleCorrelationValue,

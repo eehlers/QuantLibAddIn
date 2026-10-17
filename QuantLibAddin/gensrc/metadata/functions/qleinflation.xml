@@ -1,0 +1,735 @@
+<Category name='qleinflation'>
+	<description>Functions to construct and query inflation term structures and volatilities (QuantExt).</description>
+	<displayName>QuantExt Inflation</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/inflation</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/termstructures/inflationtermstructure.hpp</include>
+		<include>ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/inflation/yoyinflationoptionletvolatilitystructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/termstructures/inflationtermstructure.hpp</include>
+		<include>ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/inflation/yoyinflationoptionletvolatilitystructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt inflation term structures and volatilities -->
+
+		<Constructor name='qleInterpolatedZeroInflationCurve'>
+			<libraryFunction>QleInterpolatedZeroInflationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>dates (the first is the base date).</description>
+					</Parameter>
+					<Parameter name='Rates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>zero inflation rates.</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedYoYInflationCurve'>
+			<libraryFunction>QleInterpolatedYoYInflationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>dates (the first is the base date).</description>
+					</Parameter>
+					<Parameter name='Rates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>year-on-year inflation rates.</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedZeroInflationCurve'>
+			<libraryFunction>QleSpreadedZeroInflationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCurve'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread pillar dates (converted to times from the reference date).</description>
+					</Parameter>
+					<Parameter name='Spreads' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>zero rate spread quotes (IDs or numbers).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedYoYInflationCurve'>
+			<libraryFunction>QleSpreadedYoYInflationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCurve'>
+						<type>QuantLib::YoYInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference YoYInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread pillar dates (converted to times from the reference date).</description>
+					</Parameter>
+					<Parameter name='Spreads' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>year-on-year rate spread quotes (IDs or numbers).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleZeroInflationCurveObserverMoving'>
+			<libraryFunction>QleZeroInflationCurveObserverMoving</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='Tenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar tenors (at least two, the first usually 0D).</description>
+					</Parameter>
+					<Parameter name='Rates' exampleValue='0.02'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>zero inflation rate quotes (IDs or numbers).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleYoYInflationCurveObserverMoving'>
+			<libraryFunction>QleYoYInflationCurveObserverMoving</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='Tenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar tenors (at least two, the first usually 0D).</description>
+					</Parameter>
+					<Parameter name='Rates' exampleValue='0.02'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>year-on-year inflation rate quotes (IDs or numbers).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleConstantCPIVolatility'>
+			<libraryFunction>QleConstantCPIVolatility</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility' exampleValue='0.02'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedCPIVolatilitySurface'>
+			<libraryFunction>QleInterpolatedCPIVolatilitySurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionTenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>option tenors.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Volatilities'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>volatilities (option tenors x strikes).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationIndex object ID (e.g. from qleDECPI).</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='CapFloorStartDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cap/floor start date (empty: evaluation date).</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ShiftedLognormal or Normal.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal vols.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedCPIVolatilitySurface'>
+			<libraryFunction>QleSpreadedCPIVolatilitySurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseVolatility'>
+						<type>QuantLib::CPIVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base QuantExt CPIVolatilitySurface object ID.</description>
+					</Parameter>
+					<Parameter name='OptionDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>option dates.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Spreads'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>vol spreads (option dates x strikes).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleConstantYoYOptionletVolatility'>
+			<libraryFunction>QleConstantYoYOptionletVolatility</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility.</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ShiftedLognormal or Normal.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal vols.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedYoYVolatilitySurface'>
+			<libraryFunction>QleSpreadedYoYVolatilitySurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseVolatility'>
+						<type>QuantLib::YoYOptionletVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base YoYOptionletVolatilitySurface object ID.</description>
+					</Parameter>
+					<Parameter name='OptionDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>option dates.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Spreads'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>vol spreads (option dates x strikes).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDynamicYoYOptionletVolatilitySurface'>
+			<libraryFunction>QleDynamicYoYOptionletVolatilitySurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Source'>
+						<type>QuantLib::YoYOptionletVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source YoYOptionletVolatilitySurface object ID.</description>
+					</Parameter>
+					<Parameter name='DecayMode' default='"ConstantVariance"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ConstantVariance or ForwardForwardVariance.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleStrippedYoYInflationOptionletVol'>
+			<libraryFunction>QleStrippedYoYInflationOptionletVol</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='OptionletDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>optionlet dates.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Volatilities'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>optionlet volatilities (dates x strikes).</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ShiftedLognormal or Normal.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal vols.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleZeroInflationTSZeroRate'>
+			<description>Zero inflation rates from a ZeroInflationTermStructure at the given dates.</description>
+			<alias>QuantLibAddin::qleZeroInflationTSZeroRate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+					<Parameter name='AllowExtrapolation' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE allows extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleYoYInflationTSYoYRate'>
+			<description>Year-on-year inflation rates from a YoYInflationTermStructure at the given dates.</description>
+			<alias>QuantLibAddin::qleYoYInflationTSYoYRate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::YoYInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YoYInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+					<Parameter name='AllowExtrapolation' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE allows extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCPIVolatility'>
+			<description>Volatilities from a CPIVolatilitySurface at the given dates and strike.</description>
+			<alias>QuantLibAddin::qleCPIVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::CPIVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CPIVolatilitySurface object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='AllowExtrapolation' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE allows extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleYoYOptionletVolatility'>
+			<description>Volatilities from a YoYOptionletVolatilitySurface at the given dates and strike.</description>
+			<alias>QuantLibAddin::qleYoYOptionletVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::YoYOptionletVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YoYOptionletVolatilitySurface object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='AllowExtrapolation' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE allows extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
