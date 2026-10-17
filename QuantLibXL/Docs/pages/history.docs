@@ -43,6 +43,14 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt option instruments (qleoptioninstruments):
+  qleCashSettledAmericanOption, qleCliquetOption, qleOutperformanceOption,
+  qleGenericSwaption, qleMultiLegOption, qlePairwiseVarianceSwap,
+  qleRebatedExercise, qleRebatedExerciseRebates, qleRebatedExercisePaymentDates,
+  qleCliquetValuationDates, qleOutperformanceOptionData,
+  qleMultiLegOptionMaturityDate and qlePairwiseVarianceSwapStrikes; new example
+  workbook QuantExt/QuantExtOptionInstruments.xlsx
+
 - Exported QuantExt bond-related instruments (qlebondinstruments):
   qleMoneyMarketFuture, qleBondFuture, qleBondFutureOption, qleBondRepo,
   qleForwardBond, qleBondTRS, qleBondOption, qleCallableBond, qleConvertibleBond,

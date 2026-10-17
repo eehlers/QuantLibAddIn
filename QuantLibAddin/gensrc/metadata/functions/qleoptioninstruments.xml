@@ -1,0 +1,512 @@
+<Category name='qleoptioninstruments'>
+	<description>Functions to construct QuantExt option instruments.</description>
+	<displayName>QuantExt Option Instruments</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/optioninstruments</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/optioninstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/swap.hpp</include>
+		<include>qlo/payoffs.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/instruments/payoffs.hpp</include>
+		<include>ql/instruments/swap.hpp</include>
+		<include>ql/exercise.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/optioninstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/swap.hpp</include>
+		<include>qlo/payoffs.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/instruments/payoffs.hpp</include>
+		<include>ql/instruments/swap.hpp</include>
+		<include>ql/exercise.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt option instruments -->
+
+		<Constructor name='qleCashSettledAmericanOption'>
+			<libraryFunction>QleCashSettledAmericanOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Call or Put.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='ExpiryDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>expiry date.</description>
+					</Parameter>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='AutomaticExercise' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for automatic exercise (needs an underlying, not exposed).</description>
+					</Parameter>
+					<Parameter name='Exercised' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if already exercised.</description>
+					</Parameter>
+					<Parameter name='PriceAtExercise' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying price at exercise.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCliquetOption'>
+			<libraryFunction>QleCliquetOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Payoff'>
+						<type>QuantLib::StrikedTypePayoff</type>
+						<tensorRank>scalar</tensorRank>
+						<description>PercentageStrike payoff object ID (qlStrikedTypePayoff with PayoffID PercentageStrike).</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>EuropeanExercise object ID.</description>
+					</Parameter>
+					<Parameter name='ValuationDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>valuation (reset) dates.</description>
+					</Parameter>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='Notional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional.</description>
+					</Parameter>
+					<Parameter name='Position' default='"Long"'>
+						<type>QuantLib::Position::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Long or Short.</description>
+					</Parameter>
+					<Parameter name='LocalCap' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>local cap.</description>
+					</Parameter>
+					<Parameter name='LocalFloor' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>local floor.</description>
+					</Parameter>
+					<Parameter name='GlobalCap' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>global cap.</description>
+					</Parameter>
+					<Parameter name='GlobalFloor' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>global floor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleOutperformanceOption'>
+			<libraryFunction>QleOutperformanceOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Call or Put.</description>
+					</Parameter>
+					<Parameter name='StrikeReturn'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike on the return difference.</description>
+					</Parameter>
+					<Parameter name='InitialValue1'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial value of asset 1.</description>
+					</Parameter>
+					<Parameter name='InitialValue2'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial value of asset 2.</description>
+					</Parameter>
+					<Parameter name='Notional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional.</description>
+					</Parameter>
+					<Parameter name='KnockInPrice' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>knock-in price.</description>
+					</Parameter>
+					<Parameter name='KnockOutPrice' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>knock-out price.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleGenericSwaption'>
+			<libraryFunction>QleGenericSwaption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Swap'>
+						<type>QuantLib::Swap</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Swap object ID.</description>
+					</Parameter>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='Delivery' default='"Physical"'>
+						<type>QuantLib::Settlement::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Physical or Cash.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMultiLegOption'>
+			<libraryFunction>QleMultiLegOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='LegIDs'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg object IDs.</description>
+					</Parameter>
+					<Parameter name='Payer'>
+						<type>bool</type>
+						<tensorRank>vector</tensorRank>
+						<description>TRUE for paid legs, one per leg.</description>
+					</Parameter>
+					<Parameter name='Currencies'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg currencies, one per leg.</description>
+					</Parameter>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='Settlement' default='"Physical"'>
+						<type>QuantLib::Settlement::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Physical or Cash.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePairwiseVarianceSwap'>
+			<libraryFunction>QlePairwiseVarianceSwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Position' default='"Long"'>
+						<type>QuantLib::Position::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Long or Short.</description>
+					</Parameter>
+					<Parameter name='Strike1'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>variance strike of asset 1.</description>
+					</Parameter>
+					<Parameter name='Strike2'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>variance strike of asset 2.</description>
+					</Parameter>
+					<Parameter name='BasketStrike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>basket variance strike.</description>
+					</Parameter>
+					<Parameter name='Notional1'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional of asset 1.</description>
+					</Parameter>
+					<Parameter name='Notional2'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional of asset 2.</description>
+					</Parameter>
+					<Parameter name='BasketNotional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>basket notional.</description>
+					</Parameter>
+					<Parameter name='Cap' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cap.</description>
+					</Parameter>
+					<Parameter name='Floor' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floor.</description>
+					</Parameter>
+					<Parameter name='PayoffLimit' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payoff limit.</description>
+					</Parameter>
+					<Parameter name='AccrualLag' default='0'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>accrual lag.</description>
+					</Parameter>
+					<Parameter name='ValSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>valuation Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='LagValSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lagged valuation Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='SettlementDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleRebatedExercise'>
+			<libraryFunction>QleRebatedExercise</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='Rebates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>rebate amount, or one rebate per exercise date.</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rebate settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rebate payment calendar.</description>
+					</Parameter>
+					<Parameter name='Convention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rebate payment convention.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleRebatedExerciseRebates'>
+			<description>Rebate per exercise date of a RebatedExercise.</description>
+			<alias>QuantLibAddin::qleRebatedExerciseRebates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>RebatedExercise object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleRebatedExercisePaymentDates'>
+			<description>Rebate payment date per exercise date of a RebatedExercise.</description>
+			<alias>QuantLibAddin::qleRebatedExercisePaymentDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>RebatedExercise object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCliquetValuationDates'>
+			<description>Valuation dates of a QuantExt CliquetOption.</description>
+			<alias>QuantLibAddin::qleCliquetValuationDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CliquetOption object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleOutperformanceOptionData'>
+			<description>Strike return, initial values 1 and 2 and notional of an OutperformanceOption.</description>
+			<alias>QuantLibAddin::qleOutperformanceOptionData</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>OutperformanceOption object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleMultiLegOptionMaturityDate'>
+			<description>Maturity date of a MultiLegOption.</description>
+			<alias>QuantLibAddin::qleMultiLegOptionMaturityDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>MultiLegOption object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qlePairwiseVarianceSwapStrikes'>
+			<description>Strikes 1 and 2 and basket strike of a PairwiseVarianceSwap.</description>
+			<alias>QuantLibAddin::qlePairwiseVarianceSwapStrikes</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>PairwiseVarianceSwap object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
