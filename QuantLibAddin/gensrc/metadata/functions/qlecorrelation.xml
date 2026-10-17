@@ -1,0 +1,215 @@
+<Category name='qlecorrelation'>
+	<description>Functions to construct and query QuantExt correlation term structures.</description>
+	<displayName>QuantExt Correlation</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/pricecurves</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
+		<include>qle/termstructures/pricetermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
+		<include>qle/termstructures/pricetermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt correlation term structures -->
+
+		<Constructor name='qleFlatCorrelation'>
+			<libraryFunction>QleFlatCorrelation</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Correlation' exampleValue='0.5'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>correlation quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatedCorrelationCurve'>
+			<libraryFunction>QleInterpolatedCorrelationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates (converted to times from the evaluation date).</description>
+					</Parameter>
+					<Parameter name='Correlations' exampleValue='0.5'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>correlation quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"Linear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear or BackwardFlat.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedCorrelationCurve'>
+			<libraryFunction>QleSpreadedCorrelationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCorrelation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference CorrelationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread pillar dates (converted to times from the reference date).</description>
+					</Parameter>
+					<Parameter name='Spreads' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>correlation spread quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='UseAtmReferenceOnly' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to use ATM reference correlations only.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleNegativeCorrelation'>
+			<libraryFunction>QleNegativeCorrelation</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Source'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source CorrelationTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCorrelationValue'>
+			<libraryFunction>QleCorrelationValue</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Correlation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CorrelationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date at which the correlation is observed.</description>
+					</Parameter>
+					<Parameter name='Strike' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCorrelationTSCorrelation'>
+			<description>Correlations from a QuantExt CorrelationTermStructure at the given dates.</description>
+			<alias>QuantLibAddin::qleCorrelationTSCorrelation</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Correlation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CorrelationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+					<Parameter name='Strike' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='AllowExtrapolation' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE allows extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>

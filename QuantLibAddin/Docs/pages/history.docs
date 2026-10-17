@@ -40,6 +40,14 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt correlation and price term structures (qlecorrelation,
+  qlepricecurves): qleFlatCorrelation, qleInterpolatedCorrelationCurve,
+  qleSpreadedCorrelationCurve, qleNegativeCorrelation, qleCorrelationValue,
+  qleCorrelationTSCorrelation, qleInterpolatedPriceCurve,
+  qleSpreadedPriceTermStructure, qleCrossCurrencyPriceTermStructure,
+  qlePriceTermStructureAdapter, qleDerivedPriceQuote and qlePriceTSPrice; new
+  example workbook QuantExt/QuantExtCorrPrice.xlsx
+
 - Exported QuantExt credit and volatility term structures
   (qledefaulttermstructures, qlevolatilities): qleAdjustedDefaultCurve,
   qleHazardSpreadedDefaultCurve, qleImpliedDefaultCurve,

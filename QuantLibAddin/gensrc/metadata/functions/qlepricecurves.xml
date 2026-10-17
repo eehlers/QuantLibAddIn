@@ -1,0 +1,249 @@
+<Category name='qlepricecurves'>
+	<description>Functions to construct and query QuantExt price term structures.</description>
+	<displayName>QuantExt Price Curves</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/pricecurves</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
+		<include>qle/termstructures/pricetermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
+		<include>qle/termstructures/pricetermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt price term structures -->
+
+		<Constructor name='qleInterpolatedPriceCurve'>
+			<libraryFunction>QleInterpolatedPriceCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>price pillar dates.</description>
+					</Parameter>
+					<Parameter name='Prices' exampleValue='100'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>price quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency of the prices.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"Linear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear, LogLinear, BackwardFlat or Cubic.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedPriceTermStructure'>
+			<libraryFunction>QleSpreadedPriceTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>reference PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread pillar dates (converted to times from the reference date).</description>
+					</Parameter>
+					<Parameter name='Spreads' exampleValue='0.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>price spread quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='RollDown' default='"Forward"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Forward or Spot.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"Linear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spread interpolation (e.g. Linear).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossCurrencyPriceTermStructure'>
+			<libraryFunction>QleCrossCurrencyPriceTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='BasePriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base currency PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FxSpot' exampleValue='1.1'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote, units of the new currency per unit of the base currency (ID or number).</description>
+					</Parameter>
+					<Parameter name='BaseYieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base currency YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='YieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>new currency YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency of the prices.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePriceTermStructureAdapter'>
+			<libraryFunction>QlePriceTermStructureAdapter</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SpotDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDerivedPriceQuote'>
+			<libraryFunction>QleDerivedPriceQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date at which the price is observed.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qlePriceTSPrice'>
+			<description>Prices from a QuantExt PriceTermStructure at the given dates.</description>
+			<alias>QuantLibAddin::qlePriceTSPrice</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>query dates.</description>
+					</Parameter>
+					<Parameter name='AllowExtrapolation' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE allows extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>

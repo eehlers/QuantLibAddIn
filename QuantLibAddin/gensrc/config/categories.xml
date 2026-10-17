@@ -55,6 +55,8 @@
     <categoryName>qleyieldtermstructures</categoryName>
     <categoryName>qledefaulttermstructures</categoryName>
     <categoryName>qlevolatilities</categoryName>
+    <categoryName>qlecorrelation</categoryName>
+    <categoryName>qlepricecurves</categoryName>
     <categoryName>qlecalendars</categoryName>
     <categoryName>qlequotes</categoryName>
     <categoryName>qletime</categoryName>
