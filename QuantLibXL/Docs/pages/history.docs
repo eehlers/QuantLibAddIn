@@ -43,6 +43,14 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt bond-related instruments (qlebondinstruments):
+  qleMoneyMarketFuture, qleBondFuture, qleBondFutureOption, qleBondRepo,
+  qleForwardBond, qleBondTRS, qleBondOption, qleCallableBond, qleConvertibleBond,
+  qleMoneyMarketFutureDates, qleBondFutureContractNotional,
+  qleBondRepoSecurityMultiplier, qleBondTRSPriceNotional, qleCallableBondCallDates
+  and qleConvertibleBondConversionRatio; new example workbook
+  QuantExt/QuantExtBondInstruments.xlsx
+
 - Exported QuantExt basic instruments (qlebasicinstruments): qleDeposit,
   qleFxForward, qlePayment, qleCashPosition, qleNullInstrument, qleEquityForward,
   qleCommodityForward, qleVarianceSwap2, qleVanillaForwardOption,

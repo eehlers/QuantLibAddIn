@@ -1,0 +1,585 @@
+<Category name='qlebondinstruments'>
+	<description>Functions to construct QuantExt bond-related instruments.</description>
+	<displayName>QuantExt Bond Instruments</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/bondinstruments</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/bondinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/payoffs.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/instruments/payoffs.hpp</include>
+		<include>ql/exercise.hpp</include>
+		<include>ql/instruments/bond.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/bondinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/payoffs.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/instruments/payoffs.hpp</include>
+		<include>ql/exercise.hpp</include>
+		<include>ql/instruments/bond.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt bond-related instruments -->
+
+		<Constructor name='qleMoneyMarketFuture'>
+			<libraryFunction>QleMoneyMarketFuture</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ValueDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>value date.</description>
+					</Parameter>
+					<Parameter name='MaturityDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity date (empty: index maturity).</description>
+					</Parameter>
+					<Parameter name='ConvexityAdj' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>convexity adjustment.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondFuture'>
+			<libraryFunction>QleBondFuture</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ContractNotional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>contract notional.</description>
+					</Parameter>
+					<Parameter name='IsLong' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a long position.</description>
+					</Parameter>
+					<Parameter name='FutureSettlement'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>future settlement date.</description>
+					</Parameter>
+					<Parameter name='PhysicalSettlement' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for physical settlement.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondFutureOption'>
+			<libraryFunction>QleBondFutureOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Payoff'>
+						<type>QuantLib::StrikedTypePayoff</type>
+						<tensorRank>scalar</tensorRank>
+						<description>StrikedTypePayoff object ID.</description>
+					</Parameter>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Exercise object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondRepo'>
+			<libraryFunction>QleBondRepo</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='CashLeg'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cash leg object ID.</description>
+					</Parameter>
+					<Parameter name='CashLegPays' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the cash leg is paid.</description>
+					</Parameter>
+					<Parameter name='Security'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond object ID.</description>
+					</Parameter>
+					<Parameter name='SecurityMultiplier' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>security multiplier.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleForwardBond'>
+			<libraryFunction>QleForwardBond</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Underlying'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond object ID.</description>
+					</Parameter>
+					<Parameter name='StrikeAmount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike amount.</description>
+					</Parameter>
+					<Parameter name='FwdMaturityDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward maturity date.</description>
+					</Parameter>
+					<Parameter name='FwdSettlementDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward settlement date.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for physical settlement.</description>
+					</Parameter>
+					<Parameter name='KnockOut' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the forward knocks out on default.</description>
+					</Parameter>
+					<Parameter name='SettlementDirty' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for dirty settlement.</description>
+					</Parameter>
+					<Parameter name='CompPayment' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compensation payment.</description>
+					</Parameter>
+					<Parameter name='CompPaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compensation payment date.</description>
+					</Parameter>
+					<Parameter name='IsLong' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a long position.</description>
+					</Parameter>
+					<Parameter name='BondCurrency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond currency.</description>
+					</Parameter>
+					<Parameter name='BondNotional' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond notional.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondTRS'>
+			<libraryFunction>QleBondTRS</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondIndex'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID (from qleBondIndex).</description>
+					</Parameter>
+					<Parameter name='BondNotional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond notional.</description>
+					</Parameter>
+					<Parameter name='InitialPrice'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial price.</description>
+					</Parameter>
+					<Parameter name='FundingLegs'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>funding leg object IDs.</description>
+					</Parameter>
+					<Parameter name='PayTRLeg' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay the total return leg.</description>
+					</Parameter>
+					<Parameter name='ValuationDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>valuation dates.</description>
+					</Parameter>
+					<Parameter name='PaymentDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>payment dates.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBondOption'>
+			<libraryFunction>QleBondOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Underlying'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond object ID.</description>
+					</Parameter>
+					<Parameter name='CallDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>call dates.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>clean call prices.</description>
+					</Parameter>
+					<Parameter name='PutDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>put dates.</description>
+					</Parameter>
+					<Parameter name='PutPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>clean put prices.</description>
+					</Parameter>
+					<Parameter name='KnockOutOnDefault' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the option knocks out on default.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCallableBond'>
+			<libraryFunction>QleCallableBond</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Description' default='std::string()'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond description.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='IssueDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>issue date.</description>
+					</Parameter>
+					<Parameter name='Coupons'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>scalar</tensorRank>
+						<description>coupon leg object ID.</description>
+					</Parameter>
+					<Parameter name='CallDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>call dates.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>clean call prices.</description>
+					</Parameter>
+					<Parameter name='PutDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>put dates.</description>
+					</Parameter>
+					<Parameter name='PutPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>clean put prices.</description>
+					</Parameter>
+					<Parameter name='Perpetual' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a perpetual bond.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleConvertibleBond'>
+			<libraryFunction>QleConvertibleBond</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Description' default='std::string()'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond description.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='IssueDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>issue date.</description>
+					</Parameter>
+					<Parameter name='Coupons'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>scalar</tensorRank>
+						<description>coupon leg object ID.</description>
+					</Parameter>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>conversion Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='ConversionRatio'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>conversion ratio.</description>
+					</Parameter>
+					<Parameter name='CallDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>call dates.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>clean call prices.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleMoneyMarketFutureDates'>
+			<description>Value and maturity dates of a MoneyMarketFuture.</description>
+			<alias>QuantLibAddin::qleMoneyMarketFutureDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>MoneyMarketFuture object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondFutureContractNotional'>
+			<description>Contract notional of a BondFuture.</description>
+			<alias>QuantLibAddin::qleBondFutureContractNotional</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuture object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondRepoSecurityMultiplier'>
+			<description>Security multiplier of a BondRepo.</description>
+			<alias>QuantLibAddin::qleBondRepoSecurityMultiplier</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BondRepo object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondTRSPriceNotional'>
+			<description>Initial price and bond notional of a BondTRS.</description>
+			<alias>QuantLibAddin::qleBondTRSPriceNotional</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BondTRS object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCallableBondCallDates'>
+			<description>Call dates of a QuantExt CallableBond.</description>
+			<alias>QuantLibAddin::qleCallableBondCallDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CallableBond object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleConvertibleBondConversionRatio'>
+			<description>Conversion ratio of a QuantExt ConvertibleBond.</description>
+			<alias>QuantLibAddin::qleConvertibleBondConversionRatio</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ConvertibleBond object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
