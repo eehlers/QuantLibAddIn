@@ -1,0 +1,493 @@
+<Category name='qleswapinstruments'>
+	<description>Functions to construct further QuantExt swap instruments.</description>
+	<displayName>QuantExt Swap Instruments</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/swapinstruments</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/swapinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/math/matrix.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/swapinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/indexes/iborindex.hpp</include>
+		<include>ql/math/matrix.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt swap instruments -->
+
+		<Constructor name='qleFlexiSwap'>
+			<libraryFunction>QleFlexiSwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PayerReceiver' default='"Payer"'>
+						<type>QuantLib::VanillaSwap::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Payer or Receiver (of the fixed leg).</description>
+					</Parameter>
+					<Parameter name='FixedNominal'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixed nominal, one or one per fixed period.</description>
+					</Parameter>
+					<Parameter name='FixedSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='FixedRate'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixed rate, one or one per fixed period.</description>
+					</Parameter>
+					<Parameter name='FixedDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg day counter.</description>
+					</Parameter>
+					<Parameter name='FloatSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Gearing' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearing, one or one per floating period.</description>
+					</Parameter>
+					<Parameter name='Spread' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread, one or one per floating period.</description>
+					</Parameter>
+					<Parameter name='FloatDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg day counter.</description>
+					</Parameter>
+					<Parameter name='LowerNtlBound'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>lower notional bound, one or one per fixed period.</description>
+					</Parameter>
+					<Parameter name='Position' default='"Long"'>
+						<type>QuantLib::Position::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Long or Short.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBalanceGuaranteedSwap'>
+			<libraryFunction>QleBalanceGuaranteedSwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PayerReceiver' default='"Payer"'>
+						<type>QuantLib::VanillaSwap::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Payer or Receiver (of the fixed leg).</description>
+					</Parameter>
+					<Parameter name='TrancheNominals'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>tranche nominals, one row per tranche, one column per nominal period.</description>
+					</Parameter>
+					<Parameter name='NominalSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='RefTranche' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero-based referenced tranche.</description>
+					</Parameter>
+					<Parameter name='FixedSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='FixedRate'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixed rate, one or one per fixed period.</description>
+					</Parameter>
+					<Parameter name='FixedDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg day counter.</description>
+					</Parameter>
+					<Parameter name='FloatSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Gearing' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>gearing, one or one per floating period.</description>
+					</Parameter>
+					<Parameter name='Spread' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread, one or one per floating period.</description>
+					</Parameter>
+					<Parameter name='FloatDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleRiskParticipationAgreement'>
+			<libraryFunction>QleRiskParticipationAgreement</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Underlying'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>underlying leg object IDs.</description>
+					</Parameter>
+					<Parameter name='UnderlyingPayer'>
+						<type>bool</type>
+						<tensorRank>vector</tensorRank>
+						<description>TRUE for paid underlying legs.</description>
+					</Parameter>
+					<Parameter name='UnderlyingCcys'>
+						<type>string</type>
+						<tensorRank>vector</tensorRank>
+						<description>underlying leg currency codes.</description>
+					</Parameter>
+					<Parameter name='ProtectionFee'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>protection fee leg object IDs.</description>
+					</Parameter>
+					<Parameter name='FeePayer' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the protection fee is paid.</description>
+					</Parameter>
+					<Parameter name='FeeCcys'>
+						<type>string</type>
+						<tensorRank>vector</tensorRank>
+						<description>protection fee leg currency codes.</description>
+					</Parameter>
+					<Parameter name='Participation'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>participation rate.</description>
+					</Parameter>
+					<Parameter name='ProtectionStart'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>protection start date.</description>
+					</Parameter>
+					<Parameter name='ProtectionEnd'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>protection end date.</description>
+					</Parameter>
+					<Parameter name='SettlesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to settle accrual on default.</description>
+					</Parameter>
+					<Parameter name='FixedRecovery' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed recovery rate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMultiCcyCompositeInstrument'>
+			<libraryFunction>QleMultiCcyCompositeInstrument</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instruments'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>vector</tensorRank>
+						<description>component Instrument object IDs.</description>
+					</Parameter>
+					<Parameter name='Multipliers' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>multiplier, one or one per instrument.</description>
+					</Parameter>
+					<Parameter name='FxRates' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>FX conversion rate, one or one per instrument.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMakeAverageOIS'>
+			<libraryFunction>QleMakeAverageOIS</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SwapTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>swap tenor.</description>
+					</Parameter>
+					<Parameter name='OvernightIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ONTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>overnight leg payment tenor.</description>
+					</Parameter>
+					<Parameter name='FixedRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed rate.</description>
+					</Parameter>
+					<Parameter name='FixedTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg tenor.</description>
+					</Parameter>
+					<Parameter name='FixedDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg day counter.</description>
+					</Parameter>
+					<Parameter name='SpotLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot lag tenor.</description>
+					</Parameter>
+					<Parameter name='ForwardStart'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward start tenor.</description>
+					</Parameter>
+					<Parameter name='ReceiveFixed' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to receive the fixed leg.</description>
+					</Parameter>
+					<Parameter name='Nominal' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMakeOISCapFloor'>
+			<libraryFunction>QleMakeOISCapFloor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::CapFloor::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Cap or Floor.</description>
+					</Parameter>
+					<Parameter name='Tenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cap/floor tenor.</description>
+					</Parameter>
+					<Parameter name='OvernightIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='RateCompPeriod'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rate computation period (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Nominal' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+					<Parameter name='EffectiveDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>effective date; default is spot.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleFlexiSwapLowerNotionalBound'>
+			<description>Lower notional bounds of a FlexiSwap.</description>
+			<alias>QuantLibAddin::qleFlexiSwapLowerNotionalBound</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FlexiSwap object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBalanceGuaranteedSwapTrancheNominals'>
+			<description>Nominals of one tranche of a BalanceGuaranteedSwap.</description>
+			<alias>QuantLibAddin::qleBalanceGuaranteedSwapTrancheNominals</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BalanceGuaranteedSwap object ID.</description>
+					</Parameter>
+					<Parameter name='Tranche' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero-based tranche.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleRiskParticipationAgreementMaturity'>
+			<description>Maturity and underlying maturity of a RiskParticipationAgreement.</description>
+			<alias>QuantLibAddin::qleRiskParticipationAgreementMaturity</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>RiskParticipationAgreement object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleMultiCcyCompositeMultipliers'>
+			<description>Component multipliers of a MultiCcyCompositeInstrument.</description>
+			<alias>QuantLibAddin::qleMultiCcyCompositeMultipliers</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>MultiCcyCompositeInstrument object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleAverageOISFixedRate'>
+			<description>Fixed rate and nominal of an AverageOIS.</description>
+			<alias>QuantLibAddin::qleAverageOISFixedRate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>AverageOIS object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
