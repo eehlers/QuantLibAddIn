@@ -40,6 +40,13 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt math and utilities (qlemathutilities): quadratic and
+  log-quadratic interpolation; matrix exponential and logarithm, block
+  matrix inverse, incomplete matrix filling; Kendall rank correlation;
+  delta and delta-gamma VaR (normal, Cornish-Fisher, saddlepoint); traffic
+  light bounds and overlapping P&L decorrelation; barrier check; CPI
+  seasonalisation; new example workbook QuantExt/QuantExtMathUtilities.xlsx
+
 - Exported QuantExt models (qlemodels): IR LGM1F constant, piecewise
   constant and piecewise linear, FX and equity Black-Scholes, IR Hull-White,
   commodity Schwartz and IR CIR++ parametrizations; LinearGaussMarkovModel,

@@ -1,0 +1,524 @@
+<Category name='qlemathutilities'>
+	<description>Functions for QuantExt math and utilities.</description>
+	<displayName>QuantExt Math and Utilities</displayName>
+	<xlFunctionWizardCategory>QuantLib - Math</xlFunctionWizardCategory>
+	<libraryHeader>qle/mathutilities</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/mathutilities.hpp</include>
+		<include>qlo/interpolation.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>ql/termstructures/inflationtermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/mathutilities.hpp</include>
+		<include>qlo/interpolation.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>ql/termstructures/inflationtermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt math and utilities -->
+
+		<Constructor name='qleQuadraticInterpolation'>
+			<libraryFunction>QleQuadraticInterpolation</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='XArray'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>x values.</description>
+					</Parameter>
+					<Parameter name='YArray'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>y values (numbers or quote object IDs).</description>
+					</Parameter>
+					<Parameter name='LogQuadratic' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for log-quadratic interpolation.</description>
+					</Parameter>
+					<Parameter name='XMultiplier' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>x multiplier.</description>
+					</Parameter>
+					<Parameter name='XOffset' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>x offset.</description>
+					</Parameter>
+					<Parameter name='YMultiplier' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>y multiplier.</description>
+					</Parameter>
+					<Parameter name='YOffset' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>y offset.</description>
+					</Parameter>
+					<Parameter name='Skip' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of leading points skipped in the fit.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleMatrixExponential'>
+			<description>Matrix exponential.</description>
+			<alias>QuantLibAddin::qleMatrixExponential</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Matrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>square matrix.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleMatrixLogarithm'>
+			<description>Matrix logarithm (needs ORE built with Eigen).</description>
+			<alias>QuantLibAddin::qleMatrixLogarithm</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Matrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>square matrix.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSupportsMatrixLogarithm'>
+			<description>TRUE if the matrix logarithm is available in this build.</description>
+			<alias>QuantLibAddin::qleSupportsMatrixLogarithm</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBlockMatrixInverse'>
+			<description>Inverse of a matrix computed blockwise.</description>
+			<alias>QuantLibAddin::qleBlockMatrixInverse</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Matrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>square matrix.</description>
+					</Parameter>
+					<Parameter name='BlockIndices'>
+						<type>QuantLib::Size</type>
+						<tensorRank>vector</tensorRank>
+						<description>end indices of the diagonal blocks (the last one equals the size).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFillIncompleteMatrix'>
+			<description>Fills blank entries of a matrix by linear interpolation.</description>
+			<alias>QuantLibAddin::qleFillIncompleteMatrix</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Matrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>matrix with blanks.</description>
+					</Parameter>
+					<Parameter name='InterpolateRows' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to interpolate along rows.</description>
+					</Parameter>
+					<Parameter name='Blank' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>value marking a blank entry.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleKendallRankCorrelation'>
+			<description>Kendall rank correlation of two samples.</description>
+			<alias>QuantLibAddin::qleKendallRankCorrelation</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='X'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>first sample.</description>
+					</Parameter>
+					<Parameter name='Y'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>second sample.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDeltaVar'>
+			<description>Delta VaR.</description>
+			<alias>QuantLibAddin::qleDeltaVar</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Omega'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>covariance matrix.</description>
+					</Parameter>
+					<Parameter name='Delta'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>delta vector.</description>
+					</Parameter>
+					<Parameter name='Quantile'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>confidence level (e.g. 0.99).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDeltaGammaVarNormal'>
+			<description>Delta-gamma VaR, normal approximation.</description>
+			<alias>QuantLibAddin::qleDeltaGammaVarNormal</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Omega'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>covariance matrix.</description>
+					</Parameter>
+					<Parameter name='Delta'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>delta vector.</description>
+					</Parameter>
+					<Parameter name='Gamma'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>gamma matrix.</description>
+					</Parameter>
+					<Parameter name='Quantile'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>confidence level (e.g. 0.99).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDeltaGammaVarCornishFisher'>
+			<description>Delta-gamma VaR, Cornish-Fisher approximation.</description>
+			<alias>QuantLibAddin::qleDeltaGammaVarCornishFisher</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Omega'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>covariance matrix.</description>
+					</Parameter>
+					<Parameter name='Delta'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>delta vector.</description>
+					</Parameter>
+					<Parameter name='Gamma'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>gamma matrix.</description>
+					</Parameter>
+					<Parameter name='Quantile'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>confidence level (e.g. 0.99).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDeltaGammaVarSaddlepoint'>
+			<description>Delta-gamma VaR, saddlepoint approximation.</description>
+			<alias>QuantLibAddin::qleDeltaGammaVarSaddlepoint</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Omega'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>covariance matrix.</description>
+					</Parameter>
+					<Parameter name='Delta'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>delta vector.</description>
+					</Parameter>
+					<Parameter name='Gamma'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>gamma matrix.</description>
+					</Parameter>
+					<Parameter name='Quantile'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>confidence level (e.g. 0.99).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleStopLightBounds'>
+			<description>Traffic light bounds for a VaR backtest (exception counts).</description>
+			<alias>QuantLibAddin::qleStopLightBounds</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='StopLightP'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>traffic light probabilities (e.g. 0.95, 0.9999).</description>
+					</Parameter>
+					<Parameter name='Observations'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of observations.</description>
+					</Parameter>
+					<Parameter name='Quantile' default='0.99'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>VaR confidence level.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDecorrelateOverlappingPnls'>
+			<description>Decorrelates overlapping P&amp;L values.</description>
+			<alias>QuantLibAddin::qleDecorrelateOverlappingPnls</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Pnl'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>overlapping P&amp;L values.</description>
+					</Parameter>
+					<Parameter name='NumberOfDays'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>overlap in days.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCheckBarrier'>
+			<description>TRUE if the barrier is triggered by the spot.</description>
+			<alias>QuantLibAddin::qleCheckBarrier</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Spot'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot.</description>
+					</Parameter>
+					<Parameter name='BarrierType'>
+						<type>QuantLib::Barrier::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>barrier type (DownIn, UpOut, ...).</description>
+					</Parameter>
+					<Parameter name='Barrier'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>barrier level.</description>
+					</Parameter>
+					<Parameter name='StrictComparison' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for strict comparison.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSeasonalizeCPI'>
+			<description>Applies the curve seasonality to a CPI value.</description>
+			<alias>QuantLibAddin::qleSeasonalizeCPI</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ObservationDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation date.</description>
+					</Parameter>
+					<Parameter name='CPI'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CPI value.</description>
+					</Parameter>
+					<Parameter name='ZeroInflationTS'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDeseasonalizeCPI'>
+			<description>Removes the curve seasonality from a CPI value.</description>
+			<alias>QuantLibAddin::qleDeseasonalizeCPI</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ObservationDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation date.</description>
+					</Parameter>
+					<Parameter name='CPI'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CPI value.</description>
+					</Parameter>
+					<Parameter name='ZeroInflationTS'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
