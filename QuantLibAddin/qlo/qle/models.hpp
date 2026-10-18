@@ -1,0 +1,145 @@
+/* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+
+/*
+ Copyright (C) 2026
+
+ This file is part of QuantLib, a free-software/open-source library
+ for financial quantitative analysts and developers - https://www.quantlib.org/
+
+ QuantLib is free software: you can redistribute it and/or modify it
+ under the terms of the QuantLib license.  You should have received a
+ copy of the license along with this program; if not, please email
+ <quantlib-dev@lists.sf.net>. The license is also available online at
+ <https://www.quantlib.org/license.shtml>.
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE.  See the license for more details.
+*/
+
+#ifndef qla_qle_models_hpp
+#define qla_qle_models_hpp
+
+#include <oh/libraryobject.hpp>
+#include <qlo/pricingengines.hpp>
+#include <qlo/termstructures.hpp>
+#include <ql/currency.hpp>
+#include <ql/handle.hpp>
+#include <ql/quote.hpp>
+#include <ql/option.hpp>
+#include <ql/math/array.hpp>
+#include <ql/math/matrix.hpp>
+#include <ql/time/date.hpp>
+#include <ql/time/daycounter.hpp>
+#include <ql/termstructures/yieldtermstructure.hpp>
+#include <qle/models/parametrization.hpp>
+#include <qle/models/linkablecalibratedmodel.hpp>
+#include <qle/termstructures/pricetermstructure.hpp>
+#include <string>
+#include <vector>
+
+namespace QuantLibAddin {
+
+		typedef boost::shared_ptr<ObjectHandler::ValueObject> QleMProps;
+		typedef QuantLib::Handle<QuantLib::YieldTermStructure> QleMYTS;
+		typedef QuantLib::Handle<QuantLib::Quote> QleMQ;
+		typedef boost::shared_ptr<QuantExt::Parametrization> QleParPtr;
+		typedef boost::shared_ptr<QuantExt::LinkableCalibratedModel> QleModPtr;
+
+		class Parametrization : public ObjectHandler::LibraryObject<QuantExt::Parametrization> {
+			protected:
+				Parametrization(const QleMProps& properties, bool permanent)
+				: ObjectHandler::LibraryObject<QuantExt::Parametrization>(properties, permanent) {}
+		};
+
+		class LinkableCalibratedModel : public ObjectHandler::LibraryObject<QuantExt::LinkableCalibratedModel> {
+			protected:
+				LinkableCalibratedModel(const QleMProps& properties, bool permanent)
+				: ObjectHandler::LibraryObject<QuantExt::LinkableCalibratedModel>(properties, permanent) {}
+		};
+
+#define QLE_PARAM(NAME, ...) \
+		class NAME : public Parametrization { \
+			public: \
+				NAME(const QleMProps& properties, __VA_ARGS__, bool permanent); \
+		};
+#define QLE_MODEL(NAME, ...) \
+		class NAME : public LinkableCalibratedModel { \
+			public: \
+				NAME(const QleMProps& properties, __VA_ARGS__, bool permanent); \
+		};
+#define QLE_MENGINE(NAME, ...) \
+		class NAME : public PricingEngine { \
+			public: \
+				NAME(const QleMProps& properties, __VA_ARGS__, bool permanent); \
+		};
+
+		QLE_PARAM(QleIrLgm1fConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							QuantLib::Real alpha, QuantLib::Real kappa)
+		QLE_PARAM(QleIrLgm1fPiecewiseConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const std::vector<QuantLib::Real>& alphaTimes, const std::vector<QuantLib::Real>& alpha, const std::vector<QuantLib::Real>& kappaTimes,
+							const std::vector<QuantLib::Real>& kappa)
+		QLE_PARAM(QleIrLgm1fPiecewiseLinearParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const std::vector<QuantLib::Real>& alphaTimes, const std::vector<QuantLib::Real>& alpha, const std::vector<QuantLib::Real>& hTimes,
+							const std::vector<QuantLib::Real>& h)
+		QLE_PARAM(QleFxBsConstantParametrization, const QuantLib::Currency& currency, const QleMQ& fxSpotToday, QuantLib::Real sigma)
+		QLE_PARAM(QleFxBsPiecewiseConstantParametrization, const QuantLib::Currency& currency, const QleMQ& fxSpotToday,
+							const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& sigma)
+		QLE_PARAM(QleEqBsConstantParametrization, const QuantLib::Currency& currency, const std::string& eqName,
+							const QleMQ& eqSpotToday, const QleMQ& fxSpotToday, QuantLib::Real sigma, const QleMYTS& eqIrCurveToday,
+							const QleMYTS& eqDivYieldCurveToday)
+		QLE_PARAM(QleIrHwConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const QuantLib::Matrix& sigma, const std::vector<QuantLib::Real>& kappa)
+		QLE_PARAM(QleCommoditySchwartzConstantParametrization, const QuantLib::Currency& currency, const std::string& name,
+							const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve, const QleMQ& fxSpotToday,
+							QuantLib::Real sigma, QuantLib::Real kappa, QuantLib::Real a, bool driftFreeState)
+		QLE_PARAM(QleIrCirppConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted)
+
+		QLE_MODEL(QleLinearGaussMarkovModel, const QleParPtr& parametrization)
+		QLE_MODEL(QleHwModel, const QleParPtr& parametrization)
+		QLE_MODEL(QleCommoditySchwartzModel, const QleParPtr& parametrization)
+		QLE_MODEL(QleCrossAssetModel, const std::vector<QleParPtr>& parametrizations, const QuantLib::Matrix& correlation)
+
+		class QleLgmImpliedYieldTermStructure : public YieldTermStructure {
+			public:
+				QleLgmImpliedYieldTermStructure(const QleMProps& properties, const QleModPtr& model,
+						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
+		};
+
+		QLE_MENGINE(QleAnalyticLgmSwaptionEngine, const QleModPtr& model, const QleMYTS& discountCurve)
+		QLE_MENGINE(QleAnalyticHwSwaptionEngine, const QleModPtr& model, const QleMYTS& discountCurve)
+		QLE_MENGINE(QleAnalyticCcLgmFxOptionEngine, const QleModPtr& model, QuantLib::Size foreignCurrency)
+		QLE_MENGINE(QleAnalyticXAssetLgmEquityOptionEngine, const QleModPtr& model, QuantLib::Size equityIdx, QuantLib::Size ccyIdx)
+		QLE_MENGINE(QleCommoditySchwartzFutureOptionEngine, const QleModPtr& model)
+
+#undef QLE_PARAM
+#undef QLE_MODEL
+#undef QLE_MENGINE
+
+		QuantLib::Real qleNormalSabrVolatility(QuantLib::Real strike, QuantLib::Real forward, QuantLib::Real expiryTime,
+				QuantLib::Real alpha, QuantLib::Real nu, QuantLib::Real rho);
+		QuantLib::Real qleNormalSabrAlphaFromAtmVol(QuantLib::Real forward, QuantLib::Real expiryTime, QuantLib::Real atmVol,
+				QuantLib::Real nu, QuantLib::Real rho);
+		QuantLib::Real qleNormalFreeBoundarySabrPrice(QuantLib::Real strike, QuantLib::Real forward, QuantLib::Real expiryTime,
+				QuantLib::Real alpha, QuantLib::Real nu, QuantLib::Real rho);
+		QuantLib::Real qleNormalFreeBoundarySabrVolatility(QuantLib::Real strike, QuantLib::Real forward, QuantLib::Real expiryTime,
+				QuantLib::Real alpha, QuantLib::Real nu, QuantLib::Real rho);
+		QuantLib::Real qleExactBachelierImpliedVolatility(QuantLib::Option::Type optionType, QuantLib::Real strike,
+				QuantLib::Real forward, QuantLib::Real tte, QuantLib::Real bachelierPrice, QuantLib::Real discount);
+		QuantLib::Matrix qleTransitionMatrixGenerator(const QuantLib::Matrix& transitionMatrix, QuantLib::Real horizon);
+		QuantLib::Matrix qleSanitiseTransitionMatrix(const QuantLib::Matrix& transitionMatrix);
+		bool qleCheckTransitionMatrix(const QuantLib::Matrix& transitionMatrix);
+		bool qleCheckGeneratorMatrix(const QuantLib::Matrix& generatorMatrix);
+
+		std::vector<QuantLib::Real> qleLgmParametrizationZeta(const QleParPtr& parametrization, const std::vector<QuantLib::Real>& times);
+		std::vector<QuantLib::Real> qleLgmParametrizationH(const QleParPtr& parametrization, const std::vector<QuantLib::Real>& times);
+		std::vector<QuantLib::Real> qleFxBsParametrizationVariance(const QleParPtr& parametrization, const std::vector<QuantLib::Real>& times);
+		QuantLib::Real qleLgmNumeraire(const QleModPtr& model, QuantLib::Real t, QuantLib::Real x);
+		QuantLib::Real qleLgmDiscountBond(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real x);
+		long qleCrossAssetModelDimension(const QleModPtr& model);
+		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model);
+
+}
+
+#endif

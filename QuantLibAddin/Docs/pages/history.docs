@@ -40,6 +40,15 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt models (qlemodels): IR LGM1F constant, piecewise
+  constant and piecewise linear, FX and equity Black-Scholes, IR Hull-White,
+  commodity Schwartz and IR CIR++ parametrizations; LinearGaussMarkovModel,
+  HwModel, CommoditySchwartzModel and CrossAssetModel; LGM implied yield
+  term structure; analytic LGM and HW swaption, CC-LGM FX option, cross
+  asset LGM equity option and Schwartz future option engines; normal SABR,
+  exact Bachelier implied volatility and transition matrix functions; model
+  inspectors; new example workbook QuantExt/QuantExtModels.xlsx
+
 - Exported further QuantExt pricing engines (qleengines): 38 engine
   constructors covering discounting (deposit, FX forward, cross currency
   swap, equity/commodity forward, risky/forward bond, bond TRS/future/repo,

@@ -115,6 +115,8 @@
     <DataType defaultSuperType='libraryClass'>QuantExt::BondFuturesIndex</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::EquityIndex2</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::FxSettlementConvention</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantExt::Parametrization</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantExt::LinkableCalibratedModel</DataType>
     <DataType defaultSuperType='objectClass'>QuantLibAddin::FxCurrencySettlementRule</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::CurrencySwap</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::GeneralizedBlackScholesProcess</DataType>

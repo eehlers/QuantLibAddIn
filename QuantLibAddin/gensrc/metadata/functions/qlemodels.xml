@@ -1,0 +1,1132 @@
+<Category name='qlemodels'>
+	<description>Functions to construct QuantExt models, parametrizations and model based engines.</description>
+	<displayName>QuantExt Models</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/models</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/models.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qle/termstructures/pricetermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/models.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qle/termstructures/pricetermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt models -->
+
+		<Constructor name='qleIrLgm1fConstantParametrization'>
+			<libraryFunction>QleIrLgm1fConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>alpha (volatility).</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>kappa (mean reversion).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIrLgm1fPiecewiseConstantParametrization'>
+			<libraryFunction>QleIrLgm1fPiecewiseConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='AlphaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha step times.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha values (one more than times).</description>
+					</Parameter>
+					<Parameter name='KappaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>kappa step times.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>kappa values (one more than times).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIrLgm1fPiecewiseLinearParametrization'>
+			<libraryFunction>QleIrLgm1fPiecewiseLinearParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='AlphaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha times.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha values (one more than times).</description>
+					</Parameter>
+					<Parameter name='HTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>H times.</description>
+					</Parameter>
+					<Parameter name='H'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>H values (one more than times).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxBsConstantParametrization'>
+			<libraryFunction>QleFxBsConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='FxSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX volatility.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxBsPiecewiseConstantParametrization'>
+			<libraryFunction>QleFxBsPiecewiseConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='FxSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>step times.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>volatilities (one more than times).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleEqBsConstantParametrization'>
+			<libraryFunction>QleEqBsConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='EquityName'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity name.</description>
+					</Parameter>
+					<Parameter name='EqSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='FxSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity volatility.</description>
+					</Parameter>
+					<Parameter name='EqIrCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity funding YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='EqDivYieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIrHwConstantParametrization'>
+			<libraryFunction>QleIrHwConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>sigma matrix (m x n).</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>mean reversions (n).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommoditySchwartzConstantParametrization'>
+			<libraryFunction>QleCommoditySchwartzConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity name.</description>
+					</Parameter>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FxSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>mean reversion.</description>
+					</Parameter>
+					<Parameter name='A' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>seasonality parameter a.</description>
+					</Parameter>
+					<Parameter name='DriftFreeState' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the drift free state variant.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIrCirppConstantParametrization'>
+			<libraryFunction>QleIrCirppConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>mean reversion.</description>
+					</Parameter>
+					<Parameter name='Theta'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term mean.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility.</description>
+					</Parameter>
+					<Parameter name='Y0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial state.</description>
+					</Parameter>
+					<Parameter name='Shifted' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the shifted variant.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleLinearGaussMarkovModel'>
+			<libraryFunction>QleLinearGaussMarkovModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IR LGM1F Parametrization object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleHwModel'>
+			<libraryFunction>QleHwModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IR HW Parametrization object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommoditySchwartzModel'>
+			<libraryFunction>QleCommoditySchwartzModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity Schwartz Parametrization object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossAssetModel'>
+			<libraryFunction>QleCrossAssetModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrizations'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>vector</tensorRank>
+						<description>Parametrization object IDs (IR first, then FX, then other assets).</description>
+					</Parameter>
+					<Parameter name='Correlation'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>correlation matrix of the Brownian motions.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleLgmImpliedYieldTermStructure'>
+			<libraryFunction>QleLgmImpliedYieldTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='PurelyTimeBased' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a purely time based curve.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticLgmSwaptionEngine'>
+			<libraryFunction>QleAnalyticLgmSwaptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticHwSwaptionEngine'>
+			<libraryFunction>QleAnalyticHwSwaptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>HwModel object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticCcLgmFxOptionEngine'>
+			<libraryFunction>QleAnalyticCcLgmFxOptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='ForeignCurrency'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign currency index in the model (1, 2, ...).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticXAssetLgmEquityOptionEngine'>
+			<libraryFunction>QleAnalyticXAssetLgmEquityOptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='EquityIndex'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity index in the model.</description>
+					</Parameter>
+					<Parameter name='CurrencyIndex'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency index of the equity.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommoditySchwartzFutureOptionEngine'>
+			<libraryFunction>QleCommoditySchwartzFutureOptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CommoditySchwartzModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleNormalSabrVolatility'>
+			<description>Normal SABR volatility (Hagan 2002).</description>
+			<alias>QuantLibAddin::qleNormalSabrVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='ExpiryTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR alpha.</description>
+					</Parameter>
+					<Parameter name='Nu'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR nu.</description>
+					</Parameter>
+					<Parameter name='Rho'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR rho.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleNormalSabrAlphaFromAtmVol'>
+			<description>Normal SABR alpha matching an ATM normal volatility.</description>
+			<alias>QuantLibAddin::qleNormalSabrAlphaFromAtmVol</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='ExpiryTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='AtmVol'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM normal volatility.</description>
+					</Parameter>
+					<Parameter name='Nu'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR nu.</description>
+					</Parameter>
+					<Parameter name='Rho'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR rho.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleNormalFreeBoundarySabrPrice'>
+			<description>Normal free boundary SABR option price (Antonov).</description>
+			<alias>QuantLibAddin::qleNormalFreeBoundarySabrPrice</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='ExpiryTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR alpha.</description>
+					</Parameter>
+					<Parameter name='Nu'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR nu.</description>
+					</Parameter>
+					<Parameter name='Rho'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR rho.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleNormalFreeBoundarySabrVolatility'>
+			<description>Normal free boundary SABR volatility (Antonov).</description>
+			<alias>QuantLibAddin::qleNormalFreeBoundarySabrVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='ExpiryTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR alpha.</description>
+					</Parameter>
+					<Parameter name='Nu'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR nu.</description>
+					</Parameter>
+					<Parameter name='Rho'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SABR rho.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleExactBachelierImpliedVolatility'>
+			<description>Exact Bachelier implied volatility (Jaeckel).</description>
+			<alias>QuantLibAddin::qleExactBachelierImpliedVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Call or Put.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='Tte'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='BachelierPrice'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bachelier option price.</description>
+					</Parameter>
+					<Parameter name='Discount' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>discount factor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleTransitionMatrixGenerator'>
+			<description>Generator matrix of a transition matrix.</description>
+			<alias>QuantLibAddin::qleTransitionMatrixGenerator</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TransitionMatrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>transition matrix.</description>
+					</Parameter>
+					<Parameter name='Horizon' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>horizon in years.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSanitiseTransitionMatrix'>
+			<description>Sanitised copy of a transition matrix.</description>
+			<alias>QuantLibAddin::qleSanitiseTransitionMatrix</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TransitionMatrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>transition matrix.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCheckTransitionMatrix'>
+			<description>Checks a transition matrix; TRUE or an error.</description>
+			<alias>QuantLibAddin::qleCheckTransitionMatrix</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TransitionMatrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>transition matrix.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCheckGeneratorMatrix'>
+			<description>Checks a generator matrix; TRUE or an error.</description>
+			<alias>QuantLibAddin::qleCheckGeneratorMatrix</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='GeneratorMatrix'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>generator matrix.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLgmParametrizationZeta'>
+			<description>zeta(t) of an IR LGM1F parametrization.</description>
+			<alias>QuantLibAddin::qleLgmParametrizationZeta</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Parametrization object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>times (year fractions).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLgmParametrizationH'>
+			<description>H(t) of an IR LGM1F parametrization.</description>
+			<alias>QuantLibAddin::qleLgmParametrizationH</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Parametrization object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>times (year fractions).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxBsParametrizationVariance'>
+			<description>variance(t) of an FX Black-Scholes parametrization.</description>
+			<alias>QuantLibAddin::qleFxBsParametrizationVariance</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Parametrization object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>times (year fractions).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLgmNumeraire'>
+			<description>LGM numeraire at time t and state x.</description>
+			<alias>QuantLibAddin::qleLgmNumeraire</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='T'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time.</description>
+					</Parameter>
+					<Parameter name='X' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLgmDiscountBond'>
+			<description>LGM discount bond P(t,T) at state x.</description>
+			<alias>QuantLibAddin::qleLgmDiscountBond</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='T'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity time.</description>
+					</Parameter>
+					<Parameter name='X' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelDimension'>
+			<description>State dimension of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelDimension</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCorrelation'>
+			<description>Correlation matrix of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCorrelation</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>

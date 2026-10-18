@@ -182,6 +182,7 @@ set(QLXL_SRC
     qlxl/register/register_qlecreditinstruments.cpp
     qlxl/register/register_qleswapinstruments.cpp
     qlxl/register/register_qleengines.cpp
+    qlxl/register/register_qlemodels.cpp
     qlxl/register/register_qlecalendars.cpp
     qlxl/register/register_qlequotes.cpp
     qlxl/register/register_qletime.cpp
@@ -268,6 +269,7 @@ set(QLXL_SRC
     qlxl/functions/qlecreditinstruments.cpp
     qlxl/functions/qleswapinstruments.cpp
     qlxl/functions/qleengines.cpp
+    qlxl/functions/qlemodels.cpp
     qlxl/functions/qlecalendars.cpp
     qlxl/functions/qlequotes.cpp
     qlxl/functions/qletime.cpp
