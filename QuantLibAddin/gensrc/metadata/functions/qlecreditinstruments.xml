@@ -1,0 +1,399 @@
+<Category name='qlecreditinstruments'>
+	<description>Functions to construct QuantExt credit instruments.</description>
+	<displayName>QuantExt Credit Instruments</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/creditinstruments</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/creditinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/creditdefaultswap.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/instruments/creditdefaultswap.hpp</include>
+		<include>ql/exercise.hpp</include>
+		<include>ql/instruments/swaption.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/creditinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/creditdefaultswap.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>ql/time/schedule.hpp</include>
+		<include>ql/instruments/creditdefaultswap.hpp</include>
+		<include>ql/exercise.hpp</include>
+		<include>ql/instruments/swaption.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt credit instruments -->
+
+		<Constructor name='qleCdsOption'>
+			<libraryFunction>QleCdsOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingCDS'>
+						<type>QuantLib::CreditDefaultSwap</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying CreditDefaultSwap object ID.</description>
+					</Parameter>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>European Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='KnocksOut' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the option knocks out on default.</description>
+					</Parameter>
+					<Parameter name='Strike' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike (spread or price); default uses the CDS running spread.</description>
+					</Parameter>
+					<Parameter name='StrikeType' default='"Spread"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Spread or Price.</description>
+					</Parameter>
+					<Parameter name='Settlement' default='"Cash"'>
+						<type>QuantLib::Settlement::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Physical or Cash.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIndexCreditDefaultSwap'>
+			<libraryFunction>QleIndexCreditDefaultSwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BuyerSeller' default='"Buyer"'>
+						<type>QuantLib::Protection::Side</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Buyer or Seller of protection.</description>
+					</Parameter>
+					<Parameter name='Notional'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index notional.</description>
+					</Parameter>
+					<Parameter name='UnderlyingNotionals'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>notionals of the index constituents.</description>
+					</Parameter>
+					<Parameter name='Upfront' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upfront in fractional units.</description>
+					</Parameter>
+					<Parameter name='Spread'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>running spread.</description>
+					</Parameter>
+					<Parameter name='PremiumSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>premium leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='PaymentConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='SettlesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to settle accrual on default.</description>
+					</Parameter>
+					<Parameter name='PayAtDefault' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay protection at default time.</description>
+					</Parameter>
+					<Parameter name='ProtectionStart' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>protection start date.</description>
+					</Parameter>
+					<Parameter name='UpfrontDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upfront date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIndexCdsOption'>
+			<libraryFunction>QleIndexCdsOption</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingCDS'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying IndexCreditDefaultSwap object ID.</description>
+					</Parameter>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>European Exercise object ID.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike (spread or price).</description>
+					</Parameter>
+					<Parameter name='StrikeType' default='"Spread"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Spread or Price.</description>
+					</Parameter>
+					<Parameter name='Settlement' default='"Cash"'>
+						<type>QuantLib::Settlement::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Physical or Cash.</description>
+					</Parameter>
+					<Parameter name='TradeDateNtl' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>notional at trade date.</description>
+					</Parameter>
+					<Parameter name='RealisedFep' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>realised front end protection.</description>
+					</Parameter>
+					<Parameter name='IndexTerm'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index term (e.g. 5Y).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMakeCreditDefaultSwap'>
+			<libraryFunction>QleMakeCreditDefaultSwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CDS termination date.</description>
+					</Parameter>
+					<Parameter name='CouponRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>running coupon.</description>
+					</Parameter>
+					<Parameter name='UpfrontRate' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upfront rate.</description>
+					</Parameter>
+					<Parameter name='BuyerSeller' default='"Buyer"'>
+						<type>QuantLib::Protection::Side</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Buyer or Seller of protection.</description>
+					</Parameter>
+					<Parameter name='Nominal' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+					<Parameter name='CouponTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>coupon tenor (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='SettlesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to settle accrual on default.</description>
+					</Parameter>
+					<Parameter name='PayAtDefault' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay protection at default time.</description>
+					</Parameter>
+					<Parameter name='RebatesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the seller rebates accrual.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCreditLinkedSwap'>
+			<libraryFunction>QleCreditLinkedSwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='LegIDs'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg object IDs.</description>
+					</Parameter>
+					<Parameter name='Payer'>
+						<type>bool</type>
+						<tensorRank>vector</tensorRank>
+						<description>TRUE for paid legs, one per leg.</description>
+					</Parameter>
+					<Parameter name='LegTypes'>
+						<type>string</type>
+						<tensorRank>vector</tensorRank>
+						<description>IndependentPayments, ContingentPayments, DefaultPayments or RecoveryPayments, one per leg.</description>
+					</Parameter>
+					<Parameter name='SettlesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to settle accrual on default.</description>
+					</Parameter>
+					<Parameter name='FixedRecovery' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed recovery rate.</description>
+					</Parameter>
+					<Parameter name='DefaultPayTime' default='"atDefault"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>atDefault, atPeriodEnd or atMaturity.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCdsOptionUnderlyingSpread'>
+			<description>Running spread of the CDS underlying a QuantExt CdsOption.</description>
+			<alias>QuantLibAddin::qleCdsOptionUnderlyingSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CdsOption object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIndexCdsUnderlyingNotionals'>
+			<description>Constituent notionals of an IndexCreditDefaultSwap.</description>
+			<alias>QuantLibAddin::qleIndexCdsUnderlyingNotionals</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IndexCreditDefaultSwap object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIndexCdsOptionUnderlyingNotional'>
+			<description>Notional of the index CDS underlying an IndexCdsOption.</description>
+			<alias>QuantLibAddin::qleIndexCdsOptionUnderlyingNotional</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IndexCdsOption object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCreditLinkedSwapMaturity'>
+			<description>Maturity date of a CreditLinkedSwap.</description>
+			<alias>QuantLibAddin::qleCreditLinkedSwapMaturity</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CreditLinkedSwap object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>

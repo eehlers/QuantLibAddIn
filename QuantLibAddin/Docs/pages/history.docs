@@ -40,6 +40,13 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported QuantExt credit instruments (qlecreditinstruments):
+  qleCdsOption, qleIndexCreditDefaultSwap, qleIndexCdsOption,
+  qleMakeCreditDefaultSwap, qleCreditLinkedSwap, qleCdsOptionUnderlyingSpread,
+  qleIndexCdsUnderlyingNotionals, qleIndexCdsOptionUnderlyingNotional and
+  qleCreditLinkedSwapMaturity; new example workbook
+  QuantExt/QuantExtCreditInstruments.xlsx
+
 - Exported QuantExt option instruments (qleoptioninstruments):
   qleCashSettledAmericanOption, qleCliquetOption, qleOutperformanceOption,
   qleGenericSwaption, qleMultiLegOption, qlePairwiseVarianceSwap,
