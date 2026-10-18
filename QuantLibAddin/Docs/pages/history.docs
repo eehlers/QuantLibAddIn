@@ -40,6 +40,17 @@
   qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
   qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
 
+- Exported further QuantExt pricing engines (qleengines): 38 engine
+  constructors covering discounting (deposit, FX forward, cross currency
+  swap, equity/commodity forward, risky/forward bond, bond TRS/future/repo,
+  payment, cash position), delta/gamma (swap, currency swap, FX forward,
+  European option, Black/Bachelier swaption), option (European, forward,
+  cash settled, digital American, barrier, double barrier, Barone-Adesi
+  Whaley, cash settled American, FX digital call spread, outperformance),
+  bond option, index CDS, credit linked swap, CPI cap/floor, commodity
+  swaption/APO/spread option and variance swap engines; new example workbook
+  QuantExt/QuantExtEngines.xlsx
+
 - Exported QuantExt swap instruments (qleswapinstruments):
   qleFlexiSwap, qleBalanceGuaranteedSwap, qleRiskParticipationAgreement,
   qleMultiCcyCompositeInstrument, qleMakeAverageOIS, qleMakeOISCapFloor,

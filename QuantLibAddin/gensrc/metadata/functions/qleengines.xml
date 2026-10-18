@@ -1,0 +1,1245 @@
+<Category name='qleengines'>
+	<description>Functions to construct further QuantExt pricing engines.</description>
+	<displayName>QuantExt Engines</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/engines</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/engines.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/processes.hpp</include>
+		<include>qlo/volatilities.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
+		<include>ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+		<include>ql/processes/blackscholesprocess.hpp</include>
+		<include>qle/indexes/equityindex.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/engines.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/processes.hpp</include>
+		<include>qlo/volatilities.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
+		<include>ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp</include>
+		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
+		<include>ql/processes/blackscholesprocess.hpp</include>
+		<include>qle/indexes/equityindex.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt pricing engines -->
+
+		<Constructor name='qleCashPositionEngine'>
+			<libraryFunction>QleCashPositionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDepositEngine'>
+			<libraryFunction>QleDepositEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingFxForwardEngine'>
+			<libraryFunction>QleDiscountingFxForwardEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Ccy1'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>first currency.</description>
+					</Parameter>
+					<Parameter name='Curve1'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Ccy1 discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Ccy2'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>second currency.</description>
+					</Parameter>
+					<Parameter name='Curve2'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Ccy2 discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SpotFx'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote (units of Ccy2 per unit of Ccy1).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossCcySwapEngine'>
+			<libraryFunction>QleCrossCcySwapEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Ccy1'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>first currency.</description>
+					</Parameter>
+					<Parameter name='Curve1'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Ccy1 discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Ccy2'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>second currency.</description>
+					</Parameter>
+					<Parameter name='Curve2'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Ccy2 discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SpotFx'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote (units of Ccy2 per unit of Ccy1).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingEquityForwardEngine'>
+			<libraryFunction>QleDiscountingEquityForwardEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingCommodityForwardEngine'>
+			<libraryFunction>QleDiscountingCommodityForwardEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingRiskyBondEngine'>
+			<libraryFunction>QleDiscountingRiskyBondEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DefaultCurve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='RecoveryRate'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate quote object ID.</description>
+					</Parameter>
+					<Parameter name='SecuritySpread'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>security spread quote object ID.</description>
+					</Parameter>
+					<Parameter name='TimestepPeriod'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time step period (e.g. 1M).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingForwardBondEngine'>
+			<libraryFunction>QleDiscountingForwardBondEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='CreditCurve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>credit DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ConversionFactor'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>conversion factor quote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingBondTRSEngine'>
+			<libraryFunction>QleDiscountingBondTRSEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='TreatSecuritySpreadAsCreditSpread' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to treat the security spread as a credit spread.</description>
+					</Parameter>
+					<Parameter name='SurvivalWeightedFundingReturnCashflows' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for survival weighted funding and return cash flows.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingBondFutureEngine'>
+			<libraryFunction>QleDiscountingBondFutureEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ConversionFactor'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>conversion factor quote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingBondRepoEngine'>
+			<libraryFunction>QleDiscountingBondRepoEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='RepoCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>repo YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='IncludeSecurityLeg' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to include the security leg.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAccrualBondRepoEngine'>
+			<libraryFunction>QleAccrualBondRepoEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='IncludeSecurityLeg' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to include the security leg.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePaymentDiscountingEngine'>
+			<libraryFunction>QlePaymentDiscountingEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SpotFx'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote converting into the NPV currency (use a quote of 1 for none).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingSwapEngineDeltaGamma'>
+			<libraryFunction>QleDiscountingSwapEngineDeltaGamma</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='BucketTimes' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bucket times (year fractions) for delta/gamma.</description>
+					</Parameter>
+					<Parameter name='ComputeDelta' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute delta.</description>
+					</Parameter>
+					<Parameter name='ComputeGamma' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute gamma.</description>
+					</Parameter>
+					<Parameter name='ComputeBPS' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute BPS.</description>
+					</Parameter>
+					<Parameter name='LinearInZero' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for linear-in-zero bucketing.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingCurrencySwapEngineDeltaGamma'>
+			<libraryFunction>QleDiscountingCurrencySwapEngineDeltaGamma</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurves'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>discount YieldTermStructure object IDs, one per currency.</description>
+					</Parameter>
+					<Parameter name='FxQuotes'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>FX quote object IDs, one per currency.</description>
+					</Parameter>
+					<Parameter name='Currencies'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>vector</tensorRank>
+						<description>currencies.</description>
+					</Parameter>
+					<Parameter name='NpvCurrency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>NPV currency.</description>
+					</Parameter>
+					<Parameter name='BucketTimes' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bucket times for delta/gamma.</description>
+					</Parameter>
+					<Parameter name='ComputeDelta' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute delta.</description>
+					</Parameter>
+					<Parameter name='ComputeGamma' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute gamma.</description>
+					</Parameter>
+					<Parameter name='LinearInZero' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for linear-in-zero bucketing.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingFxForwardEngineDeltaGamma'>
+			<libraryFunction>QleDiscountingFxForwardEngineDeltaGamma</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DomCcy'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic currency.</description>
+					</Parameter>
+					<Parameter name='DomCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ForCcy'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign currency.</description>
+					</Parameter>
+					<Parameter name='ForCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SpotFx'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote (domestic per foreign).</description>
+					</Parameter>
+					<Parameter name='BucketTimes' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bucket times for delta/gamma.</description>
+					</Parameter>
+					<Parameter name='ComputeDelta' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute delta.</description>
+					</Parameter>
+					<Parameter name='ComputeGamma' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute gamma.</description>
+					</Parameter>
+					<Parameter name='LinearInZero' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for linear-in-zero bucketing.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticEuropeanEngine'>
+			<libraryFunction>QleAnalyticEuropeanEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticEuropeanForwardEngine'>
+			<libraryFunction>QleAnalyticEuropeanForwardEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticCashSettledEuropeanEngine'>
+			<libraryFunction>QleAnalyticCashSettledEuropeanEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticDigitalAmericanEngine'>
+			<libraryFunction>QleAnalyticDigitalAmericanEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='PayDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+					<Parameter name='KnockOut' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the knock-out variant.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticBarrierEngine'>
+			<libraryFunction>QleAnalyticBarrierEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticDoubleBarrierEngine'>
+			<libraryFunction>QleAnalyticDoubleBarrierEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='Series' default='5'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of series terms.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticDoubleBarrierBinaryEngine'>
+			<libraryFunction>QleAnalyticDoubleBarrierBinaryEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='PayDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBaroneAdesiWhaleyEngine'>
+			<libraryFunction>QleBaroneAdesiWhaleyEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCashSettledAmericanEngine'>
+			<libraryFunction>QleCashSettledAmericanEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingEngine'>
+						<type>QuantLib::PricingEngine</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying (American) PricingEngine object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxDigitalCallSpreadEngine'>
+			<libraryFunction>QleFxDigitalCallSpreadEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+					<Parameter name='Eps' default='1.0e-4'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>call spread width.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticOutperformanceOptionEngine'>
+			<libraryFunction>QleAnalyticOutperformanceOptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process1'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>first GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='Process2'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>second GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='Correlation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CorrelationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='IntegrationPoints' default='100'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of integration points.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticEuropeanEngineDeltaGamma'>
+			<libraryFunction>QleAnalyticEuropeanEngineDeltaGamma</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='BucketTimesDeltaGamma' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bucket times for delta/gamma.</description>
+					</Parameter>
+					<Parameter name='BucketTimesVega' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bucket times for vega.</description>
+					</Parameter>
+					<Parameter name='ComputeDeltaVega' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute delta and vega.</description>
+					</Parameter>
+					<Parameter name='ComputeGamma' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute gamma.</description>
+					</Parameter>
+					<Parameter name='LinearInZero' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for linear-in-zero bucketing.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackBondOptionEngine'>
+			<libraryFunction>QleBlackBondOptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>SwaptionVolatilityStructure object ID.</description>
+					</Parameter>
+					<Parameter name='UnderlyingReferenceCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying reference YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackSwaptionEngineDeltaGamma'>
+			<libraryFunction>QleBlackSwaptionEngineDeltaGamma</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>SwaptionVolatilityStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Bachelier' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the Bachelier (normal) variant.</description>
+					</Parameter>
+					<Parameter name='BucketTimesDeltaGamma' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>bucket times for delta/gamma.</description>
+					</Parameter>
+					<Parameter name='BucketTimesVegaOpt' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>option bucket times for vega.</description>
+					</Parameter>
+					<Parameter name='BucketTimesVegaUnd' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>underlying bucket times for vega.</description>
+					</Parameter>
+					<Parameter name='ComputeDeltaVega' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute delta and vega.</description>
+					</Parameter>
+					<Parameter name='ComputeGamma' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to compute gamma.</description>
+					</Parameter>
+					<Parameter name='LinearInZero' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for linear-in-zero bucketing.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMidPointIndexCdsEngine'>
+			<libraryFunction>QleMidPointIndexCdsEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DefaultCurve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='RecoveryRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingCreditLinkedSwapEngine'>
+			<libraryFunction>QleDiscountingCreditLinkedSwapEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='IrCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>interest rate YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='CreditCurve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>credit DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='MarketRecovery'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>market recovery quote object ID.</description>
+					</Parameter>
+					<Parameter name='TimeStepsPerYear' default='24'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time steps per year.</description>
+					</Parameter>
+					<Parameter name='GenerateAdditionalResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to generate additional results.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCPICapFloorEngine'>
+			<libraryFunction>QleCPICapFloorEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Surface'>
+						<type>QuantLib::CPIVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CPIVolatilitySurface object ID.</description>
+					</Parameter>
+					<Parameter name='Bachelier' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the Bachelier (normal) variant.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommoditySwaptionEngine'>
+			<libraryFunction>QleCommoditySwaptionEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Beta' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>beta (correlation decay).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommodityAveragePriceOptionAnalyticalEngine'>
+			<libraryFunction>QleCommodityAveragePriceOptionAnalyticalEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Beta' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>beta (correlation decay).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCommoditySpreadOptionAnalyticalEngine'>
+			<libraryFunction>QleCommoditySpreadOptionAnalyticalEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='VolLong'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>long asset BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='VolShort'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>short asset BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Correlation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CorrelationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Beta' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>beta (correlation decay).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleGeneralisedReplicatingVarianceSwapEngine'>
+			<libraryFunction>QleGeneralisedReplicatingVarianceSwapEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Index object ID.</description>
+					</Parameter>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qlePairwiseVarianceSwapEngine'>
+			<libraryFunction>QlePairwiseVarianceSwapEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index1'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>first underlying Index object ID.</description>
+					</Parameter>
+					<Parameter name='Index2'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>second underlying Index object ID.</description>
+					</Parameter>
+					<Parameter name='Process1'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>first GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='Process2'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>second GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Correlation'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>correlation quote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+	</Functions>
+</Category>
