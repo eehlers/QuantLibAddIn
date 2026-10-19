@@ -11,6 +11,7 @@
 #include <ql/time/businessdayconvention.hpp>
 #include <ql/compounding.hpp>
 #include <ql/handle.hpp>
+#include <ql/currency.hpp>
 #include <ql/indexes/inflationindex.hpp>
 #include <ql/instruments/bond.hpp>
 #include <ql/termstructures/yieldtermstructure.hpp>
@@ -396,6 +397,8 @@ namespace QuantLibAddin {
 		bool qleZeroInflationIsCPIVolSurfaceLogNormal(const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& surface);
 		QuantLib::Real qleInflationLinkedBondQuoteFactor(const boost::shared_ptr<QuantLib::Bond>& bond);
 		QuantLib::Date qleDetermineLatestRelevantDate(const std::vector<boost::shared_ptr<Leg> >& legs, const std::vector<bool>& includeIndexEstimationEndDate);
+
+		bool qleIsMetal(const QuantLib::Currency& currency);
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate);
 		std::vector<QuantLib::Real> cashFlowsCouponRates(const QuantLib::Leg& leg);

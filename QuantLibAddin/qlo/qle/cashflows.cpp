@@ -39,6 +39,7 @@
 #include <qle/cashflows/rangeaccrualcouponpricer.hpp>
 #include <qle/cashflows/cashflows.hpp>
 #include <qle/utilities/fairrate.hpp>
+#include <qle/currencies/metals.hpp>
 #include <qle/utilities/cashflows.hpp>
 #include <qle/utilities/creditcurves.hpp>
 #include <qle/utilities/inflation.hpp>
@@ -686,6 +687,10 @@ namespace QuantLibAddin {
 
 		QuantLib::Date qleDetermineLatestRelevantDate(const std::vector<boost::shared_ptr<Leg> >& legs, const std::vector<bool>& includeIndexEstimationEndDate) {
 				return QuantExt::determineLatestRelevantDate(qleToLegs(legs), includeIndexEstimationEndDate);
+		}
+
+		bool qleIsMetal(const QuantLib::Currency& currency) {
+				return QuantExt::isMetal(currency);
 		}
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate) {

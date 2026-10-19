@@ -1386,7 +1386,7 @@
 						<type>QuantLib::YieldTermStructure</type>
 						<superType>libToHandle</superType>
 						<tensorRank>vector</tensorRank>
-						discount YieldTermStructure object IDs, one per leg (or a single curve for all legs).
+						<description>discount YieldTermStructure object IDs, one per leg (or a single curve for all legs).</description>
 					</Parameter>
 					<Parameter name='FxSpotToBase' default='std::vector&lt;double&gt;()'>
 						<type>double</type>
@@ -1725,6 +1725,27 @@
 			</ParameterList>
 			<ReturnValue>
 				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIsMetal'>
+			<description>TRUE if the currency is a precious metal (XAU, XAG, XPT, XPD).</description>
+			<alias>QuantLibAddin::qleIsMetal</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency code.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
 				<tensorRank>scalar</tensorRank>
 			</ReturnValue>
 		</Procedure>
