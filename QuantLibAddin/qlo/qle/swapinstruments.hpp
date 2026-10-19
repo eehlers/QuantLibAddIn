@@ -23,6 +23,7 @@
 #include <qlo/baseinstruments.hpp>
 #include <qlo/leg.hpp>
 
+#include <ql/instruments/bond.hpp>
 #include <ql/position.hpp>
 #include <ql/math/matrix.hpp>
 #include <ql/instruments/vanillaswap.hpp>
@@ -85,6 +86,16 @@ namespace QuantLibAddin {
 																			QuantLib::Real participationRate, const QuantLib::Date& protectionStart,
 																			const QuantLib::Date& protectionEnd, bool settlesAccrual,
 																			QuantLib::Real fixedRecoveryRate, bool permanent);
+		};
+
+		class QleRiskParticipationAgreementTLock : public Instrument {
+			public:
+				QleRiskParticipationAgreementTLock(const QleSProps& properties, const boost::shared_ptr<QuantLib::Bond>& bond, QuantLib::Real bondNotional,
+				bool payer, QuantLib::Real referenceRate, const QuantLib::DayCounter& dayCounter, const QuantLib::Date& terminationDate,
+				const QuantLib::Date& paymentDate, const std::vector<boost::shared_ptr<Leg> >& protectionFee, bool protectionFeePayer,
+				const std::vector<std::string>& protectionFeeCcys, QuantLib::Real participationRate,
+				const QuantLib::Date& protectionStart, const QuantLib::Date& protectionEnd, bool settlesAccrual,
+				QuantLib::Real fixedRecoveryRate, bool permanent);
 		};
 
 		class QleMultiCcyCompositeInstrument : public Instrument {

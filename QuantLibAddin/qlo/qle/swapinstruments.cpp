@@ -28,6 +28,7 @@
 #include <ql/quotes/simplequote.hpp>
 #include <qle/instruments/flexiswap.hpp>
 #include <qle/instruments/balanceguaranteedswap.hpp>
+#include <qle/instruments/riskparticipationagreement_tlock.hpp>
 #include <qle/instruments/riskparticipationagreement.hpp>
 #include <qle/instruments/multiccycompositeinstrument.hpp>
 #include <qle/instruments/makeaverageois.hpp>
@@ -120,6 +121,20 @@ namespace QuantLibAddin {
 				libraryObject_ = InstPtr(new QuantExt::RiskParticipationAgreement(
 						toLegs(underlying), underlyingPayer, underlyingCcys, toLegs(protectionFee), protectionFeePayer,
 						protectionFeeCcys, participationRate, protectionStart, protectionEnd, settlesAccrual, fixedRecoveryRate));
+		}
+
+		QleRiskParticipationAgreementTLock::QleRiskParticipationAgreementTLock(
+				const QleSProps& properties, const boost::shared_ptr<QuantLib::Bond>& bond, QuantLib::Real bondNotional,
+				bool payer, QuantLib::Real referenceRate, const QuantLib::DayCounter& dayCounter, const QuantLib::Date& terminationDate,
+				const QuantLib::Date& paymentDate, const std::vector<boost::shared_ptr<Leg> >& protectionFee, bool protectionFeePayer,
+				const std::vector<std::string>& protectionFeeCcys, QuantLib::Real participationRate,
+				const QuantLib::Date& protectionStart, const QuantLib::Date& protectionEnd, bool settlesAccrual,
+				QuantLib::Real fixedRecoveryRate, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::RiskParticipationAgreementTLock(
+						bond, bondNotional, payer, referenceRate, dayCounter, terminationDate, paymentDate, toLegs(protectionFee),
+						protectionFeePayer, protectionFeeCcys, participationRate, protectionStart, protectionEnd, settlesAccrual,
+						fixedRecoveryRate));
 		}
 
 		QleMultiCcyCompositeInstrument::QleMultiCcyCompositeInstrument(
