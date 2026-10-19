@@ -81,6 +81,13 @@ namespace QuantLibAddin {
 									 const QuantLib::Date& date, bool permanent);
 		};
 
+		class QlePaymentFx : public Instrument {
+			public:
+				QlePaymentFx(const QleProps& properties, QuantLib::Real amount, const QuantLib::Currency& currency,
+										 const QuantLib::Date& date, const QuantLib::Currency& payCurrency,
+										 const boost::shared_ptr<QuantExt::FxIndex>& fxIndex, const QuantLib::Date& fixingDate, bool permanent);
+		};
+
 		class QleCashPosition : public Instrument {
 			public:
 				QleCashPosition(const QleProps& properties, QuantLib::Real amount, bool permanent);

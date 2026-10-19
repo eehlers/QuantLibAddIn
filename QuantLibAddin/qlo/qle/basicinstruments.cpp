@@ -89,6 +89,17 @@ namespace QuantLibAddin {
 				libraryObject_ = InstPtr(new QuantExt::Payment(amount, currency, date));
 		}
 
+		QlePaymentFx::QlePaymentFx(const QleProps& properties, QuantLib::Real amount, const QuantLib::Currency& currency,
+													 const QuantLib::Date& date, const QuantLib::Currency& payCurrency,
+													 const boost::shared_ptr<QuantExt::FxIndex>& fxIndex, const QuantLib::Date& fixingDate,
+													 bool permanent)
+		: Instrument(properties, permanent) {
+				std::optional<QuantLib::Date> fd;
+				if (fixingDate != QuantLib::Date())
+						fd = fixingDate;
+				libraryObject_ = InstPtr(new QuantExt::Payment(amount, currency, date, payCurrency, fxIndex, fd));
+		}
+
 		QleCashPosition::QleCashPosition(const QleProps& properties, QuantLib::Real amount, bool permanent)
 		: Instrument(properties, permanent) {
 				libraryObject_ = InstPtr(new QuantExt::CashPosition(amount));

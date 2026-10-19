@@ -1225,5 +1225,47 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qlePaymentFx'>
+			<libraryFunction>QlePaymentFx</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Amount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment amount in the original currency.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>original currency.</description>
+					</Parameter>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='PayCurrency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement currency.</description>
+					</Parameter>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID used to convert into the settlement currency.</description>
+					</Parameter>
+					<Parameter name='FixingDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX fixing date (blank = derived from the payment date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

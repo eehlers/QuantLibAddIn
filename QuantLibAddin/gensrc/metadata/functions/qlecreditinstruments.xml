@@ -395,5 +395,67 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleMakeCreditDefaultSwapTenor'>
+			<libraryFunction>QleMakeCreditDefaultSwapTenor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Tenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CDS tenor (standard IMM roll).</description>
+					</Parameter>
+					<Parameter name='CouponRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>running coupon.</description>
+					</Parameter>
+					<Parameter name='UpfrontRate' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upfront rate.</description>
+					</Parameter>
+					<Parameter name='BuyerSeller' default='"Buyer"'>
+						<type>QuantLib::Protection::Side</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Buyer or Seller.</description>
+					</Parameter>
+					<Parameter name='Nominal' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+					<Parameter name='CouponTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>coupon tenor.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='SettlesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if accrual is settled on default.</description>
+					</Parameter>
+					<Parameter name='PayAtDefault' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if protection is paid at default time.</description>
+					</Parameter>
+					<Parameter name='RebatesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if accrual is rebated.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

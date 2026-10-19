@@ -81,6 +81,14 @@ namespace QuantLibAddin {
 																 bool settlesAccrual, bool paysAtDefaultTime, bool rebatesAccrual, bool permanent);
 		};
 
+		class QleMakeCreditDefaultSwapTenor : public Instrument {
+			public:
+				QleMakeCreditDefaultSwapTenor(const QleCProps& properties, const QuantLib::Period& tenor, QuantLib::Real couponRate,
+																			QuantLib::Real upfrontRate, QuantLib::Protection::Side side, QuantLib::Real nominal,
+																			const QuantLib::Period& couponTenor, const QuantLib::DayCounter& dayCounter,
+																			bool settlesAccrual, bool paysAtDefaultTime, bool rebatesAccrual, bool permanent);
+		};
+
 		class QleCreditLinkedSwap : public Instrument {
 			public:
 				QleCreditLinkedSwap(const QleCProps& properties, const std::vector<boost::shared_ptr<Leg> >& legs,

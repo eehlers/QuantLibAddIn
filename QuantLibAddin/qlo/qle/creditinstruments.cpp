@@ -128,6 +128,23 @@ namespace QuantLibAddin {
 				libraryObject_ = cds;
 		}
 
+		QleMakeCreditDefaultSwapTenor::QleMakeCreditDefaultSwapTenor(const QleCProps& properties, const QuantLib::Period& tenor,
+				QuantLib::Real couponRate, QuantLib::Real upfrontRate, QuantLib::Protection::Side side, QuantLib::Real nominal,
+				const QuantLib::Period& couponTenor, const QuantLib::DayCounter& dayCounter, bool settlesAccrual,
+				bool paysAtDefaultTime, bool rebatesAccrual, bool permanent)
+		: Instrument(properties, permanent) {
+				shared_ptr<QuantLib::CreditDefaultSwap> cds = QuantExt::MakeCreditDefaultSwap(tenor, couponRate)
+						.withUpfrontRate(upfrontRate)
+						.withSide(side)
+						.withNominal(nominal)
+						.withCouponTenor(couponTenor)
+						.withDayCounter(dayCounter)
+						.withSettlesAccrual(settlesAccrual)
+						.withPaysAtDefaultTime(paysAtDefaultTime)
+						.withRebatesAccrual(rebatesAccrual);
+				libraryObject_ = cds;
+		}
+
 		QleCreditLinkedSwap::QleCreditLinkedSwap(const QleCProps& properties, const std::vector<shared_ptr<Leg> >& legs,
 																						 const std::vector<bool>& legPayers,
 																						 const std::vector<std::string>& legTypes, bool settlesAccrual,
