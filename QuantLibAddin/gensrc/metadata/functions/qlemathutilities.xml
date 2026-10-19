@@ -5,6 +5,7 @@
 	<libraryHeader>qle/mathutilities</libraryHeader>
 	<serializationIncludes>
 		<include>qlo/qle/mathutilities.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
 		<include>qlo/interpolation.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/termstructures.hpp</include>
@@ -15,6 +16,7 @@
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/mathutilities.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
 		<include>qlo/interpolation.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/termstructures.hpp</include>
@@ -573,6 +575,232 @@
 			<ReturnValue>
 				<type>long</type>
 				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGetStrikeFromDelta'>
+			<description>Strike corresponding to a delta on a Black volatility smile.</description>
+			<alias>QuantLibAddin::qleGetStrikeFromDelta</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option type: Call or Put.</description>
+					</Parameter>
+					<Parameter name='Delta'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>delta.</description>
+					</Parameter>
+					<Parameter name='DeltaType' default='"Spot"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>delta type: Spot, Fwd, PaSpot or PaFwd.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot.</description>
+					</Parameter>
+					<Parameter name='DomDiscount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic discount factor to the expiry.</description>
+					</Parameter>
+					<Parameter name='ForDiscount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign discount factor to the expiry.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Accuracy' default='1.0E-6'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>solver accuracy.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGetAtmStrike'>
+			<description>ATM strike on a Black volatility smile for a delta and ATM convention.</description>
+			<alias>QuantLibAddin::qleGetAtmStrike</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DeltaType' default='"Spot"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>delta type: Spot, Fwd, PaSpot or PaFwd.</description>
+					</Parameter>
+					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM type: AtmSpot, AtmFwd, AtmDeltaNeutral, AtmVegaMax, AtmGammaMax, AtmPutCall50.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot.</description>
+					</Parameter>
+					<Parameter name='DomDiscount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic discount factor to the expiry.</description>
+					</Parameter>
+					<Parameter name='ForDiscount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign discount factor to the expiry.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Accuracy' default='1.0E-6'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>solver accuracy.</description>
+					</Parameter>
+					<Parameter name='MaxIterations' default='1000'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maximum number of solver iterations.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleConvertSwaptionVolatility'>
+			<description>Converts a swaption volatility between normal and shifted lognormal quotation.</description>
+			<alias>QuantLibAddin::qleConvertSwaptionVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='AsOf'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>evaluation date.</description>
+					</Parameter>
+					<Parameter name='OptionTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option tenor.</description>
+					</Parameter>
+					<Parameter name='SwapTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying swap tenor.</description>
+					</Parameter>
+					<Parameter name='SwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SwapIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ShortSwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SwapIndex object ID used for short swap tenors.</description>
+					</Parameter>
+					<Parameter name='VolDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility day counter.</description>
+					</Parameter>
+					<Parameter name='StrikeSpread'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike spread relative to ATM.</description>
+					</Parameter>
+					<Parameter name='InputVol'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>input volatility.</description>
+					</Parameter>
+					<Parameter name='InputType'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>input volatility type: Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='InputShift'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>input shift.</description>
+					</Parameter>
+					<Parameter name='OutputType'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>output volatility type: Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='OutputShift'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>output shift.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGetImmDate'>
+			<description>The i-th IMM date after a given date.</description>
+			<alias>QuantLibAddin::qleGetImmDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='AsOf'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IMM date index (1 = next IMM date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
 			</ReturnValue>
 		</Procedure>
 

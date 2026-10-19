@@ -33,6 +33,9 @@
 #include <qle/math/stoplightbounds.hpp>
 #include <qle/utilities/barrier.hpp>
 #include <qle/utilities/inflation.hpp>
+#include <qle/termstructures/blackdeltautilities.hpp>
+#include <qle/termstructures/swaptionvolatilityconverter.hpp>
+#include <qle/termstructures/immfraratehelper.hpp>
 
 namespace QuantLibAddin {
 
@@ -127,6 +130,51 @@ namespace QuantLibAddin {
 		QuantLib::Real qleDeseasonalizeCPI(const QuantLib::Date& observationDate, QuantLib::Real cpi,
 				const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& ts) {
 				return QuantExt::deseasonalizeCPI(observationDate, cpi, ts);
+		}
+
+		namespace {
+				QuantLib::DeltaVolQuote::DeltaType qleDeltaType(const std::string& s) {
+						if (s == "Spot") return QuantLib::DeltaVolQuote::Spot;
+						if (s == "Fwd") return QuantLib::DeltaVolQuote::Fwd;
+						if (s == "PaSpot") return QuantLib::DeltaVolQuote::PaSpot;
+						if (s == "PaFwd") return QuantLib::DeltaVolQuote::PaFwd;
+						QL_FAIL("unknown delta type '" << s << "', expected Spot, Fwd, PaSpot or PaFwd");
+				}
+				QuantLib::DeltaVolQuote::AtmType qleAtmType(const std::string& s) {
+						if (s == "AtmSpot") return QuantLib::DeltaVolQuote::AtmSpot;
+						if (s == "AtmFwd") return QuantLib::DeltaVolQuote::AtmFwd;
+						if (s == "AtmDeltaNeutral") return QuantLib::DeltaVolQuote::AtmDeltaNeutral;
+						if (s == "AtmVegaMax") return QuantLib::DeltaVolQuote::AtmVegaMax;
+						if (s == "AtmGammaMax") return QuantLib::DeltaVolQuote::AtmGammaMax;
+						if (s == "AtmPutCall50") return QuantLib::DeltaVolQuote::AtmPutCall50;
+						QL_FAIL("unknown ATM type '" << s << "'");
+				}
+		}
+
+		QuantLib::Real qleGetStrikeFromDelta(QuantLib::Option::Type optionType, QuantLib::Real delta, const std::string& deltaType,
+				QuantLib::Real spot, QuantLib::Real domDiscount, QuantLib::Real forDiscount,
+				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real t, QuantLib::Real accuracy) {
+				return QuantExt::getStrikeFromDelta(optionType, delta, qleDeltaType(deltaType), spot, domDiscount, forDiscount,
+						vol.currentLink(), t, accuracy);
+		}
+
+		QuantLib::Real qleGetAtmStrike(const std::string& deltaType, const std::string& atmType,
+				QuantLib::Real spot, QuantLib::Real domDiscount, QuantLib::Real forDiscount,
+				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real t, QuantLib::Real accuracy, QuantLib::Size maxIterations) {
+				return QuantExt::getAtmStrike(qleDeltaType(deltaType), qleAtmType(atmType), spot, domDiscount, forDiscount,
+						vol.currentLink(), t, accuracy, maxIterations);
+		}
+
+		QuantLib::Real qleConvertSwaptionVolatility(const QuantLib::Date& asof, const QuantLib::Period& optionTenor, const QuantLib::Period& swapTenor,
+				const boost::shared_ptr<QuantLib::SwapIndex>& swapIndex, const boost::shared_ptr<QuantLib::SwapIndex>& shortSwapIndex,
+				const QuantLib::DayCounter& volDayCounter, QuantLib::Real strikeSpread, QuantLib::Real inputVol, QuantLib::VolatilityType inputType,
+				QuantLib::Real inputShift, QuantLib::VolatilityType outputType, QuantLib::Real outputShift) {
+				return QuantExt::convertSwaptionVolatility(asof, optionTenor, swapTenor, swapIndex, shortSwapIndex, volDayCounter,
+						strikeSpread, inputVol, inputType, inputShift, outputType, outputShift);
+		}
+
+		QuantLib::Date qleGetImmDate(const QuantLib::Date& asof, QuantLib::Size i) {
+				return QuantExt::getImmDate(asof, i);
 		}
 
 }

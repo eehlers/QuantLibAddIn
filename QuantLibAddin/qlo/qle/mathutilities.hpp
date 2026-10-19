@@ -22,6 +22,12 @@
 
 #include <qlo/interpolation.hpp>
 #include <ql/handle.hpp>
+#include <ql/option.hpp>
+#include <ql/termstructures/volatility/volatilitytype.hpp>
+#include <ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp>
+#include <ql/indexes/swapindex.hpp>
+#include <ql/time/period.hpp>
+#include <ql/time/daycounter.hpp>
 #include <ql/quote.hpp>
 #include <ql/instruments/barriertype.hpp>
 #include <ql/math/array.hpp>
@@ -65,6 +71,18 @@ namespace QuantLibAddin {
 				const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& ts);
 		QuantLib::Real qleDeseasonalizeCPI(const QuantLib::Date& observationDate, QuantLib::Real cpi,
 				const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& ts);
+
+		QuantLib::Real qleGetStrikeFromDelta(QuantLib::Option::Type optionType, QuantLib::Real delta, const std::string& deltaType,
+				QuantLib::Real spot, QuantLib::Real domDiscount, QuantLib::Real forDiscount,
+				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real t, QuantLib::Real accuracy);
+		QuantLib::Real qleGetAtmStrike(const std::string& deltaType, const std::string& atmType,
+				QuantLib::Real spot, QuantLib::Real domDiscount, QuantLib::Real forDiscount,
+				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real t, QuantLib::Real accuracy, QuantLib::Size maxIterations);
+		QuantLib::Real qleConvertSwaptionVolatility(const QuantLib::Date& asof, const QuantLib::Period& optionTenor, const QuantLib::Period& swapTenor,
+				const boost::shared_ptr<QuantLib::SwapIndex>& swapIndex, const boost::shared_ptr<QuantLib::SwapIndex>& shortSwapIndex,
+				const QuantLib::DayCounter& volDayCounter, QuantLib::Real strikeSpread, QuantLib::Real inputVol, QuantLib::VolatilityType inputType,
+				QuantLib::Real inputShift, QuantLib::VolatilityType outputType, QuantLib::Real outputShift);
+		QuantLib::Date qleGetImmDate(const QuantLib::Date& asof, QuantLib::Size i);
 
 }
 
