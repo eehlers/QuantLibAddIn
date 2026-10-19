@@ -2796,5 +2796,128 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleCrossAssetModelBrowniansAsset'>
+			<description>Returns the number of Brownians of a component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelBrowniansAsset</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type (0 IR, 1 FX, 2 INF, 3 CR, 4 EQ, 5 COM).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component index within the asset type.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelAuxBrowniansAsset'>
+			<description>Returns the number of auxiliary Brownians of a component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelAuxBrowniansAsset</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type (0 IR, 1 FX, 2 INF, 3 CR, 4 EQ, 5 COM).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component index within the asset type.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelStateVariablesAsset'>
+			<description>Returns the number of state variables of a component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelStateVariablesAsset</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type (0 IR, 1 FX, 2 INF, 3 CR, 4 EQ, 5 COM).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component index within the asset type.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelComponents'>
+			<description>Returns the number of components of an asset type in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelComponents</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type (0 IR, 1 FX, 2 INF, 3 CR, 4 EQ, 5 COM).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

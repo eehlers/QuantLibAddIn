@@ -85,6 +85,12 @@ namespace QuantLibAddin {
 		QLE_PARAM(QleFxBsConstantParametrization, const QuantLib::Currency& currency, const QleMQ& fxSpotToday, QuantLib::Real sigma)
 		QLE_PARAM(QleFxBsPiecewiseConstantParametrization, const QuantLib::Currency& currency, const QleMQ& fxSpotToday,
 							const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& sigma)
+		QLE_PARAM(QleIrLgm1fPiecewiseConstantParametrizationDates, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const std::vector<QuantLib::Date>& alphaDates, const std::vector<QuantLib::Real>& alpha, const std::vector<QuantLib::Date>& kappaDates, const std::vector<QuantLib::Real>& kappa)
+		QLE_PARAM(QleIrLgm1fPiecewiseLinearParametrizationDates, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const std::vector<QuantLib::Date>& alphaDates, const std::vector<QuantLib::Real>& alpha, const std::vector<QuantLib::Date>& hDates, const std::vector<QuantLib::Real>& h)
+		QLE_PARAM(QleFxBsPiecewiseConstantParametrizationDates, const QuantLib::Currency& currency, const QleMQ& fxSpotToday,
+							const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& sigma, const QleMYTS& domesticTermStructure)
 		QLE_PARAM(QleEqBsConstantParametrization, const QuantLib::Currency& currency, const std::string& eqName,
 							const QleMQ& eqSpotToday, const QleMQ& fxSpotToday, QuantLib::Real sigma, const QleMYTS& eqIrCurveToday,
 							const QleMYTS& eqDivYieldCurveToday)

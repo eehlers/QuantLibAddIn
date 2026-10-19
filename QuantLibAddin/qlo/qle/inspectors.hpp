@@ -112,6 +112,10 @@ namespace QuantLibAddin {
 		QuantLib::Real qleFxIndexPastFixing(const boost::shared_ptr<QuantExt::FxIndex>& obj, const QuantLib::Date& d);
 		QuantLib::Real qleFxIndexForecastFixingDate(const boost::shared_ptr<QuantExt::FxIndex>& obj, const QuantLib::Date& d);
 		QuantLib::Real qleCompositeIndexDividendsBetweenDates(const boost::shared_ptr<QuantLib::Index>& obj, const QuantLib::Date& s, const QuantLib::Date& e);
+		long qleCrossAssetModelBrowniansAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i);
+		long qleCrossAssetModelAuxBrowniansAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i);
+		long qleCrossAssetModelStateVariablesAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i);
+		long qleCrossAssetModelComponents(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t);
 		bool qleIrModelSupportsCache(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
 		QuantLib::Date qleLgmImpliedYieldTermStructureReferenceDate(const boost::shared_ptr<QuantLib::YieldTermStructure>& obj);
 		std::vector<bool> qleLinearGaussMarkovModelMoveVolatility(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI);

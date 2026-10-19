@@ -359,6 +359,29 @@ namespace QuantLibAddin {
 				return qleCast<QuantExt::CompositeIndex>(obj, "CompositeIndex")->dividendsBetweenDates(s, e == QuantLib::Date() ? QuantLib::Date::maxDate() : e);
 		}
 
+		namespace {
+				long qleAssetType(long t) {
+						QL_REQUIRE(t >= 0 && t <= 5, "asset type must be between 0 and 5");
+						return t;
+				}
+		}
+
+		long qleCrossAssetModelBrowniansAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->brownians(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i));
+		}
+
+		long qleCrossAssetModelAuxBrowniansAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->auxBrownians(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i));
+		}
+
+		long qleCrossAssetModelStateVariablesAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->stateVariables(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i));
+		}
+
+		long qleCrossAssetModelComponents(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->components(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t))));
+		}
+
 		bool qleIrModelSupportsCache(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
 				return qleCast<QuantExt::IrModel>(obj, "IrModel")->supportsCache();
 		}

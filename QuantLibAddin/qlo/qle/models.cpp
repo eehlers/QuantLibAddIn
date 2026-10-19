@@ -98,6 +98,18 @@ namespace QuantLibAddin {
 				const std::vector<QuantLib::Real>& sigma, bool permanent)
 		QLE_PSET(new QuantExt::FxBsPiecewiseConstantParametrization(currency, fxSpotToday, qleArr(times), qleArr(sigma)))
 
+		QleIrLgm1fPiecewiseConstantParametrizationDates::QleIrLgm1fPiecewiseConstantParametrizationDates(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QleMYTS& termStructure, const std::vector<QuantLib::Date>& alphaDates, const std::vector<QuantLib::Real>& alpha, const std::vector<QuantLib::Date>& kappaDates, const std::vector<QuantLib::Real>& kappa, bool permanent)
+		QLE_PSET(new QuantExt::IrLgm1fPiecewiseConstantParametrization(currency, termStructure, alphaDates, qleArr(alpha), kappaDates, qleArr(kappa)))
+
+		QleIrLgm1fPiecewiseLinearParametrizationDates::QleIrLgm1fPiecewiseLinearParametrizationDates(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QleMYTS& termStructure, const std::vector<QuantLib::Date>& alphaDates, const std::vector<QuantLib::Real>& alpha, const std::vector<QuantLib::Date>& hDates, const std::vector<QuantLib::Real>& h, bool permanent)
+		QLE_PSET(new QuantExt::IrLgm1fPiecewiseLinearParametrization(currency, termStructure, alphaDates, qleArr(alpha), hDates, qleArr(h)))
+
+		QleFxBsPiecewiseConstantParametrizationDates::QleFxBsPiecewiseConstantParametrizationDates(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QleMQ& fxSpotToday, const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& sigma, const QleMYTS& domesticTermStructure, bool permanent)
+		QLE_PSET(new QuantExt::FxBsPiecewiseConstantParametrization(currency, fxSpotToday, dates, qleArr(sigma), domesticTermStructure))
+
 		QleEqBsConstantParametrization::QleEqBsConstantParametrization(const QleMProps& properties,
 				const QuantLib::Currency& currency, const std::string& eqName, const QleMQ& eqSpotToday, const QleMQ& fxSpotToday,
 				QuantLib::Real sigma, const QleMYTS& eqIrCurveToday, const QleMYTS& eqDivYieldCurveToday, bool permanent)
