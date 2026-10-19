@@ -148,6 +148,16 @@ namespace QuantLibAddin {
 													bool recIsAveraged, bool permanent);
 		};
 
+		class QleTenorBasisSwapTenor : public Swap {
+			public:
+				QleTenorBasisSwapTenor(const QleProps& properties, const QuantLib::Date& effectiveDate, QuantLib::Real nominal,
+						const QuantLib::Period& swapTenor, const QleIborPtr& payIndex, QuantLib::Spread paySpread,
+						const QuantLib::Period& payFrequency, const QleIborPtr& recIndex, QuantLib::Spread recSpread,
+						const QuantLib::Period& recFrequency, QuantLib::DateGeneration::Rule rule, bool includeSpread,
+						bool spreadOnRec, QuantExt::SubPeriodsCoupon1::Type type, bool payIsAveraged, bool recIsAveraged,
+						bool permanent);
+		};
+
 		class QleSubPeriodsSwap : public Swap {
 			public:
 				QleSubPeriodsSwap(const QleProps& properties, const QuantLib::Date& effectiveDate, QuantLib::Real nominal,

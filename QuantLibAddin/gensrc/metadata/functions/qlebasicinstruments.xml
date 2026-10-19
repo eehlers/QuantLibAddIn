@@ -1267,5 +1267,92 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleTenorBasisSwapTenor'>
+			<libraryFunction>QleTenorBasisSwapTenor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EffectiveDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>effective date.</description>
+					</Parameter>
+					<Parameter name='Nominal'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal.</description>
+					</Parameter>
+					<Parameter name='SwapTenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>swap tenor.</description>
+					</Parameter>
+					<Parameter name='PayIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>pay leg IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='PaySpread' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>pay leg spread.</description>
+					</Parameter>
+					<Parameter name='PayFrequency'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>pay leg frequency.</description>
+					</Parameter>
+					<Parameter name='RecIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>receive leg IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='RecSpread' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>receive leg spread.</description>
+					</Parameter>
+					<Parameter name='RecFrequency'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>receive leg frequency.</description>
+					</Parameter>
+					<Parameter name='Rule' default='"Backward"'>
+						<type>QuantLib::DateGeneration::Rule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date generation rule.</description>
+					</Parameter>
+					<Parameter name='IncludeSpread' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to include the spread in the compounding.</description>
+					</Parameter>
+					<Parameter name='SpreadOnRec' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the spread is on the receive leg.</description>
+					</Parameter>
+					<Parameter name='SubPeriodsType' default='"Compounding"'>
+						<type>QuantExt::SubPeriodsCoupon1::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Compounding or Averaging.</description>
+					</Parameter>
+					<Parameter name='PayIsAveraged' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the pay leg is averaged.</description>
+					</Parameter>
+					<Parameter name='RecIsAveraged' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the receive leg is averaged.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

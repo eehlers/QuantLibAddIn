@@ -152,6 +152,11 @@ namespace QuantLibAddin {
 		QLE_ESET(new QuantExt::AnalyticLgmSwaptionEngine(QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(
 				qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")), discountCurve))
 
+		QleAnalyticLgmSwaptionEngineCam::QleAnalyticLgmSwaptionEngineCam(const QleMProps& properties, const QleModPtr& model,
+				QuantLib::Size ccy, const QleMYTS& discountCurve, bool permanent)
+		QLE_ESET(new QuantExt::AnalyticLgmSwaptionEngine(QuantLib::Handle<QuantExt::CrossAssetModel>(
+				qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")), ccy, discountCurve))
+
 		QleAnalyticHwSwaptionEngine::QleAnalyticHwSwaptionEngine(const QleMProps& properties, const QleModPtr& model,
 				const QleMYTS& discountCurve, bool permanent)
 		QLE_ESET(new QuantExt::AnalyticHwSwaptionEngine(QuantLib::Handle<QuantExt::HwModel>(

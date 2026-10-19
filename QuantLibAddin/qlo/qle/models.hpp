@@ -108,6 +108,7 @@ namespace QuantLibAddin {
 		};
 
 		QLE_MENGINE(QleAnalyticLgmSwaptionEngine, const QleModPtr& model, const QleMYTS& discountCurve)
+		QLE_MENGINE(QleAnalyticLgmSwaptionEngineCam, const QleModPtr& model, QuantLib::Size ccy, const QleMYTS& discountCurve)
 		QLE_MENGINE(QleAnalyticHwSwaptionEngine, const QleModPtr& model, const QleMYTS& discountCurve)
 		QLE_MENGINE(QleAnalyticCcLgmFxOptionEngine, const QleModPtr& model, QuantLib::Size foreignCurrency)
 		QLE_MENGINE(QleAnalyticXAssetLgmEquityOptionEngine, const QleModPtr& model, QuantLib::Size equityIdx, QuantLib::Size ccyIdx)

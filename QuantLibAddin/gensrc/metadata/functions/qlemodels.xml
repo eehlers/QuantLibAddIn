@@ -1179,5 +1179,33 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleAnalyticLgmSwaptionEngineCam'>
+			<libraryFunction>QleAnalyticLgmSwaptionEngineCam</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index of the IR component (0 = domestic).</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

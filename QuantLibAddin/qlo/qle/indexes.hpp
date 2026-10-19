@@ -84,6 +84,15 @@ namespace QuantLibAddin {
 						bool permanent);
 		};
 
+		class FallbackIborIndexCurve : public IborIndex {
+			public:
+				FallbackIborIndexCurve(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::IborIndex>& originalIndex,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& rfrIndex, QuantLib::Real spread,
+						const QuantLib::Date& switchDate, const QuantLib::Handle<QuantLib::YieldTermStructure>& forwardingCurve,
+						bool permanent);
+		};
+
 		class FallbackOvernightIndex : public OvernightIndex {
 			public:
 				FallbackOvernightIndex(
