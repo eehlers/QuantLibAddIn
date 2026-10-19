@@ -23,6 +23,8 @@
 #include <oh/libraryobject.hpp>
 #include <qlo/pricingengines.hpp>
 #include <qlo/termstructures.hpp>
+#include <qlo/smilesection.hpp>
+#include <ql/termstructures/volatility/volatilitytype.hpp>
 #include <ql/currency.hpp>
 #include <ql/handle.hpp>
 #include <ql/quote.hpp>
@@ -148,6 +150,22 @@ namespace QuantLibAddin {
 		QuantLib::Real qleCrossAssetModelCorrelationAsset(const QleModPtr& model, long s, QuantLib::Size i, long t,
 				QuantLib::Size j, QuantLib::Size iOffset, QuantLib::Size jOffset);
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model);
+
+		class QleNormalSabrSmileSection : public SmileSection {
+			public:
+				QleNormalSabrSmileSection(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						QuantLib::Real timeToExpiry, QuantLib::Real forward, const std::vector<QuantLib::Real>& sabrParameters, bool permanent);
+		};
+
+		bool qleCarrMadanArbitrageFree(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift);
+		std::string qleCarrMadanArbitrage(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift);
+		std::vector<QuantLib::Real> qleCarrMadanDensity(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift);
+		std::vector<QuantLib::Real> qleKLSSabrCallPrices(QuantLib::Real alpha, QuantLib::Real beta, QuantLib::Real nu, QuantLib::Real rho,
+				QuantLib::Real forward, QuantLib::Real expiryTime, QuantLib::Real displacement, QuantLib::Size zSteps, QuantLib::Size tSteps,
+				QuantLib::Real nStdDev, const std::vector<QuantLib::Real>& strikes);
 
 }
 

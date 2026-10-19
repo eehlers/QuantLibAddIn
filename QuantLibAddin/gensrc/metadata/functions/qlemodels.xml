@@ -5,6 +5,7 @@
 	<libraryHeader>qle/models</libraryHeader>
 	<serializationIncludes>
 		<include>qlo/qle/models.hpp</include>
+		<include>qlo/smilesection.hpp</include>
 		<include>qlo/pricingengines.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
@@ -16,6 +17,7 @@
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/models.hpp</include>
+		<include>qlo/smilesection.hpp</include>
 		<include>qlo/pricingengines.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
@@ -1331,6 +1333,227 @@
 				</Parameters>
 			</ParameterList>
 		</Constructor>
+
+		<Constructor name='qleNormalSabrSmileSection'>
+			<libraryFunction>QleNormalSabrSmileSection</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TimeToExpiry'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='SabrParameters'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>normal SABR parameters alpha, nu, rho.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCarrMadanArbitrageFree'>
+			<description>TRUE if a call price strip is free of call spread and butterfly arbitrage (Carr-Madan).</description>
+			<alias>QuantLibAddin::qleCarrMadanArbitrageFree</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>undiscounted call prices.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility type of the prices: Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Shift' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCarrMadanArbitrage'>
+			<description>Carr-Madan arbitrage report for a call price strip (one line per strike).</description>
+			<alias>QuantLibAddin::qleCarrMadanArbitrage</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>undiscounted call prices.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility type of the prices: Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Shift' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCarrMadanDensity'>
+			<description>Carr-Madan implied density per strike for a call price strip.</description>
+			<alias>QuantLibAddin::qleCarrMadanDensity</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>undiscounted call prices.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility type of the prices: Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Shift' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleKLSSabrCallPrices'>
+			<description>Call prices from the Kienitz-Lawson-Swayne arbitrage free SABR PDE density.</description>
+			<alias>QuantLibAddin::qleKLSSabrCallPrices</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>alpha.</description>
+					</Parameter>
+					<Parameter name='Beta'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>beta.</description>
+					</Parameter>
+					<Parameter name='Nu'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nu.</description>
+					</Parameter>
+					<Parameter name='Rho'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rho.</description>
+					</Parameter>
+					<Parameter name='Forward'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward.</description>
+					</Parameter>
+					<Parameter name='ExpiryTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>displacement.</description>
+					</Parameter>
+					<Parameter name='ZSteps' default='100'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of space steps.</description>
+					</Parameter>
+					<Parameter name='TSteps' default='50'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of time steps.</description>
+					</Parameter>
+					<Parameter name='NStdDev' default='5.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of standard deviations covered by the grid.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
 
 	</Functions>
 </Category>

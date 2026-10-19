@@ -45,6 +45,10 @@
 #include <qle/pricingengines/analyticlgmswaptionengine.hpp>
 #include <qle/pricingengines/analyticxassetlgmeqoptionengine.hpp>
 #include <qle/pricingengines/commodityschwartzfutureoptionengine.hpp>
+#include <qle/models/normalsabr.hpp>
+#include <qle/models/normalsabrsmilesection.hpp>
+#include <qle/models/carrmadanarbitragecheck.hpp>
+#include <qle/models/kienitzlawsonswaynesabrpdedensity.hpp>
 
 namespace QuantLibAddin {
 
@@ -283,6 +287,35 @@ namespace QuantLibAddin {
 
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model) {
 				return qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")->correlation();
+		}
+
+		QleNormalSabrSmileSection::QleNormalSabrSmileSection(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				QuantLib::Real timeToExpiry, QuantLib::Real forward, const std::vector<QuantLib::Real>& sabrParameters, bool permanent)
+		: SmileSection(properties, permanent) {
+				QL_REQUIRE(sabrParameters.size() == 3, "normal SABR parameters alpha, nu, rho expected (got " << sabrParameters.size() << ")");
+				libraryObject_ = boost::shared_ptr<QuantLib::SmileSection>(new QuantExt::NormalSabrSmileSection(timeToExpiry, forward, sabrParameters));
+		}
+
+		bool qleCarrMadanArbitrageFree(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift) {
+				return QuantExt::CarrMadanMarginalProbability(strikes, forward, callPrices, volType, shift).arbitrageFree();
+		}
+
+		std::string qleCarrMadanArbitrage(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift) {
+				return QuantExt::arbitrageAsString(QuantExt::CarrMadanMarginalProbability(strikes, forward, callPrices, volType, shift));
+		}
+
+		std::vector<QuantLib::Real> qleCarrMadanDensity(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift) {
+				return QuantExt::CarrMadanMarginalProbability(strikes, forward, callPrices, volType, shift).density();
+		}
+
+		std::vector<QuantLib::Real> qleKLSSabrCallPrices(QuantLib::Real alpha, QuantLib::Real beta, QuantLib::Real nu, QuantLib::Real rho,
+				QuantLib::Real forward, QuantLib::Real expiryTime, QuantLib::Real displacement, QuantLib::Size zSteps, QuantLib::Size tSteps,
+				QuantLib::Real nStdDev, const std::vector<QuantLib::Real>& strikes) {
+				return QuantExt::KienitzLawsonSwayneSabrPdeDensity(alpha, beta, nu, rho, forward, expiryTime, displacement, zSteps, tSteps, nStdDev)
+						.callPrices(strikes);
 		}
 
 }
