@@ -72,6 +72,38 @@ namespace QuantLibAddin {
 						bool permanent);
 		};
 
+		class OvernightIndexWithFixingOverride : public OvernightIndex {
+			public:
+				OvernightIndexWithFixingOverride(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& index, const std::vector<QuantLib::Date>& dates,
+						const std::vector<double>& fixings, bool permanent);
+		};
+
+		class TermRateIndex : public IborIndex {
+			public:
+				TermRateIndex(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, const std::string& familyName,
+						const QuantLib::Period& tenor, QuantLib::Natural settlementDays, const QuantLib::Currency& currency,
+						const QuantLib::Calendar& fixingCalendar, QuantLib::BusinessDayConvention convention, bool endOfMonth,
+						const QuantLib::DayCounter& dayCounter, const QuantLib::Handle<QuantLib::YieldTermStructure>& h,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& rfrIndex, bool permanent);
+		};
+
+		class QleFxRateQuote : public Quote {
+			public:
+				QleFxRateQuote(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, const QuantLib::Handle<QuantLib::Quote>& spotQuote,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& sourceYts,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& targetYts, QuantLib::Natural fixingDays,
+						const QuantLib::Calendar& fixingCalendar, bool permanent);
+		};
+
+		class QleFxSpotQuote : public Quote {
+			public:
+				QleFxSpotQuote(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, const QuantLib::Handle<QuantLib::Quote>& todaysQuote,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& sourceYts,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& targetYts, QuantLib::Natural fixingDays,
+						const QuantLib::Calendar& fixingCalendar, bool permanent);
+		};
+
 		class FallbackIborIndex : public IborIndex {
 			public:
 				FallbackIborIndex(

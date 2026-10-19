@@ -2175,5 +2175,177 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleOvernightIndexWithFixingOverride'>
+			<libraryFunction>OvernightIndexWithFixingOverride</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OvernightIndex'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='OverrideDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixing dates to override.</description>
+					</Parameter>
+					<Parameter name='OverrideFixings'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>fixings used on the override dates.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleTermRateIndex'>
+			<libraryFunction>TermRateIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FamilyName'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index family name.</description>
+					</Parameter>
+					<Parameter name='Tenor'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index tenor.</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index currency.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing calendar.</description>
+					</Parameter>
+					<Parameter name='Convention' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='EndOfMonth' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for end of month adjustment.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ForwardingCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forwarding YieldTermStructure object ID (blank for none).</description>
+					</Parameter>
+					<Parameter name='RfrIndex' default='""'>
+						<type>QuantLib::OvernightIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying risk free rate OvernightIndex object ID (blank for none).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxRateQuote'>
+			<libraryFunction>QleFxRateQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SpotQuote'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote (settlement at spot) object ID.</description>
+					</Parameter>
+					<Parameter name='SourceCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source currency YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='TargetCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>target currency YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX settlement days.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX fixing calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxSpotQuote'>
+			<libraryFunction>QleFxSpotQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TodaysQuote'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX quote for settlement today object ID.</description>
+					</Parameter>
+					<Parameter name='SourceCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source currency YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='TargetCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>target currency YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX settlement days.</description>
+					</Parameter>
+					<Parameter name='FixingCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX fixing calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

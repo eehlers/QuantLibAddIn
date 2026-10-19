@@ -23,6 +23,7 @@
 #include <qle/indexes/fallbackovernightindex.hpp>
 #include <qle/indexes/frcpi.hpp>
 #include <qle/indexes/fxindex.hpp>
+#include <qle/indexes/ibor/termrateindex.hpp>
 #include <qle/indexes/genericiborindex.hpp>
 #include <qle/indexes/genericindex.hpp>
 #include <qle/indexes/iborindexfixingoverride.hpp>
@@ -90,6 +91,52 @@ namespace QuantLibAddin {
 						overrides[dates[i]] = fixings[i];
 				libraryObject_ = boost::shared_ptr<QuantLib::Index>(
 						new QuantExt::IborIndexWithFixingOverride(index, overrides));
+		}
+
+		OvernightIndexWithFixingOverride::OvernightIndexWithFixingOverride(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& index, const std::vector<QuantLib::Date>& dates,
+						const std::vector<double>& fixings, bool permanent)
+		: OvernightIndex(properties, permanent)
+		{
+				OH_REQUIRE(dates.size() == fixings.size(),
+						"number of override dates (" << dates.size() << ") does not match number of fixings ("
+						<< fixings.size() << ")");
+				std::map<QuantLib::Date, double> overrides;
+				for (QuantLib::Size i = 0; i < dates.size(); ++i)
+						overrides[dates[i]] = fixings[i];
+				libraryObject_ = boost::shared_ptr<QuantLib::Index>(
+						new QuantExt::OvernightIndexWithFixingOverride(index, overrides));
+		}
+
+		TermRateIndex::TermRateIndex(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, const std::string& familyName,
+						const QuantLib::Period& tenor, QuantLib::Natural settlementDays, const QuantLib::Currency& currency,
+						const QuantLib::Calendar& fixingCalendar, QuantLib::BusinessDayConvention convention, bool endOfMonth,
+						const QuantLib::DayCounter& dayCounter, const QuantLib::Handle<QuantLib::YieldTermStructure>& h,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& rfrIndex, bool permanent)
+		: IborIndex(properties, permanent)
+		{
+				libraryObject_ = boost::shared_ptr<QuantLib::Index>(new QuantExt::TermRateIndex(familyName, tenor,
+						settlementDays, currency, fixingCalendar, convention, endOfMonth, dayCounter, h, rfrIndex));
+		}
+
+		QleFxRateQuote::QleFxRateQuote(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, const QuantLib::Handle<QuantLib::Quote>& spotQuote,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& sourceYts,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& targetYts, QuantLib::Natural fixingDays,
+						const QuantLib::Calendar& fixingCalendar, bool permanent)
+		: Quote(properties, permanent)
+		{
+				libraryObject_ = boost::shared_ptr<QuantLib::Quote>(
+						new QuantExt::FxRateQuote(spotQuote, sourceYts, targetYts, fixingDays, fixingCalendar));
+		}
+
+		QleFxSpotQuote::QleFxSpotQuote(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, const QuantLib::Handle<QuantLib::Quote>& todaysQuote,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& sourceYts,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& targetYts, QuantLib::Natural fixingDays,
+						const QuantLib::Calendar& fixingCalendar, bool permanent)
+		: Quote(properties, permanent)
+		{
+				libraryObject_ = boost::shared_ptr<QuantLib::Quote>(
+						new QuantExt::FxSpotQuote(todaysQuote, sourceYts, targetYts, fixingDays, fixingCalendar));
 		}
 
 		FallbackIborIndex::FallbackIborIndex(
