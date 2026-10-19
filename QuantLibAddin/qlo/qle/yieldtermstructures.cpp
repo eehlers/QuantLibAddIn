@@ -27,6 +27,7 @@
 #include <qle/termstructures/interpolateddiscountcurve.hpp>
 #include <qle/termstructures/interpolateddiscountcurve2.hpp>
 #include <qle/termstructures/spreadeddiscountcurve.hpp>
+#include <qle/termstructures/yieldplusdefaultyieldtermstructure.hpp>
 #include <qle/termstructures/weightedyieldtermstructure.hpp>
 #include <qle/termstructures/bondyieldshiftedcurvetermstructure.hpp>
 #include <qle/termstructures/effectivebonddiscountcurve.hpp>
@@ -248,6 +249,14 @@ namespace QuantLibAddin {
 				for (const auto& d : dates)
 						res.push_back(curve.discountedFutureDividends(curve.timeFromReference(d)));
 				return res;
+		}
+
+		QleYieldPlusDefaultCurve::QleYieldPlusDefaultCurve(const shared_ptr<ValueObject>& properties,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& yts,
+				const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& df,
+				const std::vector<QuantLib::Handle<QuantLib::Quote> >& rr, const std::vector<QuantLib::Real>& weights, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::Extrapolator>(new QuantExt::YieldPlusDefaultYieldTermStructure(yts, df, rr, weights));
 		}
 
 }

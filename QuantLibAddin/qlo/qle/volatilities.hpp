@@ -21,6 +21,8 @@
 #define qla_qle_volatilities_hpp
 
 #include <qlo/termstructures.hpp>
+#include <qlo/smilesection.hpp>
+#include <qle/termstructures/correlationtermstructure.hpp>
 
 #include <ql/handle.hpp>
 #include <ql/quote.hpp>
@@ -243,6 +245,24 @@ namespace QuantLibAddin {
 			public:
 				QleSwaptionVolatilityConstantSpread(const QleProps& properties, const QleSwaptionVolHandle& atm,
 						const QleSwaptionVolHandle& cube, bool permanent);
+		};
+
+		class QleAtmAdjustedSmileSection : public SmileSection {
+			public:
+				QleAtmAdjustedSmileSection(const QleProps& properties, const boost::shared_ptr<QuantLib::SmileSection>& base,
+						QuantLib::Real baseAtmLevel, QuantLib::Real targetAtmLevel, bool permanent);
+		};
+
+		class QleSpreadedSmileSection : public SmileSection {
+			public:
+				QleSpreadedSmileSection(const QleProps& properties, const boost::shared_ptr<QuantLib::SmileSection>& base,
+						const QleQuoteHandle& spread, bool permanent);
+		};
+
+		class QleBlackTriangulationATMVol : public BlackVolTermStructure {
+			public:
+				QleBlackTriangulationATMVol(const QleProps& properties, const QleBlackVolHandle& vol1, const QleBlackVolHandle& vol2,
+						const QuantLib::Handle<QuantExt::CorrelationTermStructure>& rho, bool staticVol2, bool permanent);
 		};
 
 }

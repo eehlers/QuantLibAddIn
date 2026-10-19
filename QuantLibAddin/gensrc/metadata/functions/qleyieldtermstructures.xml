@@ -506,5 +506,40 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleYieldPlusDefaultCurve'>
+			<libraryFunction>QleYieldPlusDefaultCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='YieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DefaultCurves'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>DefaultProbabilityTermStructure object IDs.</description>
+					</Parameter>
+					<Parameter name='RecoveryRates'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>recovery rate Quote object IDs, one per default curve.</description>
+					</Parameter>
+					<Parameter name='Weights'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>weights, one per default curve.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

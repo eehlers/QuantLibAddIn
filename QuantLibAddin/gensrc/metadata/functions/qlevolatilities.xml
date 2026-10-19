@@ -5,6 +5,8 @@
 	<libraryHeader>qle/volatilities</libraryHeader>
 	<serializationIncludes>
 		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/smilesection.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
 		<include>qlo/termstructures.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/indexes/iborindex.hpp</include>
@@ -18,6 +20,8 @@
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/smilesection.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
 		<include>qlo/termstructures.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/indexes/iborindex.hpp</include>
@@ -709,6 +713,93 @@
 						<type>bool</type>
 						<tensorRank>scalar</tensorRank>
 						<description>TRUE for flat moneyness extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAtmAdjustedSmileSection'>
+			<libraryFunction>QleAtmAdjustedSmileSection</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseSmile'>
+						<type>QuantLib::SmileSection</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base SmileSection object ID.</description>
+					</Parameter>
+					<Parameter name='BaseAtmLevel'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM level of the base smile.</description>
+					</Parameter>
+					<Parameter name='TargetAtmLevel'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>target ATM level.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedSmileSection'>
+			<libraryFunction>QleSpreadedSmileSection</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseSmile'>
+						<type>QuantLib::SmileSection</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base SmileSection object ID.</description>
+					</Parameter>
+					<Parameter name='Spread'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility spread Quote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackTriangulationATMVol'>
+			<libraryFunction>QleBlackTriangulationATMVol</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Vol1'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>first BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Vol2'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>second BlackVolTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Correlation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CorrelationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='StaticVol2' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>if TRUE the second volatility is kept static.</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>

@@ -49,6 +49,9 @@
 #include <qle/termstructures/optionletcurve.hpp>
 #include <qle/termstructures/proxyoptionletvolatility.hpp>
 #include <qle/termstructures/swaptionvolconstantspread.hpp>
+#include <qle/termstructures/atmadjustedsmilesection.hpp>
+#include <qle/termstructures/spreadedsmilesection.hpp>
+#include <qle/termstructures/blacktriangulationatmvol.hpp>
 
 using ObjectHandler::ValueObject;
 using boost::shared_ptr;
@@ -302,6 +305,24 @@ namespace QuantLibAddin {
 				const QleSwaptionVolHandle& atm, const QleSwaptionVolHandle& cube, bool permanent)
 		: SwaptionVolatilityStructure(properties, permanent) {
 				libraryObject_ = ExtPtr(new QuantExt::SwaptionVolatilityConstantSpread(atm, cube));
+		}
+
+		QleAtmAdjustedSmileSection::QleAtmAdjustedSmileSection(const QleProps& properties, const boost::shared_ptr<QuantLib::SmileSection>& base,
+				QuantLib::Real baseAtmLevel, QuantLib::Real targetAtmLevel, bool permanent)
+		: SmileSection(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::SmileSection>(new QuantExt::AtmAdjustedSmileSection(base, baseAtmLevel, targetAtmLevel));
+		}
+
+		QleSpreadedSmileSection::QleSpreadedSmileSection(const QleProps& properties, const boost::shared_ptr<QuantLib::SmileSection>& base,
+				const QleQuoteHandle& spread, bool permanent)
+		: SmileSection(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::SmileSection>(new QuantExt::SpreadedSmileSection(base, spread));
+		}
+
+		QleBlackTriangulationATMVol::QleBlackTriangulationATMVol(const QleProps& properties, const QleBlackVolHandle& vol1,
+				const QleBlackVolHandle& vol2, const QuantLib::Handle<QuantExt::CorrelationTermStructure>& rho, bool staticVol2, bool permanent)
+		: BlackVolTermStructure(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::Extrapolator>(new QuantExt::BlackTriangulationATMVolTermStructure(vol1, vol2, rho, staticVol2));
 		}
 
 }

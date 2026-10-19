@@ -180,6 +180,14 @@ namespace QuantLibAddin {
 				const QuantLib::DayCounter& dayCounter,
 				const std::vector<QuantLib::Date>& dates);
 
+		class QleYieldPlusDefaultCurve : public YieldTermStructure {
+			public:
+				QleYieldPlusDefaultCurve(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& yts,
+						const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& df,
+						const std::vector<QuantLib::Handle<QuantLib::Quote> >& rr, const std::vector<QuantLib::Real>& weights, bool permanent);
+		};
+
 }
 
 #endif
