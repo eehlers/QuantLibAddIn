@@ -4,6 +4,14 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/cashflows</libraryHeader>
 	<serializationIncludes>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/index.hpp</include>
 		<include>qlo/qle/cashflows.hpp</include>
 		<include>qlo/qle/indexes.hpp</include>
 		<include>qlo/couponvectors.hpp</include>
@@ -29,6 +37,14 @@
 		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/index.hpp</include>
 		<include>qlo/qle/cashflows.hpp</include>
 		<include>qlo/qle/indexes.hpp</include>
 		<include>qlo/couponvectors.hpp</include>
@@ -1344,6 +1360,371 @@
 			</ParameterList>
 			<ReturnValue>
 				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFairRate'>
+			<description>Fair rate and fair spread of a set of legs (QuantExt::fairRate); returns {fair rate, fair spread}.</description>
+			<alias>QuantLibAddin::qleFairRate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='LegIDs'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg object IDs.</description>
+					</Parameter>
+					<Parameter name='Payer'>
+						<type>bool</type>
+						<tensorRank>vector</tensorRank>
+						<description>TRUE for paid legs, one per leg.</description>
+					</Parameter>
+					<Parameter name='DiscountCurves'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						discount YieldTermStructure object IDs, one per leg (or a single curve for all legs).
+					</Parameter>
+					<Parameter name='FxSpotToBase' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>FX spot rates converting each leg to the base currency (blank for none).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFairRateFromNpvBps'>
+			<description>Fair rate and fair spread from fixed leg BPS, floating leg NPV and floating spread NPV; returns {fair rate, fair spread}.</description>
+			<alias>QuantLibAddin::qleFairRateFromNpvBps</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FixedBps'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg BPS.</description>
+					</Parameter>
+					<Parameter name='FloatingNpv'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg NPV.</description>
+					</Parameter>
+					<Parameter name='FloatingSpreadNpv'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>NPV of the floating leg spread.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGetOisAtmLevel'>
+			<description>ATM strike level for an overnight cap/floor fixing (compounded overnight rate over the rate computation period).</description>
+			<alias>QuantLibAddin::qleGetOisAtmLevel</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OvernightIndex'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+					<Parameter name='RateComputationPeriod'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rate computation period (e.g. 3M).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGetIndexRate'>
+			<description>Index rate for a fixing date; for overnight indexes the rate is compounded over the rate computation period.</description>
+			<alias>QuantLibAddin::qleGetIndexRate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex or OvernightIndex object ID.</description>
+					</Parameter>
+					<Parameter name='RateComputationPeriod'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>rate computation period (for overnight indexes, e.g. 3M; 0D otherwise).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGetCreditCurveTimes'>
+			<description>Pillar times of a default probability term structure.</description>
+			<alias>QuantLibAddin::qleGetCreditCurveTimes</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInflationTime'>
+			<description>Time from the inflation term structure base date to the (lagged) date.</description>
+			<alias>QuantLibAddin::qleInflationTime</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date.</description>
+					</Parameter>
+					<Parameter name='Curve'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='IndexIsInterpolated' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the index is interpolated.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter (blank for the curve day counter).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleZeroInflationCpiFixing'>
+			<description>CPI fixing (forecast or historical) for a maturity, observation lag and interpolation flag.</description>
+			<alias>QuantLibAddin::qleZeroInflationCpiFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity date.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Interpolated' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for interpolated fixings.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleZeroInflationFixingDate'>
+			<description>Fixing date of a CPI observation for a date, observation lag, index frequency and interpolation flag.</description>
+			<alias>QuantLibAddin::qleZeroInflationFixingDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency (e.g. Monthly).</description>
+					</Parameter>
+					<Parameter name='Interpolated' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for interpolated fixings.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleZeroInflationLastAvailableFixing'>
+			<description>Date of the last available fixing of an inflation index as of a date, given the contractual observation lag.</description>
+			<alias>QuantLibAddin::qleZeroInflationLastAvailableFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>InflationIndex object ID.</description>
+					</Parameter>
+					<Parameter name='AsOf'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>as of date.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>contractual observation lag (e.g. 3M).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleZeroInflationIsCPIVolSurfaceLogNormal'>
+			<description>TRUE if a CPI volatility surface is quoted as lognormal.</description>
+			<alias>QuantLibAddin::qleZeroInflationIsCPIVolSurfaceLogNormal</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Surface'>
+						<type>QuantLib::CPIVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CPIVolatilitySurface object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInflationLinkedBondQuoteFactor'>
+			<description>Quote factor of an inflation linked bond (index ratio applied to the clean price quote).</description>
+			<alias>QuantLibAddin::qleInflationLinkedBondQuoteFactor</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Bond'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bond object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDetermineLatestRelevantDate'>
+			<description>Latest relevant date of a set of legs (last payment or index estimation end date), as used for rate helper pillars.</description>
+			<alias>QuantLibAddin::qleDetermineLatestRelevantDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='LegIDs'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg object IDs.</description>
+					</Parameter>
+					<Parameter name='IncludeIndexEstimationEndDate' default='std::vector&lt;bool&gt;()'>
+						<type>bool</type>
+						<tensorRank>vector</tensorRank>
+						<description>per leg flags to include the index estimation end date (blank for all TRUE).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
 				<tensorRank>scalar</tensorRank>
 			</ReturnValue>
 		</Procedure>

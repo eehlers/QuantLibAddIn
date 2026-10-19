@@ -38,6 +38,11 @@
 #include <qle/cashflows/quantocouponpricer.hpp>
 #include <qle/cashflows/rangeaccrualcouponpricer.hpp>
 #include <qle/cashflows/cashflows.hpp>
+#include <qle/utilities/fairrate.hpp>
+#include <qle/utilities/cashflows.hpp>
+#include <qle/utilities/creditcurves.hpp>
+#include <qle/utilities/inflation.hpp>
+#include <qle/utilities/ratehelpers.hpp>
 #include <qle/models/linearannuitymapping.hpp>
 #include <ql/cashflows/floatingratecoupon.hpp>
 #include <ql/cashflows/fixedratecoupon.hpp>
@@ -606,6 +611,82 @@ namespace QuantLibAddin {
 		}
 
 		// utilities
+
+		namespace {
+				std::vector<QuantLib::Leg> qleToLegs(const std::vector<boost::shared_ptr<Leg> >& legPtrs) {
+						std::vector<QuantLib::Leg> legs(legPtrs.size());
+						boost::shared_ptr<QuantLib::Leg> qlLeg;
+						for (QuantLib::Size i = 0; i < legPtrs.size(); ++i) {
+								legPtrs[i]->getLibraryObject(qlLeg);
+								legs[i] = *qlLeg;
+						}
+						return legs;
+				}
+				template <class T> boost::shared_ptr<T> qleCastIndex(const boost::shared_ptr<QuantLib::Index>& index, const char* what) {
+						boost::shared_ptr<T> p = boost::dynamic_pointer_cast<T>(index);
+						QL_REQUIRE(p, "index is not a " << what);
+						return p;
+				}
+		}
+
+		std::vector<QuantLib::Real> qleFairRate(const std::vector<boost::shared_ptr<Leg> >& legs, const std::vector<bool>& payer,
+				const std::vector<QuantLib::Handle<QuantLib::YieldTermStructure>>& discountCurves, const std::vector<QuantLib::Real>& fxSpotToBase) {
+				std::vector<QuantLib::Handle<QuantLib::YieldTermStructure> > curves = discountCurves;
+				if (curves.size() == 1 && legs.size() > 1)
+						curves.resize(legs.size(), discountCurves.front());
+				std::pair<QuantLib::Real, QuantLib::Real> r = QuantExt::fairRate(qleToLegs(legs), payer, curves, fxSpotToBase);
+				return {r.first, r.second};
+		}
+
+		std::vector<QuantLib::Real> qleFairRateFromNpvBps(QuantLib::Real fixedBps, QuantLib::Real floatingNpv, QuantLib::Real floatingSpreadNpv) {
+				std::pair<QuantLib::Real, QuantLib::Real> r = QuantExt::fairRateFromNpvBps(fixedBps, floatingNpv, floatingSpreadNpv);
+				return {r.first, r.second};
+		}
+
+		QuantLib::Real qleGetOisAtmLevel(const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Date& fixingDate, const QuantLib::Period& period) {
+				return QuantExt::getOisAtmLevel(qleCastIndex<QuantLib::OvernightIndex>(index, "OvernightIndex"), fixingDate, period);
+		}
+
+		QuantLib::Real qleGetIndexRate(const QuantLib::Date& fixingDate, const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& period) {
+				return QuantExt::getIndexRate(fixingDate, qleCastIndex<QuantLib::IborIndex>(index, "IborIndex"), period);
+		}
+
+		std::vector<QuantLib::Real> qleGetCreditCurveTimes(const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& curve) {
+				return QuantExt::getCreditCurveTimes(curve);
+		}
+
+		QuantLib::Real qleInflationTime(const QuantLib::Date& date, const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& curve,
+				bool indexIsInterpolated, const QuantLib::DayCounter& dayCounter) {
+				QL_REQUIRE(!curve.empty(), "empty curve");
+				return QuantExt::inflationTime(date, curve.currentLink(), indexIsInterpolated, dayCounter);
+		}
+
+		QuantLib::Real qleZeroInflationCpiFixing(const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Date& maturity,
+				const QuantLib::Period& obsLag, bool interpolated) {
+				return QuantExt::ZeroInflation::cpiFixing(qleCastIndex<QuantLib::ZeroInflationIndex>(index, "ZeroInflationIndex"), maturity, obsLag, interpolated);
+		}
+
+		QuantLib::Date qleZeroInflationFixingDate(const QuantLib::Date& date, const QuantLib::Period& obsLag, QuantLib::Frequency frequency, bool interpolated) {
+				return QuantExt::ZeroInflation::fixingDate(date, obsLag, frequency, interpolated);
+		}
+
+		QuantLib::Date qleZeroInflationLastAvailableFixing(const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Date& asof,
+				const QuantLib::Period& obsLag) {
+				return QuantExt::ZeroInflation::lastAvailableFixing(*qleCastIndex<QuantLib::InflationIndex>(index, "InflationIndex"), asof, obsLag);
+		}
+
+		bool qleZeroInflationIsCPIVolSurfaceLogNormal(const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& surface) {
+				QL_REQUIRE(!surface.empty(), "empty surface");
+				return QuantExt::ZeroInflation::isCPIVolSurfaceLogNormal(surface.currentLink());
+		}
+
+		QuantLib::Real qleInflationLinkedBondQuoteFactor(const boost::shared_ptr<QuantLib::Bond>& bond) {
+				return QuantExt::inflationLinkedBondQuoteFactor(bond);
+		}
+
+		QuantLib::Date qleDetermineLatestRelevantDate(const std::vector<boost::shared_ptr<Leg> >& legs, const std::vector<bool>& includeIndexEstimationEndDate) {
+				return QuantExt::determineLatestRelevantDate(qleToLegs(legs), includeIndexEstimationEndDate);
+		}
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate) {
 				return QuantExt::CashFlows::sumCashflows(leg, startDate, endDate);
