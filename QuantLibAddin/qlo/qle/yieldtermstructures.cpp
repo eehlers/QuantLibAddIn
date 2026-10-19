@@ -193,6 +193,12 @@ namespace QuantLibAddin {
 						new QuantExt::IborFallbackCurve(originalIndex, rfrIndex, spread, switchDate));
 		}
 
+		QleImpliedTermStructureTime::QleImpliedTermStructureTime(const shared_ptr<ValueObject>& properties,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& curve, QuantLib::Real referenceTime, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::Extrapolator>(new QuantExt::ImpliedTermStructure(curve, referenceTime));
+		}
+
 		QleImpliedTermStructure::QleImpliedTermStructure(
 				const shared_ptr<ValueObject>& properties,
 				const QuantLib::Handle<QuantLib::YieldTermStructure>& curve,

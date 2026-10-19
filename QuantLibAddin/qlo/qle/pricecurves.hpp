@@ -54,6 +54,13 @@ namespace QuantLibAddin {
 						const QleQuoteHandle& correlation, const QuantLib::DayCounter& dayCounter, bool permanent);
 		};
 
+		class QleFlatCorrelationSettlementDays : public CorrelationTermStructure {
+			public:
+				QleFlatCorrelationSettlementDays(const QleProps& properties, QuantLib::Natural settlementDays,
+						const QuantLib::Calendar& calendar, const QleQuoteHandle& correlation, const QuantLib::DayCounter& dayCounter,
+						bool permanent);
+		};
+
 		class QleInterpolatedCorrelationCurve : public CorrelationTermStructure {
 			public:
 				QleInterpolatedCorrelationCurve(const QleProps& properties, const std::vector<QuantLib::Date>& dates,

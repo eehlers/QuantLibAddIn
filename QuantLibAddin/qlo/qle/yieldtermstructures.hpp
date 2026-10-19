@@ -138,6 +138,12 @@ namespace QuantLibAddin {
 						bool permanent);
 		};
 
+		class QleImpliedTermStructureTime : public YieldTermStructure {
+			public:
+				QleImpliedTermStructureTime(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& curve, QuantLib::Real referenceTime, bool permanent);
+		};
+
 		class QleImpliedTermStructure : public YieldTermStructure {
 			public:
 				QleImpliedTermStructure(

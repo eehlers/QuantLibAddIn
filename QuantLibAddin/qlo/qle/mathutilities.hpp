@@ -56,6 +56,9 @@ namespace QuantLibAddin {
 				const QuantLib::Matrix& gamma, QuantLib::Real p);
 		std::vector<long> qleStopLightBounds(const std::vector<QuantLib::Real>& stopLightP, QuantLib::Size observations,
 				QuantLib::Real p);
+		std::vector<long> qleStopLightBoundsSimulated(const std::vector<QuantLib::Real>& stopLightP, QuantLib::Size observations,
+				QuantLib::Size numberOfDays, QuantLib::Real p, QuantLib::Size numberOfPortfolios, const QuantLib::Matrix& correlation,
+				QuantLib::Size samples, QuantLib::Size seed);
 		std::vector<QuantLib::Real> qleDecorrelateOverlappingPnls(const std::vector<QuantLib::Real>& pnl, QuantLib::Size numberOfDays);
 		bool qleCheckBarrier(QuantLib::Real spot, QuantLib::Barrier::Type type, QuantLib::Real barrier, bool strictComparison);
 		QuantLib::Real qleSeasonalizeCPI(const QuantLib::Date& observationDate, QuantLib::Real cpi,

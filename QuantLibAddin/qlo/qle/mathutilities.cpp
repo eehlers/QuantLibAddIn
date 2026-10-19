@@ -102,6 +102,15 @@ namespace QuantLibAddin {
 				return std::vector<long>(b.begin(), b.end());
 		}
 
+		std::vector<long> qleStopLightBoundsSimulated(const std::vector<QuantLib::Real>& stopLightP, QuantLib::Size observations,
+				QuantLib::Size numberOfDays, QuantLib::Real p, QuantLib::Size numberOfPortfolios, const QuantLib::Matrix& correlation,
+				QuantLib::Size samples, QuantLib::Size seed) {
+				QuantLib::Matrix c = correlation.empty() ? QuantLib::Matrix(1, 1, 1.0) : correlation;
+				std::vector<QuantLib::Size> b =
+						QuantExt::stopLightBounds(stopLightP, observations, numberOfDays, p, numberOfPortfolios, c, samples, seed);
+				return std::vector<long>(b.begin(), b.end());
+		}
+
 		std::vector<QuantLib::Real> qleDecorrelateOverlappingPnls(const std::vector<QuantLib::Real>& pnl, QuantLib::Size numberOfDays) {
 				return QuantExt::decorrelateOverlappingPnls(pnl, numberOfDays);
 		}

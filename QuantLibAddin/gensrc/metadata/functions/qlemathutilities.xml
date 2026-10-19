@@ -520,5 +520,61 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleStopLightBoundsSimulated'>
+			<description>Traffic light bounds for a VaR backtest with overlapping days and correlated portfolios (Monte Carlo).</description>
+			<alias>QuantLibAddin::qleStopLightBoundsSimulated</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='StopLightP'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>traffic light probabilities (e.g. 0.95, 0.9999).</description>
+					</Parameter>
+					<Parameter name='Observations'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of observations.</description>
+					</Parameter>
+					<Parameter name='NumberOfDays' default='10'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of overlapping days.</description>
+					</Parameter>
+					<Parameter name='Quantile' default='0.99'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>VaR confidence level.</description>
+					</Parameter>
+					<Parameter name='NumberOfPortfolios' default='1'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of portfolios.</description>
+					</Parameter>
+					<Parameter name='Correlation'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>portfolio correlation matrix (empty for 1x1 identity).</description>
+					</Parameter>
+					<Parameter name='Samples' default='1500000'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Monte Carlo samples.</description>
+					</Parameter>
+					<Parameter name='Seed' default='42'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>random seed.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

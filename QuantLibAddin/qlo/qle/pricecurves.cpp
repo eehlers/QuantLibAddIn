@@ -56,6 +56,13 @@ namespace QuantLibAddin {
 				libraryObject_ = ExtPtr(new QuantExt::FlatCorrelation(referenceDate, correlation, dayCounter));
 		}
 
+		QleFlatCorrelationSettlementDays::QleFlatCorrelationSettlementDays(const QleProps& properties,
+				QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar, const QleQuoteHandle& correlation,
+				const QuantLib::DayCounter& dayCounter, bool permanent)
+		: CorrelationTermStructure(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::FlatCorrelation(settlementDays, calendar, correlation, dayCounter));
+		}
+
 		QleInterpolatedCorrelationCurve::QleInterpolatedCorrelationCurve(const QleProps& properties,
 				const std::vector<QuantLib::Date>& dates, const std::vector<QleQuoteHandle>& correlations,
 				const QuantLib::DayCounter& dayCounter, const QuantLib::Calendar& calendar,

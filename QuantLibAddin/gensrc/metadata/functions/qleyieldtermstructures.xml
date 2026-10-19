@@ -455,5 +455,28 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleImpliedTermStructureTime'>
+			<libraryFunction>QleImpliedTermStructureTime</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ReferenceTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference time (year fraction) of the implied curve.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>
