@@ -47,6 +47,7 @@
 #include <qle/instruments/crossccyfixfloatswap.hpp>
 #include <qle/instruments/crossccybasismtmresetswap.hpp>
 #include <qle/instruments/crossccyfixfloatmtmresetswap.hpp>
+#include <qle/instruments/currencyswap.hpp>
 #include <qle/instruments/averageois.hpp>
 #include <qle/instruments/fixedbmaswap.hpp>
 #include <qle/instruments/brlcdiswap.hpp>
@@ -288,6 +289,40 @@ namespace QuantLibAddin {
 						nominal, fixedCurrency, *fixedSchedule, fixedRate, fixedDayCount, fixedPaymentBdc, fixedPaymentLag,
 						fixedPaymentCalendar, floatCurrency, *floatSchedule, floatIndex, floatSpread, floatPaymentBdc,
 						floatPaymentLag, floatPaymentCalendar, fxIndex, resetsOnFloatLeg, receiveFixed));
+		}
+
+		QleVanillaCrossCurrencySwap::QleVanillaCrossCurrencySwap(const QleProps& properties, bool payFixed, const QuantLib::Currency& fixedCcy, QuantLib::Real fixedNominal,
+						const QleSchedulePtr& fixedSchedule, QuantLib::Rate fixedRate, const QuantLib::DayCounter& fixedDayCount,
+						const QuantLib::Currency& floatCcy, QuantLib::Real floatNominal, const QleSchedulePtr& floatSchedule,
+						const QleIborPtr& iborIndex, QuantLib::Rate floatSpread,
+						bool isPhysicallySettled, bool isResettable, bool permanent)
+		: Swap(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::VanillaCrossCurrencySwap(payFixed, fixedCcy, fixedNominal, *fixedSchedule, fixedRate, fixedDayCount, floatCcy,
+						floatNominal, *floatSchedule, iborIndex, floatSpread, QuantLib::ext::nullopt, isPhysicallySettled, isResettable));
+		}
+
+		QleCrossCurrencySwapFixFloat::QleCrossCurrencySwapFixFloat(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const std::vector<QuantLib::Real>& fixedRates1, const QuantLib::DayCounter& dayCount1,
+						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const QleIborPtr& index2, const std::vector<QuantLib::Real>& spreads2,
+						bool isPhysicallySettled, bool isResettable, bool permanent)
+		: Swap(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CrossCurrencySwap(pay1, ccy1, nominals1, *schedule1, fixedRates1, dayCount1, ccy2, nominals2, *schedule2,
+						index2, spreads2, QuantLib::ext::nullopt, isPhysicallySettled, isResettable));
+		}
+
+		QleCrossCurrencySwapFixFix::QleCrossCurrencySwapFixFix(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const std::vector<QuantLib::Real>& fixedRates1, const QuantLib::DayCounter& dayCount1,
+						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const std::vector<QuantLib::Real>& fixedRates2, const QuantLib::DayCounter& dayCount2,
+						bool isPhysicallySettled, bool isResettable, bool permanent)
+		: Swap(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CrossCurrencySwap(pay1, ccy1, nominals1, *schedule1, fixedRates1, dayCount1, ccy2, nominals2, *schedule2,
+						fixedRates2, dayCount2, QuantLib::ext::nullopt, isPhysicallySettled, isResettable));
+		}
+
+		QleCrossCurrencySwapFloatFloat::QleCrossCurrencySwapFloatFloat(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const QleIborPtr& index1, const std::vector<QuantLib::Real>& spreads1,
+						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const QleIborPtr& index2, const std::vector<QuantLib::Real>& spreads2,
+						bool isPhysicallySettled, bool isResettable, bool permanent)
+		: Swap(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CrossCurrencySwap(pay1, ccy1, nominals1, *schedule1, index1, spreads1, ccy2, nominals2, *schedule2,
+						index2, spreads2, QuantLib::ext::nullopt, isPhysicallySettled, isResettable));
 		}
 
 		QleAverageOIS::QleAverageOIS(const QleProps& properties, bool payFixed, QuantLib::Real nominal,

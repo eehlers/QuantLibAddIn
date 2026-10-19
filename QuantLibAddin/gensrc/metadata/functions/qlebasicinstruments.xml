@@ -1463,5 +1463,313 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleVanillaCrossCurrencySwap'>
+			<libraryFunction>QleVanillaCrossCurrencySwap</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PayFixed' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay the fixed leg.</description>
+					</Parameter>
+					<Parameter name='FixedCurrency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg currency.</description>
+					</Parameter>
+					<Parameter name='FixedNominal'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg nominal.</description>
+					</Parameter>
+					<Parameter name='FixedSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='FixedRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed rate.</description>
+					</Parameter>
+					<Parameter name='FixedDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed leg day counter.</description>
+					</Parameter>
+					<Parameter name='FloatCurrency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg currency.</description>
+					</Parameter>
+					<Parameter name='FloatNominal'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg nominal.</description>
+					</Parameter>
+					<Parameter name='FloatSchedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating leg Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FloatSpread' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>floating spread.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if physically settled (notional exchange).</description>
+					</Parameter>
+					<Parameter name='Resettable' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if resettable.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossCurrencySwapFixFloat'>
+			<libraryFunction>QleCrossCurrencySwapFixFloat</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PayFixed' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay the fixed leg.</description>
+					</Parameter>
+					<Parameter name='Currency1'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 currency.</description>
+					</Parameter>
+					<Parameter name='Nominals1'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 1 nominals.</description>
+					</Parameter>
+					<Parameter name='Schedule1'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='FixedRates1'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 1 fixed rates.</description>
+					</Parameter>
+					<Parameter name='DayCounter1' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 fixed day counter.</description>
+					</Parameter>
+					<Parameter name='Currency2'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 currency.</description>
+					</Parameter>
+					<Parameter name='Nominals2'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 2 nominals.</description>
+					</Parameter>
+					<Parameter name='Schedule2'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex2'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spreads2'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 2 spreads.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if physically settled (notional exchange).</description>
+					</Parameter>
+					<Parameter name='Resettable' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if resettable.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossCurrencySwapFixFix'>
+			<libraryFunction>QleCrossCurrencySwapFixFix</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Pay1' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay leg 1.</description>
+					</Parameter>
+					<Parameter name='Currency1'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 currency.</description>
+					</Parameter>
+					<Parameter name='Nominals1'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 1 nominals.</description>
+					</Parameter>
+					<Parameter name='Schedule1'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='FixedRates1'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 1 fixed rates.</description>
+					</Parameter>
+					<Parameter name='DayCounter1' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 fixed day counter.</description>
+					</Parameter>
+					<Parameter name='Currency2'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 currency.</description>
+					</Parameter>
+					<Parameter name='Nominals2'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 2 nominals.</description>
+					</Parameter>
+					<Parameter name='Schedule2'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='FixedRates2'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 2 fixed rates.</description>
+					</Parameter>
+					<Parameter name='DayCounter2' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 fixed day counter.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if physically settled (notional exchange).</description>
+					</Parameter>
+					<Parameter name='Resettable' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if resettable.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossCurrencySwapFloatFloat'>
+			<libraryFunction>QleCrossCurrencySwapFloatFloat</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Pay1' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay leg 1.</description>
+					</Parameter>
+					<Parameter name='Currency1'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 currency.</description>
+					</Parameter>
+					<Parameter name='Nominals1'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 1 nominals.</description>
+					</Parameter>
+					<Parameter name='Schedule1'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex1'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 1 IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spreads1'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 1 spreads.</description>
+					</Parameter>
+					<Parameter name='Currency2'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 currency.</description>
+					</Parameter>
+					<Parameter name='Nominals2'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 2 nominals.</description>
+					</Parameter>
+					<Parameter name='Schedule2'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex2'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>leg 2 IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Spreads2'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg 2 spreads.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if physically settled (notional exchange).</description>
+					</Parameter>
+					<Parameter name='Resettable' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if resettable.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

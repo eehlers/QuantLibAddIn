@@ -241,6 +241,36 @@ namespace QuantLibAddin {
 																				bool receiveFixed, bool permanent);
 		};
 
+		class QleVanillaCrossCurrencySwap : public Swap {
+			public:
+				QleVanillaCrossCurrencySwap(const QleProps& properties, bool payFixed, const QuantLib::Currency& fixedCcy, QuantLib::Real fixedNominal,
+						const QleSchedulePtr& fixedSchedule, QuantLib::Rate fixedRate, const QuantLib::DayCounter& fixedDayCount,
+						const QuantLib::Currency& floatCcy, QuantLib::Real floatNominal, const QleSchedulePtr& floatSchedule,
+						const QleIborPtr& iborIndex, QuantLib::Rate floatSpread,
+						bool isPhysicallySettled, bool isResettable, bool permanent);
+		};
+
+		class QleCrossCurrencySwapFixFloat : public Swap {
+			public:
+				QleCrossCurrencySwapFixFloat(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const std::vector<QuantLib::Real>& fixedRates1, const QuantLib::DayCounter& dayCount1,
+						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const QleIborPtr& index2, const std::vector<QuantLib::Real>& spreads2,
+						bool isPhysicallySettled, bool isResettable, bool permanent);
+		};
+
+		class QleCrossCurrencySwapFixFix : public Swap {
+			public:
+				QleCrossCurrencySwapFixFix(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const std::vector<QuantLib::Real>& fixedRates1, const QuantLib::DayCounter& dayCount1,
+						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const std::vector<QuantLib::Real>& fixedRates2, const QuantLib::DayCounter& dayCount2,
+						bool isPhysicallySettled, bool isResettable, bool permanent);
+		};
+
+		class QleCrossCurrencySwapFloatFloat : public Swap {
+			public:
+				QleCrossCurrencySwapFloatFloat(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const QleIborPtr& index1, const std::vector<QuantLib::Real>& spreads1,
+						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const QleIborPtr& index2, const std::vector<QuantLib::Real>& spreads2,
+						bool isPhysicallySettled, bool isResettable, bool permanent);
+		};
+
 		class QleAverageOIS : public Swap {
 			public:
 				QleAverageOIS(const QleProps& properties, bool payFixed, QuantLib::Real nominal,
