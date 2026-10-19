@@ -143,6 +143,15 @@ namespace QuantLibAddin {
 						new QuantExt::WeightedYieldTermStructure(yts1, yts2, w1, w2));
 		}
 
+		QleBondYieldShiftedCurveSpread::QleBondYieldShiftedCurveSpread(
+				const shared_ptr<ValueObject>& properties,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& originalCurve,
+				QuantLib::Real bondSpread, QuantLib::Real duration, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = shared_ptr<QuantLib::Extrapolator>(
+						new QuantExt::BondYieldShiftedCurveTermStructure(originalCurve, bondSpread, duration));
+		}
+
 		QleBondYieldShiftedCurve::QleBondYieldShiftedCurve(
 				const shared_ptr<ValueObject>& properties,
 				const QuantLib::Handle<QuantLib::YieldTermStructure>& originalCurve,

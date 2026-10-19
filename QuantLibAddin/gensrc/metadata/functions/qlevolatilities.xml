@@ -594,5 +594,125 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleBlackVarianceSurfaceMoneynessSpotFloating'>
+			<libraryFunction>QleBlackVarianceSurfaceMoneynessSpotFloating</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot' exampleValue='100.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times.</description>
+					</Parameter>
+					<Parameter name='Moneyness'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>moneyness levels (rows).</description>
+					</Parameter>
+					<Parameter name='Vols' exampleValue='0.2'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol quote matrix, rows moneyness, columns times.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='StickyStrike' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for sticky strike.</description>
+					</Parameter>
+					<Parameter name='FlatExtrapMoneyness' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for flat moneyness extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVarianceSurfaceMoneynessForwardFloating'>
+			<libraryFunction>QleBlackVarianceSurfaceMoneynessForwardFloating</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot' exampleValue='100.0'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>spot quote (ID or number).</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>QuantLib::Time</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times.</description>
+					</Parameter>
+					<Parameter name='Moneyness'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>moneyness levels (rows).</description>
+					</Parameter>
+					<Parameter name='Vols' exampleValue='0.2'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol quote matrix, rows moneyness, columns times.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ForTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign/dividend YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='DomTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic/risk-free YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='StickyStrike' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for sticky strike.</description>
+					</Parameter>
+					<Parameter name='FlatExtrapMoneyness' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for flat moneyness extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

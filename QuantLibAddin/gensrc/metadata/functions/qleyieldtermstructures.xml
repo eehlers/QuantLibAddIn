@@ -478,5 +478,33 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleBondYieldShiftedCurveSpread'>
+			<libraryFunction>QleBondYieldShiftedCurveSpread</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OriginalCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>original YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='BondSpread'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond yield spread.</description>
+					</Parameter>
+					<Parameter name='Duration'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond duration.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

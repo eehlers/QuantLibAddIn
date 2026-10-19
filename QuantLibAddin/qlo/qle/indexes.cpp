@@ -131,6 +131,17 @@ namespace QuantLibAddin {
 						new QuantExt::FallbackOvernightIndex(originalIndex, rfrIndex, spread, switchDate, useRfrCurve));
 		}
 
+		FallbackOvernightIndexCurve::FallbackOvernightIndexCurve(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& originalIndex,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& rfrIndex, QuantLib::Real spread,
+						const QuantLib::Date& switchDate, const QuantLib::Handle<QuantLib::YieldTermStructure>& forwardingCurve,
+						bool permanent)
+		: OvernightIndex(properties, permanent)
+		{
+				libraryObject_ = boost::shared_ptr<QuantLib::Index>(
+						new QuantExt::FallbackOvernightIndex(originalIndex, rfrIndex, spread, switchDate, forwardingCurve));
+		}
+
 		InterpolatedIborIndex::InterpolatedIborIndex(
 						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 						const boost::shared_ptr<QuantLib::IborIndex>& shortIndex,

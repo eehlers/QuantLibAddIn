@@ -208,6 +208,16 @@ namespace QuantLibAddin {
 						times, moneyness, vols, dayCounter, stickyStrike, flatExtrapMoneyness));
 		}
 
+		QleBlackVarianceSurfaceMoneynessSpotFloating::QleBlackVarianceSurfaceMoneynessSpotFloating(const QleProps& properties,
+				const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
+				const std::vector<QuantLib::Time>& times, const std::vector<QuantLib::Real>& moneyness,
+				const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dayCounter,
+				bool stickyStrike, bool flatExtrapMoneyness, bool permanent)
+		: BlackVolTermStructure(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::BlackVarianceSurfaceMoneynessSpot(calendar, spot,
+						times, moneyness, vols, dayCounter, stickyStrike, flatExtrapMoneyness));
+		}
+
 		QleBlackVarianceSurfaceMoneynessForward::QleBlackVarianceSurfaceMoneynessForward(const QleProps& properties,
 				const QuantLib::Date& referenceDate, const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
 				const std::vector<QuantLib::Time>& times, const std::vector<QuantLib::Real>& moneyness,
@@ -216,6 +226,17 @@ namespace QuantLibAddin {
 				bool stickyStrike, bool flatExtrapMoneyness, bool permanent)
 		: BlackVolTermStructure(properties, permanent) {
 				libraryObject_ = ExtPtr(new QuantExt::BlackVarianceSurfaceMoneynessForward(referenceDate, calendar, spot,
+						times, moneyness, vols, dayCounter, forTS, domTS, stickyStrike, flatExtrapMoneyness));
+		}
+
+		QleBlackVarianceSurfaceMoneynessForwardFloating::QleBlackVarianceSurfaceMoneynessForwardFloating(const QleProps& properties,
+				const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
+				const std::vector<QuantLib::Time>& times, const std::vector<QuantLib::Real>& moneyness,
+				const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dayCounter,
+				const QleYtsHandle& forTS, const QleYtsHandle& domTS,
+				bool stickyStrike, bool flatExtrapMoneyness, bool permanent)
+		: BlackVolTermStructure(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::BlackVarianceSurfaceMoneynessForward(calendar, spot,
 						times, moneyness, vols, dayCounter, forTS, domTS, stickyStrike, flatExtrapMoneyness));
 		}
 

@@ -95,6 +95,14 @@ namespace QuantLibAddin {
 						bool permanent);
 		};
 
+		class QleBondYieldShiftedCurveSpread : public YieldTermStructure {
+			public:
+				QleBondYieldShiftedCurveSpread(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& originalCurve,
+						QuantLib::Real bondSpread, QuantLib::Real duration, bool permanent);
+		};
+
 		class QleBondYieldShiftedCurve : public YieldTermStructure {
 			public:
 				QleBondYieldShiftedCurve(

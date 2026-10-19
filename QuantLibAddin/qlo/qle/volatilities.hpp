@@ -155,10 +155,27 @@ namespace QuantLibAddin {
 						bool stickyStrike, bool flatExtrapMoneyness, bool permanent);
 		};
 
+		class QleBlackVarianceSurfaceMoneynessSpotFloating : public BlackVolTermStructure {
+			public:
+				QleBlackVarianceSurfaceMoneynessSpotFloating(const QleProps& properties, const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
+						const std::vector<QuantLib::Time>& times, const std::vector<QuantLib::Real>& moneyness,
+						const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dayCounter,
+						bool stickyStrike, bool flatExtrapMoneyness, bool permanent);
+		};
+
 		class QleBlackVarianceSurfaceMoneynessForward : public BlackVolTermStructure {
 			public:
 				QleBlackVarianceSurfaceMoneynessForward(const QleProps& properties, const QuantLib::Date& referenceDate,
 						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
+						const std::vector<QuantLib::Time>& times, const std::vector<QuantLib::Real>& moneyness,
+						const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dayCounter,
+						const QleYtsHandle& forTS, const QleYtsHandle& domTS,
+						bool stickyStrike, bool flatExtrapMoneyness, bool permanent);
+		};
+
+		class QleBlackVarianceSurfaceMoneynessForwardFloating : public BlackVolTermStructure {
+			public:
+				QleBlackVarianceSurfaceMoneynessForwardFloating(const QleProps& properties, const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
 						const std::vector<QuantLib::Time>& times, const std::vector<QuantLib::Real>& moneyness,
 						const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dayCounter,
 						const QleYtsHandle& forTS, const QleYtsHandle& domTS,

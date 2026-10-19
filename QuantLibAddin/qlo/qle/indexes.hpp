@@ -105,6 +105,15 @@ namespace QuantLibAddin {
 						bool permanent);
 		};
 
+		class FallbackOvernightIndexCurve : public OvernightIndex {
+			public:
+				FallbackOvernightIndexCurve(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& originalIndex,
+						const boost::shared_ptr<QuantLib::OvernightIndex>& rfrIndex, QuantLib::Real spread,
+						const QuantLib::Date& switchDate, const QuantLib::Handle<QuantLib::YieldTermStructure>& forwardingCurve,
+						bool permanent);
+		};
+
 		class InterpolatedIborIndex : public IborIndex {
 			public:
 				InterpolatedIborIndex(
