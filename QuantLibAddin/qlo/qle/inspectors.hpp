@@ -1,0 +1,139 @@
+/* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+
+/*
+ Copyright (C) 2026
+
+ This file is part of QuantLib, a free-software/open-source library
+ for financial quantitative analysts and developers - https://www.quantlib.org/
+
+ QuantLib is free software: you can redistribute it and/or modify it
+ under the terms of the QuantLib license.  You should have received a
+ copy of the license along with this program; if not, please email
+ <quantlib-dev@lists.sf.net>. The license is also available online at
+ <https://www.quantlib.org/license.shtml>.
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE.  See the license for more details.
+*/
+
+#ifndef qla_qle_inspectors_hpp
+#define qla_qle_inspectors_hpp
+
+#include <ql/handle.hpp>
+#include <ql/quote.hpp>
+#include <ql/index.hpp>
+#include <ql/pricingengine.hpp>
+#include <ql/termstructure.hpp>
+#include <ql/termstructures/yieldtermstructure.hpp>
+#include <ql/termstructures/bootstraphelper.hpp>
+#include <ql/termstructures/yield/ratehelpers.hpp>
+#include <ql/cashflows/couponpricer.hpp>
+#include <ql/math/interpolation.hpp>
+#include <ql/time/date.hpp>
+#include <ql/time/period.hpp>
+#include <ql/time/calendar.hpp>
+#include <ql/time/daycounter.hpp>
+#include <ql/currency.hpp>
+#include <qle/models/parametrization.hpp>
+#include <qle/models/linkablecalibratedmodel.hpp>
+#include <qle/termstructures/pricetermstructure.hpp>
+#include <qle/termstructures/correlationtermstructure.hpp>
+#include <qle/indexes/equityindex.hpp>
+#include <qle/indexes/fxindex.hpp>
+#include <qle/indexes/interpolatediborindex.hpp>
+#include <qle/indexes/fallbackiborindex.hpp>
+#include <qle/indexes/bondindex.hpp>
+#include <qle/time/fxdategeneration.hpp>
+#include <boost/shared_ptr.hpp>
+#include <string>
+#include <vector>
+
+namespace QuantLibAddin {
+
+		QuantLib::Real qleOvernightIndexedCouponPricerEffectiveSpread(const boost::shared_ptr<QuantLib::FloatingRateCouponPricer>& obj);
+		QuantLib::Real qleOvernightIndexedCouponPricerEffectiveIndexFixing(const boost::shared_ptr<QuantLib::FloatingRateCouponPricer>& obj);
+		QuantLib::Date qleBMAIndexWrapperAdjustedFixingDate(const boost::shared_ptr<QuantLib::Index>& obj, const QuantLib::Date& fixingDate);
+		QuantLib::Real qleBondFuturesIndexForecastFixing(const boost::shared_ptr<QuantExt::BondFuturesIndex>& obj, const QuantLib::Date& fixingDate);
+		std::string qleBondFuturesIndexFutureContract(const boost::shared_ptr<QuantExt::BondFuturesIndex>& obj);
+		QuantLib::Date qleBondFuturesIndexFutureExpiryDate(const boost::shared_ptr<QuantExt::BondFuturesIndex>& obj);
+		QuantLib::Real qleBondFuturesIndexConversionFactor(const boost::shared_ptr<QuantExt::BondFuturesIndex>& obj);
+		bool qleBondFuturesIndexDirty(const boost::shared_ptr<QuantExt::BondFuturesIndex>& obj);
+		QuantLib::Real qleBondIndexForecastFixing(const boost::shared_ptr<QuantLib::Index>& obj, const QuantLib::Date& fixingDate);
+		std::string qleBondIndexSecurityName(const boost::shared_ptr<QuantLib::Index>& obj);
+		bool qleBondIndexDirty(const boost::shared_ptr<QuantLib::Index>& obj);
+		bool qleBondIndexRelative(const boost::shared_ptr<QuantLib::Index>& obj);
+		bool qleBondIndexConditionalOnSurvival(const boost::shared_ptr<QuantLib::Index>& obj);
+		QuantLib::Date qleBondIndexIssueDate(const boost::shared_ptr<QuantLib::Index>& obj);
+		QuantLib::Real qleBondIndexPriceQuoteBaseValue(const boost::shared_ptr<QuantLib::Index>& obj);
+		std::vector<QuantLib::Real> qleCompositeIndexWeights(const boost::shared_ptr<QuantLib::Index>& obj);
+		QuantLib::BusinessDayConvention qleConstantMaturityBondIndexConvention(const boost::shared_ptr<QuantLib::Index>& obj);
+		bool qleConstantMaturityBondIndexEndOfMonth(const boost::shared_ptr<QuantLib::Index>& obj);
+		QuantLib::Currency qleEquityIndex2Currency(const boost::shared_ptr<QuantExt::EquityIndex2>& obj);
+		std::string qleEquityIndex2FamilyName(const boost::shared_ptr<QuantExt::EquityIndex2>& obj);
+		QuantLib::Real qleEquityIndex2ForecastFixing(const boost::shared_ptr<QuantExt::EquityIndex2>& obj, const QuantLib::Date& fixingDate);
+		QuantLib::Real qleFallbackOvernightIndexSpread(const boost::shared_ptr<QuantLib::Index>& obj);
+		QuantLib::Date qleFallbackOvernightIndexSwitchDate(const boost::shared_ptr<QuantLib::Index>& obj);
+		std::string qleFxIndexFamilyName(const boost::shared_ptr<QuantExt::FxIndex>& obj);
+		long qleFxIndexFixingDays(const boost::shared_ptr<QuantExt::FxIndex>& obj);
+		QuantLib::Date qleFxIndexFixingDate(const boost::shared_ptr<QuantExt::FxIndex>& obj, const QuantLib::Date& valueDate);
+		bool qleFxIndexUseQuote(const boost::shared_ptr<QuantExt::FxIndex>& obj);
+		QuantLib::Date qleFxIndexValueDate(const boost::shared_ptr<QuantExt::FxIndex>& obj, const QuantLib::Date& fixingDate);
+		QuantLib::Real qleFxIndexForecastFixing(const boost::shared_ptr<QuantExt::FxIndex>& obj, QuantLib::Time fixingTime);
+		QuantLib::Date qleGenericIndexExpiry(const boost::shared_ptr<QuantLib::Index>& obj);
+		long qleInterpolatedIborIndexCalendarDays(const boost::shared_ptr<QuantExt::InterpolatedIborIndex>& obj);
+		bool qleInterpolatedIborIndexParCouponMode(const boost::shared_ptr<QuantExt::InterpolatedIborIndex>& obj);
+		long qleCrossAssetModelBrownians(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		long qleCrossAssetModelAuxBrownians(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		long qleCrossAssetModelTotalNumberOfParameters(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		bool qleCrossAssetModelPiecewiseIntegrationWrapper(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		QuantLib::Real qleCrossAssetModelInfdkYY(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI, QuantLib::Time argT, QuantLib::Time argS, QuantLib::Time argT5, QuantLib::Real argZ, QuantLib::Real argY, QuantLib::Real irz);
+		QuantLib::Real qleFxBsParametrizationSigma(const boost::shared_ptr<QuantExt::Parametrization>& obj, QuantLib::Time argT);
+		QuantLib::Real qleFxBsParametrizationStdDeviation(const boost::shared_ptr<QuantExt::Parametrization>& obj, QuantLib::Time argT);
+		std::vector<bool> qleHwModelMoveVolatilityRaw(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI);
+		bool qleIrModelSupportsCache(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		QuantLib::Date qleLgmImpliedYieldTermStructureReferenceDate(const boost::shared_ptr<QuantLib::YieldTermStructure>& obj);
+		std::vector<bool> qleLinearGaussMarkovModelMoveVolatility(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI);
+		std::vector<bool> qleLinearGaussMarkovModelMoveReversion(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI);
+		QuantLib::Currency qleCrossCcySwapEngineCurrency1(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleCrossCcySwapEngineCurrency2(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		std::vector<std::string> qleDiscountingCurrencySwapEngineCurrencies(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleDiscountingCurrencySwapEngineNpvCurrency(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		std::vector<std::string> qleDiscountingCurrencySwapEngineDeltaGammaCurrencies(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleDiscountingCurrencySwapEngineDeltaGammaNpvCurrency(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleDiscountingFxForwardEngineCurrency1(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleDiscountingFxForwardEngineCurrency2(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleDiscountingFxForwardEngineDeltaGammaDomCcy(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Currency qleDiscountingFxForwardEngineDeltaGammaForCcy(const boost::shared_ptr<QuantLib::PricingEngine>& obj);
+		QuantLib::Real qleExceptionQuoteQuote(const boost::shared_ptr<QuantLib::Quote>& obj);
+		QuantLib::Real qleLogQuoteQuote(const boost::shared_ptr<QuantLib::Quote>& obj);
+		QuantLib::Real qleAverageOISRateHelperOnSpread(const boost::shared_ptr<QuantLib::RateHelper>& obj);
+		QuantLib::Real qleBondYieldShiftedCurveTermStructureBondSpread(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Real qleBondYieldShiftedCurveTermStructureDuration(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Date qleIborFallbackCurveSwitchDate(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::DayCounter qleImpliedDefaultTermStructureDayCounter(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Calendar qleImpliedDefaultTermStructureCalendar(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		long qleImpliedDefaultTermStructureSettlementDays(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Date qleImpliedDefaultTermStructureMaxDate(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		std::vector<QuantLib::Date> qleImpliedDefaultTermStructureJumpDates(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		std::vector<QuantLib::Real> qleImpliedDefaultTermStructureJumpTimes(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::DayCounter qleImpliedTermStructureDayCounter(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Calendar qleImpliedTermStructureCalendar(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		long qleImpliedTermStructureSettlementDays(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Date qleImpliedTermStructureMaxDate(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		long qlePriceTermStructureAdapterSpotDays(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj);
+		QuantLib::Calendar qlePriceTermStructureAdapterSpotCalendar(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj);
+		QuantLib::Period qleProxyOptionletVolatilityBaseRateComputationPeriod(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Period qleProxyOptionletVolatilityTargetRateComputationPeriod(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Real qleProxyOptionletVolatilityScalingFactor(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Real qleSpreadedIndexYieldCurveSpread(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Real qleSpreadedPriceTermStructurePriceWithoutSpread(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj, QuantLib::Time argT);
+		std::vector<QuantLib::Real> qleStrippedYoYInflationOptionletVolYoyoptionletStrikes(const boost::shared_ptr<QuantLib::TermStructure>& obj, QuantLib::Size argI);
+		std::vector<QuantLib::Real> qleStrippedYoYInflationOptionletVolYoyoptionletVolatilities(const boost::shared_ptr<QuantLib::TermStructure>& obj, QuantLib::Size argI);
+		std::vector<QuantLib::Date> qleStrippedYoYInflationOptionletVolYoyoptionletFixingDates(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		std::vector<QuantLib::Real> qleStrippedYoYInflationOptionletVolYoyoptionletFixingTimes(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Calendar qleFxSettlementConventionSettlementCalendar(const boost::shared_ptr<QuantExt::FxSettlementConvention>& obj);
+
+}
+
+#endif

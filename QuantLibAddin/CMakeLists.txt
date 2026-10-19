@@ -220,6 +220,7 @@ add_library(QuantLibObjects STATIC
     qlo/qle/models.cpp
     qlo/qle/mathutilities.cpp
     qlo/qle/instrumentinspectors.cpp
+    qlo/qle/inspectors.cpp
     qlo/qle/calendars.cpp
     qlo/qle/quotes.cpp
     qlo/qle/time.cpp

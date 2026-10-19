@@ -1,0 +1,2030 @@
+<Category name='qleinspectors'>
+	<description>Inspectors for QuantExt indexes, term structures, models, pricing engines and other objects.</description>
+	<displayName>QuantExt Inspectors</displayName>
+	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
+	<libraryHeader>qle/quantext.hpp</libraryHeader>
+	<serializationIncludes>
+		<include>qlo/qle/inspectors.hpp</include>
+		<include>qlo/qle/basicinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/swap.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/payoffs.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/qle/bondinstruments.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/qle/calendars.hpp</include>
+		<include>qlo/qle/cashflows.hpp</include>
+		<include>qlo/couponvectors.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/capletvolstructure.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/volatilities.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/qle/creditinstruments.hpp</include>
+		<include>qlo/creditdefaultswap.hpp</include>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/qle/engines.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/processes.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/qle/iborindexes.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
+		<include>qlo/qle/instruments.hpp</include>
+		<include>qlo/qle/mathutilities.hpp</include>
+		<include>qlo/interpolation.hpp</include>
+		<include>qlo/qle/models.hpp</include>
+		<include>qlo/qle/optioninstruments.hpp</include>
+		<include>qlo/qle/pricingengines.hpp</include>
+		<include>qlo/qle/quotes.hpp</include>
+		<include>qlo/qle/ratehelpers.hpp</include>
+		<include>qlo/indexes/ibor/euribor.hpp</include>
+		<include>qlo/qle/swapinstruments.hpp</include>
+		<include>qlo/qle/time.hpp</include>
+		<include>qlo/qle/yieldtermstructures.hpp</include>
+		<include>qlo/conversions/coercequote.hpp</include>
+	</serializationIncludes>
+	<addinIncludes>
+		<include>qlo/qle/inspectors.hpp</include>
+		<include>qlo/qle/basicinstruments.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
+		<include>qlo/swap.hpp</include>
+		<include>qlo/leg.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/indexes/iborindex.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/payoffs.hpp</include>
+		<include>qlo/exercise.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/conversions/all.hpp</include>
+		<include>qlo/qle/bondinstruments.hpp</include>
+		<include>qlo/bonds.hpp</include>
+		<include>qlo/qle/calendars.hpp</include>
+		<include>qlo/qle/cashflows.hpp</include>
+		<include>qlo/couponvectors.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/capletvolstructure.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/volatilities.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
+		<include>qlo/qle/creditinstruments.hpp</include>
+		<include>qlo/creditdefaultswap.hpp</include>
+		<include>qlo/qle/volatilities.hpp</include>
+		<include>qlo/qle/engines.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/processes.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
+		<include>qlo/qle/iborindexes.hpp</include>
+		<include>qlo/defaulttermstructures.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
+		<include>qlo/qle/instruments.hpp</include>
+		<include>qlo/qle/mathutilities.hpp</include>
+		<include>qlo/interpolation.hpp</include>
+		<include>qlo/qle/models.hpp</include>
+		<include>qlo/qle/optioninstruments.hpp</include>
+		<include>qlo/qle/pricingengines.hpp</include>
+		<include>qlo/qle/quotes.hpp</include>
+		<include>qlo/qle/ratehelpers.hpp</include>
+		<include>qlo/indexes/ibor/euribor.hpp</include>
+		<include>qlo/qle/swapinstruments.hpp</include>
+		<include>qlo/qle/time.hpp</include>
+		<include>qlo/qle/yieldtermstructures.hpp</include>
+		<include>qlo/conversions/coercequote.hpp</include>
+	</addinIncludes>
+	<copyright>
+		Copyright (C) 2026
+	</copyright>
+	<Functions>
+
+		<!-- QuantExt inspectors -->
+
+		<Procedure name='qleOvernightIndexedCouponPricerEffectiveSpread'>
+			<description>Returns effectiveSpread of the given OvernightIndexedCouponPricer object.</description>
+			<alias>QuantLibAddin::qleOvernightIndexedCouponPricerEffectiveSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Pricer'>
+						<type>QuantLib::FloatingRateCouponPricer</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndexedCouponPricer object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleOvernightIndexedCouponPricerEffectiveIndexFixing'>
+			<description>Returns effectiveIndexFixing of the given OvernightIndexedCouponPricer object.</description>
+			<alias>QuantLibAddin::qleOvernightIndexedCouponPricerEffectiveIndexFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Pricer'>
+						<type>QuantLib::FloatingRateCouponPricer</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OvernightIndexedCouponPricer object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBMAIndexWrapperAdjustedFixingDate'>
+			<description>Returns adjustedFixingDate of the given BMAIndexWrapper object.</description>
+			<alias>QuantLibAddin::qleBMAIndexWrapperAdjustedFixingDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BMAIndexWrapper object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FixingDate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondFuturesIndexForecastFixing'>
+			<description>Returns forecastFixing of the given BondFuturesIndex object.</description>
+			<alias>QuantLibAddin::qleBondFuturesIndexForecastFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantExt::BondFuturesIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FixingDate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondFuturesIndexFutureContract'>
+			<description>Returns futureContract of the given BondFuturesIndex object.</description>
+			<alias>QuantLibAddin::qleBondFuturesIndexFutureContract</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantExt::BondFuturesIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondFuturesIndexFutureExpiryDate'>
+			<description>Returns futureExpiryDate of the given BondFuturesIndex object.</description>
+			<alias>QuantLibAddin::qleBondFuturesIndexFutureExpiryDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantExt::BondFuturesIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondFuturesIndexConversionFactor'>
+			<description>Returns conversionFactor of the given BondFuturesIndex object.</description>
+			<alias>QuantLibAddin::qleBondFuturesIndexConversionFactor</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantExt::BondFuturesIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondFuturesIndexDirty'>
+			<description>Returns dirty of the given BondFuturesIndex object.</description>
+			<alias>QuantLibAddin::qleBondFuturesIndexDirty</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BondFuturesIndex'>
+						<type>QuantExt::BondFuturesIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondFuturesIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexForecastFixing'>
+			<description>Returns forecastFixing of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexForecastFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FixingDate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexSecurityName'>
+			<description>Returns securityName of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexSecurityName</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexDirty'>
+			<description>Returns dirty of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexDirty</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexRelative'>
+			<description>Returns relative of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexRelative</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexConditionalOnSurvival'>
+			<description>Returns conditionalOnSurvival of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexConditionalOnSurvival</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexIssueDate'>
+			<description>Returns issueDate of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexIssueDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexPriceQuoteBaseValue'>
+			<description>Returns priceQuoteBaseValue of the given BondIndex object.</description>
+			<alias>QuantLibAddin::qleBondIndexPriceQuoteBaseValue</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCompositeIndexWeights'>
+			<description>Returns weights of the given CompositeIndex object.</description>
+			<alias>QuantLibAddin::qleCompositeIndexWeights</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CompositeIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleConstantMaturityBondIndexConvention'>
+			<description>Returns convention of the given ConstantMaturityBondIndex object.</description>
+			<alias>QuantLibAddin::qleConstantMaturityBondIndexConvention</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ConstantMaturityBondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::BusinessDayConvention</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleConstantMaturityBondIndexEndOfMonth'>
+			<description>Returns endOfMonth of the given ConstantMaturityBondIndex object.</description>
+			<alias>QuantLibAddin::qleConstantMaturityBondIndexEndOfMonth</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ConstantMaturityBondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2Currency'>
+			<description>Returns currency of the given EquityIndex2 object.</description>
+			<alias>QuantLibAddin::qleEquityIndex2Currency</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex2'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex2 object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2FamilyName'>
+			<description>Returns familyName of the given EquityIndex2 object.</description>
+			<alias>QuantLibAddin::qleEquityIndex2FamilyName</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex2'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex2 object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2ForecastFixing'>
+			<description>Returns forecastFixing of the given EquityIndex2 object.</description>
+			<alias>QuantLibAddin::qleEquityIndex2ForecastFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex2'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex2 object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FixingDate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFallbackOvernightIndexSpread'>
+			<description>Returns spread of the given FallbackOvernightIndex object.</description>
+			<alias>QuantLibAddin::qleFallbackOvernightIndexSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FallbackOvernightIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFallbackOvernightIndexSwitchDate'>
+			<description>Returns switchDate of the given FallbackOvernightIndex object.</description>
+			<alias>QuantLibAddin::qleFallbackOvernightIndexSwitchDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FallbackOvernightIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexFamilyName'>
+			<description>Returns familyName of the given FxIndex object.</description>
+			<alias>QuantLibAddin::qleFxIndexFamilyName</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexFixingDays'>
+			<description>Returns fixingDays of the given FxIndex object.</description>
+			<alias>QuantLibAddin::qleFxIndexFixingDays</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexFixingDate'>
+			<description>Returns fixingDate of the given FxIndex object.</description>
+			<alias>QuantLibAddin::qleFxIndexFixingDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='ValueDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ValueDate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexUseQuote'>
+			<description>Returns useQuote of the given FxIndex object.</description>
+			<alias>QuantLibAddin::qleFxIndexUseQuote</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexValueDate'>
+			<description>Returns valueDate of the given FxIndex object.</description>
+			<alias>QuantLibAddin::qleFxIndexValueDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FixingDate.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexForecastFixing'>
+			<description>Returns forecastFixing of the given FxIndex object.</description>
+			<alias>QuantLibAddin::qleFxIndexForecastFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FixingTime.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleGenericIndexExpiry'>
+			<description>Returns expiry of the given GenericIndex object.</description>
+			<alias>QuantLibAddin::qleGenericIndexExpiry</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GenericIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInterpolatedIborIndexCalendarDays'>
+			<description>Returns calendarDays of the given InterpolatedIborIndex object.</description>
+			<alias>QuantLibAddin::qleInterpolatedIborIndexCalendarDays</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='InterpolatedIborIndex'>
+						<type>QuantExt::InterpolatedIborIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>InterpolatedIborIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInterpolatedIborIndexParCouponMode'>
+			<description>Returns parCouponMode of the given InterpolatedIborIndex object.</description>
+			<alias>QuantLibAddin::qleInterpolatedIborIndexParCouponMode</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='InterpolatedIborIndex'>
+						<type>QuantExt::InterpolatedIborIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>InterpolatedIborIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelBrownians'>
+			<description>Returns brownians of the given CrossAssetModel object.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelBrownians</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelAuxBrownians'>
+			<description>Returns auxBrownians of the given CrossAssetModel object.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelAuxBrownians</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelTotalNumberOfParameters'>
+			<description>Returns totalNumberOfParameters of the given CrossAssetModel object.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelTotalNumberOfParameters</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelPiecewiseIntegrationWrapper'>
+			<description>Returns piecewiseIntegrationWrapper of the given CrossAssetModel object.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelPiecewiseIntegrationWrapper</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelInfdkYY'>
+			<description>Returns infdkYY of the given CrossAssetModel object.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelInfdkYY</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='ArgI'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgI.</description>
+					</Parameter>
+					<Parameter name='ArgT'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgT.</description>
+					</Parameter>
+					<Parameter name='ArgS'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgS.</description>
+					</Parameter>
+					<Parameter name='ArgT5'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgT5.</description>
+					</Parameter>
+					<Parameter name='ArgZ'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgZ.</description>
+					</Parameter>
+					<Parameter name='ArgY'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgY.</description>
+					</Parameter>
+					<Parameter name='Irz'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Irz.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxBsParametrizationSigma'>
+			<description>Returns sigma of the given FxBsParametrization object.</description>
+			<alias>QuantLibAddin::qleFxBsParametrizationSigma</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxBsParametrization object ID.</description>
+					</Parameter>
+					<Parameter name='ArgT'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgT.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxBsParametrizationStdDeviation'>
+			<description>Returns stdDeviation of the given FxBsParametrization object.</description>
+			<alias>QuantLibAddin::qleFxBsParametrizationStdDeviation</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxBsParametrization object ID.</description>
+					</Parameter>
+					<Parameter name='ArgT'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgT.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleHwModelMoveVolatilityRaw'>
+			<description>Returns MoveVolatilityRaw of the given HwModel object.</description>
+			<alias>QuantLibAddin::qleHwModelMoveVolatilityRaw</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>HwModel object ID.</description>
+					</Parameter>
+					<Parameter name='ArgI'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgI.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelSupportsCache'>
+			<description>Returns supportsCache of the given IrModel object.</description>
+			<alias>QuantLibAddin::qleIrModelSupportsCache</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLgmImpliedYieldTermStructureReferenceDate'>
+			<description>Returns referenceDate of the given LgmImpliedYieldTermStructure object.</description>
+			<alias>QuantLibAddin::qleLgmImpliedYieldTermStructureReferenceDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LgmImpliedYieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinearGaussMarkovModelMoveVolatility'>
+			<description>Returns MoveVolatility of the given LinearGaussMarkovModel object.</description>
+			<alias>QuantLibAddin::qleLinearGaussMarkovModelMoveVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='ArgI'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgI.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinearGaussMarkovModelMoveReversion'>
+			<description>Returns MoveReversion of the given LinearGaussMarkovModel object.</description>
+			<alias>QuantLibAddin::qleLinearGaussMarkovModelMoveReversion</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='ArgI'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgI.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossCcySwapEngineCurrency1'>
+			<description>Returns currency1 of the given CrossCcySwapEngine object.</description>
+			<alias>QuantLibAddin::qleCrossCcySwapEngineCurrency1</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossCcySwapEngine object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossCcySwapEngineCurrency2'>
+			<description>Returns currency2 of the given CrossCcySwapEngine object.</description>
+			<alias>QuantLibAddin::qleCrossCcySwapEngineCurrency2</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossCcySwapEngine object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingCurrencySwapEngineCurrencies'>
+			<description>Returns currencies of the given DiscountingCurrencySwapEngine object.</description>
+			<alias>QuantLibAddin::qleDiscountingCurrencySwapEngineCurrencies</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingCurrencySwapEngine object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingCurrencySwapEngineNpvCurrency'>
+			<description>Returns npvCurrency of the given DiscountingCurrencySwapEngine object.</description>
+			<alias>QuantLibAddin::qleDiscountingCurrencySwapEngineNpvCurrency</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingCurrencySwapEngine object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingCurrencySwapEngineDeltaGammaCurrencies'>
+			<description>Returns currencies of the given DiscountingCurrencySwapEngineDeltaGamma object.</description>
+			<alias>QuantLibAddin::qleDiscountingCurrencySwapEngineDeltaGammaCurrencies</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingCurrencySwapEngineDeltaGamma object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingCurrencySwapEngineDeltaGammaNpvCurrency'>
+			<description>Returns npvCurrency of the given DiscountingCurrencySwapEngineDeltaGamma object.</description>
+			<alias>QuantLibAddin::qleDiscountingCurrencySwapEngineDeltaGammaNpvCurrency</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingCurrencySwapEngineDeltaGamma object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingFxForwardEngineCurrency1'>
+			<description>Returns currency1 of the given DiscountingFxForwardEngine object.</description>
+			<alias>QuantLibAddin::qleDiscountingFxForwardEngineCurrency1</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingFxForwardEngine object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingFxForwardEngineCurrency2'>
+			<description>Returns currency2 of the given DiscountingFxForwardEngine object.</description>
+			<alias>QuantLibAddin::qleDiscountingFxForwardEngineCurrency2</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingFxForwardEngine object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingFxForwardEngineDeltaGammaDomCcy'>
+			<description>Returns domCcy of the given DiscountingFxForwardEngineDeltaGamma object.</description>
+			<alias>QuantLibAddin::qleDiscountingFxForwardEngineDeltaGammaDomCcy</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingFxForwardEngineDeltaGamma object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleDiscountingFxForwardEngineDeltaGammaForCcy'>
+			<description>Returns forCcy of the given DiscountingFxForwardEngineDeltaGamma object.</description>
+			<alias>QuantLibAddin::qleDiscountingFxForwardEngineDeltaGammaForCcy</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DiscountingFxForwardEngineDeltaGamma object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Currency</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleExceptionQuoteQuote'>
+			<description>Returns quote of the given ExceptionQuote object.</description>
+			<alias>QuantLibAddin::qleExceptionQuoteQuote</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Quote'>
+						<type>QuantLib::Quote</type>
+						<superType>libraryQuote</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ExceptionQuote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLogQuoteQuote'>
+			<description>Returns quote of the given LogQuote object.</description>
+			<alias>QuantLibAddin::qleLogQuoteQuote</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Quote'>
+						<type>QuantLib::Quote</type>
+						<superType>libraryQuote</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LogQuote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleAverageOISRateHelperOnSpread'>
+			<description>Returns onSpread of the given AverageOISRateHelper object.</description>
+			<alias>QuantLibAddin::qleAverageOISRateHelperOnSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='RateHelper'>
+						<type>QuantLib::RateHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>AverageOISRateHelper object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondYieldShiftedCurveTermStructureBondSpread'>
+			<description>Returns bondSpread of the given BondYieldShiftedCurveTermStructure object.</description>
+			<alias>QuantLibAddin::qleBondYieldShiftedCurveTermStructureBondSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondYieldShiftedCurveTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondYieldShiftedCurveTermStructureDuration'>
+			<description>Returns duration of the given BondYieldShiftedCurveTermStructure object.</description>
+			<alias>QuantLibAddin::qleBondYieldShiftedCurveTermStructureDuration</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondYieldShiftedCurveTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIborFallbackCurveSwitchDate'>
+			<description>Returns switchDate of the given IborFallbackCurve object.</description>
+			<alias>QuantLibAddin::qleIborFallbackCurveSwitchDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IborFallbackCurve object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedDefaultTermStructureDayCounter'>
+			<description>Returns dayCounter of the given ImpliedDefaultTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedDefaultTermStructureDayCounter</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedDefaultTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::DayCounter</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedDefaultTermStructureCalendar'>
+			<description>Returns calendar of the given ImpliedDefaultTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedDefaultTermStructureCalendar</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedDefaultTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Calendar</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedDefaultTermStructureSettlementDays'>
+			<description>Returns settlementDays of the given ImpliedDefaultTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedDefaultTermStructureSettlementDays</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedDefaultTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedDefaultTermStructureMaxDate'>
+			<description>Returns maxDate of the given ImpliedDefaultTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedDefaultTermStructureMaxDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedDefaultTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedDefaultTermStructureJumpDates'>
+			<description>Returns jumpDates of the given ImpliedDefaultTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedDefaultTermStructureJumpDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedDefaultTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedDefaultTermStructureJumpTimes'>
+			<description>Returns jumpTimes of the given ImpliedDefaultTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedDefaultTermStructureJumpTimes</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedDefaultTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedTermStructureDayCounter'>
+			<description>Returns dayCounter of the given ImpliedTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedTermStructureDayCounter</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::DayCounter</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedTermStructureCalendar'>
+			<description>Returns calendar of the given ImpliedTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedTermStructureCalendar</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Calendar</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedTermStructureSettlementDays'>
+			<description>Returns settlementDays of the given ImpliedTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedTermStructureSettlementDays</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleImpliedTermStructureMaxDate'>
+			<description>Returns maxDate of the given ImpliedTermStructure object.</description>
+			<alias>QuantLibAddin::qleImpliedTermStructureMaxDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ImpliedTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qlePriceTermStructureAdapterSpotDays'>
+			<description>Returns spotDays of the given PriceTermStructureAdapter object.</description>
+			<alias>QuantLibAddin::qlePriceTermStructureAdapterSpotDays</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructureAdapter object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qlePriceTermStructureAdapterSpotCalendar'>
+			<description>Returns spotCalendar of the given PriceTermStructureAdapter object.</description>
+			<alias>QuantLibAddin::qlePriceTermStructureAdapterSpotCalendar</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructureAdapter object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Calendar</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleProxyOptionletVolatilityBaseRateComputationPeriod'>
+			<description>Returns baseRateComputationPeriod of the given ProxyOptionletVolatility object.</description>
+			<alias>QuantLibAddin::qleProxyOptionletVolatilityBaseRateComputationPeriod</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ProxyOptionletVolatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Period</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleProxyOptionletVolatilityTargetRateComputationPeriod'>
+			<description>Returns targetRateComputationPeriod of the given ProxyOptionletVolatility object.</description>
+			<alias>QuantLibAddin::qleProxyOptionletVolatilityTargetRateComputationPeriod</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ProxyOptionletVolatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Period</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleProxyOptionletVolatilityScalingFactor'>
+			<description>Returns scalingFactor of the given ProxyOptionletVolatility object.</description>
+			<alias>QuantLibAddin::qleProxyOptionletVolatilityScalingFactor</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ProxyOptionletVolatility object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSpreadedIndexYieldCurveSpread'>
+			<description>Returns spread of the given SpreadedIndexYieldCurve object.</description>
+			<alias>QuantLibAddin::qleSpreadedIndexYieldCurveSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>SpreadedIndexYieldCurve object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSpreadedPriceTermStructurePriceWithoutSpread'>
+			<description>Returns priceWithoutSpread of the given SpreadedPriceTermStructure object.</description>
+			<alias>QuantLibAddin::qleSpreadedPriceTermStructurePriceWithoutSpread</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>SpreadedPriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ArgT'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgT.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleStrippedYoYInflationOptionletVolYoyoptionletStrikes'>
+			<description>Returns yoyoptionletStrikes of the given StrippedYoYInflationOptionletVol object.</description>
+			<alias>QuantLibAddin::qleStrippedYoYInflationOptionletVolYoyoptionletStrikes</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>StrippedYoYInflationOptionletVol object ID.</description>
+					</Parameter>
+					<Parameter name='ArgI'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgI.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleStrippedYoYInflationOptionletVolYoyoptionletVolatilities'>
+			<description>Returns yoyoptionletVolatilities of the given StrippedYoYInflationOptionletVol object.</description>
+			<alias>QuantLibAddin::qleStrippedYoYInflationOptionletVolYoyoptionletVolatilities</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>StrippedYoYInflationOptionletVol object ID.</description>
+					</Parameter>
+					<Parameter name='ArgI'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ArgI.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleStrippedYoYInflationOptionletVolYoyoptionletFixingDates'>
+			<description>Returns yoyoptionletFixingDates of the given StrippedYoYInflationOptionletVol object.</description>
+			<alias>QuantLibAddin::qleStrippedYoYInflationOptionletVolYoyoptionletFixingDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>StrippedYoYInflationOptionletVol object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleStrippedYoYInflationOptionletVolYoyoptionletFixingTimes'>
+			<description>Returns yoyoptionletFixingTimes of the given StrippedYoYInflationOptionletVol object.</description>
+			<alias>QuantLibAddin::qleStrippedYoYInflationOptionletVolYoyoptionletFixingTimes</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryTermStructure</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>StrippedYoYInflationOptionletVol object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxSettlementConventionSettlementCalendar'>
+			<description>Returns settlementCalendar of the given FxSettlementConvention object.</description>
+			<alias>QuantLibAddin::qleFxSettlementConventionSettlementCalendar</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxSettlementConvention'>
+						<type>QuantExt::FxSettlementConvention</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxSettlementConvention object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Calendar</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+	</Functions>
+</Category>
