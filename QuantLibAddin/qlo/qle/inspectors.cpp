@@ -275,6 +275,90 @@ namespace QuantLibAddin {
 				return qleCast<QuantExt::HwModel>(obj, "HwModel")->MoveVolatilityRaw(argI);
 		}
 
+		long qleIrModelN(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return static_cast<long>(qleCast<QuantExt::IrModel>(obj, "IrModel")->n());
+		}
+
+		long qleIrModelM(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return static_cast<long>(qleCast<QuantExt::IrModel>(obj, "IrModel")->m());
+		}
+
+		long qleIrModelNAux(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return static_cast<long>(qleCast<QuantExt::IrModel>(obj, "IrModel")->n_aux());
+		}
+
+		long qleIrModelMAux(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return static_cast<long>(qleCast<QuantExt::IrModel>(obj, "IrModel")->m_aux());
+		}
+
+		QuantLib::Real qleIrModelNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::IrModel>(obj, "IrModel")->numeraire(t, x, dc);
+		}
+
+		QuantLib::Real qleIrModelDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, QuantLib::Time T, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::IrModel>(obj, "IrModel")->discountBond(t, T, x, dc);
+		}
+
+		QuantLib::Real qleIrModelShortRate(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::IrModel>(obj, "IrModel")->shortRate(t, x, dc);
+		}
+
+		QuantLib::Real qleLinearGaussMarkovModelBankAccountNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, QuantLib::Real x, QuantLib::Real y, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::LinearGaussMarkovModel>(obj, "LinearGaussMarkovModel")->bankAccountNumeraire(t, x, y, dc);
+		}
+
+		QuantLib::Real qleLinearGaussMarkovModelReducedDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, QuantLib::Time T, QuantLib::Real x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::LinearGaussMarkovModel>(obj, "LinearGaussMarkovModel")->reducedDiscountBond(t, T, x, dc);
+		}
+
+		QuantLib::Real qleLinearGaussMarkovModelDiscountBondOption(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Option::Type type, QuantLib::Real K, QuantLib::Time t, QuantLib::Time S, QuantLib::Time T, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::LinearGaussMarkovModel>(obj, "LinearGaussMarkovModel")->discountBondOption(type, K, t, S, T, dc);
+		}
+
+		QuantLib::Real qleCrossAssetModelNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->numeraire(ccy, t, x, dc);
+		}
+
+		QuantLib::Real qleCrossAssetModelBankAccountNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, QuantLib::Real x, QuantLib::Real y, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->bankAccountNumeraire(ccy, t, x, y, dc);
+		}
+
+		QuantLib::Real qleCrossAssetModelDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, QuantLib::Time T, QuantLib::Real x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->discountBond(ccy, t, T, x, dc);
+		}
+
+		QuantLib::Real qleCrossAssetModelReducedDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, QuantLib::Time T, QuantLib::Real x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->reducedDiscountBond(ccy, t, T, x, dc);
+		}
+
+		QuantLib::Real qleCrossAssetModelDiscountBondOption(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Option::Type type, QuantLib::Real K, QuantLib::Time t, QuantLib::Time S, QuantLib::Time T, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->discountBondOption(ccy, type, K, t, S, T, dc);
+		}
+
+		QuantLib::Real qleEquityIndex2PastFixing(const boost::shared_ptr<QuantExt::EquityIndex2>& obj, const QuantLib::Date& d) {
+				return obj->pastFixing(d);
+		}
+
+		QuantLib::Real qleEquityIndex2ForecastFixingTime(const boost::shared_ptr<QuantExt::EquityIndex2>& obj, QuantLib::Time t, bool incDividend) {
+				return obj->forecastFixing(t, incDividend);
+		}
+
+		QuantLib::Real qleEquityIndex2ForecastFixingDiv(const boost::shared_ptr<QuantExt::EquityIndex2>& obj, const QuantLib::Date& d, bool incDividend) {
+				return obj->forecastFixing(d, incDividend);
+		}
+
+		QuantLib::Real qleFxIndexPastFixing(const boost::shared_ptr<QuantExt::FxIndex>& obj, const QuantLib::Date& d) {
+				return obj->pastFixing(d);
+		}
+
+		QuantLib::Real qleFxIndexForecastFixingDate(const boost::shared_ptr<QuantExt::FxIndex>& obj, const QuantLib::Date& d) {
+				return obj->forecastFixing(d);
+		}
+
+		QuantLib::Real qleCompositeIndexDividendsBetweenDates(const boost::shared_ptr<QuantLib::Index>& obj, const QuantLib::Date& s, const QuantLib::Date& e) {
+				return qleCast<QuantExt::CompositeIndex>(obj, "CompositeIndex")->dividendsBetweenDates(s, e == QuantLib::Date() ? QuantLib::Date::maxDate() : e);
+		}
+
 		bool qleIrModelSupportsCache(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
 				return qleCast<QuantExt::IrModel>(obj, "IrModel")->supportsCache();
 		}

@@ -2026,5 +2026,775 @@
 			</ReturnValue>
 		</Procedure>
 
+		<!-- phase D: state evaluations and fixings -->
+
+		<Procedure name='qleIrModelN'>
+			<description>Returns the state dimension of the given IrModel (LGM, HW, ...).</description>
+			<alias>QuantLibAddin::qleIrModelN</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelM'>
+			<description>Returns the number of Brownians evolving the state of the given IrModel (LGM, HW, ...).</description>
+			<alias>QuantLibAddin::qleIrModelM</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelNAux'>
+			<description>Returns the auxiliary state dimension of the given IrModel (LGM, HW, ...).</description>
+			<alias>QuantLibAddin::qleIrModelNAux</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelMAux'>
+			<description>Returns the number of auxiliary Brownians of the given IrModel (LGM, HW, ...).</description>
+			<alias>QuantLibAddin::qleIrModelMAux</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelNumeraire'>
+			<description>Numeraire of an IrModel at time t for state x.</description>
+			<alias>QuantLibAddin::qleIrModelNumeraire</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='State'>
+						<type>QuantLib::Array</type>
+						<tensorRank>vector</tensorRank>
+						<description>model state vector x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelDiscountBond'>
+			<description>Discount bond P(t,T) of an IrModel for state x.</description>
+			<alias>QuantLibAddin::qleIrModelDiscountBond</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity T.</description>
+					</Parameter>
+					<Parameter name='State'>
+						<type>QuantLib::Array</type>
+						<tensorRank>vector</tensorRank>
+						<description>model state vector x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelShortRate'>
+			<description>Short rate of an IrModel at time t for state x.</description>
+			<alias>QuantLibAddin::qleIrModelShortRate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IrModel object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='State'>
+						<type>QuantLib::Array</type>
+						<tensorRank>vector</tensorRank>
+						<description>model state vector x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinearGaussMarkovModelBankAccountNumeraire'>
+			<description>Bank account numeraire of an LGM model for state x and auxiliary state y.</description>
+			<alias>QuantLibAddin::qleLinearGaussMarkovModelBankAccountNumeraire</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='X'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM state x.</description>
+					</Parameter>
+					<Parameter name='Y'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>auxiliary state y.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinearGaussMarkovModelReducedDiscountBond'>
+			<description>Reduced discount bond P(t,T)/N(t) of an LGM model for state x.</description>
+			<alias>QuantLibAddin::qleLinearGaussMarkovModelReducedDiscountBond</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity T.</description>
+					</Parameter>
+					<Parameter name='X'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM state x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinearGaussMarkovModelDiscountBondOption'>
+			<description>Price of an option on a discount bond in an LGM model.</description>
+			<alias>QuantLibAddin::qleLinearGaussMarkovModelDiscountBondOption</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option type (Call or Put).</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>valuation time t.</description>
+					</Parameter>
+					<Parameter name='Expiry'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option expiry S.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond maturity T.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelNumeraire'>
+			<description>Numeraire of the IR component of a CrossAssetModel for state x.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelNumeraire</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR component index (0 = domestic).</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='State'>
+						<type>QuantLib::Array</type>
+						<tensorRank>vector</tensorRank>
+						<description>model state vector x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelBankAccountNumeraire'>
+			<description>Bank account numeraire of an LGM component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelBankAccountNumeraire</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR component index (0 = domestic).</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='X'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM state x.</description>
+					</Parameter>
+					<Parameter name='Y'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>auxiliary state y.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelDiscountBond'>
+			<description>Discount bond P(t,T) of an LGM component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelDiscountBond</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR component index (0 = domestic).</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity T.</description>
+					</Parameter>
+					<Parameter name='X'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM state x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelReducedDiscountBond'>
+			<description>Reduced discount bond of an LGM component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelReducedDiscountBond</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR component index (0 = domestic).</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity T.</description>
+					</Parameter>
+					<Parameter name='X'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM state x.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelDiscountBondOption'>
+			<description>Price of a discount bond option on an LGM component of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelDiscountBondOption</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR component index (0 = domestic).</description>
+					</Parameter>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option type (Call or Put).</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>valuation time t.</description>
+					</Parameter>
+					<Parameter name='Expiry'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option expiry S.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond maturity T.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID (blank = model curve).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2PastFixing'>
+			<description>Historical fixing of an EquityIndex2 at a date.</description>
+			<alias>QuantLibAddin::qleEquityIndex2PastFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex2'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex2 object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2ForecastFixingTime'>
+			<description>Forecast fixing of an EquityIndex2 at a time, optionally excluding dividends.</description>
+			<alias>QuantLibAddin::qleEquityIndex2ForecastFixingTime</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex2'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex2 object ID.</description>
+					</Parameter>
+					<Parameter name='FixingTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing time.</description>
+					</Parameter>
+					<Parameter name='IncDividend' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to include dividends.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2ForecastFixingDiv'>
+			<description>Forecast fixing of an EquityIndex2 at a date, optionally excluding dividends.</description>
+			<alias>QuantLibAddin::qleEquityIndex2ForecastFixingDiv</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex2'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex2 object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+					<Parameter name='IncDividend' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to include dividends.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexPastFixing'>
+			<description>Historical fixing of an FxIndex at a date.</description>
+			<alias>QuantLibAddin::qleFxIndexPastFixing</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleFxIndexForecastFixingDate'>
+			<description>Forecast fixing of an FxIndex at a fixing date.</description>
+			<alias>QuantLibAddin::qleFxIndexForecastFixingDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='FixingDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCompositeIndexDividendsBetweenDates'>
+			<description>Sum of weighted constituent dividends between two dates (end capped at today).</description>
+			<alias>QuantLibAddin::qleCompositeIndexDividendsBetweenDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='CompositeIndex'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CompositeIndex object ID.</description>
+					</Parameter>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='EndDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end date (blank = no cap).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>
