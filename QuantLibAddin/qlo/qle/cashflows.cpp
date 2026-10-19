@@ -32,6 +32,8 @@
 #include <qle/cashflows/scaledcoupon.hpp>
 #include <qle/cashflows/typedcashflow.hpp>
 #include <qle/cashflows/zerofixedcoupon.hpp>
+#include <qle/cashflows/cpicoupon.hpp>
+#include <qle/cashflows/cpicouponpricer.hpp>
 #include <qle/cashflows/iborfracoupon.hpp>
 #include <qle/cashflows/interpolatediborcoupon.hpp>
 #include <qle/cashflows/interpolatediborcouponpricer.hpp>
@@ -474,6 +476,58 @@ namespace QuantLibAddin {
 		{
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(1, boost::shared_ptr<QuantLib::CashFlow>(
 						new QuantExt::IborFraCoupon(startDate, endDate, nominal, index, strikeRate))));
+		}
+
+		QleCPILeg::QleCPILeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+								const boost::shared_ptr<QuantLib::Schedule>& schedule,
+								const boost::shared_ptr<QuantLib::Index>& index,
+								const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
+								QuantLib::Real baseCPI,
+								const QuantLib::Period& observationLag,
+								QuantLib::Real notional,
+								QuantLib::Real fixedRate,
+								const QuantLib::DayCounter& paymentDayCounter,
+								const std::string& interpolation,
+								bool subtractInflationNominal,
+								QuantLib::Real cap,
+								QuantLib::Real floor,
+								const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& vol,
+								bool bachelier,
+								bool permanent)
+		: Leg(properties, permanent)
+		{
+				boost::shared_ptr<QuantLib::ZeroInflationIndex> zi = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
+				QL_REQUIRE(zi, "index is not a ZeroInflationIndex");
+				QuantLib::CPI::InterpolationType it;
+				if (interpolation == "Flat") it = QuantLib::CPI::Flat;
+				else if (interpolation == "Linear") it = QuantLib::CPI::Linear;
+				else if (interpolation == "AsIndex") it = QuantLib::CPI::AsIndex;
+				else QL_FAIL("CPI interpolation '" << interpolation << "' not recognised (Flat, Linear, AsIndex)");
+				QuantExt::CPILeg builder(*schedule, zi, rateCurve, baseCPI, observationLag);
+				builder.withNotionals(notional).withFixedRates(fixedRate).withPaymentDayCounter(paymentDayCounter)
+						.withObservationInterpolation(it).withSubtractInflationNominal(subtractInflationNominal);
+				bool hasOption = cap != QuantLib::Null<QuantLib::Real>() || floor != QuantLib::Null<QuantLib::Real>();
+				if (cap != QuantLib::Null<QuantLib::Real>()) builder.withCaps(cap).withFinalFlowCap(cap);
+				if (floor != QuantLib::Null<QuantLib::Real>()) builder.withFloors(floor).withFinalFlowFloor(floor);
+				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(builder));
+				if (hasOption) {
+						QL_REQUIRE(!vol.empty(), "a CPI volatility surface is required when a cap or floor is given");
+						boost::shared_ptr<QuantLib::InflationCouponPricer> cp;
+						boost::shared_ptr<QuantExt::InflationCashFlowPricer> fp;
+						if (bachelier) {
+								cp.reset(new QuantExt::BachelierCPICouponPricer(vol, rateCurve));
+								fp.reset(new QuantExt::BachelierCPICashFlowPricer(vol, rateCurve));
+						} else {
+								cp.reset(new QuantExt::BlackCPICouponPricer(vol, rateCurve));
+								fp.reset(new QuantExt::BlackCPICashFlowPricer(vol, rateCurve));
+						}
+						for (QuantLib::Size i = 0; i < libraryObject_->size(); ++i) {
+								if (auto cfc = boost::dynamic_pointer_cast<QuantExt::CappedFlooredCPICoupon>((*libraryObject_)[i]))
+										cfc->setPricer(cp);
+								else if (auto cff = boost::dynamic_pointer_cast<QuantExt::CappedFlooredCPICashFlow>((*libraryObject_)[i]))
+										cff->setPricer(fp);
+						}
+				}
 		}
 
 		QleInterpolatedIborLeg::QleInterpolatedIborLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,

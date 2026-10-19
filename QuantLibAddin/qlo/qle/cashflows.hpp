@@ -274,6 +274,26 @@ namespace QuantLibAddin {
 														bool permanent);
 		};
 
+		class QleCPILeg : public Leg {
+			public:
+				QleCPILeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+								const boost::shared_ptr<QuantLib::Schedule>& schedule,
+								const boost::shared_ptr<QuantLib::Index>& index,
+								const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
+								QuantLib::Real baseCPI,
+								const QuantLib::Period& observationLag,
+								QuantLib::Real notional,
+								QuantLib::Real fixedRate,
+								const QuantLib::DayCounter& paymentDayCounter,
+								const std::string& interpolation,
+								bool subtractInflationNominal,
+								QuantLib::Real cap,
+								QuantLib::Real floor,
+								const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& vol,
+								bool bachelier,
+								bool permanent);
+		};
+
 		class QleInterpolatedIborLeg : public Leg {
 			public:
 				QleInterpolatedIborLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
