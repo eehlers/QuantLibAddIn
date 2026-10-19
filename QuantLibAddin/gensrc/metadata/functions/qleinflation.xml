@@ -731,5 +731,109 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleInterpolatedCPIInflationCurve'>
+			<libraryFunction>QleInterpolatedCPIInflationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>pillar dates; the first date is the base date.</description>
+					</Parameter>
+					<Parameter name='CPIs'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>CPI levels at the pillar dates.</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleConstantCPIVolatilityExt'>
+			<libraryFunction>QleConstantCPIVolatilityExt</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>constant volatility.</description>
+					</Parameter>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Monthly"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>index frequency.</description>
+					</Parameter>
+					<Parameter name='IndexIsInterpolated' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the index is interpolated.</description>
+					</Parameter>
+					<Parameter name='CapFloorStartDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cap/floor start date (blank for the default).</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ShiftedLognormal or Normal.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>displacement for shifted lognormal volatilities.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

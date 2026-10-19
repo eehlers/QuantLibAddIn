@@ -22,6 +22,8 @@
 #endif
 
 #include <qlo/qle/inflation.hpp>
+#include <qle/termstructures/inflation/interpolatedcpiinflationcurve.hpp>
+#include <qle/termstructures/inflation/constantcpivolatility.hpp>
 
 #include <ql/indexes/inflationindex.hpp>
 #include <ql/math/interpolations/linearinterpolation.hpp>
@@ -132,6 +134,23 @@ namespace QuantLibAddin {
 		: CPIVolatilitySurface(properties, permanent) {
 				libraryObject_ = ExtPtr(new QuantLib::ConstantCPIVolatility(vol, settlementDays, calendar, bdc,
 						dayCounter, observationLag, frequency, false));
+		}
+
+		QleInterpolatedCPIInflationCurve::QleInterpolatedCPIInflationCurve(const QleProps& properties, const QuantLib::Date& referenceDate,
+				const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& cpis, QuantLib::Frequency frequency,
+				const QuantLib::DayCounter& dayCounter, bool permanent)
+		: ZeroInflationTermStructure(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::InterpolatedCPIInflationCurve<QuantLib::Linear>(
+						referenceDate, dates, cpis, frequency, dayCounter));
+		}
+
+		QleConstantCPIVolatilityExt::QleConstantCPIVolatilityExt(const QleProps& properties, QuantLib::Real vol, QuantLib::Natural settlementDays,
+				const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+				const QuantLib::Period& observationLag, QuantLib::Frequency frequency, bool indexIsInterpolated,
+				const QuantLib::Date& capFloorStartDate, QuantLib::VolatilityType volType, QuantLib::Real displacement, bool permanent)
+		: CPIVolatilitySurface(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::ConstantCPIVolatility(vol, settlementDays, calendar, bdc, dayCounter,
+						observationLag, frequency, indexIsInterpolated, capFloorStartDate, volType, displacement));
 		}
 
 		QleInterpolatedCPIVolatilitySurface::QleInterpolatedCPIVolatilitySurface(const QleProps& properties,

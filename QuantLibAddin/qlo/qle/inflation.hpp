@@ -23,6 +23,7 @@
 #include <qlo/termstructures.hpp>
 
 #include <ql/handle.hpp>
+#include <ql/termstructures/volatility/volatilitytype.hpp>
 #include <ql/quote.hpp>
 #include <ql/index.hpp>
 #include <ql/math/matrix.hpp>
@@ -105,6 +106,21 @@ namespace QuantLibAddin {
 						QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar,
 						QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 						const QuantLib::Period& observationLag, QuantLib::Frequency frequency, bool permanent);
+		};
+
+		class QleInterpolatedCPIInflationCurve : public ZeroInflationTermStructure {
+			public:
+				QleInterpolatedCPIInflationCurve(const QleProps& properties, const QuantLib::Date& referenceDate,
+						const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& cpis, QuantLib::Frequency frequency,
+						const QuantLib::DayCounter& dayCounter, bool permanent);
+		};
+
+		class QleConstantCPIVolatilityExt : public CPIVolatilitySurface {
+			public:
+				QleConstantCPIVolatilityExt(const QleProps& properties, QuantLib::Real vol, QuantLib::Natural settlementDays,
+						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+						const QuantLib::Period& observationLag, QuantLib::Frequency frequency, bool indexIsInterpolated,
+						const QuantLib::Date& capFloorStartDate, QuantLib::VolatilityType volType, QuantLib::Real displacement, bool permanent);
 		};
 
 		class QleInterpolatedCPIVolatilitySurface : public CPIVolatilitySurface {
