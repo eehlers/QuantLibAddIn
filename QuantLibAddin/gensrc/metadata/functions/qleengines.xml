@@ -1241,5 +1241,157 @@
 			</ParameterList>
 		</Constructor>
 
+		<!-- QuantExt pricing engine overloads -->
+
+		<Constructor name='qleAnalyticEuropeanEngineDiscount'>
+			<libraryFunction>QleAnalyticEuropeanEngineDiscount</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticEuropeanForwardEngineDiscount'>
+			<libraryFunction>QleAnalyticEuropeanForwardEngineDiscount</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticCashSettledEuropeanEngineDiscount'>
+			<libraryFunction>QleAnalyticCashSettledEuropeanEngineDiscount</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Process'>
+						<type>QuantLib::GeneralizedBlackScholesProcess</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>GeneralizedBlackScholesProcess object ID.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FlipResults' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to flip the results (e.g. for FX options quoted in the other currency).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDiscountingRiskyBondEngineSpread'>
+			<libraryFunction>QleDiscountingRiskyBondEngineSpread</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SecuritySpread'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>security spread quote object ID.</description>
+					</Parameter>
+					<Parameter name='TimestepPeriod'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time step period.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackSwaptionEngineDeltaGammaQuote'>
+			<libraryFunction>QleBlackSwaptionEngineDeltaGammaQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility quote object ID.</description>
+					</Parameter>
+					<Parameter name='Bachelier' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the Bachelier (normal) variant.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>displacement (ignored for Bachelier).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

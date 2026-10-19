@@ -282,6 +282,28 @@ namespace QuantLibAddin {
 				bool permanent)
 		QLE_SET(new QuantExt::PairwiseVarianceSwapEngine(index1, index2, process1, process2, discountCurve, correlation))
 
+		QleAnalyticEuropeanEngineDiscount::QleAnalyticEuropeanEngineDiscount(const QleEProps& properties,
+				const QleGBSP& process, const QleYTS& discountCurve, bool flipResults, bool permanent)
+		QLE_SET(new QuantExt::AnalyticEuropeanEngine(process, discountCurve, flipResults))
+
+		QleAnalyticEuropeanForwardEngineDiscount::QleAnalyticEuropeanForwardEngineDiscount(const QleEProps& properties,
+				const QleGBSP& process, const QleYTS& discountCurve, bool permanent)
+		QLE_SET(new QuantExt::AnalyticEuropeanForwardEngine(process, discountCurve))
+
+		QleAnalyticCashSettledEuropeanEngineDiscount::QleAnalyticCashSettledEuropeanEngineDiscount(const QleEProps& properties,
+				const QleGBSP& process, const QleYTS& discountCurve, bool flipResults, bool permanent)
+		QLE_SET(new QuantExt::AnalyticCashSettledEuropeanEngine(process, discountCurve, flipResults))
+
+		QleDiscountingRiskyBondEngineSpread::QleDiscountingRiskyBondEngineSpread(const QleEProps& properties,
+				const QleYTS& discountCurve, const QleQ& securitySpread, const QuantLib::Period& timestepPeriod, bool permanent)
+		QLE_SET(new QuantExt::DiscountingRiskyBondEngine(discountCurve, securitySpread, timestepPeriod))
+
+		QleBlackSwaptionEngineDeltaGammaQuote::QleBlackSwaptionEngineDeltaGammaQuote(const QleEProps& properties,
+				const QleYTS& discountCurve, const QleQ& volatility, bool bachelier, const QuantLib::DayCounter& dayCounter,
+				QuantLib::Real displacement, bool permanent)
+		QLE_SET(bachelier ? static_cast<QuantLib::PricingEngine*>(new QuantExt::BachelierSwaptionEngineDeltaGamma(discountCurve, volatility, dayCounter))
+						: static_cast<QuantLib::PricingEngine*>(new QuantExt::BlackSwaptionEngineDeltaGamma(discountCurve, volatility, dayCounter, displacement)))
+
 #undef QLE_SET
 
 }

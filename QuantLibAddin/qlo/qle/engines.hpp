@@ -140,6 +140,14 @@ namespace QuantLibAddin {
 							 const boost::shared_ptr<QuantLib::Index>& index2, const QleGBSP& process1, const QleGBSP& process2,
 							 const QleYTS& discountCurve, const QleQ& correlation)
 
+		QLE_ENGINE(QleAnalyticEuropeanEngineDiscount, const QleGBSP& process, const QleYTS& discountCurve, bool flipResults)
+		QLE_ENGINE(QleAnalyticEuropeanForwardEngineDiscount, const QleGBSP& process, const QleYTS& discountCurve)
+		QLE_ENGINE(QleAnalyticCashSettledEuropeanEngineDiscount, const QleGBSP& process, const QleYTS& discountCurve, bool flipResults)
+		QLE_ENGINE(QleDiscountingRiskyBondEngineSpread, const QleYTS& discountCurve, const QleQ& securitySpread,
+				const QuantLib::Period& timestepPeriod)
+		QLE_ENGINE(QleBlackSwaptionEngineDeltaGammaQuote, const QleYTS& discountCurve, const QleQ& volatility, bool bachelier,
+				const QuantLib::DayCounter& dayCounter, QuantLib::Real displacement)
+
 #undef QLE_ENGINE
 
 }
