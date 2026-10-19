@@ -169,6 +169,11 @@ namespace QuantLibAddin {
 				return v;
 		}
 
+		QuantLib::Date qleRebatedExercisePaymentDate(const shared_ptr<QuantLib::Exercise>& exercise,
+				const QuantLib::Date& exerciseDate) {
+				return rebated(exercise)->rebatePaymentDate(exerciseDate);
+		}
+
 		std::vector<QuantLib::Date> qleCliquetValuationDates(const InstPtr& option) {
 				const std::set<QuantLib::Date>& d = castTo<QuantExt::CliquetOption>(option, "CliquetOption")->valuationDates();
 				return std::vector<QuantLib::Date>(d.begin(), d.end());

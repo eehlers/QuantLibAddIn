@@ -116,6 +116,8 @@ namespace QuantLibAddin {
 		std::vector<QuantLib::Real> qleFlexiSwapLowerNotionalBound(const boost::shared_ptr<QuantLib::Instrument>& swap);
 		std::vector<QuantLib::Real> qleBalanceGuaranteedSwapTrancheNominals(const boost::shared_ptr<QuantLib::Instrument>& swap,
 																																				QuantLib::Natural tranche);
+		QuantLib::Real qleBalanceGuaranteedSwapTrancheNominal(const boost::shared_ptr<QuantLib::Instrument>& swap,
+				QuantLib::Natural tranche, const QuantLib::Date& d);
 		std::vector<QuantLib::Date> qleRiskParticipationAgreementMaturity(const boost::shared_ptr<QuantLib::Instrument>& rpa);
 		std::vector<QuantLib::Real> qleMultiCcyCompositeMultipliers(const boost::shared_ptr<QuantLib::Instrument>& composite);
 		std::vector<QuantLib::Real> qleAverageOISFixedRate(const boost::shared_ptr<QuantLib::Instrument>& swap);

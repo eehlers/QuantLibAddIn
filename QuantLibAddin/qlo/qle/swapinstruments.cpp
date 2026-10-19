@@ -177,6 +177,11 @@ namespace QuantLibAddin {
 				return tn[tranche];
 		}
 
+		QuantLib::Real qleBalanceGuaranteedSwapTrancheNominal(const shared_ptr<QuantLib::Instrument>& swap,
+				QuantLib::Natural tranche, const QuantLib::Date& d) {
+				return castTo<QuantExt::BalanceGuaranteedSwap>(swap, "BalanceGuaranteedSwap")->trancheNominal(tranche, d);
+		}
+
 		std::vector<QuantLib::Date> qleRiskParticipationAgreementMaturity(const shared_ptr<QuantLib::Instrument>& rpa) {
 				shared_ptr<QuantExt::RiskParticipationAgreement> r =
 						castTo<QuantExt::RiskParticipationAgreement>(rpa, "RiskParticipationAgreement");

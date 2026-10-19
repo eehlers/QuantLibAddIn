@@ -256,6 +256,14 @@ namespace QuantLibAddin {
 				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")->dimension());
 		}
 
+		QuantLib::Real qleCrossAssetModelCorrelationAsset(const QleModPtr& model, long s, QuantLib::Size i, long t,
+				QuantLib::Size j, QuantLib::Size iOffset, QuantLib::Size jOffset) {
+				QL_REQUIRE(s >= 0 && s <= 5 && t >= 0 && t <= 5, "asset type must be between 0 and 5");
+				return qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")
+						->correlation(static_cast<QuantExt::CrossAssetModel::AssetType>(s), i,
+													static_cast<QuantExt::CrossAssetModel::AssetType>(t), j, iOffset, jOffset);
+		}
+
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model) {
 				return qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")->correlation();
 		}

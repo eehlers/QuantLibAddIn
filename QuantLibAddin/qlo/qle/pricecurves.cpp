@@ -153,6 +153,24 @@ namespace QuantLibAddin {
 						referenceDate, basePrice, fxSpot, baseYts, yts, currency));
 		}
 
+		QleCrossCurrencyPriceTermStructureSettlementDays::QleCrossCurrencyPriceTermStructureSettlementDays(
+				const QleProps& properties, QuantLib::Natural settlementDays, const QlePriceHandle& basePrice,
+				const QleQuoteHandle& fxSpot, const QleYtsHandle& baseYts, const QleYtsHandle& yts,
+				const QuantLib::Currency& currency, bool permanent)
+		: PriceTermStructure(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::CrossCurrencyPriceTermStructure(
+						settlementDays, basePrice, fxSpot, baseYts, yts, currency));
+		}
+
+		QlePriceTermStructureAdapterSpotQuote::QlePriceTermStructureAdapterSpotQuote(const QleProps& properties,
+				const QlePriceHandle& priceCurve, const QleYtsHandle& discount, const QleQuoteHandle& spotQuote, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				QL_REQUIRE(!priceCurve.empty(), "empty price curve");
+				QL_REQUIRE(!discount.empty(), "empty discount curve");
+				libraryObject_ = ExtPtr(new QuantExt::PriceTermStructureAdapter(
+						priceCurve.currentLink(), discount.currentLink(), spotQuote));
+		}
+
 		QlePriceTermStructureAdapter::QlePriceTermStructureAdapter(const QleProps& properties,
 				const QlePriceHandle& priceCurve, const QleYtsHandle& discount, QuantLib::Natural spotDays,
 				const QuantLib::Calendar& spotCalendar, bool permanent)

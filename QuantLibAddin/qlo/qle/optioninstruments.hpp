@@ -110,6 +110,8 @@ namespace QuantLibAddin {
 
 		std::vector<QuantLib::Real> qleRebatedExerciseRebates(const boost::shared_ptr<QuantLib::Exercise>& exercise);
 		std::vector<QuantLib::Date> qleRebatedExercisePaymentDates(const boost::shared_ptr<QuantLib::Exercise>& exercise);
+		QuantLib::Date qleRebatedExercisePaymentDate(const boost::shared_ptr<QuantLib::Exercise>& exercise,
+				const QuantLib::Date& exerciseDate);
 		std::vector<QuantLib::Date> qleCliquetValuationDates(const boost::shared_ptr<QuantLib::Instrument>& option);
 		std::vector<QuantLib::Real> qleOutperformanceOptionData(const boost::shared_ptr<QuantLib::Instrument>& option);
 		std::vector<QuantLib::Date> qleMultiLegOptionMaturityDate(const boost::shared_ptr<QuantLib::Instrument>& option);

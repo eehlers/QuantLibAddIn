@@ -508,5 +508,31 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleRebatedExercisePaymentDate'>
+			<description>Rebate payment date of a RebatedExercise for a given exercise date.</description>
+			<alias>QuantLibAddin::qleRebatedExercisePaymentDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Exercise'>
+						<type>QuantLib::Exercise</type>
+						<tensorRank>scalar</tensorRank>
+						<description>RebatedExercise object ID.</description>
+					</Parameter>
+					<Parameter name='ExerciseDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>exercise date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

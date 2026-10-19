@@ -138,6 +138,8 @@ namespace QuantLibAddin {
 		QuantLib::Real qleLgmNumeraire(const QleModPtr& model, QuantLib::Real t, QuantLib::Real x);
 		QuantLib::Real qleLgmDiscountBond(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real x);
 		long qleCrossAssetModelDimension(const QleModPtr& model);
+		QuantLib::Real qleCrossAssetModelCorrelationAsset(const QleModPtr& model, long s, QuantLib::Size i, long t,
+				QuantLib::Size j, QuantLib::Size iOffset, QuantLib::Size jOffset);
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model);
 
 }

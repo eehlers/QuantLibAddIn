@@ -120,6 +120,19 @@ namespace QuantLibAddin {
 						const QuantLib::Calendar& spotCalendar, bool permanent);
 		};
 
+		class QleCrossCurrencyPriceTermStructureSettlementDays : public PriceTermStructure {
+			public:
+				QleCrossCurrencyPriceTermStructureSettlementDays(const QleProps& properties, QuantLib::Natural settlementDays,
+						const QlePriceHandle& basePrice, const QleQuoteHandle& fxSpot, const QleYtsHandle& baseYts,
+						const QleYtsHandle& yts, const QuantLib::Currency& currency, bool permanent);
+		};
+
+		class QlePriceTermStructureAdapterSpotQuote : public YieldTermStructure {
+			public:
+				QlePriceTermStructureAdapterSpotQuote(const QleProps& properties, const QlePriceHandle& priceCurve,
+						const QleYtsHandle& discount, const QleQuoteHandle& spotQuote, bool permanent);
+		};
+
 		class QleDerivedPriceQuote : public Quote {
 			public:
 				QleDerivedPriceQuote(const QleProps& properties, const QlePriceHandle& priceCurve,

@@ -489,5 +489,36 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleBalanceGuaranteedSwapTrancheNominal'>
+			<description>Nominal of a tranche of a BalanceGuaranteedSwap at a date.</description>
+			<alias>QuantLibAddin::qleBalanceGuaranteedSwapTrancheNominal</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BalanceGuaranteedSwap object ID.</description>
+					</Parameter>
+					<Parameter name='Tranche' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>tranche index (0-based).</description>
+					</Parameter>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

@@ -1128,5 +1128,56 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleCrossAssetModelCorrelationAsset'>
+			<description>Correlation between two model factors identified by asset type and index.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCorrelationAsset</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType1'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>first asset type: 0=IR, 1=FX, 2=INF, 3=CR, 4=EQ, 5=COM.</description>
+					</Parameter>
+					<Parameter name='Index1'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>first asset index.</description>
+					</Parameter>
+					<Parameter name='AssetType2'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>second asset type: 0=IR, 1=FX, 2=INF, 3=CR, 4=EQ, 5=COM.</description>
+					</Parameter>
+					<Parameter name='Index2'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>second asset index.</description>
+					</Parameter>
+					<Parameter name='Offset1' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>first factor offset.</description>
+					</Parameter>
+					<Parameter name='Offset2' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>second factor offset.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>
