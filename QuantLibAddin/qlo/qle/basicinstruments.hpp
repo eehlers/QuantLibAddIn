@@ -25,6 +25,8 @@
 #include <qlo/leg.hpp>
 
 #include <ql/currency.hpp>
+#include <ql/quote.hpp>
+#include <ql/termstructures/yieldtermstructure.hpp>
 #include <ql/position.hpp>
 #include <ql/option.hpp>
 #include <ql/time/date.hpp>
@@ -269,6 +271,20 @@ namespace QuantLibAddin {
 				QleCrossCurrencySwapFloatFloat(const QleProps& properties, bool pay1, const QuantLib::Currency& ccy1, const std::vector<QuantLib::Real>& nominals1, const QleSchedulePtr& schedule1, const QleIborPtr& index1, const std::vector<QuantLib::Real>& spreads1,
 						const QuantLib::Currency& ccy2, const std::vector<QuantLib::Real>& nominals2, const QleSchedulePtr& schedule2, const QleIborPtr& index2, const std::vector<QuantLib::Real>& spreads2,
 						bool isPhysicallySettled, bool isResettable, bool permanent);
+		};
+
+		class QleSwapOptimized : public Instrument {
+			public:
+				QleSwapOptimized(const QleProps& properties, const std::vector<boost::shared_ptr<Leg> >& legPtrs,
+						const std::vector<bool>& payer, const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve, bool permanent);
+		};
+
+		class QleFxForwardOptimized : public Instrument {
+			public:
+				QleFxForwardOptimized(const QleProps& properties, QuantLib::Real nominal1, const QuantLib::Currency& currency1,
+						QuantLib::Real nominal2, const QuantLib::Currency& currency2, const QuantLib::Date& maturityDate,
+						bool payCurrency1, bool isPhysicallySettled, const QuantLib::Handle<QuantLib::YieldTermStructure>& curve1, const QuantLib::Handle<QuantLib::YieldTermStructure>& curve2,
+						const QuantLib::Handle<QuantLib::Quote>& spotFx, bool permanent);
 		};
 
 		class QleAverageOIS : public Swap {

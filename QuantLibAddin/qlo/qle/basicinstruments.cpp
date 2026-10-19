@@ -48,6 +48,8 @@
 #include <qle/instruments/crossccybasismtmresetswap.hpp>
 #include <qle/instruments/crossccyfixfloatmtmresetswap.hpp>
 #include <qle/instruments/currencyswap.hpp>
+#include <qle/instruments/swapoptimized.hpp>
+#include <qle/instruments/fxforwardoptimized.hpp>
 #include <qle/instruments/averageois.hpp>
 #include <qle/instruments/fixedbmaswap.hpp>
 #include <qle/instruments/brlcdiswap.hpp>
@@ -323,6 +325,29 @@ namespace QuantLibAddin {
 		: Swap(properties, permanent) {
 				libraryObject_ = InstPtr(new QuantExt::CrossCurrencySwap(pay1, ccy1, nominals1, *schedule1, index1, spreads1, ccy2, nominals2, *schedule2,
 						index2, spreads2, QuantLib::ext::nullopt, isPhysicallySettled, isResettable));
+		}
+
+		QleSwapOptimized::QleSwapOptimized(const QleProps& properties, const std::vector<shared_ptr<Leg> >& legPtrs,
+						const std::vector<bool>& payer, const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve, bool permanent)
+		: Instrument(properties, permanent) {
+				QL_REQUIRE(legPtrs.size() == payer.size(), "Legs (" << legPtrs.size() << ") and Payer (" << payer.size() << ") must have the same size");
+				std::vector<QuantLib::Leg> legs(legPtrs.size());
+				shared_ptr<QuantLib::Leg> qlLeg;
+				for (QuantLib::Size i = 0; i < legPtrs.size(); ++i) {
+						legPtrs[i]->getLibraryObject(qlLeg);
+						legs[i] = *qlLeg;
+				}
+				libraryObject_ = InstPtr(new QuantExt::SwapOptimized(legs, payer, discountCurve));
+		}
+
+		QleFxForwardOptimized::QleFxForwardOptimized(const QleProps& properties, QuantLib::Real nominal1, const QuantLib::Currency& currency1,
+						QuantLib::Real nominal2, const QuantLib::Currency& currency2, const QuantLib::Date& maturityDate,
+						bool payCurrency1, bool isPhysicallySettled, const QuantLib::Handle<QuantLib::YieldTermStructure>& curve1, const QuantLib::Handle<QuantLib::YieldTermStructure>& curve2,
+						const QuantLib::Handle<QuantLib::Quote>& spotFx, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::FxForwardOptimized(nominal1, currency1, nominal2, currency2, maturityDate,
+						payCurrency1, isPhysicallySettled, QuantLib::Date(), QuantLib::Currency(), QuantLib::Date(), nullptr,
+						curve1, curve2, spotFx));
 		}
 
 		QleAverageOIS::QleAverageOIS(const QleProps& properties, bool payFixed, QuantLib::Real nominal,

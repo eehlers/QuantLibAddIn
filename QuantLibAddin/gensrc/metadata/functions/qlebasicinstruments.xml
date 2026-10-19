@@ -4,6 +4,11 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/basicinstruments</libraryHeader>
 	<serializationIncludes>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
 		<include>qlo/qle/basicinstruments.hpp</include>
 		<include>qlo/baseinstruments.hpp</include>
 		<include>qlo/swap.hpp</include>
@@ -22,6 +27,11 @@
 		<include>qle/indexes/fxindex.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/yieldtermstructures.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>qlo/conversions/coercetermstructure.hpp</include>
 		<include>qlo/qle/basicinstruments.hpp</include>
 		<include>qlo/baseinstruments.hpp</include>
 		<include>qlo/swap.hpp</include>
@@ -1766,6 +1776,99 @@
 						<type>bool</type>
 						<tensorRank>scalar</tensorRank>
 						<description>TRUE if resettable.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSwapOptimized'>
+			<libraryFunction>QleSwapOptimized</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='LegIDs'>
+						<type>QuantLibAddin::Leg</type>
+						<tensorRank>vector</tensorRank>
+						<description>leg object IDs (fixed or Ibor coupons only).</description>
+					</Parameter>
+					<Parameter name='Payer'>
+						<type>bool</type>
+						<tensorRank>vector</tensorRank>
+						<description>TRUE for paid legs, one per leg.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxForwardOptimized'>
+			<libraryFunction>QleFxForwardOptimized</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Nominal1'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal in currency 1.</description>
+					</Parameter>
+					<Parameter name='Currency1'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency 1.</description>
+					</Parameter>
+					<Parameter name='Nominal2'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal in currency 2.</description>
+					</Parameter>
+					<Parameter name='Currency2'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency 2.</description>
+					</Parameter>
+					<Parameter name='MaturityDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity date.</description>
+					</Parameter>
+					<Parameter name='PayCurrency1' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to pay currency 1.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if physically settled.</description>
+					</Parameter>
+					<Parameter name='Currency1DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>currency 1 discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Currency2DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>currency 2 discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='SpotFx'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote (units of currency 2 per unit of currency 1).</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>
