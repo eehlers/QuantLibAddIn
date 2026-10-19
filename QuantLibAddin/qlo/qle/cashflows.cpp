@@ -39,6 +39,8 @@
 #include <qle/cashflows/rangeaccrualcouponpricer.hpp>
 #include <qle/cashflows/cashflows.hpp>
 #include <qle/utilities/fairrate.hpp>
+#include <qle/pricingengines/forwardenabledbondengine.hpp>
+#include <qle/pricingengines/forwardriskyannuitystrike.hpp>
 #include <qle/currencies/metals.hpp>
 #include <qle/utilities/cashflows.hpp>
 #include <qle/utilities/creditcurves.hpp>
@@ -691,6 +693,29 @@ namespace QuantLibAddin {
 
 		bool qleIsMetal(const QuantLib::Currency& currency) {
 				return QuantExt::isMetal(currency);
+		}
+
+		std::vector<QuantLib::Real> qleBondForwardPrice(const boost::shared_ptr<QuantLib::Instrument>& instrument, const QuantLib::Date& forwardDate,
+				const QuantLib::Date& settlementDate, bool conditionalOnSurvival) {
+				std::pair<QuantLib::Real, QuantLib::Real> r = QuantExt::forwardPrice(instrument, forwardDate, settlementDate, conditionalOnSurvival);
+				return {r.first, r.second};
+		}
+
+		QuantLib::Real qleBondForwardYield(const boost::shared_ptr<QuantLib::Instrument>& instrument, QuantLib::Real price, const QuantLib::DayCounter& dayCounter,
+				QuantLib::Compounding compounding, QuantLib::Frequency frequency, const QuantLib::Date& forwardDate, const QuantLib::Date& settlementDate) {
+				return QuantExt::yield(instrument, price, dayCounter, compounding, frequency, forwardDate, settlementDate);
+		}
+
+		QuantLib::Real qleBondForwardDuration(const boost::shared_ptr<QuantLib::Instrument>& instrument, QuantLib::Real yield, const QuantLib::DayCounter& dayCounter,
+				QuantLib::Compounding compounding, QuantLib::Frequency frequency, QuantLib::Duration::Type type, const QuantLib::Date& forwardDate,
+				const QuantLib::Date& settlementDate) {
+				return QuantExt::duration(instrument, yield, dayCounter, compounding, frequency, type, forwardDate, settlementDate);
+		}
+
+		QuantLib::Real qleForwardRiskyAnnuityStrike(const QuantLib::Handle<QuantLib::YieldTermStructure>& discount, QuantLib::Real strike,
+				const QuantLib::Date& exerciseDate, QuantLib::Real recovery, const boost::shared_ptr<QuantLib::CreditDefaultSwap>& swap) {
+				QL_REQUIRE(swap, "empty CreditDefaultSwap");
+				return QuantExt::forwardRiskyAnnuityStrike(discount, strike, exerciseDate, recovery, *swap);
 		}
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate) {

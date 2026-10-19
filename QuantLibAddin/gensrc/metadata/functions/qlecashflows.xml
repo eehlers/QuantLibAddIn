@@ -4,6 +4,8 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/cashflows</libraryHeader>
 	<serializationIncludes>
+		<include>qlo/creditdefaultswap.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
 		<include>qlo/qle/inflation.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
 		<include>qlo/defaulttermstructures.hpp</include>
@@ -37,6 +39,8 @@
 		<include>ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>qlo/creditdefaultswap.hpp</include>
+		<include>qlo/baseinstruments.hpp</include>
 		<include>qlo/qle/inflation.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
 		<include>qlo/defaulttermstructures.hpp</include>
@@ -1746,6 +1750,191 @@
 			</ParameterList>
 			<ReturnValue>
 				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondForwardPrice'>
+			<description>Forward NPV and settlement NPV of a bond priced by a forward enabled engine; returns {forward NPV, settlement NPV}.</description>
+			<alias>QuantLibAddin::qleBondForwardPrice</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bond object ID; its pricing engine must support forward pricing (e.g. qleDiscountingRiskyBondEngine).</description>
+					</Parameter>
+					<Parameter name='ForwardDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward NPV date.</description>
+					</Parameter>
+					<Parameter name='SettlementDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement date.</description>
+					</Parameter>
+					<Parameter name='ConditionalOnSurvival' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to condition on survival.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondForwardYield'>
+			<description>Yield of a bond for a (forward) clean price, using a forward enabled engine.</description>
+			<alias>QuantLibAddin::qleBondForwardYield</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bond object ID; its pricing engine must support forward pricing (e.g. qleDiscountingRiskyBondEngine).</description>
+					</Parameter>
+					<Parameter name='Price'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>clean price.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>yield day counter.</description>
+					</Parameter>
+					<Parameter name='Compounding' default='"Compounded"'>
+						<type>QuantLib::Compounding</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compounding (e.g. Compounded).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Annual"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>frequency (e.g. Annual).</description>
+					</Parameter>
+					<Parameter name='ForwardDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward date (blank for the evaluation date).</description>
+					</Parameter>
+					<Parameter name='SettlementDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement date (blank for the bond settlement date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondForwardDuration'>
+			<description>Duration of a bond for a yield, using a forward enabled engine.</description>
+			<alias>QuantLibAddin::qleBondForwardDuration</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Bond object ID; its pricing engine must support forward pricing (e.g. qleDiscountingRiskyBondEngine).</description>
+					</Parameter>
+					<Parameter name='Yield'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>yield.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>yield day counter.</description>
+					</Parameter>
+					<Parameter name='Compounding' default='"Compounded"'>
+						<type>QuantLib::Compounding</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compounding (e.g. Compounded).</description>
+					</Parameter>
+					<Parameter name='Frequency' default='"Annual"'>
+						<type>QuantLib::Frequency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>frequency (e.g. Annual).</description>
+					</Parameter>
+					<Parameter name='DurationType' default='"Modified"'>
+						<type>QuantLib::Duration::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>duration type (Simple, Macaulay or Modified).</description>
+					</Parameter>
+					<Parameter name='ForwardDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward date (blank for the evaluation date).</description>
+					</Parameter>
+					<Parameter name='SettlementDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement date (blank for the bond settlement date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleForwardRiskyAnnuityStrike'>
+			<description>Adjusted strike for an index CDS option (forward risky annuity strike).</description>
+			<alias>QuantLibAddin::qleForwardRiskyAnnuityStrike</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spread strike.</description>
+					</Parameter>
+					<Parameter name='ExerciseDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option exercise date.</description>
+					</Parameter>
+					<Parameter name='Recovery'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate.</description>
+					</Parameter>
+					<Parameter name='Swap'>
+						<type>QuantLib::CreditDefaultSwap</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CreditDefaultSwap object ID (with a pricing engine).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
 				<tensorRank>scalar</tensorRank>
 			</ReturnValue>
 		</Procedure>

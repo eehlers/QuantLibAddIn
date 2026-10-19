@@ -11,6 +11,9 @@
 #include <ql/time/businessdayconvention.hpp>
 #include <ql/compounding.hpp>
 #include <ql/handle.hpp>
+#include <ql/instrument.hpp>
+#include <ql/cashflows/duration.hpp>
+#include <ql/instruments/creditdefaultswap.hpp>
 #include <ql/currency.hpp>
 #include <ql/indexes/inflationindex.hpp>
 #include <ql/instruments/bond.hpp>
@@ -399,6 +402,16 @@ namespace QuantLibAddin {
 		QuantLib::Date qleDetermineLatestRelevantDate(const std::vector<boost::shared_ptr<Leg> >& legs, const std::vector<bool>& includeIndexEstimationEndDate);
 
 		bool qleIsMetal(const QuantLib::Currency& currency);
+
+		std::vector<QuantLib::Real> qleBondForwardPrice(const boost::shared_ptr<QuantLib::Instrument>& instrument, const QuantLib::Date& forwardDate,
+				const QuantLib::Date& settlementDate, bool conditionalOnSurvival);
+		QuantLib::Real qleBondForwardYield(const boost::shared_ptr<QuantLib::Instrument>& instrument, QuantLib::Real price, const QuantLib::DayCounter& dayCounter,
+				QuantLib::Compounding compounding, QuantLib::Frequency frequency, const QuantLib::Date& forwardDate, const QuantLib::Date& settlementDate);
+		QuantLib::Real qleBondForwardDuration(const boost::shared_ptr<QuantLib::Instrument>& instrument, QuantLib::Real yield, const QuantLib::DayCounter& dayCounter,
+				QuantLib::Compounding compounding, QuantLib::Frequency frequency, QuantLib::Duration::Type type, const QuantLib::Date& forwardDate,
+				const QuantLib::Date& settlementDate);
+		QuantLib::Real qleForwardRiskyAnnuityStrike(const QuantLib::Handle<QuantLib::YieldTermStructure>& discount, QuantLib::Real strike,
+				const QuantLib::Date& exerciseDate, QuantLib::Real recovery, const boost::shared_ptr<QuantLib::CreditDefaultSwap>& swap);
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate);
 		std::vector<QuantLib::Real> cashFlowsCouponRates(const QuantLib::Leg& leg);
