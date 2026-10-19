@@ -39,6 +39,8 @@
 #include <qle/cashflows/rangeaccrualcouponpricer.hpp>
 #include <qle/cashflows/cashflows.hpp>
 #include <qle/utilities/fairrate.hpp>
+#include <qle/cashflows/commoditycashflow.hpp>
+#include <qle/cashflows/nettedcommoditycashflow.hpp>
 #include <qle/pricingengines/forwardenabledbondengine.hpp>
 #include <qle/pricingengines/forwardriskyannuitystrike.hpp>
 #include <qle/currencies/metals.hpp>
@@ -716,6 +718,20 @@ namespace QuantLibAddin {
 				const QuantLib::Date& exerciseDate, QuantLib::Real recovery, const boost::shared_ptr<QuantLib::CreditDefaultSwap>& swap) {
 				QL_REQUIRE(swap, "empty CreditDefaultSwap");
 				return QuantExt::forwardRiskyAnnuityStrike(discount, strike, exerciseDate, recovery, *swap);
+		}
+
+		std::vector<QuantLib::Date> qleCommodityPricingDates(const QuantLib::Date& start, const QuantLib::Date& end, const QuantLib::Calendar& pricingCalendar,
+				bool excludeStart, bool includeEnd, bool useBusinessDays) {
+				std::set<QuantLib::Date> s = QuantExt::pricingDates(start, end, pricingCalendar, excludeStart, includeEnd, useBusinessDays);
+				return std::vector<QuantLib::Date>(s.begin(), s.end());
+		}
+
+		bool qleCommodityIsPricingDate(const QuantLib::Date& d, const QuantLib::Calendar& pricingCalendar, bool useBusinessDays) {
+				return QuantExt::isPricingDate(d, pricingCalendar, useBusinessDays);
+		}
+
+		QuantLib::Real qleRoundWithPrecision(QuantLib::Real value, QuantLib::Natural precision, QuantLib::Natural preRoundPrecision) {
+				return QuantExt::roundWithPrecision(value, precision, preRoundPrecision);
 		}
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate) {

@@ -11,6 +11,7 @@
 #include <ql/time/businessdayconvention.hpp>
 #include <ql/compounding.hpp>
 #include <ql/handle.hpp>
+#include <ql/time/calendar.hpp>
 #include <ql/instrument.hpp>
 #include <ql/cashflows/duration.hpp>
 #include <ql/instruments/creditdefaultswap.hpp>
@@ -412,6 +413,11 @@ namespace QuantLibAddin {
 				const QuantLib::Date& settlementDate);
 		QuantLib::Real qleForwardRiskyAnnuityStrike(const QuantLib::Handle<QuantLib::YieldTermStructure>& discount, QuantLib::Real strike,
 				const QuantLib::Date& exerciseDate, QuantLib::Real recovery, const boost::shared_ptr<QuantLib::CreditDefaultSwap>& swap);
+
+		std::vector<QuantLib::Date> qleCommodityPricingDates(const QuantLib::Date& start, const QuantLib::Date& end, const QuantLib::Calendar& pricingCalendar,
+				bool excludeStart, bool includeEnd, bool useBusinessDays);
+		bool qleCommodityIsPricingDate(const QuantLib::Date& d, const QuantLib::Calendar& pricingCalendar, bool useBusinessDays);
+		QuantLib::Real qleRoundWithPrecision(QuantLib::Real value, QuantLib::Natural precision, QuantLib::Natural preRoundPrecision);
 
 		QuantLib::Real cashFlowsSumCashflows(const QuantLib::Leg& leg, const QuantLib::Date& startDate, const QuantLib::Date& endDate);
 		std::vector<QuantLib::Real> cashFlowsCouponRates(const QuantLib::Leg& leg);

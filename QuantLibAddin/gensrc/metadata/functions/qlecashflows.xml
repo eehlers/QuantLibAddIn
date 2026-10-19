@@ -1939,5 +1939,113 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleCommodityPricingDates'>
+			<description>Commodity pricing dates between a start and an end date for a pricing calendar.</description>
+			<alias>QuantLibAddin::qleCommodityPricingDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='StartDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start date.</description>
+					</Parameter>
+					<Parameter name='EndDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end date.</description>
+					</Parameter>
+					<Parameter name='PricingCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>pricing calendar.</description>
+					</Parameter>
+					<Parameter name='ExcludeStart' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to exclude the start date.</description>
+					</Parameter>
+					<Parameter name='IncludeEnd' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to include the end date.</description>
+					</Parameter>
+					<Parameter name='UseBusinessDays' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to use business days of the calendar, FALSE to use its holidays.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCommodityIsPricingDate'>
+			<description>TRUE if a date is a commodity pricing date for a pricing calendar.</description>
+			<alias>QuantLibAddin::qleCommodityIsPricingDate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date.</description>
+					</Parameter>
+					<Parameter name='PricingCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>pricing calendar.</description>
+					</Parameter>
+					<Parameter name='UseBusinessDays' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to use business days of the calendar, FALSE to use its holidays.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleRoundWithPrecision'>
+			<description>Rounds a value to a number of decimal places, after a pre-rounding step that removes floating point noise.</description>
+			<alias>QuantLibAddin::qleRoundWithPrecision</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Value'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>value.</description>
+					</Parameter>
+					<Parameter name='Precision'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of decimal places.</description>
+					</Parameter>
+					<Parameter name='PreRoundPrecision' default='8'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>pre-rounding precision.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>
