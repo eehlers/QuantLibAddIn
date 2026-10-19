@@ -48,6 +48,18 @@ namespace QuantLibAddin {
 
 		typedef boost::shared_ptr<ObjectHandler::ValueObject> QleOProps;
 
+		class QleCashSettledAmericanOptionLag : public Instrument {
+			public:
+				QleCashSettledAmericanOptionLag(const QleOProps& properties, QuantLib::Option::Type type, QuantLib::Real strike, const QuantLib::Date& expiryDate,
+						QuantLib::Natural paymentLag, const QuantLib::Calendar& paymentCalendar, QuantLib::BusinessDayConvention paymentConvention, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent);
+		};
+
+		class QleCashSettledAmericanOptionDigital : public Instrument {
+			public:
+				QleCashSettledAmericanOptionDigital(const QleOProps& properties, QuantLib::Option::Type type, QuantLib::Real strike, QuantLib::Real cashPayoff,
+						const QuantLib::Date& expiryDate, const QuantLib::Date& paymentDate, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent);
+		};
+
 		class QleCashSettledAmericanOption : public Instrument {
 			public:
 				QleCashSettledAmericanOption(const QleOProps& properties, QuantLib::Option::Type type, QuantLib::Real strike,

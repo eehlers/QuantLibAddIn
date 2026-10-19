@@ -534,5 +534,114 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleCashSettledAmericanOptionLag'>
+			<libraryFunction>QleCashSettledAmericanOptionLag</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option type (Call or Put).</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='ExpiryDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>expiry date.</description>
+					</Parameter>
+					<Parameter name='PaymentLag' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment lag in business days.</description>
+					</Parameter>
+					<Parameter name='PaymentCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment calendar.</description>
+					</Parameter>
+					<Parameter name='PaymentConvention' default='"Modified Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='AutomaticExercise' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for automatic exercise.</description>
+					</Parameter>
+					<Parameter name='Exercised' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if already exercised.</description>
+					</Parameter>
+					<Parameter name='PriceAtExercise' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying price at exercise.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCashSettledAmericanOptionDigital'>
+			<libraryFunction>QleCashSettledAmericanOptionDigital</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option type (Call or Put).</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+					<Parameter name='CashPayoff'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>digital cash payoff.</description>
+					</Parameter>
+					<Parameter name='ExpiryDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>expiry date.</description>
+					</Parameter>
+					<Parameter name='PaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='AutomaticExercise' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for automatic exercise.</description>
+					</Parameter>
+					<Parameter name='Exercised' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if already exercised.</description>
+					</Parameter>
+					<Parameter name='PriceAtExercise' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying price at exercise.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

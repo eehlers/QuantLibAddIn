@@ -150,6 +150,20 @@ namespace QuantLibAddin {
 						libraryObject_ = InstPtr(new QuantExt::VanillaForwardOption(payoff, exercise, forwardDate, paymentDate));
 		}
 
+		QleCashSettledEuropeanOptionLag::QleCashSettledEuropeanOptionLag(const QleProps& properties, QuantLib::Option::Type type, QuantLib::Real strike,
+				const QuantLib::Date& expiryDate, QuantLib::Natural paymentLag, const QuantLib::Calendar& paymentCalendar, QuantLib::BusinessDayConvention paymentConvention, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CashSettledEuropeanOption(type, strike, expiryDate, paymentLag, paymentCalendar, paymentConvention,
+						automaticExercise, nullptr, exercised, priceAtExercise));
+		}
+
+		QleCashSettledEuropeanOptionDigital::QleCashSettledEuropeanOptionDigital(const QleProps& properties, QuantLib::Option::Type type, QuantLib::Real strike,
+				QuantLib::Real cashPayoff, const QuantLib::Date& expiryDate, const QuantLib::Date& paymentDate, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CashSettledEuropeanOption(type, strike, cashPayoff, expiryDate, paymentDate, automaticExercise, nullptr,
+						exercised, priceAtExercise));
+		}
+
 		QleCashSettledEuropeanOption::QleCashSettledEuropeanOption(const QleProps& properties,
 																															 QuantLib::Option::Type type, QuantLib::Real strike,
 																															 const QuantLib::Date& expiryDate,

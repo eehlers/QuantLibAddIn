@@ -129,6 +129,17 @@ namespace QuantLibAddin {
 				libraryObject_ = InstPtr(new QuantExt::BondRepo(legOf(cashLeg), cashLegPays, security, securityMultiplier));
 		}
 
+		QleForwardBondLockRate::QleForwardBondLockRate(const QleBProps& properties, const boost::shared_ptr<QuantLib::Bond>& underlying, QuantLib::Real lockRate,
+						const QuantLib::DayCounter& lockRateDayCounter, bool longInForward, const QuantLib::Date& fwdMaturityDate,
+						const QuantLib::Date& fwdSettlementDate, bool isPhysicallySettled, bool knockOut, bool settlementDirty,
+						QuantLib::Real compensationPayment, const QuantLib::Date& compensationPaymentDate, bool isLong,
+						const QuantLib::Currency& bondCurrency, QuantLib::Real bondNotional, QuantLib::Real dv01, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::ForwardBond(underlying, lockRate, lockRateDayCounter, longInForward,
+						fwdMaturityDate, fwdSettlementDate, isPhysicallySettled, knockOut, settlementDirty, compensationPayment,
+						compensationPaymentDate, isLong, bondCurrency, bondNotional, dv01));
+		}
+
 		QleForwardBond::QleForwardBond(const QleBProps& properties, const shared_ptr<QuantLib::Bond>& underlying,
 																	 QuantLib::Real strikeAmount, const QuantLib::Date& fwdMaturityDate,
 																	 const QuantLib::Date& fwdSettlementDate, bool isPhysicallySettled, bool knockOut,

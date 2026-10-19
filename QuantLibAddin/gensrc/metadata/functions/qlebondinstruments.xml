@@ -581,5 +581,92 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleForwardBondLockRate'>
+			<libraryFunction>QleForwardBondLockRate</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Underlying'>
+						<type>QuantLib::Bond</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying Bond object ID.</description>
+					</Parameter>
+					<Parameter name='LockRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lock rate (bond yield).</description>
+					</Parameter>
+					<Parameter name='LockRateDayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lock rate day counter.</description>
+					</Parameter>
+					<Parameter name='LongInForward' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if long in the forward.</description>
+					</Parameter>
+					<Parameter name='FwdMaturityDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward maturity date.</description>
+					</Parameter>
+					<Parameter name='FwdSettlementDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>forward settlement date.</description>
+					</Parameter>
+					<Parameter name='PhysicallySettled' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if physically settled.</description>
+					</Parameter>
+					<Parameter name='KnockOut' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for knock-out on default.</description>
+					</Parameter>
+					<Parameter name='SettlementDirty' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if settlement is on dirty price.</description>
+					</Parameter>
+					<Parameter name='CompPayment' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compensation payment.</description>
+					</Parameter>
+					<Parameter name='CompPaymentDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>compensation payment date.</description>
+					</Parameter>
+					<Parameter name='IsLong' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if long.</description>
+					</Parameter>
+					<Parameter name='BondCurrency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond currency.</description>
+					</Parameter>
+					<Parameter name='BondNotional' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>bond notional.</description>
+					</Parameter>
+					<Parameter name='Dv01' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>DV01 used to convert the lock rate (blank = computed).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

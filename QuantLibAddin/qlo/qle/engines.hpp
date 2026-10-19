@@ -120,6 +120,9 @@ namespace QuantLibAddin {
 							 const std::vector<QuantLib::Real>& bucketTimesVegaOpt,
 							 const std::vector<QuantLib::Real>& bucketTimesVegaUnd, bool computeDeltaVega, bool computeGamma,
 							 bool linearInZero)
+		QLE_ENGINE(QleMidPointIndexCdsEngineConstituents,
+							 const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& defaultCurves,
+							 const std::vector<QuantLib::Real>& recoveryRates, const QleYTS& discountCurve)
 		QLE_ENGINE(QleMidPointIndexCdsEngine, const QleDTS& defaultCurve, QuantLib::Real recoveryRate,
 							 const QleYTS& discountCurve)
 		QLE_ENGINE(QleDiscountingCreditLinkedSwapEngine, const QleYTS& irCurve, const QleDTS& creditCurve,

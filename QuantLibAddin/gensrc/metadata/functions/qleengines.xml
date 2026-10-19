@@ -1393,5 +1393,34 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleMidPointIndexCdsEngineConstituents'>
+			<libraryFunction>QleMidPointIndexCdsEngineConstituents</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DefaultCurves'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>constituent DefaultProbabilityTermStructure object IDs.</description>
+					</Parameter>
+					<Parameter name='RecoveryRates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>constituent recovery rates.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

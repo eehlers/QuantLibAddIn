@@ -129,6 +129,18 @@ namespace QuantLibAddin {
 																const QuantLib::Date& forwardDate, const QuantLib::Date& paymentDate, bool permanent);
 		};
 
+		class QleCashSettledEuropeanOptionLag : public Instrument {
+			public:
+				QleCashSettledEuropeanOptionLag(const QleProps& properties, QuantLib::Option::Type type, QuantLib::Real strike, const QuantLib::Date& expiryDate,
+						QuantLib::Natural paymentLag, const QuantLib::Calendar& paymentCalendar, QuantLib::BusinessDayConvention paymentConvention, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent);
+		};
+
+		class QleCashSettledEuropeanOptionDigital : public Instrument {
+			public:
+				QleCashSettledEuropeanOptionDigital(const QleProps& properties, QuantLib::Option::Type type, QuantLib::Real strike, QuantLib::Real cashPayoff,
+						const QuantLib::Date& expiryDate, const QuantLib::Date& paymentDate, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent);
+		};
+
 		class QleCashSettledEuropeanOption : public Instrument {
 			public:
 				QleCashSettledEuropeanOption(const QleProps& properties, QuantLib::Option::Type type, QuantLib::Real strike,

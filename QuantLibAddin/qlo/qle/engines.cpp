@@ -242,6 +242,11 @@ namespace QuantLibAddin {
 		QLE_SET(makeBlackSwaptionDG(discountCurve, volatility, bachelier, bucketTimesDeltaGamma, bucketTimesVegaOpt,
 																bucketTimesVegaUnd, computeDeltaVega, computeGamma, linearInZero))
 
+		QleMidPointIndexCdsEngineConstituents::QleMidPointIndexCdsEngineConstituents(const QleEProps& properties,
+				const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& defaultCurves,
+				const std::vector<QuantLib::Real>& recoveryRates, const QleYTS& discountCurve, bool permanent)
+		QLE_SET(new QuantExt::MidPointIndexCdsEngine(defaultCurves, recoveryRates, discountCurve))
+
 		QleMidPointIndexCdsEngine::QleMidPointIndexCdsEngine(const QleEProps& properties, const QleDTS& defaultCurve,
 				QuantLib::Real recoveryRate, const QleYTS& discountCurve, bool permanent)
 		QLE_SET(new QuantExt::MidPointIndexCdsEngine(defaultCurve, recoveryRate, discountCurve))

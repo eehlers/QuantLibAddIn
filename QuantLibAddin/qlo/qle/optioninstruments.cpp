@@ -59,6 +59,20 @@ namespace QuantLibAddin {
 				}
 		}
 
+		QleCashSettledAmericanOptionLag::QleCashSettledAmericanOptionLag(const QleOProps& properties, QuantLib::Option::Type type, QuantLib::Real strike,
+				const QuantLib::Date& expiryDate, QuantLib::Natural paymentLag, const QuantLib::Calendar& paymentCalendar, QuantLib::BusinessDayConvention paymentConvention, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CashSettledAmericanOption(type, strike, expiryDate, paymentLag, paymentCalendar, paymentConvention,
+						automaticExercise, nullptr, exercised, priceAtExercise));
+		}
+
+		QleCashSettledAmericanOptionDigital::QleCashSettledAmericanOptionDigital(const QleOProps& properties, QuantLib::Option::Type type, QuantLib::Real strike,
+				QuantLib::Real cashPayoff, const QuantLib::Date& expiryDate, const QuantLib::Date& paymentDate, bool automaticExercise, bool exercised, QuantLib::Real priceAtExercise, bool permanent)
+		: Instrument(properties, permanent) {
+				libraryObject_ = InstPtr(new QuantExt::CashSettledAmericanOption(type, strike, cashPayoff, expiryDate, paymentDate, automaticExercise, nullptr,
+						exercised, priceAtExercise));
+		}
+
 		QleCashSettledAmericanOption::QleCashSettledAmericanOption(const QleOProps& properties, QuantLib::Option::Type type,
 																															 QuantLib::Real strike, const QuantLib::Date& expiryDate,
 																															 const QuantLib::Date& paymentDate,
