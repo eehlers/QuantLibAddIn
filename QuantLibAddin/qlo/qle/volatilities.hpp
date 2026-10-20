@@ -23,6 +23,9 @@
 #include <qlo/termstructures.hpp>
 #include <qlo/smilesection.hpp>
 #include <qlo/capletvolstructure.hpp>
+#include <qlo/swaptionvolstructure.hpp>
+#include <ql/indexes/swapindex.hpp>
+#include <qle/indexes/equityindex.hpp>
 #include <qle/termstructures/correlationtermstructure.hpp>
 
 #include <ql/handle.hpp>
@@ -290,6 +293,125 @@ namespace QuantLibAddin {
 						const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
 						const std::string& timeInterpolation, const std::string& smileInterpolation, bool permanent);
 		};
+
+		class QleBlackVolatilitySurfaceAbsolute : public BlackVolTermStructure {
+			public:
+				QleBlackVolatilitySurfaceAbsolute(const QleProps& properties, const QuantLib::Date& referenceDate,
+						const std::vector<QuantLib::Date>& dates, const std::vector<std::vector<QuantLib::Real> >& strikes,
+						const std::vector<std::vector<QuantLib::Real> >& vols, const QuantLib::DayCounter& dayCounter,
+						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, QuantLib::Natural spotDays,
+						const QuantLib::Calendar& spotCalendar, const QleYtsHandle& domTS, const QleYtsHandle& forTS,
+						const std::string& deltaType, const std::string& atmType, const std::string& switchTenor,
+						const std::string& longTermDeltaType, const std::string& longTermAtmType,
+						const std::string& smileInterpolation, bool flatExtrapolation, bool permanent);
+		};
+
+		class QleBlackVolatilitySurfaceDelta : public BlackVolTermStructure {
+			public:
+				QleBlackVolatilitySurfaceDelta(const QleProps& properties, const QuantLib::Date& referenceDate,
+						const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& putDeltas,
+						const std::vector<QuantLib::Real>& callDeltas, bool hasAtm,
+						const std::vector<std::vector<QuantLib::Real> >& vols, const QuantLib::DayCounter& dayCounter,
+						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, const QleYtsHandle& domTS,
+						const QleYtsHandle& forTS, const std::string& deltaType, const std::string& atmType,
+						const std::string& switchTenor, const std::string& longTermDeltaType,
+						const std::string& longTermAtmType, const std::string& interpolation, bool flatStrikeExtrapolation,
+						bool permanent);
+		};
+
+		class QleBlackVolatilitySurfaceBFRR : public BlackVolTermStructure {
+			public:
+				QleBlackVolatilitySurfaceBFRR(const QleProps& properties, const QuantLib::Date& referenceDate,
+						const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& deltas,
+						const std::vector<std::vector<QuantLib::Real> >& bfQuotes,
+						const std::vector<std::vector<QuantLib::Real> >& rrQuotes,
+						const std::vector<QuantLib::Real>& atmQuotes, const QuantLib::DayCounter& dayCounter,
+						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, QuantLib::Natural spotDays,
+						const QuantLib::Calendar& spotCalendar, const QleYtsHandle& domTS, const QleYtsHandle& forTS,
+						const std::string& deltaType, const std::string& atmType, const std::string& switchTenor,
+						const std::string& longTermDeltaType, const std::string& longTermAtmType,
+						const std::string& rrInFavorOf, bool butterflyIsBrokerStyle, const std::string& smileInterpolation,
+						bool permanent);
+		};
+
+		class QleBlackVarianceSurfaceStdDevs : public BlackVolTermStructure {
+			public:
+				QleBlackVarianceSurfaceStdDevs(const QleProps& properties, const QuantLib::Calendar& calendar,
+						const QleQuoteHandle& spot, const std::vector<QuantLib::Time>& times,
+						const std::vector<QuantLib::Real>& stdDevs, const std::vector<std::vector<QleQuoteHandle> >& vols,
+						const QuantLib::DayCounter& dayCounter, const boost::shared_ptr<QuantLib::Index>& index,
+						bool stickyStrike, bool flatExtrapMoneyness, bool permanent);
+		};
+
+		class QleBlackVolatilitySurfaceProxy : public BlackVolTermStructure {
+			public:
+				QleBlackVolatilitySurfaceProxy(const QleProps& properties,
+						const boost::shared_ptr<QuantLib::BlackVolTermStructure>& proxySurface,
+						const boost::shared_ptr<QuantLib::Index>& index, const boost::shared_ptr<QuantLib::Index>& proxyIndex,
+						bool permanent);
+		};
+
+		class QleSwaptionVolCube2 : public SwaptionVolatilityCube {
+			public:
+				QleSwaptionVolCube2(const QleProps& properties, const QleSwaptionVolHandle& atmVol,
+						const std::vector<QuantLib::Period>& optionTenors, const std::vector<QuantLib::Period>& swapTenors,
+						const std::vector<QuantLib::Spread>& strikeSpreads,
+						const std::vector<std::vector<QleQuoteHandle> >& volSpreads,
+						const boost::shared_ptr<QuantLib::SwapIndex>& swapIndexBase,
+						const boost::shared_ptr<QuantLib::SwapIndex>& shortSwapIndexBase, bool vegaWeightedSmileFit,
+						bool flatExtrapolation, bool volsAreSpreads, bool permanent);
+		};
+
+		class QleSpreadedSwaptionVolatility : public SwaptionVolatilityStructure {
+			public:
+				QleSpreadedSwaptionVolatility(const QleProps& properties, const QleSwaptionVolHandle& base,
+						const std::vector<QuantLib::Period>& optionTenors, const std::vector<QuantLib::Period>& swapTenors,
+						const std::vector<QuantLib::Real>& strikeSpreads,
+						const std::vector<std::vector<QleQuoteHandle> >& volSpreads,
+						const boost::shared_ptr<QuantLib::SwapIndex>& swapIndexBase,
+						const boost::shared_ptr<QuantLib::SwapIndex>& shortSwapIndexBase, bool stickyAbsMoney,
+						bool permanent);
+		};
+
+		class QleProxySwaptionVolatility : public SwaptionVolatilityStructure {
+			public:
+				QleProxySwaptionVolatility(const QleProps& properties, const QleSwaptionVolHandle& baseVol,
+						const boost::shared_ptr<QuantLib::SwapIndex>& baseSwapIndexBase,
+						const boost::shared_ptr<QuantLib::SwapIndex>& baseShortSwapIndexBase,
+						const boost::shared_ptr<QuantLib::SwapIndex>& targetSwapIndexBase,
+						const boost::shared_ptr<QuantLib::SwapIndex>& targetShortSwapIndexBase, bool permanent);
+		};
+
+		class QleOptionPriceSurface : public TermStructure {
+			public:
+				QleOptionPriceSurface(const QleProps& properties, const QuantLib::Date& referenceDate,
+						const std::vector<QuantLib::Date>& dates, const std::vector<QuantLib::Real>& strikes,
+						const std::vector<QuantLib::Real>& prices, const QuantLib::DayCounter& dayCounter,
+						const QuantLib::Calendar& calendar, bool permanent);
+		};
+
+		class QleEquityOptionSurfaceStripper : public BlackVolTermStructure {
+			public:
+				QleEquityOptionSurfaceStripper(const QleProps& properties,
+						const boost::shared_ptr<QuantExt::EquityIndex2>& equityIndex,
+						const boost::shared_ptr<QuantLib::TermStructure>& callSurface,
+						const boost::shared_ptr<QuantLib::TermStructure>& putSurface, const QuantLib::Calendar& calendar,
+						const QuantLib::DayCounter& dayCounter, const std::string& exerciseType, bool preferOutOfTheMoney,
+						bool permanent);
+		};
+
+		QuantLib::Real qleOptionPriceSurfacePrice(const boost::shared_ptr<QuantLib::TermStructure>& surface,
+				const QuantLib::Date& date, QuantLib::Real strike);
+
+		std::vector<QuantLib::Real> qleEquityForwardCurveStripperForwards(
+				const boost::shared_ptr<QuantLib::TermStructure>& callSurface,
+				const boost::shared_ptr<QuantLib::TermStructure>& putSurface, const QleYtsHandle& forecastCurve,
+				const QleQuoteHandle& spot, const std::string& exerciseType);
+
+		std::vector<QuantLib::Real> qleVannaVolgaSmileVolatility(QuantLib::Real spot, QuantLib::Real rd,
+				QuantLib::Real rf, QuantLib::Time t, QuantLib::Real atmVol, QuantLib::Real rr, QuantLib::Real bf,
+				const std::vector<QuantLib::Real>& strikes, bool firstApprox, const std::string& atmType,
+				const std::string& deltaType, QuantLib::Real delta);
 
 }
 

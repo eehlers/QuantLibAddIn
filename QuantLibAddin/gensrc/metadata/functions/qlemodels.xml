@@ -2075,6 +2075,108 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleCarrMadanSurfaceArbitrageFree'>
+			<description>TRUE if a call price surface is free of call spread, butterfly and calendar arbitrage (Carr-Madan).</description>
+			<alias>QuantLibAddin::qleCarrMadanSurfaceArbitrageFree</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times, strictly increasing.</description>
+					</Parameter>
+					<Parameter name='Moneyness'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>moneyness grid, strictly increasing.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot.</description>
+					</Parameter>
+					<Parameter name='Forwards'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>forward per time.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>undiscounted call prices, rows times, columns moneyness.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Shift' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCarrMadanSurfaceArbitrage'>
+			<description>Carr-Madan arbitrage report for a call price surface.</description>
+			<alias>QuantLibAddin::qleCarrMadanSurfaceArbitrage</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times, strictly increasing.</description>
+					</Parameter>
+					<Parameter name='Moneyness'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>moneyness grid, strictly increasing.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot.</description>
+					</Parameter>
+					<Parameter name='Forwards'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>forward per time.</description>
+					</Parameter>
+					<Parameter name='CallPrices'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>undiscounted call prices, rows times, columns moneyness.</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>QuantLib::VolatilityType</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Shift' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 		<Procedure name='qleCarrMadanDensity'>
 			<description>Carr-Madan implied density per strike for a call price strip.</description>
 			<alias>QuantLibAddin::qleCarrMadanDensity</alias>

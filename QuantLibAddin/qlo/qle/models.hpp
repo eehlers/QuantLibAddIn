@@ -236,6 +236,12 @@ namespace QuantLibAddin {
 				QuantLib::VolatilityType volType, QuantLib::Real shift);
 		std::vector<QuantLib::Real> qleCarrMadanDensity(const std::vector<QuantLib::Real>& strikes, QuantLib::Real forward, const std::vector<QuantLib::Real>& callPrices,
 				QuantLib::VolatilityType volType, QuantLib::Real shift);
+		bool qleCarrMadanSurfaceArbitrageFree(const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& moneyness,
+				QuantLib::Real spot, const std::vector<QuantLib::Real>& forwards, const std::vector<std::vector<QuantLib::Real> >& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift);
+		std::string qleCarrMadanSurfaceArbitrage(const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& moneyness,
+				QuantLib::Real spot, const std::vector<QuantLib::Real>& forwards, const std::vector<std::vector<QuantLib::Real> >& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift);
 		std::vector<QuantLib::Real> qleKLSSabrCallPrices(QuantLib::Real alpha, QuantLib::Real beta, QuantLib::Real nu, QuantLib::Real rho,
 				QuantLib::Real forward, QuantLib::Real expiryTime, QuantLib::Real displacement, QuantLib::Size zSteps, QuantLib::Size tSteps,
 				QuantLib::Real nStdDev, const std::vector<QuantLib::Real>& strikes);

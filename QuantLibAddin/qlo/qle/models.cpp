@@ -503,6 +503,18 @@ namespace QuantLibAddin {
 				return QuantExt::CarrMadanMarginalProbability(strikes, forward, callPrices, volType, shift).density();
 		}
 
+		bool qleCarrMadanSurfaceArbitrageFree(const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& moneyness,
+				QuantLib::Real spot, const std::vector<QuantLib::Real>& forwards, const std::vector<std::vector<QuantLib::Real> >& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift) {
+				return QuantExt::CarrMadanSurface(times, moneyness, spot, forwards, callPrices, volType, shift).arbitrageFree();
+		}
+
+		std::string qleCarrMadanSurfaceArbitrage(const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& moneyness,
+				QuantLib::Real spot, const std::vector<QuantLib::Real>& forwards, const std::vector<std::vector<QuantLib::Real> >& callPrices,
+				QuantLib::VolatilityType volType, QuantLib::Real shift) {
+				return QuantExt::arbitrageAsString(QuantExt::CarrMadanSurface(times, moneyness, spot, forwards, callPrices, volType, shift));
+		}
+
 		std::vector<QuantLib::Real> qleKLSSabrCallPrices(QuantLib::Real alpha, QuantLib::Real beta, QuantLib::Real nu, QuantLib::Real rho,
 				QuantLib::Real forward, QuantLib::Real expiryTime, QuantLib::Real displacement, QuantLib::Size zSteps, QuantLib::Size tSteps,
 				QuantLib::Real nStdDev, const std::vector<QuantLib::Real>& strikes) {

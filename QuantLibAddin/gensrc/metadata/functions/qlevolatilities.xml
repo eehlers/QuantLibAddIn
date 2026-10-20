@@ -4,6 +4,10 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/volatilities</libraryHeader>
 	<serializationIncludes>
+		<include>ql/indexes/swapindex.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
 		<include>qlo/capletvolstructure.hpp</include>
 		<include>qlo/qle/volatilities.hpp</include>
 		<include>qlo/smilesection.hpp</include>
@@ -20,6 +24,10 @@
 		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>ql/indexes/swapindex.hpp</include>
+		<include>qlo/swaptionvolstructure.hpp</include>
+		<include>qlo/indexes/swapindex.hpp</include>
+		<include>qlo/qle/indexes.hpp</include>
 		<include>qlo/capletvolstructure.hpp</include>
 		<include>qlo/qle/volatilities.hpp</include>
 		<include>qlo/smilesection.hpp</include>
@@ -941,6 +949,823 @@
 				</Parameters>
 			</ParameterList>
 		</Constructor>
+
+		<Constructor name='qleBlackVolatilitySurfaceAbsolute'>
+			<libraryFunction>QleBlackVolatilitySurfaceAbsolute</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry dates.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>absolute strikes, one row per date.</description>
+					</Parameter>
+					<Parameter name='Vols'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>vols, one row per date.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote.</description>
+					</Parameter>
+					<Parameter name='SpotDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot days.</description>
+					</Parameter>
+					<Parameter name='SpotCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot calendar.</description>
+					</Parameter>
+					<Parameter name='DomTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic discount curve.</description>
+					</Parameter>
+					<Parameter name='ForTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign discount curve.</description>
+					</Parameter>
+					<Parameter name='DeltaType' default='"Spot"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Spot, Fwd, PaSpot or PaFwd.</description>
+					</Parameter>
+					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>AtmSpot, AtmFwd, AtmDeltaNeutral, ...</description>
+					</Parameter>
+					<Parameter name='SwitchTenor' default='"2Y"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>tenor switching to long term conventions.</description>
+					</Parameter>
+					<Parameter name='LtDeltaType' default='"Fwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term delta type.</description>
+					</Parameter>
+					<Parameter name='LtAtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term ATM type.</description>
+					</Parameter>
+					<Parameter name='SmileInterp' default='"Cubic"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear or Cubic.</description>
+					</Parameter>
+					<Parameter name='FlatExtrap' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>flat strike extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVolatilitySurfaceDelta'>
+			<libraryFunction>QleBlackVolatilitySurfaceDelta</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry dates.</description>
+					</Parameter>
+					<Parameter name='PutDeltas'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>put deltas (e.g. -0.25).</description>
+					</Parameter>
+					<Parameter name='CallDeltas'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>call deltas (e.g. 0.25).</description>
+					</Parameter>
+					<Parameter name='HasAtm'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the vols include an ATM column.</description>
+					</Parameter>
+					<Parameter name='Vols'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>vols, rows dates, columns puts/atm/calls.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote.</description>
+					</Parameter>
+					<Parameter name='DomTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic discount curve.</description>
+					</Parameter>
+					<Parameter name='ForTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign discount curve.</description>
+					</Parameter>
+					<Parameter name='DeltaType' default='"Spot"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Spot, Fwd, PaSpot or PaFwd.</description>
+					</Parameter>
+					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>AtmSpot, AtmFwd, AtmDeltaNeutral, ...</description>
+					</Parameter>
+					<Parameter name='SwitchTenor' default='"2Y"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>tenor switching to long term conventions.</description>
+					</Parameter>
+					<Parameter name='LtDeltaType' default='"Fwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term delta type.</description>
+					</Parameter>
+					<Parameter name='LtAtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term ATM type.</description>
+					</Parameter>
+					<Parameter name='Interp' default='"Linear"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear, NaturalCubic, FinancialCubic or CubicSpline.</description>
+					</Parameter>
+					<Parameter name='FlatExtrap' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>flat strike extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVolatilitySurfaceBFRR'>
+			<libraryFunction>QleBlackVolatilitySurfaceBFRR</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry dates.</description>
+					</Parameter>
+					<Parameter name='Deltas'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>deltas (e.g. 0.1, 0.25).</description>
+					</Parameter>
+					<Parameter name='BF'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>butterfly quotes, rows dates, columns deltas.</description>
+					</Parameter>
+					<Parameter name='RR'>
+						<type>double</type>
+						<tensorRank>matrix</tensorRank>
+						<description>risk reversal quotes, rows dates, columns deltas.</description>
+					</Parameter>
+					<Parameter name='Atm'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>ATM vols per date.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote.</description>
+					</Parameter>
+					<Parameter name='SpotDays' default='2'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot days.</description>
+					</Parameter>
+					<Parameter name='SpotCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spot calendar.</description>
+					</Parameter>
+					<Parameter name='DomTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic discount curve.</description>
+					</Parameter>
+					<Parameter name='ForTS'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign discount curve.</description>
+					</Parameter>
+					<Parameter name='DeltaType' default='"Spot"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Spot, Fwd, PaSpot or PaFwd.</description>
+					</Parameter>
+					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>AtmSpot, AtmFwd, AtmDeltaNeutral, ...</description>
+					</Parameter>
+					<Parameter name='SwitchTenor' default='"2Y"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>tenor switching to long term conventions.</description>
+					</Parameter>
+					<Parameter name='LtDeltaType' default='"Fwd"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term delta type.</description>
+					</Parameter>
+					<Parameter name='LtAtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term ATM type.</description>
+					</Parameter>
+					<Parameter name='RrInFavorOf' default='"Call"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Call or Put.</description>
+					</Parameter>
+					<Parameter name='BrokerStyle' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>butterfly is broker style.</description>
+					</Parameter>
+					<Parameter name='SmileInterp' default='"Cubic"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear or Cubic.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVarianceSurfaceStdDevs'>
+			<libraryFunction>QleBlackVarianceSurfaceStdDevs</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>spot quote.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry times.</description>
+					</Parameter>
+					<Parameter name='StdDevs'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>standard deviation points.</description>
+					</Parameter>
+					<Parameter name='Vols'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol quotes, rows std devs, columns times.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>qleEquityIndex or qleFxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='StickyStrike' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>sticky strike.</description>
+					</Parameter>
+					<Parameter name='FlatExtrap' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>flat moneyness extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVolatilitySurfaceProxy'>
+			<libraryFunction>QleBlackVolatilitySurfaceProxy</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ProxySurface'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>proxy vol surface.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>qleEquityIndex or qleFxIndex of the target.</description>
+					</Parameter>
+					<Parameter name='ProxyIndex'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>qleEquityIndex or qleFxIndex of the proxy.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSwaptionVolCube2'>
+			<libraryFunction>QleSwaptionVolCube2</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='AtmVol'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM swaption vol.</description>
+					</Parameter>
+					<Parameter name='OptionTenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>option tenors.</description>
+					</Parameter>
+					<Parameter name='SwapTenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>swap tenors.</description>
+					</Parameter>
+					<Parameter name='StrikeSpreads'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strike spreads.</description>
+					</Parameter>
+					<Parameter name='VolSpreads'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol spreads, rows option/swap tenor pairs, columns strike spreads.</description>
+					</Parameter>
+					<Parameter name='SwapIndexBase'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>swap index base.</description>
+					</Parameter>
+					<Parameter name='ShortSwapIndexBase'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>short swap index base.</description>
+					</Parameter>
+					<Parameter name='VegaWeighted' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>vega weighted smile fit.</description>
+					</Parameter>
+					<Parameter name='FlatExtrap' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>flat extrapolation.</description>
+					</Parameter>
+					<Parameter name='VolsAreSpreads' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if vols are spreads to ATM.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedSwaptionVolatility'>
+			<libraryFunction>QleSpreadedSwaptionVolatility</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseVol'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base swaption vol.</description>
+					</Parameter>
+					<Parameter name='OptionTenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>option tenors.</description>
+					</Parameter>
+					<Parameter name='SwapTenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>swap tenors.</description>
+					</Parameter>
+					<Parameter name='StrikeSpreads'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strike spreads.</description>
+					</Parameter>
+					<Parameter name='VolSpreads'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>vol spreads, rows option/swap tenor pairs, columns strike spreads.</description>
+					</Parameter>
+					<Parameter name='SwapIndexBase'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>swap index base (needed for non-ATM spreads).</description>
+					</Parameter>
+					<Parameter name='ShortSwapIndexBase'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>short swap index base.</description>
+					</Parameter>
+					<Parameter name='StickyAbsMoney' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>sticky absolute moneyness.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleProxySwaptionVolatility'>
+			<libraryFunction>QleProxySwaptionVolatility</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseVol'>
+						<type>QuantLib::SwaptionVolatilityStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base swaption vol.</description>
+					</Parameter>
+					<Parameter name='BaseSwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>base swap index.</description>
+					</Parameter>
+					<Parameter name='BaseShortSwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>base short swap index.</description>
+					</Parameter>
+					<Parameter name='TargetSwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>target swap index.</description>
+					</Parameter>
+					<Parameter name='TargetShortSwapIndex'>
+						<type>QuantLib::SwapIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>target short swap index.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleOptionPriceSurface'>
+			<libraryFunction>QleOptionPriceSurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Dates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>expiry date of each price.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strike of each price.</description>
+					</Parameter>
+					<Parameter name='Prices'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>option prices.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleEquityOptionSurfaceStripper'>
+			<libraryFunction>QleEquityOptionSurfaceStripper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='EquityIndex'>
+						<type>QuantExt::EquityIndex2</type>
+						<tensorRank>scalar</tensorRank>
+						<description>qleEquityIndex object ID.</description>
+					</Parameter>
+					<Parameter name='CallSurface'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleOptionPriceSurface of call prices.</description>
+					</Parameter>
+					<Parameter name='PutSurface'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleOptionPriceSurface of put prices.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='ExerciseType' default='"European"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>European or American.</description>
+					</Parameter>
+					<Parameter name='PreferOtm' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>prefer out of the money options.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleOptionPriceSurfacePrice'>
+			<description>Interpolated price from a qleOptionPriceSurface.</description>
+			<alias>QuantLibAddin::qleOptionPriceSurfacePrice</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Surface'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleOptionPriceSurface object ID.</description>
+					</Parameter>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>expiry date.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityForwardCurveStripperForwards'>
+			<description>Equity forwards implied by put/call parity, one per call surface expiry.</description>
+			<alias>QuantLibAddin::qleEquityForwardCurveStripperForwards</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='CallSurface'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleOptionPriceSurface of call prices.</description>
+					</Parameter>
+					<Parameter name='PutSurface'>
+						<type>QuantLib::TermStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleOptionPriceSurface of put prices.</description>
+					</Parameter>
+					<Parameter name='ForecastCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>forecast curve.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity spot quote.</description>
+					</Parameter>
+					<Parameter name='ExerciseType' default='"European"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>European or American.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleVannaVolgaSmileVolatility'>
+			<description>FX vanna-volga smile vols at the given strikes.</description>
+			<alias>QuantLibAddin::qleVannaVolgaSmileVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Spot'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot.</description>
+					</Parameter>
+					<Parameter name='Rd'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic rate.</description>
+					</Parameter>
+					<Parameter name='Rf'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign rate.</description>
+					</Parameter>
+					<Parameter name='Time'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time to expiry.</description>
+					</Parameter>
+					<Parameter name='AtmVol'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM vol.</description>
+					</Parameter>
+					<Parameter name='RR'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>risk reversal.</description>
+					</Parameter>
+					<Parameter name='BF'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>butterfly.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes.</description>
+					</Parameter>
+					<Parameter name='FirstApprox' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>use first order approximation.</description>
+					</Parameter>
+					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>ATM type.</description>
+					</Parameter>
+					<Parameter name='DeltaType' default='"Spot"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>delta type.</description>
+					</Parameter>
+					<Parameter name='Delta' default='0.25'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>delta of the RR/BF quotes.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
 
 	</Functions>
 </Category>
