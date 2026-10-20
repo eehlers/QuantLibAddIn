@@ -23,6 +23,7 @@
 
 #include <qlo/qle/models.hpp>
 
+#include <qle/models/modelimpliedyieldtermstructure.hpp>
 #include <qle/models/crossassetmodelimpliedfxvoltermstructure.hpp>
 #include <qle/models/crossassetmodelimpliedeqvoltermstructure.hpp>
 #include <qle/models/commodityschwartzconstantparametrization.hpp>
@@ -196,6 +197,38 @@ namespace QuantLibAddin {
 						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(
 								qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
 						dayCounter, purelyTimeBased));
+		}
+
+		QleLgmImpliedYtsFwdFwdCorrected::QleLgmImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model,
+				const QleMYTS& targetCurve, const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::LgmImpliedYtsFwdFwdCorrected(
+						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
+						targetCurve, dayCounter, purelyTimeBased));
+		}
+
+		QleLgmImpliedYtsSpotCorrected::QleLgmImpliedYtsSpotCorrected(const QleMProps& properties, const QleModPtr& model,
+				const QleMYTS& targetCurve, const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::LgmImpliedYtsSpotCorrected(
+						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
+						targetCurve, dayCounter, purelyTimeBased));
+		}
+
+		QleModelImpliedYtsFwdFwdCorrected::QleModelImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model,
+				const QleMYTS& targetCurve, const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::ModelImpliedYtsFwdFwdCorrected(
+						QuantLib::Handle<QuantExt::IrModel>(qleCast<QuantExt::IrModel>(model, "IrModel")),
+						targetCurve, dayCounter, purelyTimeBased));
+		}
+
+		QleModelImpliedYtsSpotCorrected::QleModelImpliedYtsSpotCorrected(const QleMProps& properties, const QleModPtr& model,
+				const QleMYTS& targetCurve, const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
+		: YieldTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::ModelImpliedYtsSpotCorrected(
+						QuantLib::Handle<QuantExt::IrModel>(qleCast<QuantExt::IrModel>(model, "IrModel")),
+						targetCurve, dayCounter, purelyTimeBased));
 		}
 
 		QleCrossAssetModelImpliedFxVolTermStructure::QleCrossAssetModelImpliedFxVolTermStructure(const QleMProps& properties,

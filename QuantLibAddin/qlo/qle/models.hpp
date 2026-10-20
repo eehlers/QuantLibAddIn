@@ -130,6 +130,30 @@ namespace QuantLibAddin {
 						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
 		};
 
+		class QleLgmImpliedYtsFwdFwdCorrected : public YieldTermStructure {
+			public:
+				QleLgmImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model, const QleMYTS& targetCurve,
+						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
+		};
+
+		class QleLgmImpliedYtsSpotCorrected : public YieldTermStructure {
+			public:
+				QleLgmImpliedYtsSpotCorrected(const QleMProps& properties, const QleModPtr& model, const QleMYTS& targetCurve,
+						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
+		};
+
+		class QleModelImpliedYtsFwdFwdCorrected : public YieldTermStructure {
+			public:
+				QleModelImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model, const QleMYTS& targetCurve,
+						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
+		};
+
+		class QleModelImpliedYtsSpotCorrected : public YieldTermStructure {
+			public:
+				QleModelImpliedYtsSpotCorrected(const QleMProps& properties, const QleModPtr& model, const QleMYTS& targetCurve,
+						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
+		};
+
 		class QleCrossAssetModelImpliedFxVolTermStructure : public BlackVolTermStructure {
 			public:
 				QleCrossAssetModelImpliedFxVolTermStructure(const QleMProps& properties, const QleModPtr& model,
