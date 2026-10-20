@@ -58,6 +58,22 @@ namespace QuantLibAddin {
 						bool permanent);
 		};
 
+		class QleFloatingAnnuityLeg : public Leg {
+			public:
+				QleFloatingAnnuityLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::Schedule>& schedule, const boost::shared_ptr<QuantLib::IborIndex>& index,
+						QuantLib::Real nominal, QuantLib::Real annuity, const QuantLib::DayCounter& dayCounter,
+						QuantLib::BusinessDayConvention paymentConvention, QuantLib::Spread spread, bool underflow, bool permanent);
+		};
+
+		class QleAverageFXLinkedCashFlowLeg : public Leg {
+			public:
+				QleAverageFXLinkedCashFlowLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Date& cashFlowDate, const std::vector<QuantLib::Date>& fixingDates,
+						QuantLib::Real foreignAmount, const boost::shared_ptr<QuantExt::FxIndex>& fxIndex, bool inverted,
+						bool permanent);
+		};
+
 		class FloatingRateFXLinkedNotionalLeg : public Leg {
 			public:
 				FloatingRateFXLinkedNotionalLeg(

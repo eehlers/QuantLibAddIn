@@ -11,6 +11,9 @@
 #include <qle/indexes/bondindex.hpp>
 #include <qle/indexes/interpolatediborindex.hpp>
 #include <qle/cashflows/fxlinkedcashflow.hpp>
+#include <qle/cashflows/floatingannuitycoupon.hpp>
+#include <ql/cashflows/iborcoupon.hpp>
+#include <ql/cashflows/couponpricer.hpp>
 #include <qle/cashflows/floatingratefxlinkednotionalcoupon.hpp>
 #include <qle/cashflows/fixedratefxlinkednotionalcoupon.hpp>
 #include <qle/cashflows/overnightindexedcoupon.hpp>
@@ -90,6 +93,44 @@ namespace QuantLibAddin {
 						libraryObject_->push_back(boost::shared_ptr<QuantLib::CashFlow>(
 								new QuantExt::FXLinkedCashFlow(
 										cashFlowDates[i], fixingDates[i], foreignAmounts[i], fxIndex)));
+		}
+
+		QleFloatingAnnuityLeg::QleFloatingAnnuityLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const boost::shared_ptr<QuantLib::Schedule>& schedule, const boost::shared_ptr<QuantLib::IborIndex>& index,
+				QuantLib::Real nominal, QuantLib::Real annuity, const QuantLib::DayCounter& dayCounter,
+				QuantLib::BusinessDayConvention paymentConvention, QuantLib::Spread spread, bool underflow, bool permanent)
+		: Leg(properties, permanent)
+		{
+				QL_REQUIRE(schedule->size() >= 2, "schedule needs at least two dates");
+				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg());
+				boost::shared_ptr<QuantLib::Coupon> previous;
+				for (QuantLib::Size i = 0; i + 1 < schedule->size(); ++i) {
+						QuantLib::Date start = (*schedule)[i], end = (*schedule)[i + 1];
+						QuantLib::Date pay = schedule->calendar().adjust(end, paymentConvention);
+						boost::shared_ptr<QuantLib::Coupon> c;
+						if (i == 0) {
+								boost::shared_ptr<QuantLib::IborCoupon> ic(new QuantLib::IborCoupon(pay, nominal, start, end,
+										index->fixingDays(), index, 1.0, spread, QuantLib::Date(), QuantLib::Date(), dayCounter));
+								ic->setPricer(boost::make_shared<QuantLib::BlackIborCouponPricer>());
+								c = ic;
+						} else {
+								c = boost::make_shared<QuantExt::FloatingAnnuityCoupon>(annuity, underflow, previous, pay, start, end,
+										index->fixingDays(), index, 1.0, spread, QuantLib::Date(), QuantLib::Date(), dayCounter);
+						}
+						libraryObject_->push_back(c);
+						previous = c;
+				}
+		}
+
+		QleAverageFXLinkedCashFlowLeg::QleAverageFXLinkedCashFlowLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Date& cashFlowDate, const std::vector<QuantLib::Date>& fixingDates,
+				QuantLib::Real foreignAmount, const boost::shared_ptr<QuantExt::FxIndex>& fxIndex, bool inverted,
+				bool permanent)
+		: Leg(properties, permanent)
+		{
+				QL_REQUIRE(!fixingDates.empty(), "FixingDates must not be empty");
+				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(1,
+						boost::make_shared<QuantExt::AverageFXLinkedCashFlow>(cashFlowDate, fixingDates, foreignAmount, fxIndex, inverted)));
 		}
 
 		FloatingRateFXLinkedNotionalLeg::FloatingRateFXLinkedNotionalLeg(

@@ -110,6 +110,95 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleFloatingAnnuityLeg'>
+			<libraryFunction>QleFloatingAnnuityLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Nominal'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal of the first coupon (a plain Ibor coupon).</description>
+					</Parameter>
+					<Parameter name='Annuity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>constant total flow (interest plus amortisation) of every subsequent coupon.</description>
+					</Parameter>
+					<Parameter name='DayCounter'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>accrual day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentBDC' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='Spread' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spread over the index fixing.</description>
+					</Parameter>
+					<Parameter name='Underflow' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to allow the nominal to become negative; otherwise it is floored at zero.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAverageFXLinkedCashFlowLeg'>
+			<libraryFunction>QleAverageFXLinkedCashFlowLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='CashFlowDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment date.</description>
+					</Parameter>
+					<Parameter name='FixingDates'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>FX fixing dates whose arithmetic average determines the amount.</description>
+					</Parameter>
+					<Parameter name='ForeignAmount'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>amount in the FX index source (foreign) currency.</description>
+					</Parameter>
+					<Parameter name='FxIndex'>
+						<type>QuantExt::FxIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>FxIndex object ID.</description>
+					</Parameter>
+					<Parameter name='Inverted' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to use the inverse of the FX fixings.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleFloatingRateFXLinkedNotionalLeg'>
 			<libraryFunction>FloatingRateFXLinkedNotionalLeg</libraryFunction>
 			<SupportedPlatforms>
