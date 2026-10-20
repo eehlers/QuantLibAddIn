@@ -16,6 +16,8 @@
 		<include>qle/termstructures/pricetermstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>qlo/calibrationhelpers.hpp</include>
+		<include>qlo/optimization.hpp</include>
 		<include>qlo/qle/models.hpp</include>
 		<include>qlo/smilesection.hpp</include>
 		<include>qlo/pricingengines.hpp</include>
@@ -1618,6 +1620,123 @@
 			<ReturnValue>
 				<type>long</type>
 				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLgmCalibrate'>
+			<description>Calibrate a LinearGaussMarkovModel in place and return its calibrated parameters.</description>
+			<alias>QuantLibAddin::qleLgmCalibrate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+					<Parameter name='Method'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Volatilities, VolatilitiesIterative, Reversions or ReversionsIterative.</description>
+					</Parameter>
+					<Parameter name='Helpers'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>vector</tensorRank>
+						<description>calibration helper object IDs (e.g. qlSwaptionHelper).</description>
+					</Parameter>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>pricing engine set on every helper before calibrating (e.g. qleAnalyticLgmSwaptionEngine).</description>
+					</Parameter>
+					<Parameter name='OptimizationMethod'>
+						<type>QuantLib::OptimizationMethod</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OptimizationMethod object ID (e.g. qlLevenbergMarquardt).</description>
+					</Parameter>
+					<Parameter name='EndCriteria'>
+						<type>QuantLib::EndCriteria</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EndCriteria object ID.</description>
+					</Parameter>
+					<Parameter name='Weights' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>helper weights (blank for equal weights).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCalibrateIr'>
+			<description>Calibrate the IR component of a CrossAssetModel in place and return the model parameters.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCalibrateIr</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Method'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IrLgm1fVolatilitiesIterative, IrLgm1fReversionsIterative, IrLgm1fGlobal, IrHwVolatilitiesIterativeStatistical or IrQGVolatilitiesIterativeStatistical.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero-based IR component index.</description>
+					</Parameter>
+					<Parameter name='Helpers'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>vector</tensorRank>
+						<description>calibration helper object IDs (e.g. qlSwaptionHelper).</description>
+					</Parameter>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>pricing engine set on every helper before calibrating (e.g. qleAnalyticLgmSwaptionEngine).</description>
+					</Parameter>
+					<Parameter name='OptimizationMethod'>
+						<type>QuantLib::OptimizationMethod</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OptimizationMethod object ID (e.g. qlLevenbergMarquardt).</description>
+					</Parameter>
+					<Parameter name='EndCriteria'>
+						<type>QuantLib::EndCriteria</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EndCriteria object ID.</description>
+					</Parameter>
+					<Parameter name='Weights' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>helper weights (blank for equal weights).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
 			</ReturnValue>
 		</Procedure>
 

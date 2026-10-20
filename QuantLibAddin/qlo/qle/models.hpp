@@ -31,6 +31,9 @@
 #include <ql/option.hpp>
 #include <ql/math/array.hpp>
 #include <ql/math/matrix.hpp>
+#include <ql/models/calibrationhelper.hpp>
+#include <ql/math/optimization/method.hpp>
+#include <ql/math/optimization/endcriteria.hpp>
 #include <ql/time/date.hpp>
 #include <ql/time/daycounter.hpp>
 #include <ql/time/businessdayconvention.hpp>
@@ -212,6 +215,14 @@ namespace QuantLibAddin {
 		QuantLib::Real qleCrossAssetModelCorrelationAsset(const QleModPtr& model, long s, QuantLib::Size i, long t,
 				QuantLib::Size j, QuantLib::Size iOffset, QuantLib::Size jOffset);
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model);
+		std::vector<QuantLib::Real> qleLgmCalibrate(const QleModPtr& model, const std::string& method,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIr(const QleModPtr& model, const std::string& method, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
 
 		class QleNormalSabrSmileSection : public SmileSection {
 			public:
