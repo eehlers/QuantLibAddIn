@@ -24,6 +24,7 @@
 #include <qlo/qle/models.hpp>
 
 #include <qle/models/commodityschwartzconstantparametrization.hpp>
+#include <qle/models/commodityschwartzpiecewiseconstantparametrization.hpp>
 #include <qle/models/commodityschwartzmodel.hpp>
 #include <qle/models/cirppconstantparametrization.hpp>
 #include <qle/models/crossassetmodel.hpp>
@@ -131,6 +132,15 @@ namespace QuantLibAddin {
 				QuantLib::Real kappa, QuantLib::Real a, bool driftFreeState, bool permanent)
 		QLE_PSET(new QuantExt::CommoditySchwartzConstantParametrization(currency, name, priceCurve, fxSpotToday, sigma, kappa, a,
 				driftFreeState))
+
+		QleCommoditySchwartzPiecewiseConstantParametrization::QleCommoditySchwartzPiecewiseConstantParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const std::string& name,
+				const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve, const QleMQ& fxSpotToday, QuantLib::Real sigma,
+				QuantLib::Real kappa, const std::vector<QuantLib::Real>& aTimes, const std::vector<QuantLib::Real>& a,
+				bool driftFreeState, bool permanent)
+		QLE_PSET(new QuantExt::CommoditySchwartzPiecewiseConstantParametrization(currency, name, priceCurve, fxSpotToday, sigma, kappa,
+				QuantLib::Array(aTimes.begin(), aTimes.end()), QuantLib::Array(a.begin(), a.end()),
+				boost::make_shared<QuantLib::NoConstraint>(), driftFreeState))
 
 		QleIrCirppConstantParametrization::QleIrCirppConstantParametrization(const QleMProps& properties,
 				const QuantLib::Currency& currency, const QleMYTS& termStructure, QuantLib::Real kappa, QuantLib::Real theta,

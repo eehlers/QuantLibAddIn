@@ -1555,5 +1555,64 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleCommoditySchwartzPiecewiseConstantParametrization'>
+			<libraryFunction>QleCommoditySchwartzPiecewiseConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity currency.</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity name.</description>
+					</Parameter>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='FxSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot Quote object ID (discounted spot as of today).</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schwartz volatility.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schwartz mean reversion.</description>
+					</Parameter>
+					<Parameter name='ATimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>times at which the piecewise constant a parameter changes.</description>
+					</Parameter>
+					<Parameter name='A'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>piecewise constant a values (same size as ATimes).</description>
+					</Parameter>
+					<Parameter name='DriftFreeState' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>if TRUE use the drift-free state variable.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 	</Functions>
 </Category>

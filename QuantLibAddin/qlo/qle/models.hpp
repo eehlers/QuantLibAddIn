@@ -101,6 +101,10 @@ namespace QuantLibAddin {
 		QLE_PARAM(QleCommoditySchwartzConstantParametrization, const QuantLib::Currency& currency, const std::string& name,
 							const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve, const QleMQ& fxSpotToday,
 							QuantLib::Real sigma, QuantLib::Real kappa, QuantLib::Real a, bool driftFreeState)
+		QLE_PARAM(QleCommoditySchwartzPiecewiseConstantParametrization, const QuantLib::Currency& currency, const std::string& name,
+							const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve, const QleMQ& fxSpotToday,
+							QuantLib::Real sigma, QuantLib::Real kappa, const std::vector<QuantLib::Real>& aTimes,
+							const std::vector<QuantLib::Real>& a, bool driftFreeState)
 		QLE_PARAM(QleIrCirppConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
 							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted)
 
