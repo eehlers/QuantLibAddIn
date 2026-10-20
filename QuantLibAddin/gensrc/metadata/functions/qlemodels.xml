@@ -265,6 +265,62 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleEqBsPiecewiseConstantParametrization'>
+			<libraryFunction>QleEqBsPiecewiseConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='EquityName'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity name.</description>
+					</Parameter>
+					<Parameter name='EqSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='FxSpotToday'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>step times.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>equity volatilities (one more than times).</description>
+					</Parameter>
+					<Parameter name='EqIrCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>equity funding YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='EqDivYieldCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>dividend YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleIrHwConstantParametrization'>
 			<libraryFunction>QleIrHwConstantParametrization</libraryFunction>
 			<SupportedPlatforms>

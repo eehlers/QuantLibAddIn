@@ -29,6 +29,7 @@
 #include <qle/models/cirppconstantparametrization.hpp>
 #include <qle/models/crossassetmodel.hpp>
 #include <qle/models/eqbsconstantparametrization.hpp>
+#include <qle/models/eqbspiecewiseconstantparametrization.hpp>
 #include <qle/models/exactbachelierimpliedvolatility.hpp>
 #include <qle/models/fxbsconstantparametrization.hpp>
 #include <qle/models/fxbspiecewiseconstantparametrization.hpp>
@@ -120,6 +121,13 @@ namespace QuantLibAddin {
 				QuantLib::Real sigma, const QleMYTS& eqIrCurveToday, const QleMYTS& eqDivYieldCurveToday, bool permanent)
 		QLE_PSET(new QuantExt::EqBsConstantParametrization(currency, eqName, eqSpotToday, fxSpotToday, sigma, eqIrCurveToday,
 				eqDivYieldCurveToday))
+
+		QleEqBsPiecewiseConstantParametrization::QleEqBsPiecewiseConstantParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const std::string& eqName, const QleMQ& eqSpotToday, const QleMQ& fxSpotToday,
+				const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& sigma, const QleMYTS& eqIrCurveToday,
+				const QleMYTS& eqDivYieldCurveToday, bool permanent)
+		QLE_PSET(new QuantExt::EqBsPiecewiseConstantParametrization(currency, eqName, eqSpotToday, fxSpotToday, qleArr(times),
+				qleArr(sigma), eqIrCurveToday, eqDivYieldCurveToday))
 
 		QleIrHwConstantParametrization::QleIrHwConstantParametrization(const QleMProps& properties,
 				const QuantLib::Currency& currency, const QleMYTS& termStructure, const QuantLib::Matrix& sigma,
