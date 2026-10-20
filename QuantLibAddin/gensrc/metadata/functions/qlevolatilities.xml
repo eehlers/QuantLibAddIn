@@ -4,6 +4,7 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/volatilities</libraryHeader>
 	<serializationIncludes>
+		<include>qlo/capletvolstructure.hpp</include>
 		<include>qlo/qle/volatilities.hpp</include>
 		<include>qlo/smilesection.hpp</include>
 		<include>qlo/qle/pricecurves.hpp</include>
@@ -19,6 +20,7 @@
 		<include>ql/termstructures/volatility/swaption/swaptionvolstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>qlo/capletvolstructure.hpp</include>
 		<include>qlo/qle/volatilities.hpp</include>
 		<include>qlo/smilesection.hpp</include>
 		<include>qlo/qle/pricecurves.hpp</include>
@@ -800,6 +802,141 @@
 						<type>bool</type>
 						<tensorRank>scalar</tensorRank>
 						<description>if TRUE the second volatility is kept static.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCapFloorTermVolSurfaceExact'>
+			<libraryFunction>QleCapFloorTermVolSurfaceExact</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar' exampleValue='TARGET'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>holiday calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='OptionTenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>cap/floor tenors (rows).</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>QuantLib::Rate</type>
+						<tensorRank>vector</tensorRank>
+						<description>strikes (columns).</description>
+					</Parameter>
+					<Parameter name='Vols'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>cap/floor term vol quotes, rows tenors, columns strikes.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"BicubicSpline"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BicubicSpline or Bilinear.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleOptionletStripper1'>
+			<libraryFunction>QleOptionletStripper1</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Surface'>
+						<type>QuantLib::CapFloorTermVolatilityStructure</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleCapFloorTermVolSurfaceExact object ID.</description>
+					</Parameter>
+					<Parameter name='IborIndex'>
+						<type>QuantLib::IborIndex</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IborIndex object ID.</description>
+					</Parameter>
+					<Parameter name='SwitchStrike' default='QuantLib::Null&lt;QuantLib::Rate&gt;()'>
+						<type>QuantLib::Rate</type>
+						<tensorRank>scalar</tensorRank>
+						<description>switch strike.</description>
+					</Parameter>
+					<Parameter name='Accuracy' default='1.0e-6'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>accuracy.</description>
+					</Parameter>
+					<Parameter name='MaxIter' default='100'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maximum iterations.</description>
+					</Parameter>
+					<Parameter name='Discount' default='""'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discount curve (default index forwarding curve).</description>
+					</Parameter>
+					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Normal or ShiftedLognormal.</description>
+					</Parameter>
+					<Parameter name='Displacement' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>shift for shifted lognormal vols.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleStrippedOptionletAdapter'>
+			<libraryFunction>QleStrippedOptionletAdapter</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Stripper'>
+						<type>QuantLib::StrippedOptionletBase</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>optionlet stripper object ID.</description>
+					</Parameter>
+					<Parameter name='TimeInterp' default='"LinearFlat"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear or LinearFlat.</description>
+					</Parameter>
+					<Parameter name='SmileInterp' default='"LinearFlat"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Linear, LinearFlat or CubicFlat.</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>

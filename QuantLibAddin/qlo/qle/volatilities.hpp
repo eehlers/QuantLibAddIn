@@ -22,6 +22,7 @@
 
 #include <qlo/termstructures.hpp>
 #include <qlo/smilesection.hpp>
+#include <qlo/capletvolstructure.hpp>
 #include <qle/termstructures/correlationtermstructure.hpp>
 
 #include <ql/handle.hpp>
@@ -263,6 +264,31 @@ namespace QuantLibAddin {
 			public:
 				QleBlackTriangulationATMVol(const QleProps& properties, const QleBlackVolHandle& vol1, const QleBlackVolHandle& vol2,
 						const QuantLib::Handle<QuantExt::CorrelationTermStructure>& rho, bool staticVol2, bool permanent);
+		};
+
+		class QleCapFloorTermVolSurfaceExact : public CapFloorTermVolatilityStructure {
+			public:
+				QleCapFloorTermVolSurfaceExact(const QleProps& properties, QuantLib::Natural settlementDays,
+						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc,
+						const std::vector<QuantLib::Period>& optionTenors, const std::vector<QuantLib::Rate>& strikes,
+						const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dc,
+						const std::string& interpolation, bool permanent);
+		};
+
+		class QleOptionletStripper1 : public OptionletStripper {
+			public:
+				QleOptionletStripper1(const QleProps& properties,
+						const boost::shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface,
+						const boost::shared_ptr<QuantLib::IborIndex>& index, QuantLib::Rate switchStrike,
+						QuantLib::Real accuracy, QuantLib::Natural maxIterations, const QleYtsHandle& discount,
+						const std::string& volatilityType, QuantLib::Real displacement, bool permanent);
+		};
+
+		class QleStrippedOptionletAdapter : public OptionletVolatilityStructure {
+			public:
+				QleStrippedOptionletAdapter(const QleProps& properties,
+						const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
+						const std::string& timeInterpolation, const std::string& smileInterpolation, bool permanent);
 		};
 
 }

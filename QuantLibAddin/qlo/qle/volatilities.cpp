@@ -52,6 +52,11 @@
 #include <qle/termstructures/atmadjustedsmilesection.hpp>
 #include <qle/termstructures/spreadedsmilesection.hpp>
 #include <qle/termstructures/blacktriangulationatmvol.hpp>
+#include <qle/termstructures/capfloortermvolsurface.hpp>
+#include <qle/termstructures/optionletstripper1.hpp>
+#include <qle/termstructures/strippedoptionletadapter.hpp>
+#include <qle/math/flatextrapolation.hpp>
+#include <ql/math/interpolations/cubicinterpolation.hpp>
 
 using ObjectHandler::ValueObject;
 using boost::shared_ptr;
@@ -323,6 +328,61 @@ namespace QuantLibAddin {
 				const QleBlackVolHandle& vol2, const QuantLib::Handle<QuantExt::CorrelationTermStructure>& rho, bool staticVol2, bool permanent)
 		: BlackVolTermStructure(properties, permanent) {
 				libraryObject_ = shared_ptr<QuantLib::Extrapolator>(new QuantExt::BlackTriangulationATMVolTermStructure(vol1, vol2, rho, staticVol2));
+		}
+
+		QleCapFloorTermVolSurfaceExact::QleCapFloorTermVolSurfaceExact(const QleProps& properties,
+				QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc,
+				const std::vector<QuantLib::Period>& optionTenors, const std::vector<QuantLib::Rate>& strikes,
+				const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dc,
+				const std::string& interpolation, bool permanent)
+		: CapFloorTermVolatilityStructure(properties, permanent) {
+				QuantExt::CapFloorTermVolSurfaceExact::InterpolationMethod m;
+				if (interpolation == "BicubicSpline") m = QuantExt::CapFloorTermVolSurfaceExact::BicubicSpline;
+				else if (interpolation == "Bilinear") m = QuantExt::CapFloorTermVolSurfaceExact::Bilinear;
+				else QL_FAIL("unknown interpolation '" << interpolation << "' (BicubicSpline, Bilinear)");
+				libraryObject_ = ExtPtr(new QuantExt::CapFloorTermVolSurfaceExact(settlementDays, calendar, bdc,
+						optionTenors, strikes, vols, dc, m));
+		}
+
+		QleOptionletStripper1::QleOptionletStripper1(const QleProps& properties,
+				const shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface,
+				const shared_ptr<QuantLib::IborIndex>& index, QuantLib::Rate switchStrike,
+				QuantLib::Real accuracy, QuantLib::Natural maxIterations, const QleYtsHandle& discount,
+				const std::string& volatilityType, QuantLib::Real displacement, bool permanent)
+		: OptionletStripper(properties, permanent) {
+				shared_ptr<QuantExt::CapFloorTermVolSurface> s =
+						boost::dynamic_pointer_cast<QuantExt::CapFloorTermVolSurface>(surface);
+				QL_REQUIRE(s, "surface is not a QuantExt CapFloorTermVolSurface (use qleCapFloorTermVolSurfaceExact)");
+				libraryObject_ = shared_ptr<QuantLib::StrippedOptionletBase>(new QuantExt::OptionletStripper1(s, index, switchStrike, accuracy,
+						maxIterations, discount, toVolType(volatilityType), displacement));
+		}
+
+		namespace {
+				template <class TI>
+				QuantLib::OptionletVolatilityStructure* qleMakeAdapter(
+						const shared_ptr<QuantLib::StrippedOptionletBase>& s, const std::string& si) {
+						if (si == "Linear")
+								return new QuantExt::StrippedOptionletAdapter<TI, QuantLib::Linear>(s);
+						if (si == "LinearFlat")
+								return new QuantExt::StrippedOptionletAdapter<TI, QuantExt::LinearFlat>(s);
+						if (si == "CubicFlat")
+								return new QuantExt::StrippedOptionletAdapter<TI, QuantExt::CubicFlat>(s);
+						QL_FAIL("unknown smile interpolation '" << si << "' (Linear, LinearFlat, CubicFlat)");
+				}
+		}
+
+		QleStrippedOptionletAdapter::QleStrippedOptionletAdapter(const QleProps& properties,
+				const shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
+				const std::string& timeInterpolation, const std::string& smileInterpolation, bool permanent)
+		: OptionletVolatilityStructure(properties, permanent) {
+				QuantLib::OptionletVolatilityStructure* p = 0;
+				if (timeInterpolation == "Linear")
+						p = qleMakeAdapter<QuantLib::Linear>(stripper, smileInterpolation);
+				else if (timeInterpolation == "LinearFlat")
+						p = qleMakeAdapter<QuantExt::LinearFlat>(stripper, smileInterpolation);
+				else
+						QL_FAIL("unknown time interpolation '" << timeInterpolation << "' (Linear, LinearFlat)");
+				libraryObject_ = ExtPtr(p);
 		}
 
 }
