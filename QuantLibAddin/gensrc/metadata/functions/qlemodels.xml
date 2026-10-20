@@ -456,6 +456,132 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleIrCirppConstantWithFellerParametrization'>
+			<libraryFunction>QleIrCirppConstantWithFellerParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>mean reversion.</description>
+					</Parameter>
+					<Parameter name='Theta'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term mean.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility.</description>
+					</Parameter>
+					<Parameter name='Y0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial state.</description>
+					</Parameter>
+					<Parameter name='Shifted' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the shifted variant.</description>
+					</Parameter>
+					<Parameter name='Relaxed' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to relax the Feller constraint.</description>
+					</Parameter>
+					<Parameter name='FellerFactor' default='2.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Feller factor (2 = standard Feller condition).</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>parametrization name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrCirppConstantWithFellerParametrization'>
+			<libraryFunction>QleCrCirppConstantWithFellerParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>mean reversion.</description>
+					</Parameter>
+					<Parameter name='Theta'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>long term mean.</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>volatility.</description>
+					</Parameter>
+					<Parameter name='Y0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>initial state.</description>
+					</Parameter>
+					<Parameter name='Shifted' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for the shifted variant.</description>
+					</Parameter>
+					<Parameter name='Relaxed' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to relax the Feller constraint.</description>
+					</Parameter>
+					<Parameter name='FellerFactor' default='2.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Feller factor (2 = standard Feller condition).</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>parametrization name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleLinearGaussMarkovModel'>
 			<libraryFunction>QleLinearGaussMarkovModel</libraryFunction>
 			<SupportedPlatforms>

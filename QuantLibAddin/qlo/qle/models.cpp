@@ -29,6 +29,7 @@
 #include <qle/models/commodityschwartzpiecewiseconstantparametrization.hpp>
 #include <qle/models/commodityschwartzmodel.hpp>
 #include <qle/models/cirppconstantparametrization.hpp>
+#include <qle/models/cirppconstantfellerparametrization.hpp>
 #include <qle/models/crossassetmodel.hpp>
 #include <qle/models/eqbsconstantparametrization.hpp>
 #include <qle/models/eqbspiecewiseconstantparametrization.hpp>
@@ -151,6 +152,20 @@ namespace QuantLibAddin {
 		QLE_PSET(new QuantExt::CommoditySchwartzPiecewiseConstantParametrization(currency, name, priceCurve, fxSpotToday, sigma, kappa,
 				QuantLib::Array(aTimes.begin(), aTimes.end()), QuantLib::Array(a.begin(), a.end()),
 				boost::make_shared<QuantLib::NoConstraint>(), driftFreeState))
+
+		QleIrCirppConstantWithFellerParametrization::QleIrCirppConstantWithFellerParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QleMYTS& termStructure, QuantLib::Real kappa, QuantLib::Real theta,
+				QuantLib::Real sigma, QuantLib::Real y0, bool shifted, bool relaxed, QuantLib::Real fellerFactor,
+				const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::IrCirppConstantWithFellerParametrization(currency, termStructure, kappa, theta, sigma, y0,
+				shifted, relaxed, fellerFactor, name))
+
+		QleCrCirppConstantWithFellerParametrization::QleCrCirppConstantWithFellerParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure, QuantLib::Real kappa, QuantLib::Real theta,
+				QuantLib::Real sigma, QuantLib::Real y0, bool shifted, bool relaxed, QuantLib::Real fellerFactor,
+				const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::CrCirppConstantWithFellerParametrization(currency, termStructure, kappa, theta, sigma, y0,
+				shifted, relaxed, fellerFactor, name))
 
 		QleIrCirppConstantParametrization::QleIrCirppConstantParametrization(const QleMProps& properties,
 				const QuantLib::Currency& currency, const QleMYTS& termStructure, QuantLib::Real kappa, QuantLib::Real theta,

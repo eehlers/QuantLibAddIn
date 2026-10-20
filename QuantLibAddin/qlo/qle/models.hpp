@@ -35,6 +35,7 @@
 #include <ql/time/daycounter.hpp>
 #include <ql/time/businessdayconvention.hpp>
 #include <ql/termstructures/yieldtermstructure.hpp>
+#include <ql/termstructures/defaulttermstructure.hpp>
 #include <qle/models/parametrization.hpp>
 #include <qle/models/linkablecalibratedmodel.hpp>
 #include <qle/termstructures/pricetermstructure.hpp>
@@ -109,6 +110,12 @@ namespace QuantLibAddin {
 							const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve, const QleMQ& fxSpotToday,
 							QuantLib::Real sigma, QuantLib::Real kappa, const std::vector<QuantLib::Real>& aTimes,
 							const std::vector<QuantLib::Real>& a, bool driftFreeState)
+		QLE_PARAM(QleIrCirppConstantWithFellerParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted,
+							bool relaxed, QuantLib::Real fellerFactor, const std::string& name)
+		QLE_PARAM(QleCrCirppConstantWithFellerParametrization, const QuantLib::Currency& currency, const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure,
+							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted,
+							bool relaxed, QuantLib::Real fellerFactor, const std::string& name)
 		QLE_PARAM(QleIrCirppConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
 							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted)
 
