@@ -23,6 +23,8 @@
 
 #include <qlo/qle/models.hpp>
 
+#include <qle/models/crossassetmodelimpliedfxvoltermstructure.hpp>
+#include <qle/models/crossassetmodelimpliedeqvoltermstructure.hpp>
 #include <qle/models/commodityschwartzconstantparametrization.hpp>
 #include <qle/models/commodityschwartzpiecewiseconstantparametrization.hpp>
 #include <qle/models/commodityschwartzmodel.hpp>
@@ -179,6 +181,24 @@ namespace QuantLibAddin {
 						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(
 								qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
 						dayCounter, purelyTimeBased));
+		}
+
+		QleCrossAssetModelImpliedFxVolTermStructure::QleCrossAssetModelImpliedFxVolTermStructure(const QleMProps& properties,
+				const QleModPtr& model, QuantLib::Size index, QuantLib::BusinessDayConvention bdc,
+				const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
+		: BlackVolTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::CrossAssetModelImpliedFxVolTermStructure(
+						QuantLib::Handle<QuantExt::CrossAssetModel>(qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")),
+						index, bdc, dayCounter, purelyTimeBased));
+		}
+
+		QleCrossAssetModelImpliedEqVolTermStructure::QleCrossAssetModelImpliedEqVolTermStructure(const QleMProps& properties,
+				const QleModPtr& model, QuantLib::Size index, QuantLib::BusinessDayConvention bdc,
+				const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
+		: BlackVolTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::CrossAssetModelImpliedEqVolTermStructure(
+						QuantLib::Handle<QuantExt::CrossAssetModel>(qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")),
+						index, bdc, dayCounter, purelyTimeBased));
 		}
 
 		QleAnalyticLgmSwaptionEngine::QleAnalyticLgmSwaptionEngine(const QleMProps& properties, const QleModPtr& model,

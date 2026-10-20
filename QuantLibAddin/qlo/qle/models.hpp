@@ -33,6 +33,7 @@
 #include <ql/math/matrix.hpp>
 #include <ql/time/date.hpp>
 #include <ql/time/daycounter.hpp>
+#include <ql/time/businessdayconvention.hpp>
 #include <ql/termstructures/yieldtermstructure.hpp>
 #include <qle/models/parametrization.hpp>
 #include <qle/models/linkablecalibratedmodel.hpp>
@@ -120,6 +121,20 @@ namespace QuantLibAddin {
 			public:
 				QleLgmImpliedYieldTermStructure(const QleMProps& properties, const QleModPtr& model,
 						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
+		};
+
+		class QleCrossAssetModelImpliedFxVolTermStructure : public BlackVolTermStructure {
+			public:
+				QleCrossAssetModelImpliedFxVolTermStructure(const QleMProps& properties, const QleModPtr& model,
+						QuantLib::Size index, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+						bool purelyTimeBased, bool permanent);
+		};
+
+		class QleCrossAssetModelImpliedEqVolTermStructure : public BlackVolTermStructure {
+			public:
+				QleCrossAssetModelImpliedEqVolTermStructure(const QleMProps& properties, const QleModPtr& model,
+						QuantLib::Size index, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+						bool purelyTimeBased, bool permanent);
 		};
 
 		QLE_MENGINE(QleAnalyticLgmSwaptionEngine, const QleModPtr& model, const QleMYTS& discountCurve)

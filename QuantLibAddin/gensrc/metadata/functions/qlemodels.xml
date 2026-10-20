@@ -561,6 +561,82 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleCrossAssetModelImpliedFxVolTermStructure'>
+			<libraryFunction>QleCrossAssetModelImpliedFxVolTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='ForeignCurrencyIndex'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based index of the FX component in the model (0 = first foreign currency).</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='PurelyTimeBased' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a purely time based term structure.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrossAssetModelImpliedEqVolTermStructure'>
+			<libraryFunction>QleCrossAssetModelImpliedEqVolTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='EquityIndex'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based index of the equity component.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='PurelyTimeBased' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a purely time based term structure.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleAnalyticLgmSwaptionEngine'>
 			<libraryFunction>QleAnalyticLgmSwaptionEngine</libraryFunction>
 			<SupportedPlatforms>
