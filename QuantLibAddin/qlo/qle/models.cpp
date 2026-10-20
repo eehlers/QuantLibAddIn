@@ -23,6 +23,9 @@
 
 #include <qlo/qle/models.hpp>
 
+#include <qle/models/fxbsmodel.hpp>
+#include <qle/models/hwpiecewiseparametrization.hpp>
+#include <qle/models/hwpiecewisestatisticalparametrization.hpp>
 #include <qle/models/modelimpliedyieldtermstructure.hpp>
 #include <qle/models/crossassetmodelimpliedfxvoltermstructure.hpp>
 #include <qle/models/crossassetmodelimpliedeqvoltermstructure.hpp>
@@ -168,6 +171,53 @@ namespace QuantLibAddin {
 		QLE_PSET(new QuantExt::CrCirppConstantWithFellerParametrization(currency, termStructure, kappa, theta, sigma, y0,
 				shifted, relaxed, fellerFactor, name))
 
+		namespace {
+			std::vector<QuantLib::Matrix> qleHwSigmas(const QuantLib::Matrix& s, QuantLib::Size k) {
+				QL_REQUIRE(k > 0 && s.rows() % k == 0, "sigma rows (" << s.rows() << ") must be a multiple of the number of intervals (" << k << ")");
+				QuantLib::Size m = s.rows() / k;
+				std::vector<QuantLib::Matrix> r;
+				for (QuantLib::Size i = 0; i < k; ++i) {
+					QuantLib::Matrix x(m, s.columns());
+					for (QuantLib::Size a = 0; a < m; ++a)
+						for (QuantLib::Size b = 0; b < s.columns(); ++b)
+							x[a][b] = s[i * m + a][b];
+					r.push_back(x);
+				}
+				return r;
+			}
+			std::vector<QuantLib::Array> qleHwRows(const QuantLib::Matrix& s) {
+				std::vector<QuantLib::Array> r;
+				for (QuantLib::Size i = 0; i < s.rows(); ++i)
+					r.push_back(QuantLib::Array(s.row_begin(i), s.row_end(i)));
+				return r;
+			}
+			std::vector<QuantLib::Array> qleHwSplit(const std::vector<QuantLib::Real>& v, const std::vector<QuantLib::Size>& sizes) {
+				std::vector<QuantLib::Array> r;
+				QuantLib::Size p = 0;
+				for (QuantLib::Size n : sizes) {
+					QL_REQUIRE(p + n <= v.size(), "loading sizes exceed the number of loadings (" << v.size() << ")");
+					r.push_back(QuantLib::Array(v.begin() + p, v.begin() + p + n));
+					p += n;
+				}
+				QL_REQUIRE(p == v.size(), "loading sizes (sum " << p << ") inconsistent to the number of loadings (" << v.size() << ")");
+				return r;
+			}
+		}
+
+		QleIrHwPiecewiseParametrization::QleIrHwPiecewiseParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QleMYTS& termStructure, const std::vector<QuantLib::Real>& times,
+				const QuantLib::Matrix& sigma, const QuantLib::Matrix& kappa, const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::IrHwPiecewiseParametrization(currency, termStructure, qleArr(times),
+				qleHwSigmas(sigma, kappa.rows()), qleHwRows(kappa), name))
+
+		QleIrHwPiecewiseStatisticalParametrization::QleIrHwPiecewiseStatisticalParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QleMYTS& termStructure, const std::vector<QuantLib::Real>& times,
+				const std::vector<QuantLib::Real>& sigma0, const std::vector<QuantLib::Real>& kappa,
+				const std::vector<QuantLib::Real>& sigmaRatios, const std::vector<QuantLib::Size>& loadingSizes,
+				const std::vector<QuantLib::Real>& loadings, const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::IrHwPiecewiseStatisticalParametrization(currency, termStructure, qleArr(times), qleArr(sigma0),
+				qleArr(kappa), qleArr(sigmaRatios), qleHwSplit(loadings, loadingSizes), name))
+
 		QleIrCirppConstantParametrization::QleIrCirppConstantParametrization(const QleMProps& properties,
 				const QuantLib::Currency& currency, const QleMYTS& termStructure, QuantLib::Real kappa, QuantLib::Real theta,
 				QuantLib::Real sigma, QuantLib::Real y0, bool shifted, bool permanent)
@@ -177,6 +227,9 @@ namespace QuantLibAddin {
 				bool permanent)
 		QLE_MSET(new QuantExt::LinearGaussMarkovModel(
 				qleCast<QuantExt::IrLgm1fParametrization>(parametrization, "IR LGM1F parametrization")))
+
+		QleFxBsModel::QleFxBsModel(const QleMProps& properties, const QleParPtr& parametrization, bool permanent)
+		QLE_MSET(new QuantExt::FxBsModel(qleCast<QuantExt::FxBsParametrization>(parametrization, "FX BS parametrization")))
 
 		QleHwModel::QleHwModel(const QleMProps& properties, const QleParPtr& parametrization, bool permanent)
 		QLE_MSET(new QuantExt::HwModel(qleCast<QuantExt::IrHwParametrization>(parametrization, "IR HW parametrization")))

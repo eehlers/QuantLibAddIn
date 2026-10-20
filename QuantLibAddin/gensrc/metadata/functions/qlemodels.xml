@@ -582,6 +582,107 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleIrHwPiecewiseParametrization'>
+			<libraryFunction>QleIrHwPiecewiseParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>step times (k values).</description>
+					</Parameter>
+					<Parameter name='Sigma'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>sigma matrices (m x n), one per interval, stacked vertically ((k+1)*m rows).</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>mean reversions, one row of n values per interval (k+1 rows).</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>parametrization name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIrHwPiecewiseStatisticalParametrization'>
+			<libraryFunction>QleIrHwPiecewiseStatisticalParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Times'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>step times (k values).</description>
+					</Parameter>
+					<Parameter name='Sigma0'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>piecewise volatility sigma_0 (k+1 values).</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>mean reversions (n values).</description>
+					</Parameter>
+					<Parameter name='SigmaRatios'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>volatility ratios of the m principal components.</description>
+					</Parameter>
+					<Parameter name='LoadingSizes'>
+						<type>QuantLib::Size</type>
+						<tensorRank>vector</tensorRank>
+						<description>number of loadings per principal component (m values summing to n).</description>
+					</Parameter>
+					<Parameter name='Loadings'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>principal component loadings concatenated in component order (n values).</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>parametrization name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleLinearGaussMarkovModel'>
 			<libraryFunction>QleLinearGaussMarkovModel</libraryFunction>
 			<SupportedPlatforms>
@@ -595,6 +696,24 @@
 						<superType>libraryClass</superType>
 						<tensorRank>scalar</tensorRank>
 						<description>IR LGM1F Parametrization object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFxBsModel'>
+			<libraryFunction>QleFxBsModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX Black-Scholes parametrization object ID.</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>

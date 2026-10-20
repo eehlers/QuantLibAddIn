@@ -116,10 +116,19 @@ namespace QuantLibAddin {
 		QLE_PARAM(QleCrCirppConstantWithFellerParametrization, const QuantLib::Currency& currency, const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure,
 							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted,
 							bool relaxed, QuantLib::Real fellerFactor, const std::string& name)
+		QLE_PARAM(QleIrHwPiecewiseParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const std::vector<QuantLib::Real>& times, const QuantLib::Matrix& sigma, const QuantLib::Matrix& kappa,
+							const std::string& name)
+		QLE_PARAM(QleIrHwPiecewiseStatisticalParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
+							const std::vector<QuantLib::Real>& times, const std::vector<QuantLib::Real>& sigma0,
+							const std::vector<QuantLib::Real>& kappa, const std::vector<QuantLib::Real>& sigmaRatios,
+							const std::vector<QuantLib::Size>& loadingSizes, const std::vector<QuantLib::Real>& loadings,
+							const std::string& name)
 		QLE_PARAM(QleIrCirppConstantParametrization, const QuantLib::Currency& currency, const QleMYTS& termStructure,
 							QuantLib::Real kappa, QuantLib::Real theta, QuantLib::Real sigma, QuantLib::Real y0, bool shifted)
 
 		QLE_MODEL(QleLinearGaussMarkovModel, const QleParPtr& parametrization)
+		QLE_MODEL(QleFxBsModel, const QleParPtr& parametrization)
 		QLE_MODEL(QleHwModel, const QleParPtr& parametrization)
 		QLE_MODEL(QleCommoditySchwartzModel, const QleParPtr& parametrization)
 		QLE_MODEL(QleCrossAssetModel, const std::vector<QleParPtr>& parametrizations, const QuantLib::Matrix& correlation)
