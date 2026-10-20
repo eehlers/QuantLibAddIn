@@ -5,6 +5,7 @@
 	<libraryHeader>qle/indexes</libraryHeader>
 	<serializationIncludes>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
 		<include>qlo/qle/iborindexes.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
@@ -23,6 +24,7 @@
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/pricecurves.hpp</include>
 		<include>qlo/qle/iborindexes.hpp</include>
 		<include>qlo/quote.hpp</include>
 		<include>qlo/yieldtermstructures.hpp</include>
@@ -2342,6 +2344,56 @@
 						<type>QuantLib::Calendar</type>
 						<tensorRank>scalar</tensorRank>
 						<description>FX fixing calendar.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleOffPeakPowerIndex'>
+			<libraryFunction>OffPeakPowerIndex</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='UnderlyingName'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying name of the off-peak power index.</description>
+					</Parameter>
+					<Parameter name='ExpiryDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>expiry date of the contract.</description>
+					</Parameter>
+					<Parameter name='OffPeakIndex'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>off-peak CommodityFuturesIndex object ID (e.g. from qleCommodityFuturesIndex).</description>
+					</Parameter>
+					<Parameter name='PeakIndex'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>peak CommodityFuturesIndex object ID (e.g. from qleCommodityFuturesIndex).</description>
+					</Parameter>
+					<Parameter name='OffPeakHours'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of off-peak hours per day (on peak calendar business days).</description>
+					</Parameter>
+					<Parameter name='PeakCalendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar defining the peak business days.</description>
+					</Parameter>
+					<Parameter name='PriceCurve' default='""'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>optional PriceTermStructure object ID.</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>

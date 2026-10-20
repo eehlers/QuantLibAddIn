@@ -28,6 +28,7 @@
 #include <qle/indexes/genericindex.hpp>
 #include <qle/indexes/iborindexfixingoverride.hpp>
 #include <qle/indexes/interpolatediborindex.hpp>
+#include <qle/indexes/offpeakpowerindex.hpp>
 #include <qle/indexes/secpi.hpp>
 #include <qle/quotes/bondfuturequote.hpp>
 
@@ -391,6 +392,28 @@ namespace QuantLibAddin {
 		{
 				libraryObject_ = boost::shared_ptr<QuantLib::Index>(
 						new QuantExt::CommodityFuturesIndex(underlyingName, expiryDate, fixingCalendar, keepDays));
+		}
+
+		OffPeakPowerIndex::OffPeakPowerIndex(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const std::string& underlyingName,
+						const QuantLib::Date& expiryDate,
+						const boost::shared_ptr<QuantLib::Index>& offPeakIndex,
+						const boost::shared_ptr<QuantLib::Index>& peakIndex,
+						QuantLib::Real offPeakHours,
+						const QuantLib::Calendar& peakCalendar,
+						const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve,
+						bool permanent)
+		: Index(properties, permanent)
+		{
+				boost::shared_ptr<QuantExt::CommodityFuturesIndex> offPeak =
+						boost::dynamic_pointer_cast<QuantExt::CommodityFuturesIndex>(offPeakIndex);
+				boost::shared_ptr<QuantExt::CommodityFuturesIndex> peak =
+						boost::dynamic_pointer_cast<QuantExt::CommodityFuturesIndex>(peakIndex);
+				QL_REQUIRE(offPeak, "OffPeakIndex is not a CommodityFuturesIndex");
+				QL_REQUIRE(peak, "PeakIndex is not a CommodityFuturesIndex");
+				libraryObject_ = boost::shared_ptr<QuantLib::Index>(
+						new QuantExt::OffPeakPowerIndex(underlyingName, expiryDate, offPeak, peak, offPeakHours, peakCalendar, priceCurve));
 		}
 
 }

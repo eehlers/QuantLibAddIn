@@ -3,6 +3,7 @@
 #ifndef qla_qle_indexes_hpp
 #define qla_qle_indexes_hpp
 
+#include <qle/termstructures/pricetermstructure.hpp>
 #include <qlo/index.hpp>
 #include <qlo/indexes/iborindex.hpp>
 #include <qlo/indexes/interestrateindex.hpp>
@@ -331,6 +332,20 @@ namespace QuantLibAddin {
 						const QuantLib::Date& expiryDate,
 						const QuantLib::Calendar& fixingCalendar,
 						bool keepDays,
+						bool permanent);
+		};
+
+		class OffPeakPowerIndex : public Index {
+			public:
+				OffPeakPowerIndex(
+						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const std::string& underlyingName,
+						const QuantLib::Date& expiryDate,
+						const boost::shared_ptr<QuantLib::Index>& offPeakIndex,
+						const boost::shared_ptr<QuantLib::Index>& peakIndex,
+						QuantLib::Real offPeakHours,
+						const QuantLib::Calendar& peakCalendar,
+						const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve,
 						bool permanent);
 		};
 
