@@ -34,6 +34,7 @@
 #include <ql/time/frequency.hpp>
 #include <ql/time/businessdayconvention.hpp>
 #include <ql/termstructures/inflationtermstructure.hpp>
+#include <ql/termstructures/yieldtermstructure.hpp>
 #include <ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp>
 #include <ql/termstructures/volatility/inflation/yoyinflationoptionletvolatilitystructure.hpp>
 
@@ -132,6 +133,19 @@ namespace QuantLibAddin {
 						const QuantLib::DayCounter& dayCounter, const QuantLib::Period& observationLag,
 						const QuantLib::Date& capFloorStartDate, const std::string& volatilityType,
 						QuantLib::Real displacement, bool permanent);
+		};
+
+		class QleCPIPriceVolatilitySurface : public CPIVolatilitySurface {
+			public:
+				QleCPIPriceVolatilitySurface(const QleProps& properties, const std::string& priceQuotePreference,
+						const QuantLib::Period& observationLag, const QuantLib::Calendar& calendar,
+						QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+						const boost::shared_ptr<QuantLib::Index>& index, const QleZeroInflHandle& inflationCurve,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve,
+						const std::vector<QuantLib::Real>& capStrikes, const std::vector<QuantLib::Real>& floorStrikes,
+						const std::vector<QuantLib::Period>& maturities, const QuantLib::Matrix& capPrices,
+						const QuantLib::Matrix& floorPrices, bool bachelier, bool quotedInstrumentsAreInterpolated,
+						const QuantLib::Date& capFloorStartDate, bool permanent);
 		};
 
 		class QleSpreadedCPIVolatilitySurface : public CPIVolatilitySurface {

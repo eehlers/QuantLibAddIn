@@ -24,6 +24,9 @@
 #include <qlo/qle/inflation.hpp>
 #include <qle/termstructures/inflation/interpolatedcpiinflationcurve.hpp>
 #include <qle/termstructures/inflation/constantcpivolatility.hpp>
+#include <qle/termstructures/inflation/cpipricevolatilitysurface.hpp>
+#include <qle/pricingengines/cpibacheliercapfloorengine.hpp>
+#include <qle/pricingengines/cpiblackcapfloorengine.hpp>
 
 #include <ql/indexes/inflationindex.hpp>
 #include <ql/math/interpolations/linearinterpolation.hpp>
@@ -168,6 +171,35 @@ namespace QuantLibAddin {
 				libraryObject_ = ExtPtr(new QuantExt::InterpolatedCPIVolatilitySurface<QuantLib::Bilinear>(
 						optionTenors, strikes, toQuotes(vols), zii, false, settlementDays, calendar, bdc, dayCounter,
 						observationLag, capFloorStartDate, QuantLib::Bilinear(), toVolType(volatilityType), displacement));
+		}
+
+		QleCPIPriceVolatilitySurface::QleCPIPriceVolatilitySurface(const QleProps& properties,
+				const std::string& priceQuotePreference, const QuantLib::Period& observationLag,
+				const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+				const shared_ptr<QuantLib::Index>& index, const QleZeroInflHandle& inflationCurve,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve,
+				const std::vector<QuantLib::Real>& capStrikes, const std::vector<QuantLib::Real>& floorStrikes,
+				const std::vector<QuantLib::Period>& maturities, const QuantLib::Matrix& capPrices,
+				const QuantLib::Matrix& floorPrices, bool bachelier, bool quotedInstrumentsAreInterpolated,
+				const QuantLib::Date& capFloorStartDate, bool permanent)
+		: CPIVolatilitySurface(properties, permanent) {
+				shared_ptr<QuantLib::ZeroInflationIndex> zii = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
+				QL_REQUIRE(zii, "index is not a ZeroInflationIndex");
+				zii = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(zii->clone(inflationCurve));
+				QuantExt::PriceQuotePreference pref;
+				if (priceQuotePreference == "Cap") pref = QuantExt::Cap;
+				else if (priceQuotePreference == "Floor") pref = QuantExt::Floor;
+				else if (priceQuotePreference == "CapFloor") pref = QuantExt::CapFloor;
+				else QL_FAIL("unknown price quote preference '" << priceQuotePreference << "' (Cap, Floor, CapFloor)");
+				shared_ptr<QuantExt::CPICapFloorEngine> engine;
+				if (bachelier)
+						engine = boost::make_shared<QuantExt::CPIBachelierCapFloorEngine>(discountCurve, QleCPIVolHandle());
+				else
+						engine = boost::make_shared<QuantExt::CPIBlackCapFloorEngine>(discountCurve, QleCPIVolHandle());
+				libraryObject_ = ExtPtr(new QuantExt::CPIPriceVolatilitySurface<QuantLib::Linear, QuantLib::Linear>(
+						pref, observationLag, calendar, bdc, dayCounter, zii, discountCurve, capStrikes, floorStrikes,
+						maturities, capPrices, floorPrices, engine, quotedInstrumentsAreInterpolated, capFloorStartDate,
+						false, true, true, bachelier ? QuantLib::Normal : QuantLib::ShiftedLognormal, 0.0));
 		}
 
 		QleSpreadedCPIVolatilitySurface::QleSpreadedCPIVolatilitySurface(const QleProps& properties,

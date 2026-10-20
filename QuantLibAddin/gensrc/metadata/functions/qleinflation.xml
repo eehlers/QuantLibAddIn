@@ -380,6 +380,101 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleCPIPriceVolatilitySurface'>
+			<libraryFunction>QleCPIPriceVolatilitySurface</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='QuotePref' default='"CapFloor"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Cap, Floor or CapFloor: which quotes take priority where both exist.</description>
+					</Parameter>
+					<Parameter name='ObsLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BDC' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>zero inflation index object ID (e.g. qleDECPI).</description>
+					</Parameter>
+					<Parameter name='InflationCurve'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>zero inflation (CPI) curve object ID used to forecast the index.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discount YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='CapStrikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>cap strikes (may be empty).</description>
+					</Parameter>
+					<Parameter name='FloorStrikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floor strikes (may be empty).</description>
+					</Parameter>
+					<Parameter name='Maturities'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>cap/floor maturities.</description>
+					</Parameter>
+					<Parameter name='CapPrices'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>cap prices (cap strikes x maturities).</description>
+					</Parameter>
+					<Parameter name='FloorPrices'>
+						<type>QuantLib::Matrix</type>
+						<tensorRank>matrix</tensorRank>
+						<description>floor prices (floor strikes x maturities).</description>
+					</Parameter>
+					<Parameter name='Bachelier' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to imply normal volatilities, FALSE for lognormal.</description>
+					</Parameter>
+					<Parameter name='Interpolated' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE if the quoted instruments use interpolated CPI fixings.</description>
+					</Parameter>
+					<Parameter name='CapFloorStartDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>cap/floor start date (blank for the evaluation date).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleSpreadedCPIVolatilitySurface'>
 			<libraryFunction>QleSpreadedCPIVolatilitySurface</libraryFunction>
 			<SupportedPlatforms>
