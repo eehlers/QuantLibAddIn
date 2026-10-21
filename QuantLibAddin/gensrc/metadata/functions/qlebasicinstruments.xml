@@ -1151,6 +1151,53 @@
 			</ParameterList>
 		</Constructor>
 
+		<Procedure name='qleInstrumentAdditionalResults'>
+			<description>Additional results published by the pricing engine: one row per result, name in the first column, value(s) in the following columns (matrices one row per matrix row, dates as serial numbers).</description>
+			<alias>QuantLibAddin::qleInstrumentAdditionalResults</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Instrument object ID (any instrument with a pricing engine).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>any</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInstrumentAdditionalResult'>
+			<description>One additional result published by the pricing engine, as a scalar, row (vector) or range (matrix).</description>
+			<alias>QuantLibAddin::qleInstrumentAdditionalResult</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Instrument object ID (any instrument with a pricing engine).</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>name of the additional result.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>any</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 		<Procedure name='qleDepositDates'>
 			<description>Fixing, start and maturity dates of a QuantExt Deposit.</description>
 			<alias>QuantLibAddin::qleDepositDates</alias>

@@ -323,6 +323,10 @@ namespace QuantLibAddin {
 		std::vector<QuantLib::Real> qleCashPositionAmount(const boost::shared_ptr<QuantLib::Instrument>& cashPosition);
 		std::vector<QuantLib::Real> qleForwardQuantityStrike(const boost::shared_ptr<QuantLib::Instrument>& forward);
 		std::vector<QuantLib::Date> qleInstrumentMaturityDates(const std::vector<boost::shared_ptr<QuantLib::Instrument> >& instruments);
+		std::vector<std::vector<ObjectHandler::property_t> > qleInstrumentAdditionalResults(
+				const boost::shared_ptr<QuantLib::Instrument>& instrument);
+		std::vector<std::vector<ObjectHandler::property_t> > qleInstrumentAdditionalResult(
+				const boost::shared_ptr<QuantLib::Instrument>& instrument, const std::string& name);
 }
 
 #endif

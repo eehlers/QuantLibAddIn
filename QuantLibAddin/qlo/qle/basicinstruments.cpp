@@ -22,6 +22,10 @@
 #endif
 
 #include <qlo/qle/basicinstruments.hpp>
+#include <ql/math/matrix.hpp>
+#include <qle/instruments/cashflowresults.hpp>
+#include <ql/time/period.hpp>
+#include <sstream>
 
 #include <ql/time/schedule.hpp>
 #include <ql/indexes/iborindex.hpp>
@@ -425,6 +429,117 @@ namespace QuantLibAddin {
 						r.push_back(c->strike());
 				}
 				return r;
+		}
+
+		namespace {
+				typedef std::vector<ObjectHandler::property_t> Row;
+
+				template <class T> bool vecRow(const QuantLib::ext::any& a, Row& r) {
+						if (a.type() != typeid(std::vector<T>)) return false;
+						const std::vector<T>& v = QuantLib::ext::any_cast<const std::vector<T>&>(a);
+						for (std::size_t i = 0; i < v.size(); ++i) r.push_back(ObjectHandler::property_t(v[i]));
+						return true;
+				}
+
+				bool vecDateRow(const QuantLib::ext::any& a, Row& r) {
+						if (a.type() != typeid(std::vector<QuantLib::Date>)) return false;
+						const std::vector<QuantLib::Date>& v = QuantLib::ext::any_cast<const std::vector<QuantLib::Date>&>(a);
+						for (std::size_t i = 0; i < v.size(); ++i) r.push_back(ObjectHandler::property_t(long(v[i].serialNumber())));
+						return true;
+				}
+
+				ObjectHandler::property_t num(QuantLib::Real x) {
+						return x == QuantLib::Null<QuantLib::Real>() ? ObjectHandler::property_t(std::string()) : ObjectHandler::property_t(x);
+				}
+
+				ObjectHandler::property_t dt(const QuantLib::Date& d) {
+						return d == QuantLib::Date() ? ObjectHandler::property_t(std::string()) : ObjectHandler::property_t(long(d.serialNumber()));
+				}
+
+				// one or more rows for one result: first column the name, then the values
+				void resultRows(const std::string& name, const QuantLib::ext::any& a, std::vector<Row>& out) {
+						Row r(1, ObjectHandler::property_t(name));
+						if (a.type() == typeid(QuantLib::Real)) r.push_back(ObjectHandler::property_t(QuantLib::ext::any_cast<QuantLib::Real>(a)));
+						else if (a.type() == typeid(float)) r.push_back(ObjectHandler::property_t(double(QuantLib::ext::any_cast<float>(a))));
+						else if (a.type() == typeid(int)) r.push_back(ObjectHandler::property_t(long(QuantLib::ext::any_cast<int>(a))));
+						else if (a.type() == typeid(long)) r.push_back(ObjectHandler::property_t(QuantLib::ext::any_cast<long>(a)));
+						else if (a.type() == typeid(QuantLib::Size)) r.push_back(ObjectHandler::property_t(long(QuantLib::ext::any_cast<QuantLib::Size>(a))));
+						else if (a.type() == typeid(bool)) r.push_back(ObjectHandler::property_t(QuantLib::ext::any_cast<bool>(a)));
+						else if (a.type() == typeid(std::string)) r.push_back(ObjectHandler::property_t(QuantLib::ext::any_cast<std::string>(a)));
+						else if (a.type() == typeid(QuantLib::Date)) r.push_back(ObjectHandler::property_t(long(QuantLib::ext::any_cast<QuantLib::Date>(a).serialNumber())));
+						else if (a.type() == typeid(QuantLib::Period)) {
+								std::ostringstream s; s << QuantLib::ext::any_cast<QuantLib::Period>(a);
+								r.push_back(ObjectHandler::property_t(s.str()));
+						} else if (a.type() == typeid(QuantLib::Currency)) r.push_back(ObjectHandler::property_t(QuantLib::ext::any_cast<QuantLib::Currency>(a).code()));
+						else if (vecRow<QuantLib::Real>(a, r) || vecRow<std::string>(a, r) || vecRow<bool>(a, r) || vecDateRow(a, r)) {
+						} else if (a.type() == typeid(std::vector<int>)) {
+								const std::vector<int>& v = QuantLib::ext::any_cast<const std::vector<int>&>(a);
+								for (std::size_t i = 0; i < v.size(); ++i) r.push_back(ObjectHandler::property_t(long(v[i])));
+						} else if (a.type() == typeid(std::vector<QuantLib::Size>)) {
+								const std::vector<QuantLib::Size>& v = QuantLib::ext::any_cast<const std::vector<QuantLib::Size>&>(a);
+								for (std::size_t i = 0; i < v.size(); ++i) r.push_back(ObjectHandler::property_t(long(v[i])));
+						} else if (a.type() == typeid(QuantLib::Array)) {
+								const QuantLib::Array& v = QuantLib::ext::any_cast<const QuantLib::Array&>(a);
+								for (std::size_t i = 0; i < v.size(); ++i) r.push_back(ObjectHandler::property_t(v[i]));
+						} else if (a.type() == typeid(std::vector<QuantExt::CashFlowResults>)) {
+								const std::vector<QuantExt::CashFlowResults>& v = QuantLib::ext::any_cast<const std::vector<QuantExt::CashFlowResults>&>(a);
+								static const char* h[] = {"amount", "payDate", "currency", "legNumber", "type", "rate", "accrualPeriod",
+										"accrualStartDate", "accrualEndDate", "fixingDate", "fixingValue", "notional", "discountFactor",
+										"presentValue"};
+								Row hr(1, ObjectHandler::property_t(name));
+								for (std::size_t k = 0; k < sizeof(h) / sizeof(h[0]); ++k) hr.push_back(ObjectHandler::property_t(std::string(h[k])));
+								out.push_back(hr);
+								for (std::size_t i = 0; i < v.size(); ++i) {
+										const QuantExt::CashFlowResults& c = v[i];
+										Row ri(1, ObjectHandler::property_t(name + "[" + std::to_string(i) + "]"));
+										ri.push_back(num(c.amount)); ri.push_back(dt(c.payDate));
+										ri.push_back(ObjectHandler::property_t(c.currency)); ri.push_back(ObjectHandler::property_t(long(c.legNumber)));
+										ri.push_back(ObjectHandler::property_t(c.type)); ri.push_back(num(c.rate)); ri.push_back(num(c.accrualPeriod));
+										ri.push_back(dt(c.accrualStartDate)); ri.push_back(dt(c.accrualEndDate)); ri.push_back(dt(c.fixingDate));
+										ri.push_back(num(c.fixingValue)); ri.push_back(num(c.notional)); ri.push_back(num(c.discountFactor));
+										ri.push_back(num(c.presentValue));
+										out.push_back(ri);
+								}
+								return;
+						} else if (a.type() == typeid(QuantLib::Matrix)) {
+								const QuantLib::Matrix& m = QuantLib::ext::any_cast<const QuantLib::Matrix&>(a);
+								for (std::size_t i = 0; i < m.rows(); ++i) {
+										Row ri(1, ObjectHandler::property_t(name + "[" + std::to_string(i) + "]"));
+										for (std::size_t j = 0; j < m.columns(); ++j) ri.push_back(ObjectHandler::property_t(m[i][j]));
+										out.push_back(ri);
+								}
+								return;
+						} else r.push_back(ObjectHandler::property_t(std::string("<") + a.type().name() + ">"));
+						out.push_back(r);
+				}
+
+				std::vector<Row> pad(std::vector<Row> rows) {
+						std::size_t n = 2;
+						for (std::size_t i = 0; i < rows.size(); ++i) n = std::max(n, rows[i].size());
+						for (std::size_t i = 0; i < rows.size(); ++i) rows[i].resize(n, ObjectHandler::property_t(std::string()));
+						return rows;
+				}
+		}
+
+		std::vector<std::vector<ObjectHandler::property_t> > qleInstrumentAdditionalResults(
+				const boost::shared_ptr<QuantLib::Instrument>& instrument) {
+				const std::map<std::string, QuantLib::ext::any>& m = instrument->additionalResults();
+				std::vector<Row> rows;
+				for (std::map<std::string, QuantLib::ext::any>::const_iterator it = m.begin(); it != m.end(); ++it)
+						resultRows(it->first, it->second, rows);
+				QL_REQUIRE(!rows.empty(), "the pricing engine of this instrument publishes no additional results");
+				return pad(rows);
+		}
+
+		std::vector<std::vector<ObjectHandler::property_t> > qleInstrumentAdditionalResult(
+				const boost::shared_ptr<QuantLib::Instrument>& instrument, const std::string& name) {
+				const std::map<std::string, QuantLib::ext::any>& m = instrument->additionalResults();
+				std::map<std::string, QuantLib::ext::any>::const_iterator it = m.find(name);
+				QL_REQUIRE(it != m.end(), "additional result '" << name << "' not found");
+				std::vector<Row> rows;
+				resultRows(it->first, it->second, rows);
+				for (std::size_t i = 0; i < rows.size(); ++i) rows[i].erase(rows[i].begin());
+				return pad(rows);
 		}
 
 }
