@@ -4,6 +4,7 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/models</libraryHeader>
 	<serializationIncludes>
+		<include>qlo/qle/inflation.hpp</include>
 		<include>qlo/schedule.hpp</include>
 		<include>qlo/index.hpp</include>
 		<include>qlo/calibrationhelpers.hpp</include>
@@ -19,6 +20,7 @@
 		<include>qle/termstructures/pricetermstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
+		<include>qlo/qle/inflation.hpp</include>
 		<include>qlo/calibrationhelpers.hpp</include>
 		<include>qlo/schedule.hpp</include>
 		<include>qlo/index.hpp</include>
@@ -2182,6 +2184,354 @@
 			<ReturnValue>
 				<type>double</type>
 				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Constructor name='qleInfDkConstantParametrization'>
+			<libraryFunction>QleInfDkConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>DK volatility alpha.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>DK mean reversion kappa.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero inflation index object ID.</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInfDkPiecewiseConstantParametrization'>
+			<libraryFunction>QleInfDkPiecewiseConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>ZeroInflationTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='AlphaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha step times.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha values (one more than times).</description>
+					</Parameter>
+					<Parameter name='KappaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>kappa step times.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>kappa values (one more than times).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero inflation index object ID.</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrLgm1fConstantParametrization'>
+			<libraryFunction>QleCrLgm1fConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM volatility alpha.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>LGM mean reversion kappa.</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrLgm1fPiecewiseConstantParametrization'>
+			<libraryFunction>QleCrLgm1fPiecewiseConstantParametrization</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency.</description>
+					</Parameter>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='AlphaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha step times.</description>
+					</Parameter>
+					<Parameter name='Alpha'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>alpha values (one more than times).</description>
+					</Parameter>
+					<Parameter name='KappaTimes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>kappa step times.</description>
+					</Parameter>
+					<Parameter name='Kappa'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>kappa values (one more than times).</description>
+					</Parameter>
+					<Parameter name='Name' default='""'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCrCirpp'>
+			<libraryFunction>QleCrCirpp</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Parametrization'>
+						<type>QuantExt::Parametrization</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CR CIR++ parametrization object ID (e.g. qleCrCirppConstantWithFellerParametrization).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleAnalyticDkCpiCapFloorEngine'>
+			<libraryFunction>QleAnalyticDkCpiCapFloorEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>inflation component index in the CrossAssetModel.</description>
+					</Parameter>
+					<Parameter name='BaseCPI'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>base CPI.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDkImpliedZeroInflationTermStructure'>
+			<libraryFunction>QleDkImpliedZeroInflationTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>inflation component index in the CrossAssetModel.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleDkImpliedYoYInflationTermStructure'>
+			<libraryFunction>QleDkImpliedYoYInflationTermStructure</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>inflation component index in the CrossAssetModel.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCrCirppSurvivalProbability'>
+			<description>Survival probability S(t,T|y) of a CrCirpp model.</description>
+			<alias>QuantLibAddin::qleCrCirppSurvivalProbability</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrCirpp model object ID.</description>
+					</Parameter>
+					<Parameter name='StartTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity time T.</description>
+					</Parameter>
+					<Parameter name='State'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state variable y.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrCirppZeroBond'>
+			<description>Zero bond P(t,T|y) of a CrCirpp model.</description>
+			<alias>QuantLibAddin::qleCrCirppZeroBond</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrCirpp model object ID.</description>
+					</Parameter>
+					<Parameter name='StartTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>time t.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity time T.</description>
+					</Parameter>
+					<Parameter name='State'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state variable y.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
 			</ReturnValue>
 		</Procedure>
 

@@ -24,6 +24,7 @@
 #include <qlo/pricingengines.hpp>
 #include <qlo/termstructures.hpp>
 #include <qlo/smilesection.hpp>
+#include <qlo/qle/inflation.hpp>
 #include <qlo/calibrationhelpers.hpp>
 #include <ql/instruments/creditdefaultswap.hpp>
 #include <ql/time/schedule.hpp>
@@ -190,6 +191,37 @@ namespace QuantLibAddin {
 		QLE_MENGINE(QleAnalyticCcLgmFxOptionEngine, const QleModPtr& model, QuantLib::Size foreignCurrency)
 		QLE_MENGINE(QleAnalyticXAssetLgmEquityOptionEngine, const QleModPtr& model, QuantLib::Size equityIdx, QuantLib::Size ccyIdx)
 		QLE_MENGINE(QleCommoditySchwartzFutureOptionEngine, const QleModPtr& model)
+
+		QLE_PARAM(QleInfDkConstantParametrization, const QuantLib::Currency& currency,
+							const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& termStructure, QuantLib::Real alpha, QuantLib::Real kappa,
+							const boost::shared_ptr<QuantLib::Index>& index, const std::string& name)
+		QLE_PARAM(QleInfDkPiecewiseConstantParametrization, const QuantLib::Currency& currency,
+							const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& termStructure,
+							const std::vector<QuantLib::Real>& alphaTimes, const std::vector<QuantLib::Real>& alpha,
+							const std::vector<QuantLib::Real>& kappaTimes, const std::vector<QuantLib::Real>& kappa,
+							const boost::shared_ptr<QuantLib::Index>& index, const std::string& name)
+		QLE_PARAM(QleCrLgm1fConstantParametrization, const QuantLib::Currency& currency,
+							const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure, QuantLib::Real alpha, QuantLib::Real kappa,
+							const std::string& name)
+		QLE_PARAM(QleCrLgm1fPiecewiseConstantParametrization, const QuantLib::Currency& currency,
+							const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure,
+							const std::vector<QuantLib::Real>& alphaTimes, const std::vector<QuantLib::Real>& alpha,
+							const std::vector<QuantLib::Real>& kappaTimes, const std::vector<QuantLib::Real>& kappa, const std::string& name)
+		QLE_MODEL(QleCrCirpp, const QleParPtr& parametrization)
+		QLE_MENGINE(QleAnalyticDkCpiCapFloorEngine, const QleModPtr& model, QuantLib::Size index, QuantLib::Real baseCPI)
+
+		class QleDkImpliedZeroInflationTermStructure : public ZeroInflationTermStructure {
+			public:
+				QleDkImpliedZeroInflationTermStructure(const QleMProps& properties, const QleModPtr& model, QuantLib::Size index, bool permanent);
+		};
+
+		class QleDkImpliedYoYInflationTermStructure : public YoYInflationTermStructure {
+			public:
+				QleDkImpliedYoYInflationTermStructure(const QleMProps& properties, const QleModPtr& model, QuantLib::Size index, bool permanent);
+		};
+
+		QuantLib::Real qleCrCirppSurvivalProbability(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real y);
+		QuantLib::Real qleCrCirppZeroBond(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real y);
 
 #undef QLE_PARAM
 #undef QLE_MODEL

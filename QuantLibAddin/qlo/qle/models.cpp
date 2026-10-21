@@ -46,6 +46,12 @@
 #include <qle/models/irlgm1fpiecewiseconstantparametrization.hpp>
 #include <qle/models/irlgm1fpiecewiselinearparametrization.hpp>
 #include <qle/models/lgm.hpp>
+#include <qle/models/infdkparametrization.hpp>
+#include <qle/models/crlgm1fparametrization.hpp>
+#include <qle/models/crcirpp.hpp>
+#include <qle/models/dkimpliedzeroinflationtermstructure.hpp>
+#include <qle/models/dkimpliedyoyinflationtermstructure.hpp>
+#include <qle/pricingengines/analyticdkcpicapfloorengine.hpp>
 #include <qle/models/fxeqoptionhelper.hpp>
 #include <qle/models/cdsoptionhelper.hpp>
 #include <qle/models/cpicapfloorhelper.hpp>
@@ -582,6 +588,69 @@ namespace QuantLibAddin {
 				else QL_FAIL("unknown method '" << method << "' (BsVolatilitiesIterative, BsVolatilitiesGlobal, InfDkVolatilitiesIterative, "
 						"InfDkReversionsIterative, InfDkVolatilitiesGlobal, InfDkReversionsGlobal, CrLgm1fVolatilitiesIterative, CrLgm1fReversionsIterative)");
 				return qleParams(*m);
+		}
+
+		namespace {
+				boost::shared_ptr<QuantLib::ZeroInflationIndex> qleZeroIndex(const boost::shared_ptr<QuantLib::Index>& index) {
+						boost::shared_ptr<QuantLib::ZeroInflationIndex> zi = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
+						QL_REQUIRE(zi, "index is not a ZeroInflationIndex");
+						return zi;
+				}
+				QuantLib::Handle<QuantExt::CrossAssetModel> qleCamHandle(const QleModPtr& model) {
+						return QuantLib::Handle<QuantExt::CrossAssetModel>(qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel"));
+				}
+		}
+
+		QleInfDkConstantParametrization::QleInfDkConstantParametrization(const QleMProps& properties, const QuantLib::Currency& currency,
+				const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& termStructure, QuantLib::Real alpha, QuantLib::Real kappa,
+				const boost::shared_ptr<QuantLib::Index>& index, const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::InfDkConstantParametrization(currency, termStructure, alpha, kappa, qleZeroIndex(index), name))
+
+		QleInfDkPiecewiseConstantParametrization::QleInfDkPiecewiseConstantParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& termStructure,
+				const std::vector<QuantLib::Real>& alphaTimes, const std::vector<QuantLib::Real>& alpha,
+				const std::vector<QuantLib::Real>& kappaTimes, const std::vector<QuantLib::Real>& kappa,
+				const boost::shared_ptr<QuantLib::Index>& index, const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::InfDkPiecewiseConstantParametrization(currency, termStructure, qleArr(alphaTimes), qleArr(alpha),
+				qleArr(kappaTimes), qleArr(kappa), qleZeroIndex(index), name))
+
+		QleCrLgm1fConstantParametrization::QleCrLgm1fConstantParametrization(const QleMProps& properties, const QuantLib::Currency& currency,
+				const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure, QuantLib::Real alpha, QuantLib::Real kappa,
+				const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::CrLgm1fConstantParametrization(currency, termStructure, alpha, kappa, name))
+
+		QleCrLgm1fPiecewiseConstantParametrization::QleCrLgm1fPiecewiseConstantParametrization(const QleMProps& properties,
+				const QuantLib::Currency& currency, const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& termStructure,
+				const std::vector<QuantLib::Real>& alphaTimes, const std::vector<QuantLib::Real>& alpha,
+				const std::vector<QuantLib::Real>& kappaTimes, const std::vector<QuantLib::Real>& kappa, const std::string& name, bool permanent)
+		QLE_PSET(new QuantExt::CrLgm1fPiecewiseConstantParametrization(currency, termStructure, qleArr(alphaTimes), qleArr(alpha),
+				qleArr(kappaTimes), qleArr(kappa), name))
+
+		QleCrCirpp::QleCrCirpp(const QleMProps& properties, const QleParPtr& parametrization, bool permanent)
+		QLE_MSET(new QuantExt::CrCirpp(qleCast<QuantExt::CrCirppParametrization>(parametrization, "CR CIR++ parametrization")))
+
+		QleAnalyticDkCpiCapFloorEngine::QleAnalyticDkCpiCapFloorEngine(const QleMProps& properties, const QleModPtr& model,
+				QuantLib::Size index, QuantLib::Real baseCPI, bool permanent)
+		QLE_ESET(new QuantExt::AnalyticDkCpiCapFloorEngine(qleCamHandle(model), index, baseCPI))
+
+		QleDkImpliedZeroInflationTermStructure::QleDkImpliedZeroInflationTermStructure(const QleMProps& properties,
+				const QleModPtr& model, QuantLib::Size index, bool permanent)
+		: ZeroInflationTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::DkImpliedZeroInflationTermStructure(qleCamHandle(model), index));
+		}
+
+		QleDkImpliedYoYInflationTermStructure::QleDkImpliedYoYInflationTermStructure(const QleMProps& properties,
+				const QleModPtr& model, QuantLib::Size index, bool permanent)
+		: YoYInflationTermStructure(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::DkImpliedYoYInflationTermStructure(qleCamHandle(model), index));
+		}
+
+		QuantLib::Real qleCrCirppSurvivalProbability(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real y) {
+				return qleCast<QuantExt::CrCirpp>(model, "CrCirpp")->survivalProbability(t, maturity, y);
+		}
+
+		QuantLib::Real qleCrCirppZeroBond(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real y) {
+				return qleCast<QuantExt::CrCirpp>(model, "CrCirpp")->zeroBond(t, maturity, y);
 		}
 
 		QleNormalSabrSmileSection::QleNormalSabrSmileSection(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
