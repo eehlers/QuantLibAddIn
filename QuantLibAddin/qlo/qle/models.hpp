@@ -24,6 +24,10 @@
 #include <qlo/pricingengines.hpp>
 #include <qlo/termstructures.hpp>
 #include <qlo/smilesection.hpp>
+#include <qlo/calibrationhelpers.hpp>
+#include <ql/instruments/creditdefaultswap.hpp>
+#include <ql/time/schedule.hpp>
+#include <ql/index.hpp>
 #include <ql/termstructures/volatility/volatilitytype.hpp>
 #include <ql/currency.hpp>
 #include <ql/handle.hpp>
@@ -221,6 +225,58 @@ namespace QuantLibAddin {
 				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
 		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIr(const QleModPtr& model, const std::string& method, long ccy,
 				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+
+		class QleFxEqOptionHelper : public BlackCalibrationHelper {
+			public:
+				QleFxEqOptionHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Date& exerciseDate, QuantLib::Real strike, const QuantLib::Handle<QuantLib::Quote>& spot,
+						const QuantLib::Handle<QuantLib::Quote>& volatility, const QuantLib::Handle<QuantLib::YieldTermStructure>& domesticYield,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& foreignYield, bool permanent);
+		};
+
+		class QleCdsOptionHelper : public BlackCalibrationHelper {
+			public:
+				QleCdsOptionHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Date& exerciseDate, const QuantLib::Handle<QuantLib::Quote>& volatility,
+						QuantLib::Protection::Side side, const boost::shared_ptr<QuantLib::Schedule>& schedule,
+						QuantLib::BusinessDayConvention paymentConvention, const QuantLib::DayCounter& dayCounter,
+						const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& probability, QuantLib::Real recoveryRate,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve, QuantLib::Real strike, bool permanent);
+		};
+
+		class QleCpiCapFloorHelper : public BlackCalibrationHelper {
+			public:
+				QleCpiCapFloorHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						QuantLib::Option::Type optionType, QuantLib::Real baseCPI, const QuantLib::Date& maturity,
+						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention convention, QuantLib::Real strike,
+						const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& observationLag,
+						QuantLib::Real marketPremium, bool permanent);
+		};
+
+		class QleFutureOptionHelper : public BlackCalibrationHelper {
+			public:
+				QleFutureOptionHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Date& exerciseDate, QuantLib::Real strike,
+						const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve,
+						const QuantLib::Handle<QuantLib::Quote>& volatility, bool permanent);
+		};
+
+		QuantLib::Real qleCalibrationHelperMarketValue(const boost::shared_ptr<QuantLib::BlackCalibrationHelper>& helper);
+		QuantLib::Real qleCalibrationHelperModelValue(const boost::shared_ptr<QuantLib::BlackCalibrationHelper>& helper);
+		QuantLib::Real qleCalibrationHelperCalibrationError(const boost::shared_ptr<QuantLib::BlackCalibrationHelper>& helper);
+
+		std::vector<QuantLib::Real> qleLinkableCalibratedModelCalibrate(const QleModPtr& model,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		QuantLib::Real qleLinkableCalibratedModelValue(const QleModPtr& model, const std::vector<QuantLib::Real>& params,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers);
+		QuantLib::Real qleLinkableCalibratedModelEndCriteria(const QleModPtr& model);
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrate(const QleModPtr& model, const std::string& method,
+				long assetType, long index, const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
 				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
 				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
 

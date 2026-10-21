@@ -4,6 +4,9 @@
 	<xlFunctionWizardCategory>QuantLib - Financial</xlFunctionWizardCategory>
 	<libraryHeader>qle/models</libraryHeader>
 	<serializationIncludes>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/index.hpp</include>
+		<include>qlo/calibrationhelpers.hpp</include>
 		<include>qlo/qle/models.hpp</include>
 		<include>qlo/smilesection.hpp</include>
 		<include>qlo/pricingengines.hpp</include>
@@ -17,6 +20,8 @@
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/calibrationhelpers.hpp</include>
+		<include>qlo/schedule.hpp</include>
+		<include>qlo/index.hpp</include>
 		<include>qlo/optimization.hpp</include>
 		<include>qlo/qle/models.hpp</include>
 		<include>qlo/smilesection.hpp</include>
@@ -1714,6 +1719,446 @@
 						<superType>libraryClass</superType>
 						<tensorRank>scalar</tensorRank>
 						<description>pricing engine set on every helper before calibrating (e.g. qleAnalyticLgmSwaptionEngine).</description>
+					</Parameter>
+					<Parameter name='OptimizationMethod'>
+						<type>QuantLib::OptimizationMethod</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OptimizationMethod object ID (e.g. qlLevenbergMarquardt).</description>
+					</Parameter>
+					<Parameter name='EndCriteria'>
+						<type>QuantLib::EndCriteria</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EndCriteria object ID.</description>
+					</Parameter>
+					<Parameter name='Weights' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>helper weights (blank for equal weights).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Constructor name='qleFxEqOptionHelper'>
+			<libraryFunction>QleFxEqOptionHelper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ExerciseDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option exercise date.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option strike.</description>
+					</Parameter>
+					<Parameter name='Spot'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>FX or equity spot quote object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Black volatility quote object ID.</description>
+					</Parameter>
+					<Parameter name='DomesticYield'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>domestic YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='ForeignYield'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>foreign (or dividend) YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCdsOptionHelper'>
+			<libraryFunction>QleCdsOptionHelper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ExerciseDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option exercise date.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Black volatility quote object ID.</description>
+					</Parameter>
+					<Parameter name='Side'>
+						<type>QuantLib::Protection::Side</type>
+						<tensorRank>scalar</tensorRank>
+						<description>protection side (Buyer or Seller).</description>
+					</Parameter>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying CDS Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='PaymentConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>premium day counter.</description>
+					</Parameter>
+					<Parameter name='Probability'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>DefaultProbabilityTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='RecoveryRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>recovery rate.</description>
+					</Parameter>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Strike' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike spread (blank for ATM).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleCpiCapFloorHelper'>
+			<libraryFunction>QleCpiCapFloorHelper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='OptionType'>
+						<type>QuantLib::Option::Type</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Call (cap) or Put (floor).</description>
+					</Parameter>
+					<Parameter name='BaseCPI'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>base CPI.</description>
+					</Parameter>
+					<Parameter name='Maturity'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>maturity date.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"TARGET"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing and payment calendar.</description>
+					</Parameter>
+					<Parameter name='Convention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing and payment business day convention.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike rate.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero inflation index object ID.</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='MarketPremium'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>market premium of the cap/floor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleFutureOptionHelper'>
+			<libraryFunction>QleFutureOptionHelper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ExerciseDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option exercise date.</description>
+					</Parameter>
+					<Parameter name='Strike'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option strike.</description>
+					</Parameter>
+					<Parameter name='PriceCurve'>
+						<type>QuantExt::PriceTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>PriceTermStructure object ID.</description>
+					</Parameter>
+					<Parameter name='Volatility'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>Black volatility quote object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCalibrationHelperMarketValue'>
+			<description>Market value of a calibration helper.</description>
+			<alias>QuantLibAddin::qleCalibrationHelperMarketValue</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Helper'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>calibration helper object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCalibrationHelperModelValue'>
+			<description>Model value of a calibration helper (requires a pricing engine on the helper).</description>
+			<alias>QuantLibAddin::qleCalibrationHelperModelValue</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Helper'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>calibration helper object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCalibrationHelperCalibrationError'>
+			<description>Calibration error of a calibration helper (requires a pricing engine on the helper).</description>
+			<alias>QuantLibAddin::qleCalibrationHelperCalibrationError</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Helper'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>calibration helper object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinkableCalibratedModelCalibrate'>
+			<description>Calibrate all free parameters of a model in place and return the model parameters.</description>
+			<alias>QuantLibAddin::qleLinkableCalibratedModelCalibrate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+					<Parameter name='Helpers'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>vector</tensorRank>
+						<description>calibration helper object IDs.</description>
+					</Parameter>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>pricing engine set on every helper before calibrating.</description>
+					</Parameter>
+					<Parameter name='OptimizationMethod'>
+						<type>QuantLib::OptimizationMethod</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>OptimizationMethod object ID (e.g. qlLevenbergMarquardt).</description>
+					</Parameter>
+					<Parameter name='EndCriteria'>
+						<type>QuantLib::EndCriteria</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EndCriteria object ID.</description>
+					</Parameter>
+					<Parameter name='Weights' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>helper weights (blank for equal weights).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinkableCalibratedModelValue'>
+			<description>Objective function value (calibration cost) of a model for given parameters and helpers.</description>
+			<alias>QuantLibAddin::qleLinkableCalibratedModelValue</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+					<Parameter name='Params'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>model parameters.</description>
+					</Parameter>
+					<Parameter name='Helpers'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>vector</tensorRank>
+						<description>calibration helper object IDs.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinkableCalibratedModelEndCriteria'>
+			<description>End criteria type of the last calibration of a model (as returned by QuantLib EndCriteria::Type).</description>
+			<alias>QuantLibAddin::qleLinkableCalibratedModelEndCriteria</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCalibrate'>
+			<description>Calibrate an FX/EQ, INF (DK) or CR (LGM) component of a CrossAssetModel in place and return the model parameters.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCalibrate</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>model object ID.</description>
+					</Parameter>
+					<Parameter name='Method'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>BsVolatilitiesIterative, BsVolatilitiesGlobal, InfDkVolatilitiesIterative, InfDkReversionsIterative, InfDkVolatilitiesGlobal, InfDkReversionsGlobal, CrLgm1fVolatilitiesIterative or CrLgm1fReversionsIterative.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type for the Bs methods: 1 = FX, 4 = EQ (ignored otherwise).</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>component index within the asset type.</description>
+					</Parameter>
+					<Parameter name='Helpers'>
+						<type>QuantLib::BlackCalibrationHelper</type>
+						<superType>libraryClass</superType>
+						<tensorRank>vector</tensorRank>
+						<description>calibration helper object IDs.</description>
+					</Parameter>
+					<Parameter name='Engine'>
+						<type>QuantLib::PricingEngine</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>pricing engine set on every helper before calibrating.</description>
 					</Parameter>
 					<Parameter name='OptimizationMethod'>
 						<type>QuantLib::OptimizationMethod</type>

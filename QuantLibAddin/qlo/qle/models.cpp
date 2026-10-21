@@ -46,6 +46,11 @@
 #include <qle/models/irlgm1fpiecewiseconstantparametrization.hpp>
 #include <qle/models/irlgm1fpiecewiselinearparametrization.hpp>
 #include <qle/models/lgm.hpp>
+#include <qle/models/fxeqoptionhelper.hpp>
+#include <qle/models/cdsoptionhelper.hpp>
+#include <qle/models/cpicapfloorhelper.hpp>
+#include <qle/models/futureoptionhelper.hpp>
+#include <ql/indexes/inflationindex.hpp>
 #include <ql/math/optimization/constraint.hpp>
 #include <qle/models/lgmimpliedyieldtermstructure.hpp>
 #include <qle/models/normalsabr.hpp>
@@ -479,6 +484,104 @@ namespace QuantLibAddin {
 
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model) {
 				return qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel")->correlation();
+		}
+
+		QleFxEqOptionHelper::QleFxEqOptionHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Date& exerciseDate, QuantLib::Real strike, const QuantLib::Handle<QuantLib::Quote>& spot,
+				const QuantLib::Handle<QuantLib::Quote>& volatility, const QuantLib::Handle<QuantLib::YieldTermStructure>& domesticYield,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& foreignYield, bool permanent)
+		: BlackCalibrationHelper(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::BlackCalibrationHelper>(
+						new QuantExt::FxEqOptionHelper(exerciseDate, strike, spot, volatility, domesticYield, foreignYield));
+		}
+
+		QleCdsOptionHelper::QleCdsOptionHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Date& exerciseDate, const QuantLib::Handle<QuantLib::Quote>& volatility,
+				QuantLib::Protection::Side side, const boost::shared_ptr<QuantLib::Schedule>& schedule,
+				QuantLib::BusinessDayConvention paymentConvention, const QuantLib::DayCounter& dayCounter,
+				const QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure>& probability, QuantLib::Real recoveryRate,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve, QuantLib::Real strike, bool permanent)
+		: BlackCalibrationHelper(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::BlackCalibrationHelper>(
+						new QuantExt::CdsOptionHelper(exerciseDate, volatility, side, *schedule, paymentConvention, dayCounter,
+								probability, recoveryRate, discountCurve, discountCurve, strike));
+		}
+
+		QleCpiCapFloorHelper::QleCpiCapFloorHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				QuantLib::Option::Type optionType, QuantLib::Real baseCPI, const QuantLib::Date& maturity,
+				const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention convention, QuantLib::Real strike,
+				const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& observationLag,
+				QuantLib::Real marketPremium, bool permanent)
+		: BlackCalibrationHelper(properties, permanent) {
+				boost::shared_ptr<QuantLib::ZeroInflationIndex> zi = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
+				QL_REQUIRE(zi, "index is not a ZeroInflationIndex");
+				libraryObject_ = boost::shared_ptr<QuantLib::BlackCalibrationHelper>(
+						new QuantExt::CpiCapFloorHelper(optionType, baseCPI, maturity, calendar, convention, calendar, convention,
+								strike, QuantLib::Handle<QuantLib::ZeroInflationIndex>(zi), observationLag, marketPremium));
+		}
+
+		QleFutureOptionHelper::QleFutureOptionHelper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Date& exerciseDate, QuantLib::Real strike,
+				const QuantLib::Handle<QuantExt::PriceTermStructure>& priceCurve,
+				const QuantLib::Handle<QuantLib::Quote>& volatility, bool permanent)
+		: BlackCalibrationHelper(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::BlackCalibrationHelper>(
+						new QuantExt::FutureOptionHelper(exerciseDate, strike, priceCurve, volatility));
+		}
+
+		QuantLib::Real qleCalibrationHelperMarketValue(const boost::shared_ptr<QuantLib::BlackCalibrationHelper>& helper) {
+				return helper->marketValue();
+		}
+
+		QuantLib::Real qleCalibrationHelperModelValue(const boost::shared_ptr<QuantLib::BlackCalibrationHelper>& helper) {
+				return helper->modelValue();
+		}
+
+		QuantLib::Real qleCalibrationHelperCalibrationError(const boost::shared_ptr<QuantLib::BlackCalibrationHelper>& helper) {
+				return helper->calibrationError();
+		}
+
+		std::vector<QuantLib::Real> qleLinkableCalibratedModelCalibrate(const QleModPtr& model,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> > h = qlePrepHelpers(helpers, engine, weights);
+				model->calibrate(h, *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*model);
+		}
+
+		QuantLib::Real qleLinkableCalibratedModelValue(const QleModPtr& model, const std::vector<QuantLib::Real>& params,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers) {
+				QuantLib::Array a(params.begin(), params.end());
+				return model->value(a, helpers);
+		}
+
+		QuantLib::Real qleLinkableCalibratedModelEndCriteria(const QleModPtr& model) {
+				return static_cast<QuantLib::Real>(model->endCriteria());
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrate(const QleModPtr& model, const std::string& method,
+				long assetType, long index, const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				QL_REQUIRE(index >= 0, "Index must be non-negative");
+				QL_REQUIRE(assetType >= 0 && assetType <= 5, "AssetType must be between 0 and 5");
+				QuantLib::Size i = static_cast<QuantLib::Size>(index);
+				QuantExt::CrossAssetModel::AssetType at = static_cast<QuantExt::CrossAssetModel::AssetType>(assetType);
+				std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> > h = qlePrepHelpers(helpers, engine, weights);
+				QuantLib::Constraint c;
+				if (method == "BsVolatilitiesIterative") m->calibrateBsVolatilitiesIterative(at, i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "BsVolatilitiesGlobal") m->calibrateBsVolatilitiesGlobal(at, i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "InfDkVolatilitiesIterative") m->calibrateInfDkVolatilitiesIterative(i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "InfDkReversionsIterative") m->calibrateInfDkReversionsIterative(i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "InfDkVolatilitiesGlobal") m->calibrateInfDkVolatilitiesGlobal(i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "InfDkReversionsGlobal") m->calibrateInfDkReversionsGlobal(i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "CrLgm1fVolatilitiesIterative") m->calibrateCrLgm1fVolatilitiesIterative(i, h, *optimizer, *endCriteria, c, weights);
+				else if (method == "CrLgm1fReversionsIterative") m->calibrateCrLgm1fReversionsIterative(i, h, *optimizer, *endCriteria, c, weights);
+				else QL_FAIL("unknown method '" << method << "' (BsVolatilitiesIterative, BsVolatilitiesGlobal, InfDkVolatilitiesIterative, "
+						"InfDkReversionsIterative, InfDkVolatilitiesGlobal, InfDkReversionsGlobal, CrLgm1fVolatilitiesIterative, CrLgm1fReversionsIterative)");
+				return qleParams(*m);
 		}
 
 		QleNormalSabrSmileSection::QleNormalSabrSmileSection(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
