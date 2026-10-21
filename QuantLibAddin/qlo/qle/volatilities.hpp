@@ -42,6 +42,7 @@
 #include <ql/termstructures/volatility/swaption/swaptionvolstructure.hpp>
 #include <ql/indexes/iborindex.hpp>
 
+#include <qle/termstructures/creditvolcurve.hpp>
 #include <string>
 #include <vector>
 
@@ -423,6 +424,44 @@ namespace QuantLibAddin {
 				const boost::shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface);
 		QuantLib::Matrix qleSwaptionVolCube2VolSpreads(const boost::shared_ptr<QuantLib::SwaptionVolatilityStructure>& cube,
 				QuantLib::Size strikeIndex);
+
+		OH_OBJ_CLASS(CreditVolCurve, VolatilityTermStructure);
+		typedef QuantLib::Handle<QuantExt::CreditVolCurve> QleCreditVolHandle;
+
+		class QleCreditVolCurveWrapper : public CreditVolCurve {
+			public:
+				QleCreditVolCurveWrapper(const QleProps& properties, const QleBlackVolHandle& vol, bool permanent);
+		};
+
+		class QleInterpolatingCreditVolCurve : public CreditVolCurve {
+			public:
+				QleInterpolatingCreditVolCurve(const QleProps& properties, const QuantLib::Date& referenceDate,
+						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+						const std::vector<QuantLib::Date>& expiries, const std::vector<QuantLib::Period>& terms,
+						const std::vector<QuantLib::Real>& strikes, const std::vector<QleQuoteHandle>& vols,
+						const std::string& type, bool permanent);
+		};
+
+		class QleSpreadedCreditVolCurve : public CreditVolCurve {
+			public:
+				QleSpreadedCreditVolCurve(const QleProps& properties, const QleCreditVolHandle& baseCurve,
+						const std::vector<QuantLib::Date>& expiries, const std::vector<QleQuoteHandle>& spreads,
+						bool stickyMoneyness, bool permanent);
+		};
+
+		class QleProxyCreditVolCurve : public CreditVolCurve {
+			public:
+				QleProxyCreditVolCurve(const QleProps& properties, const QleCreditVolHandle& source, bool permanent);
+		};
+
+		class QleBlackVolFromCreditVolWrapper : public BlackVolTermStructure {
+			public:
+				QleBlackVolFromCreditVolWrapper(const QleProps& properties, const QleCreditVolHandle& vol,
+						QuantLib::Real underlyingLength, bool permanent);
+		};
+
+		QuantLib::Real qleCreditVolCurveVolatility(const QleCreditVolHandle& curve, const QuantLib::Date& expiry,
+				QuantLib::Real underlyingLength, QuantLib::Real strike, const std::string& type);
 
 }
 

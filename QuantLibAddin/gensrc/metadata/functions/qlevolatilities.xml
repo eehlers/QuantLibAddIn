@@ -1887,5 +1887,198 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Constructor name='qleCreditVolCurveWrapper'>
+			<libraryFunction>QleCreditVolCurveWrapper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantLib::BlackVolTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BlackVolTermStructure object ID (strike and term independent use).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleInterpolatingCreditVolCurve'>
+			<libraryFunction>QleInterpolatingCreditVolCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ReferenceDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>reference date.</description>
+					</Parameter>
+					<Parameter name='Calendar' default='"WeekendsOnly"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='BusinessDayConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+					<Parameter name='Expiries'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>option expiry date of each quote.</description>
+					</Parameter>
+					<Parameter name='Terms'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>underlying term of each quote.</description>
+					</Parameter>
+					<Parameter name='Strikes'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>strike of each quote.</description>
+					</Parameter>
+					<Parameter name='Volatilities'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>volatility quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='StrikeType' default='"Spread"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike type: Spread or Price.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSpreadedCreditVolCurve'>
+			<libraryFunction>QleSpreadedCreditVolCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseCurve'>
+						<type>QuantExt::CreditVolCurve</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base CreditVolCurve object ID.</description>
+					</Parameter>
+					<Parameter name='Expiries'>
+						<type>QuantLib::Date</type>
+						<tensorRank>vector</tensorRank>
+						<description>spread pillar expiry dates.</description>
+					</Parameter>
+					<Parameter name='Spreads'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>volatility spread quotes (IDs or numbers).</description>
+					</Parameter>
+					<Parameter name='StickyMoneyness' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>if true the spreads are applied at constant moneyness.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleProxyCreditVolCurve'>
+			<libraryFunction>QleProxyCreditVolCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Source'>
+						<type>QuantExt::CreditVolCurve</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>source CreditVolCurve object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBlackVolFromCreditVolWrapper'>
+			<libraryFunction>QleBlackVolFromCreditVolWrapper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Volatility'>
+						<type>QuantExt::CreditVolCurve</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CreditVolCurve object ID.</description>
+					</Parameter>
+					<Parameter name='UnderlyingLength'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying length in years.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCreditVolCurveVolatility'>
+			<description>Volatility of a CreditVolCurve for an expiry, underlying length and strike (ATM if the strike is omitted).</description>
+			<alias>QuantLibAddin::qleCreditVolCurveVolatility</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantExt::CreditVolCurve</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CreditVolCurve object ID.</description>
+					</Parameter>
+					<Parameter name='Expiry'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>option expiry date.</description>
+					</Parameter>
+					<Parameter name='UnderlyingLength'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>underlying length in years.</description>
+					</Parameter>
+					<Parameter name='Strike' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike; omit for ATM.</description>
+					</Parameter>
+					<Parameter name='StrikeType' default='"Spread"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>strike type: Spread or Price.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

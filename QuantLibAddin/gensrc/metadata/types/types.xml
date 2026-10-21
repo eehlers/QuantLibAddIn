@@ -106,6 +106,7 @@
     <DataType defaultSuperType='libraryClass'>QuantExt::FxIndex</DataType>
     <DataType defaultSuperType='libraryTermStructure'>QuantExt::CorrelationTermStructure</DataType>
     <DataType defaultSuperType='libraryTermStructure'>QuantExt::PriceTermStructure</DataType>
+    <DataType defaultSuperType='libraryTermStructure'>QuantExt::CreditVolCurve</DataType>
     <DataType defaultSuperType='libraryTermStructure'>QuantLib::ZeroInflationTermStructure</DataType>
     <DataType defaultSuperType='libraryTermStructure'>QuantLib::YoYInflationTermStructure</DataType>
     <DataType defaultSuperType='libraryTermStructure'>QuantLib::CPIVolatilitySurface</DataType>

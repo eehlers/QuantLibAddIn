@@ -31,6 +31,7 @@
 #include <ql/termstructures/volatility/swaption/swaptionvolstructure.hpp>
 #include <ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp>
 #include <ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp>
+#include <qle/termstructures/creditvolcurve.hpp>
 #include <vector>
 
 namespace QuantLib {
@@ -123,6 +124,15 @@ namespace QuantLibAddin {
 		QLE_ENGINE(QleMidPointIndexCdsEngineConstituents,
 							 const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& defaultCurves,
 							 const std::vector<QuantLib::Real>& recoveryRates, const QleYTS& discountCurve)
+		QLE_ENGINE(QleBlackCdsOptionEngine, const QleDTS& probability, QuantLib::Real recovery,
+							 const QleYTS& discountSwapCurrency, const QleYTS& discountTradeCollateral,
+							 const QuantLib::Handle<QuantExt::CreditVolCurve>& volatility)
+		QLE_ENGINE(QleBlackIndexCdsOptionEngine, const QleDTS& probability, QuantLib::Real recovery,
+							 const QleYTS& discountSwapCurrency, const QleYTS& discountTradeCollateral,
+							 const QuantLib::Handle<QuantExt::CreditVolCurve>& volatility)
+		QLE_ENGINE(QleNumericalIntegrationIndexCdsOptionEngine, const QleDTS& probability, QuantLib::Real recovery,
+							 const QleYTS& discountSwapCurrency, const QleYTS& discountTradeCollateral,
+							 const QuantLib::Handle<QuantExt::CreditVolCurve>& volatility)
 		QLE_ENGINE(QleMidPointIndexCdsEngine, const QleDTS& defaultCurve, QuantLib::Real recoveryRate,
 							 const QleYTS& discountCurve)
 		QLE_ENGINE(QleDiscountingCreditLinkedSwapEngine, const QleYTS& irCurve, const QleDTS& creditCurve,

@@ -664,4 +664,58 @@ namespace QuantLibAddin {
 				return s->volSpreads(strikeIndex);
 		}
 
+		namespace {
+				QuantExt::CreditVolCurve::Type qleCreditVolType(const std::string& s) {
+						if (s == "Spread") return QuantExt::CreditVolCurve::Type::Spread;
+						if (s == "Price") return QuantExt::CreditVolCurve::Type::Price;
+						QL_FAIL("unknown credit volatility type '" << s << "' (Spread or Price)");
+				}
+		}
+
+		QleCreditVolCurveWrapper::QleCreditVolCurveWrapper(const QleProps& properties, const QleBlackVolHandle& vol, bool permanent)
+		: CreditVolCurve(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::CreditVolCurveWrapper(vol));
+		}
+
+		QleInterpolatingCreditVolCurve::QleInterpolatingCreditVolCurve(const QleProps& properties, const QuantLib::Date& referenceDate,
+				const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
+				const std::vector<QuantLib::Date>& expiries, const std::vector<QuantLib::Period>& terms,
+				const std::vector<QuantLib::Real>& strikes, const std::vector<QleQuoteHandle>& vols,
+				const std::string& type, bool permanent)
+		: CreditVolCurve(properties, permanent) {
+				QL_REQUIRE(expiries.size() == terms.size() && expiries.size() == strikes.size() && expiries.size() == vols.size(),
+						"expiries (" << expiries.size() << "), terms (" << terms.size() << "), strikes (" << strikes.size()
+						<< ") and vols (" << vols.size() << ") must have the same size");
+				QuantExt::InterpolatingCreditVolCurve::QuoteMap quotes;
+				for (QuantLib::Size i = 0; i < expiries.size(); ++i)
+						quotes[std::make_tuple(expiries[i], terms[i], strikes[i])] = vols[i];
+				libraryObject_ = ExtPtr(new QuantExt::InterpolatingCreditVolCurve(referenceDate, calendar, bdc, dayCounter,
+						std::vector<QuantLib::Period>(), std::vector<QuantLib::Handle<QuantExt::CreditCurve> >(), quotes,
+						qleCreditVolType(type)));
+		}
+
+		QleSpreadedCreditVolCurve::QleSpreadedCreditVolCurve(const QleProps& properties, const QleCreditVolHandle& baseCurve,
+				const std::vector<QuantLib::Date>& expiries, const std::vector<QleQuoteHandle>& spreads,
+				bool stickyMoneyness, bool permanent)
+		: CreditVolCurve(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::SpreadedCreditVolCurve(baseCurve, expiries, spreads, stickyMoneyness));
+		}
+
+		QleProxyCreditVolCurve::QleProxyCreditVolCurve(const QleProps& properties, const QleCreditVolHandle& source, bool permanent)
+		: CreditVolCurve(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::ProxyCreditVolCurve(source));
+		}
+
+		QleBlackVolFromCreditVolWrapper::QleBlackVolFromCreditVolWrapper(const QleProps& properties, const QleCreditVolHandle& vol,
+				QuantLib::Real underlyingLength, bool permanent)
+		: BlackVolTermStructure(properties, permanent) {
+				libraryObject_ = ExtPtr(new QuantExt::BlackVolFromCreditVolWrapper(vol, underlyingLength));
+		}
+
+		QuantLib::Real qleCreditVolCurveVolatility(const QleCreditVolHandle& curve, const QuantLib::Date& expiry,
+				QuantLib::Real underlyingLength, QuantLib::Real strike, const std::string& type) {
+				QL_REQUIRE(!curve.empty(), "empty credit volatility curve");
+				return curve->volatility(expiry, underlyingLength, strike, qleCreditVolType(type));
+		}
+
 }

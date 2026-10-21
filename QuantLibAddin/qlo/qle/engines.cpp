@@ -65,6 +65,9 @@
 #include <qle/pricingengines/pairwisevarianceswapengine.hpp>
 #include <qle/pricingengines/paymentdiscountingengine.hpp>
 #include <qle/pricingengines/varianceswapgeneralreplicationengine.hpp>
+#include <qle/pricingengines/blackcdsoptionengine.hpp>
+#include <qle/pricingengines/blackindexcdsoptionengine.hpp>
+#include <qle/pricingengines/numericalintegrationindexcdsoptionengine.hpp>
 
 namespace QuantLibAddin {
 
@@ -246,6 +249,21 @@ namespace QuantLibAddin {
 				const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& defaultCurves,
 				const std::vector<QuantLib::Real>& recoveryRates, const QleYTS& discountCurve, bool permanent)
 		QLE_SET(new QuantExt::MidPointIndexCdsEngine(defaultCurves, recoveryRates, discountCurve))
+
+		QleBlackCdsOptionEngine::QleBlackCdsOptionEngine(const QleEProps& properties, const QleDTS& probability, QuantLib::Real recovery,
+				const QleYTS& discountSwapCurrency, const QleYTS& discountTradeCollateral,
+				const QuantLib::Handle<QuantExt::CreditVolCurve>& volatility, bool permanent)
+		QLE_SET(new QuantExt::BlackCdsOptionEngine(probability, recovery, discountSwapCurrency, discountTradeCollateral, volatility))
+
+		QleBlackIndexCdsOptionEngine::QleBlackIndexCdsOptionEngine(const QleEProps& properties, const QleDTS& probability, QuantLib::Real recovery,
+				const QleYTS& discountSwapCurrency, const QleYTS& discountTradeCollateral,
+				const QuantLib::Handle<QuantExt::CreditVolCurve>& volatility, bool permanent)
+		QLE_SET(new QuantExt::BlackIndexCdsOptionEngine(probability, recovery, discountSwapCurrency, discountTradeCollateral, volatility))
+
+		QleNumericalIntegrationIndexCdsOptionEngine::QleNumericalIntegrationIndexCdsOptionEngine(const QleEProps& properties, const QleDTS& probability, QuantLib::Real recovery,
+				const QleYTS& discountSwapCurrency, const QleYTS& discountTradeCollateral,
+				const QuantLib::Handle<QuantExt::CreditVolCurve>& volatility, bool permanent)
+		QLE_SET(new QuantExt::NumericalIntegrationIndexCdsOptionEngine(probability, recovery, discountSwapCurrency, discountTradeCollateral, volatility))
 
 		QleMidPointIndexCdsEngine::QleMidPointIndexCdsEngine(const QleEProps& properties, const QleDTS& defaultCurve,
 				QuantLib::Real recoveryRate, const QleYTS& discountCurve, bool permanent)
