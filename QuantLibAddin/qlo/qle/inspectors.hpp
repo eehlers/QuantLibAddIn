@@ -45,6 +45,7 @@
 #include <qle/indexes/fallbackiborindex.hpp>
 #include <qle/indexes/bondindex.hpp>
 #include <qle/time/fxdategeneration.hpp>
+#include <oh/property.hpp>
 #include <boost/shared_ptr.hpp>
 #include <string>
 #include <vector>
@@ -158,6 +159,32 @@ namespace QuantLibAddin {
 		std::vector<QuantLib::Date> qleStrippedYoYInflationOptionletVolYoyoptionletFixingDates(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		std::vector<QuantLib::Real> qleStrippedYoYInflationOptionletVolYoyoptionletFixingTimes(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		QuantLib::Calendar qleFxSettlementConventionSettlementCalendar(const boost::shared_ptr<QuantExt::FxSettlementConvention>& obj);
+
+		long qleCrossAssetModelCcyIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const QuantLib::Currency& arg);
+		long qleCrossAssetModelEqIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg);
+		long qleCrossAssetModelInfIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg);
+		long qleCrossAssetModelCrName(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg);
+		long qleCrossAssetModelComIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg);
+		long qleCrossAssetModelIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i);
+		long qleCrossAssetModelCIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i, QuantLib::Size offset);
+		long qleCrossAssetModelWIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i, QuantLib::Size offset);
+		long qleCrossAssetModelPIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i, QuantLib::Size offset);
+		std::string qleCrossAssetModelMeasure(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::string qleCrossAssetModelDiscretization(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::vector<std::string> qleCrossAssetModelParametrizations(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::vector<QuantLib::Real> qleCrossAssetModelInfdkI(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y);
+		std::vector<QuantLib::Real> qleCrossAssetModelCrS(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Size ccy, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y);
+		std::vector<QuantLib::Real> qleCrossAssetModelCrlgm1fS(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Size ccy, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y);
+		std::vector<QuantLib::Real> qleCrossAssetModelCrcirppS(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y);
+		std::string qleHwModelDiscretization(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::string qleIrModelMeasure(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::vector<QuantLib::Real> qleIrModelInitialValue(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::vector<std::vector<ObjectHandler::property_t> > qleLinearGaussMarkovModelCalibrationInfo(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::vector<std::vector<ObjectHandler::property_t> > qleHwModelCalibrationInfo(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
+		std::string qleBondIndexPriceQuoteMethod(const boost::shared_ptr<QuantLib::Index>& obj);
+		std::vector<std::string> qleCompositeIndexIndices(const boost::shared_ptr<QuantLib::Index>& obj);
+		std::vector<std::string> qleCompositeIndexFxConversion(const boost::shared_ptr<QuantLib::Index>& obj);
+		std::vector<std::vector<ObjectHandler::property_t> > qleEquityIndex2DividendFixings(const boost::shared_ptr<QuantExt::EquityIndex2>& obj);
 
 }
 

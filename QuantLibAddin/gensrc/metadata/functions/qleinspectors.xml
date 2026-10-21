@@ -2919,5 +2919,745 @@
 			</ReturnValue>
 		</Procedure>
 
+		<Procedure name='qleCrossAssetModelCcyIndex'>
+			<description>Component index of the given currency code in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCcyIndex</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Currency'>
+						<type>QuantLib::Currency</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency code.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelEqIndex'>
+			<description>Component index of the given equity name in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelEqIndex</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>equity name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelInfIndex'>
+			<description>Component index of the given inflation index name in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelInfIndex</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>inflation index name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCrName'>
+			<description>Component index of the given credit name in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCrName</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>credit name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelComIndex'>
+			<description>Component index of the given commodity name in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelComIndex</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Name'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>commodity name.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelIdx'>
+			<description>Position of a component in the list of model parametrizations.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelIdx</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type: 0=IR, 1=FX, 2=INF, 3=CR, 4=EQ, 5=COM.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCIdx'>
+			<description>Global correlation matrix index of a component factor in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCIdx</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type: 0=IR, 1=FX, 2=INF, 3=CR, 4=EQ, 5=COM.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='Offset' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>offset within the component.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelWIdx'>
+			<description>Global Brownian index of a component factor in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelWIdx</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type: 0=IR, 1=FX, 2=INF, 3=CR, 4=EQ, 5=COM.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='Offset' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>offset within the component.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelPIdx'>
+			<description>Global state variable index of a component factor in a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelPIdx</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='AssetType'>
+						<type>long</type>
+						<tensorRank>scalar</tensorRank>
+						<description>asset type: 0=IR, 1=FX, 2=INF, 3=CR, 4=EQ, 5=COM.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='Offset' default='0'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>offset within the component.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>long</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelMeasure'>
+			<description>Measure of a CrossAssetModel (LGM or BA).</description>
+			<alias>QuantLibAddin::qleCrossAssetModelMeasure</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelDiscretization'>
+			<description>State process discretization of a CrossAssetModel.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelDiscretization</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelParametrizations'>
+			<description>Names of the component parametrizations of a CrossAssetModel, in model order.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelParametrizations</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelInfdkI'>
+			<description>Returns the pair (DK inflation index value I(t,T) and the ratio to the model term structure) as a two element row.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelInfdkI</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='StartTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start time.</description>
+					</Parameter>
+					<Parameter name='EndTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end time.</description>
+					</Parameter>
+					<Parameter name='IrState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR state.</description>
+					</Parameter>
+					<Parameter name='FactorState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state of the second factor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCrS'>
+			<description>Returns the pair (credit survival probability S(t,T) and its derivative factor) as a two element row.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCrS</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='Ccy'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency index (only 0 supported).</description>
+					</Parameter>
+					<Parameter name='StartTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start time.</description>
+					</Parameter>
+					<Parameter name='EndTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end time.</description>
+					</Parameter>
+					<Parameter name='IrState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR state.</description>
+					</Parameter>
+					<Parameter name='FactorState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state of the second factor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCrlgm1fS'>
+			<description>Returns the pair (LGM credit survival probability S(t,T) and its derivative factor) as a two element row.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCrlgm1fS</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='Ccy'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>currency index.</description>
+					</Parameter>
+					<Parameter name='StartTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start time.</description>
+					</Parameter>
+					<Parameter name='EndTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end time.</description>
+					</Parameter>
+					<Parameter name='IrState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR state.</description>
+					</Parameter>
+					<Parameter name='FactorState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state of the second factor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCrossAssetModelCrcirppS'>
+			<description>Returns the pair (CIR++ credit survival probability S(t,T) and its derivative factor) as a two element row.</description>
+			<alias>QuantLibAddin::qleCrossAssetModelCrcirppS</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CrossAssetModel object ID.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero based component index.</description>
+					</Parameter>
+					<Parameter name='StartTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>start time.</description>
+					</Parameter>
+					<Parameter name='EndTime'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>end time.</description>
+					</Parameter>
+					<Parameter name='IrState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>IR state.</description>
+					</Parameter>
+					<Parameter name='FactorState'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>state of the second factor.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleHwModelDiscretization'>
+			<description>State process discretization of a HwModel (Euler or Exact).</description>
+			<alias>QuantLibAddin::qleHwModelDiscretization</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>HwModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelMeasure'>
+			<description>Measure of an IR model (LGM or BA).</description>
+			<alias>QuantLibAddin::qleIrModelMeasure</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IR model object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleIrModelInitialValue'>
+			<description>Initial state vector of an IR model.</description>
+			<alias>QuantLibAddin::qleIrModelInitialValue</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>IR model object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleLinearGaussMarkovModelCalibrationInfo'>
+			<description>Calibration information of a LinearGaussMarkovModel: valid flag, RMSE, and one row per calibration instrument (model time, model vol, market vol, model value, market value).</description>
+			<alias>QuantLibAddin::qleLinearGaussMarkovModelCalibrationInfo</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>LinearGaussMarkovModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>any</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleHwModelCalibrationInfo'>
+			<description>Calibration information of a HwModel: valid flag, RMSE, and one row per calibration instrument (model time, model vol, market vol, model value, market value).</description>
+			<alias>QuantLibAddin::qleHwModelCalibrationInfo</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Model'>
+						<type>QuantExt::LinkableCalibratedModel</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>HwModel object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>any</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleBondIndexPriceQuoteMethod'>
+			<description>Price quote method of a BondIndex (PercentageOfPar or CurrencyPerUnit).</description>
+			<alias>QuantLibAddin::qleBondIndexPriceQuoteMethod</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>BondIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCompositeIndexIndices'>
+			<description>Names of the component indices of a CompositeIndex.</description>
+			<alias>QuantLibAddin::qleCompositeIndexIndices</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CompositeIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCompositeIndexFxConversion'>
+			<description>Names of the FX conversion indices of a CompositeIndex (empty where no conversion applies).</description>
+			<alias>QuantLibAddin::qleCompositeIndexFxConversion</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>CompositeIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>string</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleEquityIndex2DividendFixings'>
+			<description>Dividend history of an equity index: one row per dividend (ex date, pay date, rate, announcement date).</description>
+			<alias>QuantLibAddin::qleEquityIndex2DividendFixings</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Index'>
+						<type>QuantExt::EquityIndex2</type>
+						<superType>libraryClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>EquityIndex object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>any</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

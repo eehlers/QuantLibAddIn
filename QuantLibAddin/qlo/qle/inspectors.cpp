@@ -91,6 +91,8 @@
 #include <qle/termstructures/tenorbasisswaphelper.hpp>
 #include <qle/time/fxdategeneration.hpp>
 
+#include <qle/indexes/dividendmanager.hpp>
+#include <qle/models/irmodelcalibrationinfo.hpp>
 #include <sstream>
 
 namespace QuantLibAddin {
@@ -549,5 +551,155 @@ namespace QuantLibAddin {
 		QuantLib::Calendar qleFxSettlementConventionSettlementCalendar(const boost::shared_ptr<QuantExt::FxSettlementConvention>& obj) {
 				return qleCast<QuantExt::FxSettlementConvention>(obj, "FxSettlementConvention")->settlementCalendar();
 		}
+
+		namespace {
+				std::string qleMeasure(QuantExt::IrModel::Measure m) {
+						return m == QuantExt::IrModel::Measure::LGM ? "LGM" : "BA";
+				}
+				template <class D>
+				std::vector<std::vector<ObjectHandler::property_t> > qleCalibrationInfo(bool valid, QuantLib::Real rmse, const std::vector<D>& data) {
+						std::vector<std::vector<ObjectHandler::property_t> > r;
+						std::vector<ObjectHandler::property_t> h;
+						h.push_back(std::string("valid")); h.push_back(valid); h.push_back(std::string("rmse"));
+						h.push_back(rmse == QuantLib::Null<QuantLib::Real>() ? ObjectHandler::property_t(std::string()) : ObjectHandler::property_t(rmse));
+						h.push_back(std::string());
+						r.push_back(h);
+						const char* names[] = {"modelTime", "modelVol", "marketVol", "modelValue", "marketValue"};
+						std::vector<ObjectHandler::property_t> hdr;
+						for (const char* n : names) hdr.push_back(std::string(n));
+						r.push_back(hdr);
+						for (const D& d : data) {
+								std::vector<ObjectHandler::property_t> row;
+								row.push_back(d.modelTime); row.push_back(d.modelVol); row.push_back(d.marketVol);
+								row.push_back(d.modelValue); row.push_back(d.marketValue);
+								r.push_back(row);
+						}
+						return r;
+				}
+		}
+
+		long qleCrossAssetModelCcyIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const QuantLib::Currency& arg) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->ccyIndex(arg));
+		}
+
+		long qleCrossAssetModelEqIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->eqIndex(arg));
+		}
+
+		long qleCrossAssetModelInfIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->infIndex(arg));
+		}
+
+		long qleCrossAssetModelCrName(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->crName(arg));
+		}
+
+		long qleCrossAssetModelComIndex(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, const std::string& arg) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->comIndex(arg));
+		}
+
+		long qleCrossAssetModelIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->idx(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i));
+		}
+
+		long qleCrossAssetModelCIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i, QuantLib::Size offset) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->cIdx(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i, offset));
+		}
+
+		long qleCrossAssetModelWIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i, QuantLib::Size offset) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->wIdx(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i, offset));
+		}
+
+		long qleCrossAssetModelPIdx(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i, QuantLib::Size offset) {
+				return static_cast<long>(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->pIdx(static_cast<QuantExt::CrossAssetModel::AssetType>(qleAssetType(t)), i, offset));
+		}
+
+		std::string qleCrossAssetModelMeasure(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return qleMeasure(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->measure());
+		}
+
+		std::string qleCrossAssetModelDiscretization(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return qleToString(qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->discretization());
+		}
+
+		std::vector<std::string> qleCrossAssetModelParametrizations(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				std::vector<std::string> r;
+				for (const auto& p : qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->parametrizations()) r.push_back(p->name().empty() ? p->currency().code() : p->name());
+				return r;
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelInfdkI(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y) {
+				std::pair<QuantLib::Real, QuantLib::Real> p = qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->infdkI(i, t, T, z, y);
+				return std::vector<QuantLib::Real>{p.first, p.second};
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCrS(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Size ccy, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y) {
+				std::pair<QuantLib::Real, QuantLib::Real> p = qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->crS(i, ccy, t, T, z, y);
+				return std::vector<QuantLib::Real>{p.first, p.second};
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCrlgm1fS(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Size ccy, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y) {
+				std::pair<QuantLib::Real, QuantLib::Real> p = qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->crlgm1fS(i, ccy, t, T, z, y);
+				return std::vector<QuantLib::Real>{p.first, p.second};
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCrcirppS(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size i, QuantLib::Real t, QuantLib::Real T, QuantLib::Real z, QuantLib::Real y) {
+				std::pair<QuantLib::Real, QuantLib::Real> p = qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->crcirppS(i, t, T, z, y);
+				return std::vector<QuantLib::Real>{p.first, p.second};
+		}
+
+		std::string qleHwModelDiscretization(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return qleCast<QuantExt::HwModel>(obj, "HwModel")->discretization() == QuantExt::HwModel::Discretization::Euler ? "Euler" : "Exact";
+		}
+
+		std::string qleIrModelMeasure(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				return qleMeasure(qleCast<QuantExt::IrModel>(obj, "IrModel")->measure());
+		}
+
+		std::vector<QuantLib::Real> qleIrModelInitialValue(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				QuantLib::Array a = qleCast<QuantExt::IrModel>(obj, "IrModel")->initialValue();
+				return std::vector<QuantLib::Real>(a.begin(), a.end());
+		}
+
+		std::vector<std::vector<ObjectHandler::property_t> > qleLinearGaussMarkovModelCalibrationInfo(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				const auto& info = qleCast<QuantExt::LinearGaussMarkovModel>(obj, "LinearGaussMarkovModel")->getCalibrationInfo();
+				return qleCalibrationInfo(info.valid, info.rmse, info.lgmCalibrationData);
+		}
+
+		std::vector<std::vector<ObjectHandler::property_t> > qleHwModelCalibrationInfo(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
+				const auto& info = qleCast<QuantExt::HwModel>(obj, "HwModel")->getCalibrationInfo();
+				return qleCalibrationInfo(info.valid, info.rmse, info.hwCalibrationData);
+		}
+
+		std::string qleBondIndexPriceQuoteMethod(const boost::shared_ptr<QuantLib::Index>& obj) {
+				return qleCast<QuantExt::BondIndex>(obj, "BondIndex")->priceQuoteMethod() == QuantExt::BondIndex::PriceQuoteMethod::PercentageOfPar ? "PercentageOfPar" : "CurrencyPerUnit";
+		}
+
+		std::vector<std::string> qleCompositeIndexIndices(const boost::shared_ptr<QuantLib::Index>& obj) {
+				std::vector<std::string> r;
+				for (const auto& i : qleCast<QuantExt::CompositeIndex>(obj, "CompositeIndex")->indices()) r.push_back(i->name());
+				return r;
+		}
+
+		std::vector<std::string> qleCompositeIndexFxConversion(const boost::shared_ptr<QuantLib::Index>& obj) {
+				std::vector<std::string> r;
+				for (const auto& i : qleCast<QuantExt::CompositeIndex>(obj, "CompositeIndex")->fxConversion()) r.push_back(i ? i->name() : std::string());
+				return r;
+		}
+
+		std::vector<std::vector<ObjectHandler::property_t> > qleEquityIndex2DividendFixings(const boost::shared_ptr<QuantExt::EquityIndex2>& obj) {
+				std::vector<std::vector<ObjectHandler::property_t> > r;
+				for (const QuantExt::Dividend& d : obj->dividendFixings()) {
+						std::vector<ObjectHandler::property_t> row;
+						row.push_back(static_cast<long>(d.exDate.serialNumber()));
+						row.push_back(d.payDate == QuantLib::Date() ? ObjectHandler::property_t(std::string()) : ObjectHandler::property_t(static_cast<long>(d.payDate.serialNumber())));
+						row.push_back(d.rate);
+						row.push_back(d.announcementDate == QuantLib::Date() ? ObjectHandler::property_t(std::string()) : ObjectHandler::property_t(static_cast<long>(d.announcementDate.serialNumber())));
+						r.push_back(row);
+				}
+				if (r.empty()) r.push_back(std::vector<ObjectHandler::property_t>(1, ObjectHandler::property_t(std::string("no dividends"))));
+				return r;
+		}
+
 
 }
