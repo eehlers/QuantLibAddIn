@@ -5,6 +5,7 @@
 	<libraryHeader>qle/indexes</libraryHeader>
 	<serializationIncludes>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
 		<include>qlo/qle/pricecurves.hpp</include>
 		<include>qlo/qle/iborindexes.hpp</include>
 		<include>qlo/quote.hpp</include>
@@ -24,6 +25,7 @@
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/indexes.hpp</include>
+		<include>qlo/qle/inflation.hpp</include>
 		<include>qlo/qle/pricecurves.hpp</include>
 		<include>qlo/qle/iborindexes.hpp</include>
 		<include>qlo/quote.hpp</include>
@@ -1563,6 +1565,30 @@
 		</Constructor>
 
 		<!-- QuantExt generic, composite, equity and bond indexes -->
+
+		<Constructor name='qleYoYInflationIndexWrapper'>
+			<libraryFunction>QleYoYInflationIndexWrapper</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<processorName>IndexProcessor</processorName>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='ZeroIndex'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>zero inflation index object ID (e.g. qleFRCPI).</description>
+					</Parameter>
+					<Parameter name='YoYCurve' default='""'>
+						<type>QuantLib::YoYInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>optional YoYInflationTermStructure object ID; if omitted, fixings are implied from the zero index.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
 
 		<Constructor name='qleGenericIndex'>
 			<libraryFunction>GenericIndex</libraryFunction>

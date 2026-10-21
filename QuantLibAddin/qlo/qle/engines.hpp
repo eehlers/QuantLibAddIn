@@ -32,6 +32,7 @@
 #include <ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp>
 #include <ql/termstructures/volatility/equityfx/blackvoltermstructure.hpp>
 #include <qle/termstructures/creditvolcurve.hpp>
+#include <ql/termstructures/volatility/inflation/yoyinflationoptionletvolatilitystructure.hpp>
 #include <vector>
 
 namespace QuantLib {
@@ -139,6 +140,12 @@ namespace QuantLibAddin {
 							 const QleQ& marketRecovery, QuantLib::Natural timeStepsPerYear, bool generateAdditionalResults)
 		QLE_ENGINE(QleCPICapFloorEngine, const QleYTS& discountCurve,
 							 const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& surface, bool bachelier)
+		QLE_ENGINE(QleYoYInflationBlackCapFloorEngine, const boost::shared_ptr<QuantLib::Index>& index,
+							 const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol, const QleYTS& discountCurve)
+		QLE_ENGINE(QleYoYInflationUnitDisplacedBlackCapFloorEngine, const boost::shared_ptr<QuantLib::Index>& index,
+							 const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol, const QleYTS& discountCurve)
+		QLE_ENGINE(QleYoYInflationBachelierCapFloorEngine, const boost::shared_ptr<QuantLib::Index>& index,
+							 const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol, const QleYTS& discountCurve)
 		QLE_ENGINE(QleCommoditySwaptionEngine, const QleYTS& discountCurve,
 							 const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real beta)
 		QLE_ENGINE(QleCommodityAveragePriceOptionAnalyticalEngine, const QleYTS& discountCurve,

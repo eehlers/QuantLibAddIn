@@ -3,7 +3,9 @@
 #ifndef qla_qle_cashflows_hpp
 #define qla_qle_cashflows_hpp
 
+#include <ql/termstructures/volatility/inflation/yoyinflationoptionletvolatilitystructure.hpp>
 #include <qlo/leg.hpp>
+#include <qlo/baseinstruments.hpp>
 #include <qlo/couponvectors.hpp>
 #include <ql/time/date.hpp>
 #include <ql/time/daycounter.hpp>
@@ -308,6 +310,26 @@ namespace QuantLibAddin {
 								const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& vol,
 								bool bachelier,
 								bool permanent);
+		};
+
+		class QleYoYInflationLeg : public Leg {
+			public:
+				QleYoYInflationLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::Schedule>& schedule, const QuantLib::Calendar& paymentCalendar,
+						const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& observationLag,
+						const std::string& interpolation, const std::vector<QuantLib::Real>& notionals,
+						const QuantLib::DayCounter& paymentDayCounter, QuantLib::BusinessDayConvention paymentAdjustment,
+						QuantLib::Natural fixingDays, QuantLib::Real gearing, QuantLib::Real spread,
+						QuantLib::Real cap, QuantLib::Real floor, const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
+						bool addInflationNotional, const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+						const std::string& pricerType, bool permanent);
+		};
+
+		class QleYoYInflationCapFloor : public Instrument {
+			public:
+				QleYoYInflationCapFloor(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const std::string& capFloorType, const QuantLib::Leg& yoyLeg,
+						const std::vector<QuantLib::Rate>& capRates, const std::vector<QuantLib::Rate>& floorRates, bool permanent);
 		};
 
 		class QleInterpolatedIborLeg : public Leg {

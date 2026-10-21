@@ -23,6 +23,8 @@
 #include <qle/indexes/fallbackovernightindex.hpp>
 #include <qle/indexes/frcpi.hpp>
 #include <qle/indexes/fxindex.hpp>
+#include <qle/indexes/inflationindexwrapper.hpp>
+#include <ql/indexes/inflationindex.hpp>
 #include <qle/indexes/ibor/termrateindex.hpp>
 #include <qle/indexes/genericiborindex.hpp>
 #include <qle/indexes/genericindex.hpp>
@@ -218,6 +220,15 @@ namespace QuantLibAddin {
 						libraryObject_ = boost::shared_ptr<QuantLib::Index>(new QuantExt::BMAIndexWrapper(bma));
 				else
 						libraryObject_ = boost::shared_ptr<QuantLib::Index>(new QuantExt::BMAIndexWrapper(bma, h));
+		}
+
+		QleYoYInflationIndexWrapper::QleYoYInflationIndexWrapper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const boost::shared_ptr<QuantLib::Index>& zeroIndex,
+				const QuantLib::Handle<QuantLib::YoYInflationTermStructure>& yoyCurve, bool permanent)
+		: Index(properties, permanent) {
+				boost::shared_ptr<QuantLib::ZeroInflationIndex> zi = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(zeroIndex);
+				QL_REQUIRE(zi, "index is not a ZeroInflationIndex");
+				libraryObject_ = boost::shared_ptr<QuantLib::Index>(new QuantExt::YoYInflationIndexWrapper(zi, yoyCurve));
 		}
 
 		GenericIndex::GenericIndex(

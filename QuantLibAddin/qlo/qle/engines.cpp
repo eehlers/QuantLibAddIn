@@ -68,6 +68,8 @@
 #include <qle/pricingengines/blackcdsoptionengine.hpp>
 #include <qle/pricingengines/blackindexcdsoptionengine.hpp>
 #include <qle/pricingengines/numericalintegrationindexcdsoptionengine.hpp>
+#include <qle/pricingengines/inflationcapfloorengines.hpp>
+#include <ql/indexes/inflationindex.hpp>
 
 namespace QuantLibAddin {
 
@@ -278,6 +280,26 @@ namespace QuantLibAddin {
 		QleCPICapFloorEngine::QleCPICapFloorEngine(const QleEProps& properties, const QleYTS& discountCurve,
 				const QuantLib::Handle<QuantLib::CPIVolatilitySurface>& surface, bool bachelier, bool permanent)
 		QLE_SET(makeCPICapFloor(discountCurve, surface, bachelier))
+
+		namespace {
+				boost::shared_ptr<QuantLib::YoYInflationIndex> qleYoYIndex(const boost::shared_ptr<QuantLib::Index>& index) {
+						boost::shared_ptr<QuantLib::YoYInflationIndex> yi = boost::dynamic_pointer_cast<QuantLib::YoYInflationIndex>(index);
+						QL_REQUIRE(yi, "index is not a YoYInflationIndex (see qleYoYInflationIndexWrapper)");
+						return yi;
+				}
+		}
+
+		QleYoYInflationBlackCapFloorEngine::QleYoYInflationBlackCapFloorEngine(const QleEProps& properties, const boost::shared_ptr<QuantLib::Index>& index,
+				const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol, const QleYTS& discountCurve, bool permanent)
+		QLE_SET(new QuantExt::YoYInflationBlackCapFloorEngine(qleYoYIndex(index), vol, discountCurve))
+
+		QleYoYInflationUnitDisplacedBlackCapFloorEngine::QleYoYInflationUnitDisplacedBlackCapFloorEngine(const QleEProps& properties, const boost::shared_ptr<QuantLib::Index>& index,
+				const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol, const QleYTS& discountCurve, bool permanent)
+		QLE_SET(new QuantExt::YoYInflationUnitDisplacedBlackCapFloorEngine(qleYoYIndex(index), vol, discountCurve))
+
+		QleYoYInflationBachelierCapFloorEngine::QleYoYInflationBachelierCapFloorEngine(const QleEProps& properties, const boost::shared_ptr<QuantLib::Index>& index,
+				const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol, const QleYTS& discountCurve, bool permanent)
+		QLE_SET(new QuantExt::YoYInflationBachelierCapFloorEngine(qleYoYIndex(index), vol, discountCurve))
 
 		QleCommoditySwaptionEngine::QleCommoditySwaptionEngine(const QleEProps& properties, const QleYTS& discountCurve,
 				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real beta, bool permanent)

@@ -52,6 +52,11 @@
 #include <qle/utilities/cashflows.hpp>
 #include <qle/utilities/creditcurves.hpp>
 #include <qle/utilities/inflation.hpp>
+#include <qle/cashflows/yoyinflationcoupon.hpp>
+#include <ql/cashflows/inflationcouponpricer.hpp>
+#include <ql/cashflows/capflooredinflationcoupon.hpp>
+#include <ql/instruments/inflationcapfloor.hpp>
+#include <ql/indexes/inflationindex.hpp>
 #include <qle/utilities/ratehelpers.hpp>
 #include <qle/models/linearannuitymapping.hpp>
 #include <ql/cashflows/floatingratecoupon.hpp>
@@ -569,6 +574,64 @@ namespace QuantLibAddin {
 										cff->setPricer(fp);
 						}
 				}
+		}
+
+		QleYoYInflationLeg::QleYoYInflationLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const boost::shared_ptr<QuantLib::Schedule>& schedule, const QuantLib::Calendar& paymentCalendar,
+				const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& observationLag,
+				const std::string& interpolation, const std::vector<QuantLib::Real>& notionals,
+				const QuantLib::DayCounter& paymentDayCounter, QuantLib::BusinessDayConvention paymentAdjustment,
+				QuantLib::Natural fixingDays, QuantLib::Real gearing, QuantLib::Real spread,
+				QuantLib::Real cap, QuantLib::Real floor, const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
+				bool addInflationNotional, const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+				const std::string& pricerType, bool permanent)
+		: Leg(properties, permanent)
+		{
+				boost::shared_ptr<QuantLib::YoYInflationIndex> yi = boost::dynamic_pointer_cast<QuantLib::YoYInflationIndex>(index);
+				QL_REQUIRE(yi, "index is not a YoYInflationIndex (see qleYoYInflationIndexWrapper)");
+				QuantLib::CPI::InterpolationType it;
+				if (interpolation == "Flat") it = QuantLib::CPI::Flat;
+				else if (interpolation == "Linear") it = QuantLib::CPI::Linear;
+				else if (interpolation == "AsIndex") it = QuantLib::CPI::AsIndex;
+				else QL_FAIL("CPI interpolation '" << interpolation << "' not recognised (Flat, Linear, AsIndex)");
+				QuantExt::yoyInflationLeg builder(*schedule, paymentCalendar, yi, observationLag, it);
+				builder.withNotionals(notionals).withPaymentDayCounter(paymentDayCounter).withPaymentAdjustment(paymentAdjustment)
+						.withFixingDays(fixingDays).withGearings(gearing).withSpreads(spread).withRateCurve(rateCurve)
+						.withInflationNotional(addInflationNotional);
+				bool hasOption = cap != QuantLib::Null<QuantLib::Real>() || floor != QuantLib::Null<QuantLib::Real>();
+				if (cap != QuantLib::Null<QuantLib::Real>()) builder.withCaps(cap);
+				if (floor != QuantLib::Null<QuantLib::Real>()) builder.withFloors(floor);
+				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(builder));
+				if (hasOption) {
+						QL_REQUIRE(!vol.empty(), "a YoY optionlet volatility surface is required when a cap or floor is given");
+						boost::shared_ptr<QuantLib::YoYInflationCouponPricer> pricer;
+						if (pricerType == "Black")
+								pricer.reset(new QuantLib::BlackYoYInflationCouponPricer(vol, rateCurve));
+						else if (pricerType == "UnitDisplacedBlack")
+								pricer.reset(new QuantLib::UnitDisplacedBlackYoYInflationCouponPricer(vol, rateCurve));
+						else if (pricerType == "Bachelier")
+								pricer.reset(new QuantLib::BachelierYoYInflationCouponPricer(vol, rateCurve));
+						else
+								QL_FAIL("YoY coupon pricer '" << pricerType << "' not recognised (Black, UnitDisplacedBlack, Bachelier)");
+						for (QuantLib::Size i = 0; i < libraryObject_->size(); ++i) {
+								if (auto c = boost::dynamic_pointer_cast<QuantLib::CappedFlooredYoYInflationCoupon>((*libraryObject_)[i]))
+										c->setPricer(pricer);
+						}
+				}
+		}
+
+		QleYoYInflationCapFloor::QleYoYInflationCapFloor(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const std::string& capFloorType, const QuantLib::Leg& yoyLeg,
+				const std::vector<QuantLib::Rate>& capRates, const std::vector<QuantLib::Rate>& floorRates, bool permanent)
+		: Instrument(properties, permanent)
+		{
+				QuantLib::YoYInflationCapFloor::Type type;
+				if (capFloorType == "Cap") type = QuantLib::YoYInflationCapFloor::Cap;
+				else if (capFloorType == "Floor") type = QuantLib::YoYInflationCapFloor::Floor;
+				else if (capFloorType == "Collar") type = QuantLib::YoYInflationCapFloor::Collar;
+				else QL_FAIL("cap/floor type '" << capFloorType << "' not recognised (Cap, Floor, Collar)");
+				libraryObject_ = boost::shared_ptr<QuantLib::Instrument>(
+						new QuantLib::YoYInflationCapFloor(type, yoyLeg, capRates, floorRates));
 		}
 
 		QleInterpolatedIborLeg::QleInterpolatedIborLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,

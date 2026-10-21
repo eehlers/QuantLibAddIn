@@ -19,6 +19,7 @@
 #include <ql/time/calendar.hpp>
 #include <ql/time/daycounter.hpp>
 #include <ql/time/period.hpp>
+#include <ql/termstructures/inflationtermstructure.hpp>
 #include <string>
 #include <vector>
 
@@ -166,6 +167,13 @@ namespace QuantLibAddin {
 						const boost::shared_ptr<QuantLib::Index>& bmaIndex,
 						const QuantLib::Handle<QuantLib::YieldTermStructure>& h,
 						bool permanent);
+		};
+
+		class QleYoYInflationIndexWrapper : public Index {
+			public:
+				QleYoYInflationIndexWrapper(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const boost::shared_ptr<QuantLib::Index>& zeroIndex,
+						const QuantLib::Handle<QuantLib::YoYInflationTermStructure>& yoyCurve, bool permanent);
 		};
 
 		class GenericIndex : public Index {

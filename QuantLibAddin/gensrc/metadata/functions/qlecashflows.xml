@@ -1102,6 +1102,138 @@
 			</ParameterList>
 		</Constructor>
 
+		<Constructor name='qleYoYInflationLeg'>
+			<libraryFunction>QleYoYInflationLeg</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment calendar.</description>
+					</Parameter>
+					<Parameter name='Index'>
+						<type>QuantLib::Index</type>
+						<tensorRank>scalar</tensorRank>
+						<description>YoY inflation index object ID (see qleYoYInflationIndexWrapper).</description>
+					</Parameter>
+					<Parameter name='ObservationLag'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>observation lag (e.g. 3M).</description>
+					</Parameter>
+					<Parameter name='Interpolation' default='"Flat"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>CPI interpolation: Flat, Linear or AsIndex.</description>
+					</Parameter>
+					<Parameter name='Notionals'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>notional(s); a single value applies to all coupons.</description>
+					</Parameter>
+					<Parameter name='PaymentDayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentAdjustment' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment business day convention.</description>
+					</Parameter>
+					<Parameter name='FixingDays' default='0'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixing days.</description>
+					</Parameter>
+					<Parameter name='Gearing' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>gearing applied to the YoY rate.</description>
+					</Parameter>
+					<Parameter name='Spread' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>spread added to the YoY rate.</description>
+					</Parameter>
+					<Parameter name='Cap' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>optional cap rate.</description>
+					</Parameter>
+					<Parameter name='Floor' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>optional floor rate.</description>
+					</Parameter>
+					<Parameter name='RateCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>nominal discount curve used by the coupon pricers.</description>
+					</Parameter>
+					<Parameter name='AddInflationNotional' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>if true, the coupons pay (1 + YoY rate).</description>
+					</Parameter>
+					<Parameter name='Volatility' default='""'>
+						<type>QuantLib::YoYOptionletVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YoY optionlet volatility object ID, required when a cap or floor is given.</description>
+					</Parameter>
+					<Parameter name='PricerType' default='"Black"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>coupon pricer for capped/floored coupons: Black, UnitDisplacedBlack or Bachelier.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleYoYInflationCapFloor'>
+			<libraryFunction>QleYoYInflationCapFloor</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='CapFloorType'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>Cap, Floor or Collar.</description>
+					</Parameter>
+					<Parameter name='Leg'>
+						<type>QuantLib::Leg</type>
+						<superType>underlyingClass</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>YoY inflation Leg object ID (see qleYoYInflationLeg).</description>
+					</Parameter>
+					<Parameter name='CapRates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>cap rate(s).</description>
+					</Parameter>
+					<Parameter name='FloorRates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floor rate(s); empty for a cap.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
 		<Constructor name='qleInterpolatedIborLeg'>
 			<libraryFunction>QleInterpolatedIborLeg</libraryFunction>
 			<SupportedPlatforms>
