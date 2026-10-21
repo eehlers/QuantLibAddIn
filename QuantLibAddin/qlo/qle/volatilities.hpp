@@ -413,6 +413,17 @@ namespace QuantLibAddin {
 				const std::vector<QuantLib::Real>& strikes, bool firstApprox, const std::string& atmType,
 				const std::string& deltaType, QuantLib::Real delta);
 
+		std::vector<std::vector<ObjectHandler::property_t> > qleBlackVolatilitySurfaceBFRRSmileStatus(
+				const boost::shared_ptr<QuantLib::BlackVolTermStructure>& surface);
+		std::vector<QuantLib::Real> qleBlackVolatilitySurfaceBFRRCurrentDeltas(
+				const boost::shared_ptr<QuantLib::BlackVolTermStructure>& surface);
+		QuantLib::Matrix qleOptionletStripper1Results(const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
+				const std::string& result);
+		std::vector<QuantLib::Date> qleCapFloorTermVolSurfaceExactOptionDates(
+				const boost::shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface);
+		QuantLib::Matrix qleSwaptionVolCube2VolSpreads(const boost::shared_ptr<QuantLib::SwaptionVolatilityStructure>& cube,
+				QuantLib::Size strikeIndex);
+
 }
 
 #endif

@@ -200,6 +200,11 @@ namespace QuantLibAddin {
 		std::vector<QuantLib::Real> qleYoYOptionletVolatility(const QleYoYVolHandle& vol,
 				const std::vector<QuantLib::Date>& dates, QuantLib::Real strike, bool extrapolate);
 
+		std::vector<QuantLib::Real> qleCPIPriceVolatilitySurfaceStrikes(const QleCPIVolHandle& surface);
+		QuantLib::Matrix qleCPIPriceVolatilitySurfaceVolData(const QleCPIVolHandle& surface);
+		std::vector<QuantLib::Date> qleInterpolatedCPIInflationCurveDates(const QleZeroInflHandle& curve);
+		std::vector<QuantLib::Real> qleInterpolatedCPIInflationCurveData(const QleZeroInflHandle& curve);
+
 }
 
 #endif

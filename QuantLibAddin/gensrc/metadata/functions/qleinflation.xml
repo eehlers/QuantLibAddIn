@@ -930,5 +930,93 @@
 			</ParameterList>
 		</Constructor>
 
+		<Procedure name='qleCPIPriceVolatilitySurfaceStrikes'>
+			<description>Strikes of a qleCPIPriceVolatilitySurface.</description>
+			<alias>QuantLibAddin::qleCPIPriceVolatilitySurfaceStrikes</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Surface'>
+						<type>QuantLib::CPIVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleCPIPriceVolatilitySurface object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCPIPriceVolatilitySurfaceVolData'>
+			<description>Implied volatility matrix (strikes x maturities) of a qleCPIPriceVolatilitySurface.</description>
+			<alias>QuantLibAddin::qleCPIPriceVolatilitySurfaceVolData</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Surface'>
+						<type>QuantLib::CPIVolatilitySurface</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleCPIPriceVolatilitySurface object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Matrix</type>
+				<tensorRank>matrix</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInterpolatedCPIInflationCurveDates'>
+			<description>Node dates of a qleInterpolatedCPIInflationCurve.</description>
+			<alias>QuantLibAddin::qleInterpolatedCPIInflationCurveDates</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleInterpolatedCPIInflationCurve object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>QuantLib::Date</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleInterpolatedCPIInflationCurveData'>
+			<description>Node CPI values of a qleInterpolatedCPIInflationCurve.</description>
+			<alias>QuantLibAddin::qleInterpolatedCPIInflationCurveData</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Curve'>
+						<type>QuantLib::ZeroInflationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>qleInterpolatedCPIInflationCurve object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>vector</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
 	</Functions>
 </Category>

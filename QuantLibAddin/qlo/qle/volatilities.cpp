@@ -610,4 +610,58 @@ namespace QuantLibAddin {
 				return r;
 		}
 
+		std::vector<std::vector<ObjectHandler::property_t> > qleBlackVolatilitySurfaceBFRRSmileStatus(
+				const shared_ptr<QuantLib::BlackVolTermStructure>& surface) {
+				shared_ptr<QuantExt::BlackVolatilitySurfaceBFRR> s = boost::dynamic_pointer_cast<QuantExt::BlackVolatilitySurfaceBFRR>(surface);
+				QL_REQUIRE(s, "object is not a BlackVolatilitySurfaceBFRR (use qleBlackVolatilitySurfaceBFRR)");
+				s->blackVol(s->dates().front(), s->spot()->value(), true);
+				std::vector<std::vector<ObjectHandler::property_t> > r;
+				for (QuantLib::Size i = 0; i < s->dates().size(); ++i) {
+						std::string m;
+						if (i < s->smileMessages().size())
+								for (const std::string& x : s->smileMessages()[i])
+										m += (m.empty() ? "" : "; ") + x;
+						std::vector<ObjectHandler::property_t> row;
+						row.push_back(static_cast<long>(s->dates()[i].serialNumber()));
+						row.push_back(i < s->smileHasError().size() ? static_cast<bool>(s->smileHasError()[i]) : false);
+						row.push_back(i < s->smileHasWarning().size() ? static_cast<bool>(s->smileHasWarning()[i]) : false);
+						row.push_back(m);
+						r.push_back(row);
+				}
+				return r;
+		}
+
+		std::vector<QuantLib::Real> qleBlackVolatilitySurfaceBFRRCurrentDeltas(
+				const shared_ptr<QuantLib::BlackVolTermStructure>& surface) {
+				shared_ptr<QuantExt::BlackVolatilitySurfaceBFRR> s = boost::dynamic_pointer_cast<QuantExt::BlackVolatilitySurfaceBFRR>(surface);
+				QL_REQUIRE(s, "object is not a BlackVolatilitySurfaceBFRR (use qleBlackVolatilitySurfaceBFRR)");
+				return s->currentDeltas();
+		}
+
+		QuantLib::Matrix qleOptionletStripper1Results(const shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
+				const std::string& result) {
+				shared_ptr<QuantExt::OptionletStripper1> s = boost::dynamic_pointer_cast<QuantExt::OptionletStripper1>(stripper);
+				QL_REQUIRE(s, "object is not an OptionletStripper1 (use qleOptionletStripper1)");
+				if (result == "CapFloorPrices") return s->capFloorPrices();
+				if (result == "CapFloorVolatilities") return s->capFloorVolatilities();
+				if (result == "OptionletPrices") return s->optionletPrices();
+				QL_FAIL("unknown result '" << result << "' (CapFloorPrices, CapFloorVolatilities, OptionletPrices)");
+		}
+
+		std::vector<QuantLib::Date> qleCapFloorTermVolSurfaceExactOptionDates(
+				const shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface) {
+				shared_ptr<QuantExt::CapFloorTermVolSurfaceExact> s = boost::dynamic_pointer_cast<QuantExt::CapFloorTermVolSurfaceExact>(surface);
+				QL_REQUIRE(s, "object is not a CapFloorTermVolSurfaceExact (use qleCapFloorTermVolSurfaceExact)");
+				return s->optionDates();
+		}
+
+		QuantLib::Matrix qleSwaptionVolCube2VolSpreads(const shared_ptr<QuantLib::SwaptionVolatilityStructure>& cube,
+				QuantLib::Size strikeIndex) {
+				shared_ptr<QuantExt::SwaptionVolCube2> s = boost::dynamic_pointer_cast<QuantExt::SwaptionVolCube2>(cube);
+				QL_REQUIRE(s, "object is not a SwaptionVolCube2 (use qleSwaptionVolCube2)");
+				s->enableExtrapolation(s->allowsExtrapolation());
+				s->volatility(s->optionTenors().front(), s->swapTenors().front(), s->atmStrike(s->optionTenors().front(), s->swapTenors().front()), true);
+				return s->volSpreads(strikeIndex);
+		}
+
 }

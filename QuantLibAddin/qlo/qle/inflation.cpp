@@ -287,4 +287,35 @@ namespace QuantLibAddin {
 				return r;
 		}
 
+		namespace {
+				typedef QuantExt::CPIPriceVolatilitySurface<QuantLib::Linear, QuantLib::Linear> QleCPIPriceVolSurf;
+				shared_ptr<QleCPIPriceVolSurf> qleCPIPriceSurf(const QleCPIVolHandle& h) {
+						shared_ptr<QleCPIPriceVolSurf> s = boost::dynamic_pointer_cast<QleCPIPriceVolSurf>(h.currentLink());
+						QL_REQUIRE(s, "object is not a CPIPriceVolatilitySurface (use qleCPIPriceVolatilitySurface)");
+						return s;
+				}
+				shared_ptr<QuantExt::InterpolatedCPIInflationCurve<QuantLib::Linear> > qleCPICurve(const QleZeroInflHandle& h) {
+						shared_ptr<QuantExt::InterpolatedCPIInflationCurve<QuantLib::Linear> > c =
+								boost::dynamic_pointer_cast<QuantExt::InterpolatedCPIInflationCurve<QuantLib::Linear> >(h.currentLink());
+						QL_REQUIRE(c, "object is not an InterpolatedCPIInflationCurve (use qleInterpolatedCPIInflationCurve)");
+						return c;
+				}
+		}
+
+		std::vector<QuantLib::Real> qleCPIPriceVolatilitySurfaceStrikes(const QleCPIVolHandle& surface) {
+				return qleCPIPriceSurf(surface)->strikes();
+		}
+
+		QuantLib::Matrix qleCPIPriceVolatilitySurfaceVolData(const QleCPIVolHandle& surface) {
+				return qleCPIPriceSurf(surface)->volData();
+		}
+
+		std::vector<QuantLib::Date> qleInterpolatedCPIInflationCurveDates(const QleZeroInflHandle& curve) {
+				return qleCPICurve(curve)->dates();
+		}
+
+		std::vector<QuantLib::Real> qleInterpolatedCPIInflationCurveData(const QleZeroInflHandle& curve) {
+				return qleCPICurve(curve)->data();
+		}
+
 }
