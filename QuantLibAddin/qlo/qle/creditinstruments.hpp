@@ -22,6 +22,14 @@
 
 #include <qlo/baseinstruments.hpp>
 #include <qlo/leg.hpp>
+#include <qlo/pricingengines.hpp>
+#include <qlo/termstructures.hpp>
+#include <qlo/quote.hpp>
+
+#include <ql/handle.hpp>
+#include <ql/termstructures/defaulttermstructure.hpp>
+#include <ql/termstructures/yieldtermstructure.hpp>
+#include <qle/termstructures/correlationtermstructure.hpp>
 
 #include <ql/currency.hpp>
 #include <ql/default.hpp>
@@ -34,6 +42,11 @@
 
 #include <string>
 #include <vector>
+
+namespace QuantExt {
+		class Basket;
+		class DefaultLossModel;
+}
 
 namespace QuantLib {
 		class Schedule;
@@ -96,6 +109,83 @@ namespace QuantLibAddin {
 														bool settlesAccrual, QuantLib::Real fixedRecoveryRate,
 														const std::string& defaultPaymentTime, const QuantLib::Currency& currency, bool permanent);
 		};
+
+		// credit basket
+
+		class QleCreditBasket : public ObjectHandler::LibraryObject<QuantExt::Basket> {
+			public:
+				QleCreditBasket(const QleCProps& properties, const QuantLib::Date& refDate,
+						const std::vector<std::string>& names, const std::vector<QuantLib::Real>& notionals,
+						const std::vector<QuantLib::Handle<QuantLib::DefaultProbabilityTermStructure> >& curves,
+						QuantLib::Real attachment, QuantLib::Real detachment, bool permanent);
+		};
+
+		class QleLossModel : public ObjectHandler::LibraryObject<QuantExt::DefaultLossModel> {
+			protected:
+				QleLossModel(const QleCProps& properties, bool permanent)
+				: ObjectHandler::LibraryObject<QuantExt::DefaultLossModel>(properties, permanent) {}
+		};
+
+		class QleGaussianLHPLossModel : public QleLossModel {
+			public:
+				QleGaussianLHPLossModel(const QleCProps& properties, const QuantLib::Handle<QuantLib::Quote>& correlation,
+						const std::vector<QuantLib::Real>& recoveryRates, bool permanent);
+		};
+
+		class QleGaussPoolLossModel : public QleLossModel {
+			public:
+				QleGaussPoolLossModel(const QleCProps& properties, const QuantLib::Handle<QuantLib::Quote>& correlation,
+						const std::vector<QuantLib::Real>& recoveryRates, bool homogeneous, QuantLib::Size buckets,
+						QuantLib::Real max, QuantLib::Real min, QuantLib::Size steps, bool useQuadrature, bool permanent);
+		};
+
+		class QleSyntheticCDO : public Instrument {
+			public:
+				QleSyntheticCDO(const QleCProps& properties, const boost::shared_ptr<QleCreditBasket>& basket,
+						QuantLib::Protection::Side side, const boost::shared_ptr<QuantLib::Schedule>& schedule,
+						QuantLib::Rate upfrontRate, QuantLib::Rate runningRate, const QuantLib::DayCounter& dayCounter,
+						QuantLib::BusinessDayConvention paymentConvention, bool settlesAccrual,
+						const std::string& protectionPaymentTime, const QuantLib::Date& protectionStart,
+						const QuantLib::Date& upfrontDate, QuantLib::Real recoveryRate, bool permanent);
+		};
+
+		class QleIndexCdsTrancheEngine : public PricingEngine {
+			public:
+				QleIndexCdsTrancheEngine(const QleCProps& properties,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve, bool permanent);
+		};
+
+		class QleMidPointCDOEngine : public PricingEngine {
+			public:
+				QleMidPointCDOEngine(const QleCProps& properties,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve, bool permanent);
+		};
+
+		class QleBilinearBaseCorrelationCurve : public CorrelationTermStructure {
+			public:
+				QleBilinearBaseCorrelationCurve(const QleCProps& properties, QuantLib::Natural settlementDays,
+						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention convention,
+						const std::vector<QuantLib::Period>& tenors, const std::vector<QuantLib::Real>& detachmentPoints,
+						const std::vector<std::vector<QuantLib::Handle<QuantLib::Quote> > >& correlations,
+						const QuantLib::DayCounter& dayCounter, bool permanent);
+		};
+
+		class QleBaseCorrelationQuote : public Quote {
+			public:
+				QleBaseCorrelationQuote(const QleCProps& properties,
+						const QuantLib::Handle<QuantExt::CorrelationTermStructure>& baseCorrelation,
+						const QuantLib::Period& term, QuantLib::Real lossLevel, bool extrapolate, bool permanent);
+		};
+
+		bool qleCreditBasketSetLossModel(const boost::shared_ptr<QleCreditBasket>& basket,
+				const boost::shared_ptr<QleLossModel>& model);
+		QuantLib::Real qleCreditBasketExpectedTrancheLoss(const boost::shared_ptr<QleCreditBasket>& basket,
+				const QuantLib::Date& date);
+		QuantLib::Real qleCreditBasketTrancheNotional(const boost::shared_ptr<QleCreditBasket>& basket);
+		QuantLib::Real qleCreditBasketCorrelation(const boost::shared_ptr<QleCreditBasket>& basket);
+		QuantLib::Real qleSyntheticCDOFairPremium(const boost::shared_ptr<QuantLib::Instrument>& cdo);
+		QuantLib::Real qleSyntheticCDOProtectionLegNPV(const boost::shared_ptr<QuantLib::Instrument>& cdo);
+		QuantLib::Real qleSyntheticCDOPremiumLegNPV(const boost::shared_ptr<QuantLib::Instrument>& cdo);
 
 		std::vector<QuantLib::Real> qleCdsOptionUnderlyingSpread(const boost::shared_ptr<QuantLib::Instrument>& option);
 		std::vector<QuantLib::Real> qleIndexCdsUnderlyingNotionals(const boost::shared_ptr<QuantLib::Instrument>& swap);

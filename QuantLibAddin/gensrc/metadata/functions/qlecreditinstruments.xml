@@ -15,6 +15,12 @@
 		<include>ql/instruments/creditdefaultswap.hpp</include>
 		<include>ql/exercise.hpp</include>
 		<include>ql/instruments/swaption.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
 	</serializationIncludes>
 	<addinIncludes>
 		<include>qlo/qle/creditinstruments.hpp</include>
@@ -28,6 +34,12 @@
 		<include>ql/instruments/creditdefaultswap.hpp</include>
 		<include>ql/exercise.hpp</include>
 		<include>ql/instruments/swaption.hpp</include>
+		<include>qlo/pricingengines.hpp</include>
+		<include>qlo/termstructures.hpp</include>
+		<include>qlo/quote.hpp</include>
+		<include>qlo/handleimpl.hpp</include>
+		<include>ql/termstructures/defaulttermstructure.hpp</include>
+		<include>qle/termstructures/correlationtermstructure.hpp</include>
 	</addinIncludes>
 	<copyright>
 		Copyright (C) 2026
@@ -456,6 +468,473 @@
 				</Parameters>
 			</ParameterList>
 		</Constructor>
+
+		<!-- QuantExt credit basket -->
+
+		<Constructor name='qleCreditBasket'>
+			<libraryFunction>QleCreditBasket</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='RefDate'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>basket inception date.</description>
+					</Parameter>
+					<Parameter name='Names'>
+						<type>string</type>
+						<tensorRank>vector</tensorRank>
+						<description>constituent names.</description>
+					</Parameter>
+					<Parameter name='Notionals'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>constituent notionals.</description>
+					</Parameter>
+					<Parameter name='DefaultCurves'>
+						<type>QuantLib::DefaultProbabilityTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>vector</tensorRank>
+						<description>constituent DefaultProbabilityTermStructure object IDs.</description>
+					</Parameter>
+					<Parameter name='Attachment' default='0.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>tranche attachment ratio.</description>
+					</Parameter>
+					<Parameter name='Detachment' default='1.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>tranche detachment ratio.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleGaussianLHPLossModel'>
+			<libraryFunction>QleGaussianLHPLossModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Correlation'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>correlation quote.</description>
+					</Parameter>
+					<Parameter name='RecoveryRates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>constituent recovery rates.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleGaussPoolLossModel'>
+			<libraryFunction>QleGaussPoolLossModel</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Correlation'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>correlation quote.</description>
+					</Parameter>
+					<Parameter name='RecoveryRates'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>constituent recovery rates.</description>
+					</Parameter>
+					<Parameter name='Homogeneous' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE for a homogeneous pool.</description>
+					</Parameter>
+					<Parameter name='Buckets' default='100'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of loss buckets.</description>
+					</Parameter>
+					<Parameter name='Max' default='5.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upper bound of the factor integration.</description>
+					</Parameter>
+					<Parameter name='Min' default='-5.0'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>lower bound of the factor integration.</description>
+					</Parameter>
+					<Parameter name='Steps' default='50'>
+						<type>QuantLib::Size</type>
+						<tensorRank>scalar</tensorRank>
+						<description>number of factor integration steps.</description>
+					</Parameter>
+					<Parameter name='UseQuadrature' default='false'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to use Gaussian quadrature.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleSyntheticCDO'>
+			<libraryFunction>QleSyntheticCDO</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Basket'>
+						<type>QuantLibAddin::QleCreditBasket</type>
+						<tensorRank>scalar</tensorRank>
+						<description>credit basket object ID.</description>
+					</Parameter>
+					<Parameter name='Side'>
+						<type>QuantLib::Protection::Side</type>
+						<tensorRank>scalar</tensorRank>
+						<description>protection side (Buyer or Seller).</description>
+					</Parameter>
+					<Parameter name='Schedule'>
+						<type>QuantLib::Schedule</type>
+						<tensorRank>scalar</tensorRank>
+						<description>premium Schedule object ID.</description>
+					</Parameter>
+					<Parameter name='UpfrontRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upfront rate.</description>
+					</Parameter>
+					<Parameter name='RunningRate'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>running premium rate.</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/360"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>premium day counter.</description>
+					</Parameter>
+					<Parameter name='PaymentConvention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>payment convention.</description>
+					</Parameter>
+					<Parameter name='SettlesAccrual' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to settle accrual on default.</description>
+					</Parameter>
+					<Parameter name='ProtectionPaymentTime' default='"atDefault"'>
+						<type>string</type>
+						<tensorRank>scalar</tensorRank>
+						<description>atDefault, atPeriodEnd or atMaturity.</description>
+					</Parameter>
+					<Parameter name='ProtectionStart' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>protection start date.</description>
+					</Parameter>
+					<Parameter name='UpfrontDate' default='QuantLib::Date()'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>upfront date.</description>
+					</Parameter>
+					<Parameter name='RecoveryRate' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>fixed recovery rate (blank for model recovery).</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleIndexCdsTrancheEngine'>
+			<libraryFunction>QleIndexCdsTrancheEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleMidPointCDOEngine'>
+			<libraryFunction>QleMidPointCDOEngine</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBilinearBaseCorrelationCurve'>
+			<libraryFunction>QleBilinearBaseCorrelationCurve</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='SettlementDays'>
+						<type>QuantLib::Natural</type>
+						<tensorRank>scalar</tensorRank>
+						<description>settlement days.</description>
+					</Parameter>
+					<Parameter name='Calendar'>
+						<type>QuantLib::Calendar</type>
+						<tensorRank>scalar</tensorRank>
+						<description>calendar.</description>
+					</Parameter>
+					<Parameter name='Convention' default='"Following"'>
+						<type>QuantLib::BusinessDayConvention</type>
+						<tensorRank>scalar</tensorRank>
+						<description>business day convention.</description>
+					</Parameter>
+					<Parameter name='Tenors'>
+						<type>QuantLib::Period</type>
+						<tensorRank>vector</tensorRank>
+						<description>tenors.</description>
+					</Parameter>
+					<Parameter name='DetachmentPoints'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>detachment points.</description>
+					</Parameter>
+					<Parameter name='Correlations'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
+						<tensorRank>matrix</tensorRank>
+						<description>base correlation quotes (rows: detachment points, columns: tenors).</description>
+					</Parameter>
+					<Parameter name='DayCounter' default='"Actual/365 (Fixed)"'>
+						<type>QuantLib::DayCounter</type>
+						<tensorRank>scalar</tensorRank>
+						<description>day counter.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Constructor name='qleBaseCorrelationQuote'>
+			<libraryFunction>QleBaseCorrelationQuote</libraryFunction>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+				<SupportedPlatform name='Cpp'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='BaseCorrelation'>
+						<type>QuantExt::CorrelationTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>base correlation curve object ID.</description>
+					</Parameter>
+					<Parameter name='Term'>
+						<type>QuantLib::Period</type>
+						<tensorRank>scalar</tensorRank>
+						<description>term.</description>
+					</Parameter>
+					<Parameter name='LossLevel'>
+						<type>double</type>
+						<tensorRank>scalar</tensorRank>
+						<description>loss level (detachment point).</description>
+					</Parameter>
+					<Parameter name='Extrapolate' default='true'>
+						<type>bool</type>
+						<tensorRank>scalar</tensorRank>
+						<description>TRUE to allow extrapolation.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+		</Constructor>
+
+		<Procedure name='qleCreditBasketSetLossModel'>
+			<description>Assigns a default loss model to a credit basket.</description>
+			<alias>QuantLibAddin::qleCreditBasketSetLossModel</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Basket'>
+						<type>QuantLibAddin::QleCreditBasket</type>
+						<tensorRank>scalar</tensorRank>
+						<description>credit basket object ID.</description>
+					</Parameter>
+					<Parameter name='LossModel'>
+						<type>QuantLibAddin::QleLossModel</type>
+						<tensorRank>scalar</tensorRank>
+						<description>default loss model object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>bool</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCreditBasketExpectedTrancheLoss'>
+			<description>Expected tranche loss of a credit basket up to a date.</description>
+			<alias>QuantLibAddin::qleCreditBasketExpectedTrancheLoss</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Basket'>
+						<type>QuantLibAddin::QleCreditBasket</type>
+						<tensorRank>scalar</tensorRank>
+						<description>credit basket object ID.</description>
+					</Parameter>
+					<Parameter name='Date'>
+						<type>QuantLib::Date</type>
+						<tensorRank>scalar</tensorRank>
+						<description>date.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCreditBasketTrancheNotional'>
+			<description>Tranche notional of a credit basket.</description>
+			<alias>QuantLibAddin::qleCreditBasketTrancheNotional</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Basket'>
+						<type>QuantLibAddin::QleCreditBasket</type>
+						<tensorRank>scalar</tensorRank>
+						<description>credit basket object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleCreditBasketCorrelation'>
+			<description>Correlation of the loss model assigned to a credit basket.</description>
+			<alias>QuantLibAddin::qleCreditBasketCorrelation</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Basket'>
+						<type>QuantLibAddin::QleCreditBasket</type>
+						<tensorRank>scalar</tensorRank>
+						<description>credit basket object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSyntheticCDOFairPremium'>
+			<description>Fair running premium of a SyntheticCDO.</description>
+			<alias>QuantLibAddin::qleSyntheticCDOFairPremium</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SyntheticCDO object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSyntheticCDOProtectionLegNPV'>
+			<description>Protection leg NPV of a SyntheticCDO.</description>
+			<alias>QuantLibAddin::qleSyntheticCDOProtectionLegNPV</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SyntheticCDO object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
+
+		<Procedure name='qleSyntheticCDOPremiumLegNPV'>
+			<description>Premium leg NPV of a SyntheticCDO.</description>
+			<alias>QuantLibAddin::qleSyntheticCDOPremiumLegNPV</alias>
+			<SupportedPlatforms>
+				<SupportedPlatform name='Excel'/>
+			</SupportedPlatforms>
+			<ParameterList>
+				<Parameters>
+					<Parameter name='Instrument'>
+						<type>QuantLib::Instrument</type>
+						<tensorRank>scalar</tensorRank>
+						<description>SyntheticCDO object ID.</description>
+					</Parameter>
+				</Parameters>
+			</ParameterList>
+			<ReturnValue>
+				<type>double</type>
+				<tensorRank>scalar</tensorRank>
+			</ReturnValue>
+		</Procedure>
 
 	</Functions>
 </Category>

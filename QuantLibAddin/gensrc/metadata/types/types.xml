@@ -119,6 +119,8 @@
     <DataType defaultSuperType='libraryClass'>QuantExt::Parametrization</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::LinkableCalibratedModel</DataType>
     <DataType defaultSuperType='objectClass'>QuantLibAddin::FxCurrencySettlementRule</DataType>
+    <DataType defaultSuperType='objectClass'>QuantLibAddin::QleCreditBasket</DataType>
+    <DataType defaultSuperType='objectClass'>QuantLibAddin::QleLossModel</DataType>
     <DataType defaultSuperType='libraryClass'>QuantExt::CurrencySwap</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::GeneralizedBlackScholesProcess</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::G2</DataType>
