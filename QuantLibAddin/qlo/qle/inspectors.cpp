@@ -116,13 +116,26 @@ namespace QuantLibAddin {
 						return r;
 				}
 		}
+
+	namespace {
+		struct OicPricerAccess : QuantExt::OvernightIndexedCouponPricer {
+			static bool hasCoupon(const QuantExt::OvernightIndexedCouponPricer& p) {
+				return static_cast<const OicPricerAccess&>(p).coupon_ != nullptr;
+			}
+		};
+		const boost::shared_ptr<QuantExt::OvernightIndexedCouponPricer>& checkOicPricer(
+				const boost::shared_ptr<QuantExt::OvernightIndexedCouponPricer>& p) {
+			QL_REQUIRE(OicPricerAccess::hasCoupon(*p), "OvernightIndexedCouponPricer is not attached to a coupon");
+			return p;
+		}
+	}
 
 		QuantLib::Real qleOvernightIndexedCouponPricerEffectiveSpread(const boost::shared_ptr<QuantLib::FloatingRateCouponPricer>& obj) {
-				return qleCast<QuantExt::OvernightIndexedCouponPricer>(obj, "OvernightIndexedCouponPricer")->effectiveSpread();
+				return checkOicPricer(qleCast<QuantExt::OvernightIndexedCouponPricer>(obj, "OvernightIndexedCouponPricer"))->effectiveSpread();
 		}
 
 		QuantLib::Real qleOvernightIndexedCouponPricerEffectiveIndexFixing(const boost::shared_ptr<QuantLib::FloatingRateCouponPricer>& obj) {
-				return qleCast<QuantExt::OvernightIndexedCouponPricer>(obj, "OvernightIndexedCouponPricer")->effectiveIndexFixing();
+				return checkOicPricer(qleCast<QuantExt::OvernightIndexedCouponPricer>(obj, "OvernightIndexedCouponPricer"))->effectiveIndexFixing();
 		}
 
 		QuantLib::Date qleBMAIndexWrapperAdjustedFixingDate(const boost::shared_ptr<QuantLib::Index>& obj, const QuantLib::Date& fixingDate) {
@@ -504,11 +517,11 @@ namespace QuantLibAddin {
 				return qleCast<QuantExt::ImpliedTermStructure>(obj, "ImpliedTermStructure")->maxDate();
 		}
 
-		long qlePriceTermStructureAdapterSpotDays(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj) {
+		long qlePriceTermStructureAdapterSpotDays(const boost::shared_ptr<QuantLib::TermStructure>& obj) {
 				return qleCast<QuantExt::PriceTermStructureAdapter>(obj, "PriceTermStructureAdapter")->spotDays();
 		}
 
-		QuantLib::Calendar qlePriceTermStructureAdapterSpotCalendar(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj) {
+		QuantLib::Calendar qlePriceTermStructureAdapterSpotCalendar(const boost::shared_ptr<QuantLib::TermStructure>& obj) {
 				return qleCast<QuantExt::PriceTermStructureAdapter>(obj, "PriceTermStructureAdapter")->spotCalendar();
 		}
 

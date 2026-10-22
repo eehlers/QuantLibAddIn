@@ -147,8 +147,8 @@ namespace QuantLibAddin {
 		QuantLib::Calendar qleImpliedTermStructureCalendar(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		long qleImpliedTermStructureSettlementDays(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		QuantLib::Date qleImpliedTermStructureMaxDate(const boost::shared_ptr<QuantLib::TermStructure>& obj);
-		long qlePriceTermStructureAdapterSpotDays(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj);
-		QuantLib::Calendar qlePriceTermStructureAdapterSpotCalendar(const boost::shared_ptr<QuantExt::PriceTermStructure>& obj);
+		long qlePriceTermStructureAdapterSpotDays(const boost::shared_ptr<QuantLib::TermStructure>& obj);
+		QuantLib::Calendar qlePriceTermStructureAdapterSpotCalendar(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		QuantLib::Period qleProxyOptionletVolatilityBaseRateComputationPeriod(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		QuantLib::Period qleProxyOptionletVolatilityTargetRateComputationPeriod(const boost::shared_ptr<QuantLib::TermStructure>& obj);
 		QuantLib::Real qleProxyOptionletVolatilityScalingFactor(const boost::shared_ptr<QuantLib::TermStructure>& obj);

@@ -1755,8 +1755,8 @@
 			</SupportedPlatforms>
 			<ParameterList>
 				<Parameters>
-					<Parameter name='PriceCurve'>
-						<type>QuantExt::PriceTermStructure</type>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
 						<superType>libraryTermStructure</superType>
 						<tensorRank>scalar</tensorRank>
 						<description>PriceTermStructureAdapter object ID.</description>
@@ -1777,8 +1777,8 @@
 			</SupportedPlatforms>
 			<ParameterList>
 				<Parameters>
-					<Parameter name='PriceCurve'>
-						<type>QuantExt::PriceTermStructure</type>
+					<Parameter name='TermStructure'>
+						<type>QuantLib::TermStructure</type>
 						<superType>libraryTermStructure</superType>
 						<tensorRank>scalar</tensorRank>
 						<description>PriceTermStructureAdapter object ID.</description>
