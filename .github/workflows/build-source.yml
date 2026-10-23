@@ -78,6 +78,7 @@ jobs:
             --exclude='./.git' \
             --exclude='./dist' \
             --exclude='./QuantLib' \
+                        --exclude='./ore' \
             --exclude='./build' \
             --exclude='./build*' \
             --exclude='./out' \
@@ -163,6 +164,7 @@ jobs:
             --exclude '.git' \
             --exclude 'dist' \
             --exclude 'QuantLib' \
+                        --exclude '/ore' \
             --exclude 'build' \
             --exclude 'build*' \
             --exclude 'out' \

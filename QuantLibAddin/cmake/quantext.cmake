@@ -1,6 +1,12 @@
 # -----------------------------------------------------------------------
 # QuantExt shim
 # -----------------------------------------------------------------------
+# Builds the QuantExt library from the ORE source tree at <repo>/ore.  This file
+# is included both by the top-level (root) CMakeLists.txt and by the standalone
+# QuantLibAddin build, so that QuantLibObjects can link QuantExt either way.
+# The caller must already have defined the QuantLib::QuantLib target (in-tree
+# in the root build, imported via find_package(QuantLib CONFIG) standalone).
+#
 # ore/QuantExt/qle/CMakeLists.txt is written to be consumed from within
 # ORE's own top-level build, which pulls in ore/cmake/commonSettings.cmake.
 # We deliberately do NOT include commonSettings.cmake here because it is far
@@ -15,6 +21,13 @@
 # After this file the target QuantExt exists, aliased as both Ore::QuantExt
 # (provided by qle) and QuantExt::QuantExt (added below).
 
+get_filename_component(_qle_ore_dir "${CMAKE_CURRENT_LIST_DIR}/../../ore" ABSOLUTE)
+if(NOT EXISTS "${_qle_ore_dir}/QuantExt/qle/CMakeLists.txt")
+	message(FATAL_ERROR "QuantExt sources not found under ${_qle_ore_dir}. "
+		"Populate the ORE submodule (git submodule update --init --recursive) "
+		"or unpack the ORE source code into an 'ore' folder at the root of the source tree.")
+endif()
+
 # The library target names and package namespace that qle expects.  These are
 # normally set in ore/cmake/commonSettings.cmake.
 set(ORE_PACKAGE_NAME "Ore")
@@ -22,7 +35,7 @@ set(QLE_LIB_NAME     "QuantExt")
 set(QL_LIB_NAME      "QuantLib::QuantLib")
 
 # qle builds an umbrella header (quantext.hpp) using the writeAll() helper.
-include("${CMAKE_CURRENT_SOURCE_DIR}/ore/cmake/writeAll.cmake")
+include("${_qle_ore_dir}/cmake/writeAll.cmake")
 
 # Needed for CMAKE_INSTALL_INCLUDEDIR referenced by qle's target_include_directories
 # and install() commands.
@@ -41,21 +54,21 @@ find_package(Boost 1.58.0 REQUIRED COMPONENTS serialization timer thread)
 # The qle gitVersionGeneration custom target invokes
 #   ${PROJECT_SOURCE_DIR}/cmake/generateGitVersion.cmake
 # where PROJECT_SOURCE_DIR normally points at the ORE source root.  In this
-# nested build PROJECT_SOURCE_DIR is the QuantLibAddin root (the last project()
-# call), so we temporarily repoint it at the ore/ subtree while qle is
-# processed, then restore it for the remaining subprojects.
+# nested build PROJECT_SOURCE_DIR is the including project's root, so we
+# temporarily repoint it at the ore/ subtree while qle is processed, then
+# restore it.
 set(_qle_saved_project_source_dir "${PROJECT_SOURCE_DIR}")
-set(PROJECT_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/ore")
+set(PROJECT_SOURCE_DIR "${_qle_ore_dir}")
 
-add_subdirectory(ore/QuantExt "${CMAKE_BINARY_DIR}/QuantExt")
+add_subdirectory("${_qle_ore_dir}/QuantExt" "${CMAKE_BINARY_DIR}/QuantExt")
 
 set(PROJECT_SOURCE_DIR "${_qle_saved_project_source_dir}")
 
 # Provide the QuantExt::QuantExt alias used by the QuantLibAddin wiring, to sit
 # alongside the Ore::QuantExt alias that qle already defines.
 if(NOT TARGET QuantExt::QuantExt)
-	  add_library(QuantExt::QuantExt ALIAS QuantExt)
-	endif()
+	add_library(QuantExt::QuantExt ALIAS QuantExt)
+endif()
 
 # QuantExt has several very large translation units that overflow the default
 # object-file section limit under MSVC; ORE's commonSettings adds /bigobj

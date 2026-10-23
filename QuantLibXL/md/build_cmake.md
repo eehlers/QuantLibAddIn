@@ -41,8 +41,9 @@ A standalone cmake build produces one **Excel add-in** - a Windows DLL with an
 | `QuantLibXL` | shared library (`.xll`) | the QuantLibXL Excel add-in |
 
 The XLL is **Windows-only**. Building `QuantLibXL` links the imported,
-**prebuilt** prerequisite libraries (QuantLibAddin's `QuantLibObjects`,
-ObjectHandler's `ohxllib` / `xlsdk`, and QuantLib) - the standalone build does
+**prebuilt** prerequisite libraries (QuantLibAddin's `QuantLibObjects` and the
+`QuantExt` library built with it, ObjectHandler's `ohxllib` / `xlsdk`, and
+QuantLib) - the standalone build does
 **not** rebuild any of them; it consumes them as imported targets located
 through cmake's `find_package` (section 3).
 
@@ -93,8 +94,9 @@ cmake package configs that each prerequisite writes into **its own build tree**
   / `ObjectHandler::ohlib` (written only when ObjectHandler is configured
   **standalone**).
 - QuantLibAddin's build tree contains `cmake\QuantLibAddinConfig.cmake`,
-  providing the imported target `QuantLibAddin::QuantLibObjects` (written only
-  when QuantLibAddin is configured **standalone**).
+  providing the imported targets `QuantLibAddin::QuantLibObjects` and
+  `QuantExt::QuantExt` (written only when QuantLibAddin is configured
+  **standalone**).
 
 QuantLibXL's `CMakeLists.txt` calls `find_package(ObjectHandler CONFIG)` and
 `find_package(QuantLibAddin CONFIG)`. (QuantLib is pulled in automatically as a
@@ -123,7 +125,7 @@ command.
   workload, so if you installed that workload you already have it. Check with
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
-  workload. The cmake build is **x64 only**.
+  workload. Both **x64** and **Win32** (32-bit) are supported.
 
 The platform toolset is selected automatically by the generator named in the
 preset you choose (section 6); no manual toolset configuration is required:
@@ -137,7 +139,7 @@ preset you choose (section 6); no manual toolset configuration is required:
 
 QuantLib, ObjectHandler, QuantLibAddin and QuantLibXL all depend on Boost. You
 need the **compiled** Boost libraries, not just the headers (the build links the
-Boost `filesystem` and `serialization` components). Building Boost is outside the
+Boost `filesystem`, `serialization`, `timer` and `thread` components). Building Boost is outside the
 scope of this document; these instructions assume you already have a Boost build
 available.
 
@@ -177,34 +179,30 @@ for a Basic build.
 ### 5.1 Clone the source code
 
 `gensrc`, `ObjectHandler`, `QuantLibAddin` and `QuantLibXL` are all contained in
-this single repository. Clone it:
+this single repository. QuantLib and QuantExt are supplied by the **ORE**
+submodule at `ore\` (ORE carries QuantLib as its own nested submodule). Clone
+with `--recurse-submodules` to fetch everything in one step:
 
 ```
-git clone <repo-host>/<owner>/QuantLibAddIn.git
+git clone --recurse-submodules <repo-host>/<owner>/QuantLibAddIn.git
 ```
 
-QuantLib is maintained as a **separate** repository and is deliberately excluded
-from this one (it is listed in `.gitignore`), so clone it yourself into a
-sub-folder named exactly `QuantLib` inside the working tree:
+If you cloned without that flag, fetch the submodules from the repository root:
 
 ```
 cd QuantLibAddin
-git clone <repo-host>/<owner>/QuantLib QuantLib
+git submodule update --init --recursive
 ```
 
-The folder name `QuantLib` **is case sensitive**. The explicit `QuantLib`
-argument at the end of the `git clone` command ensures the sources land in a
-folder named exactly `QuantLib`, regardless of what the source repository is
-named (some hosts or forks name it differently, e.g. `quantlib` or
-`QuantLib-fork`).
-
-After this step you have, side by side under the repository root:
+After this step you have, under the repository root:
 
 ```
 QuantLibAddin\         (the repository root - the outer folder)
   gensrc\
   ObjectHandler\
-  QuantLib\            (cloned separately, above)
+  ore\                 (submodule)
+    QuantLib\          (nested submodule)
+    QuantExt\
   QuantLibAddin\
   QuantLibXL\          (the subproject this document builds)
 ```
@@ -218,22 +216,24 @@ QuantLibAddin\         (the repository root - the outer folder)
 
 ### 5.2 Build QuantLib
 
-Configure and build QuantLib into its own build tree, using the **same** toolset
-and CRT you intend to use for QuantLibXL. For a VS 2026 static-CRT Release build:
+Configure and build QuantLib (from `ore\QuantLib`) into its own build tree, using
+the **same** toolset, platform and CRT you intend to use for QuantLibXL. For a
+VS 2026 x64 static-CRT Release build:
 
 ```powershell
-cd QuantLibAddin\QuantLib
+cd QuantLibAddin\ore\QuantLib
 cmake -S . -B build\windows-vs2026-x64-static -G "Visual Studio 18 2026" -A x64 ^
       -DMSVC_LINK_DYNAMIC_RUNTIME=OFF ^
       -DBOOST_INCLUDEDIR=C:/repos/boost_1_83_0 ^
       -DBOOST_LIBRARYDIR=C:/repos/boost_1_83_0/stage/lib ^
-      -DQL_BUILD_EXAMPLES=OFF -DQL_BUILD_TEST_SUITE=OFF
-cmake --build build\windows-vs2026-x64-static --config Release
+      -DQL_BUILD_EXAMPLES=OFF -DQL_BUILD_TEST_SUITE=OFF -DQL_ENABLE_SESSIONS=ON
+cmake --build build\windows-vs2026-x64-static --config Release --target ql_library
 ```
 
-Use `-DMSVC_LINK_DYNAMIC_RUNTIME=ON` instead for a dynamic-CRT build, and
-`--config Debug` for Debug. QuantLib writes `QuantLibConfig.cmake` under
-`QuantLib\build\windows-vs2026-x64-static\cmake\`.
+Use `-DMSVC_LINK_DYNAMIC_RUNTIME=ON` instead for a dynamic-CRT build, `-A Win32`
+(with 32-bit Boost libraries) for a Win32 build, and `--config Debug` for Debug.
+`-DQL_ENABLE_SESSIONS=ON` is required. QuantLib writes `QuantLibConfig.cmake`
+under `ore\QuantLib\build\windows-vs2026-x64-static\cmake\`.
 
 ### 5.3 Build ObjectHandler
 
@@ -264,12 +264,13 @@ subproject** directory, `QuantLibAddin\QuantLibAddin`):
 cd QuantLibAddin\QuantLibAddin
 # Fresh clone: the first build must be Full so the qlo / Addins\Cpp sources are generated.
 cmake --preset windows-vs2026-x64-static `
-      "-DCMAKE_PREFIX_PATH=../QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static" `
+      "-DCMAKE_PREFIX_PATH=../ore/QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static" `
       -DRUN_GENSRC=ON
 cmake --build build\windows-vs2026-x64-static --config Release --target QuantLibObjects
 ```
 
-QuantLibAddin writes `QuantLibAddinConfig.cmake` under
+QuantLibAddin compiles QuantExt (from `ore\QuantExt`) as part of this build and
+writes `QuantLibAddinConfig.cmake` (which also exports QuantExt) under
 `QuantLibAddin\build\windows-vs2026-x64-static\cmake\`.
 
 > Build all three prerequisites with the **same** preset (toolset + CRT) and the
@@ -316,6 +317,15 @@ Create it by copying the template below and adjusting the two Boost paths:
             }
         },
         {
+			"name": "windows-vs2026-Win32-static",
+			"displayName": "VS 2026 Win32 - static CRT",
+			"inherits": "windows-vs2026-Win32-static-base",
+			"cacheVariables": {
+				"BOOST_INCLUDEDIR": "C:/repos/boost_1_83_0",
+				"BOOST_LIBRARYDIR": "C:/repos/boost_1_83_0/stage32/lib"
+			}
+		},
+        {
             "name": "windows-vs2022-x64-static",
             "displayName": "VS 2022 x64 - static CRT",
             "inherits": "windows-vs2022-x64-static-base",
@@ -339,6 +349,8 @@ Create it by copying the template below and adjusting the two Boost paths:
         { "name": "windows-vs2026-x64-static-debug",    "configurePreset": "windows-vs2026-x64-static",  "configuration": "Debug"   },
         { "name": "windows-vs2026-x64-dynamic-release", "configurePreset": "windows-vs2026-x64-dynamic", "configuration": "Release" },
         { "name": "windows-vs2026-x64-dynamic-debug",   "configurePreset": "windows-vs2026-x64-dynamic", "configuration": "Debug"   },
+        { "name": "windows-vs2026-Win32-static-release","configurePreset": "windows-vs2026-Win32-static","configuration": "Release" },
+		{ "name": "windows-vs2026-Win32-static-debug",  "configurePreset": "windows-vs2026-Win32-static","configuration": "Debug"   },
         { "name": "windows-vs2022-x64-static-release",  "configurePreset": "windows-vs2022-x64-static",  "configuration": "Release" },
         { "name": "windows-vs2022-x64-static-debug",    "configurePreset": "windows-vs2022-x64-static",  "configuration": "Debug"   },
         { "name": "windows-vs2022-x64-dynamic-release", "configurePreset": "windows-vs2022-x64-dynamic", "configuration": "Release" },
@@ -360,6 +372,9 @@ Notes:
   the dynamic-runtime ones (`/MD`); this **must** match the runtime of the Boost
   libraries you point at, and the runtime you used for QuantLib, ObjectHandler
   and QuantLibAddin (see the `LNK2038` note in section 9).
+- The `Win32` preset needs **32-bit** Boost libraries (e.g.
+  `libboost_*-vc143-mt-s-x32-1_83.lib`); point its `BOOST_LIBRARYDIR` at them.
+  A 32-bit XLL can only be loaded by a 32-bit Excel.
 - You only need the presets you intend to use - delete the others from your
   `CMakeUserPresets.json` if you build with just one compiler.
 
@@ -384,7 +399,7 @@ cd QuantLibAddin\QuantLibXL
 
 # Full build: regenerate the auto-generated qlxl sources, then configure
 cmake --preset windows-vs2026-x64-static `
-      "-DCMAKE_PREFIX_PATH=../QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static;../QuantLibAddin/build/windows-vs2026-x64-static" `
+      "-DCMAKE_PREFIX_PATH=../ore/QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static;../QuantLibAddin/build/windows-vs2026-x64-static" `
       -DRUN_GENSRC=ON
 ```
 
@@ -405,7 +420,7 @@ build (section 2) - the default - which skips gensrc:
 
 ```powershell
 cmake --preset windows-vs2026-x64-static `
-      "-DCMAKE_PREFIX_PATH=../QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static;../QuantLibAddin/build/windows-vs2026-x64-static"
+      "-DCMAKE_PREFIX_PATH=../ore/QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static;../QuantLibAddin/build/windows-vs2026-x64-static"
 ```
 
 After a successful configure you can build (section 7); unless you change the
@@ -506,7 +521,7 @@ you ran a Basic build. Configure a **Full** build once with `-DRUN_GENSRC=ON`
 
 **CMake error: `Could NOT find Boost`** at configure time. `BOOST_INCLUDEDIR`
 or `BOOST_LIBRARYDIR` is missing or wrong in your `CMakeUserPresets.json`, or
-your Boost build is missing the `filesystem` / `serialization` components.
+your Boost build is missing one of the `filesystem` / `serialization` / `timer` / `thread` components.
 Re-check section 6.1: `BOOST_INCLUDEDIR` must point at the folder that contains
 the `boost\` sub-directory, and `BOOST_LIBRARYDIR` at the folder that contains
 the compiled `.lib` files.

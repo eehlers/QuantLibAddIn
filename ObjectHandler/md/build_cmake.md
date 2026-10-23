@@ -187,6 +187,15 @@ and adjusting the two Boost paths:
             }
         },
         {
+            "name": "windows-vs2026-Win32-static",
+            "displayName": "VS 2026 Win32 - static CRT",
+            "inherits": "windows-vs2026-Win32-static-base",
+            "cacheVariables": {
+                "BOOST_INCLUDEDIR": "C:/repos/boost_1_83_0",
+                "BOOST_LIBRARYDIR": "C:/repos/boost_1_83_0/stage32/lib"
+            }
+        },
+        {
             "name": "windows-vs2022-x64-static",
             "displayName": "VS 2022 x64 - static CRT",
             "inherits": "windows-vs2022-x64-static-base",
@@ -210,6 +219,8 @@ and adjusting the two Boost paths:
         { "name": "windows-vs2026-x64-static-debug",    "configurePreset": "windows-vs2026-x64-static",  "configuration": "Debug"   },
         { "name": "windows-vs2026-x64-dynamic-release", "configurePreset": "windows-vs2026-x64-dynamic", "configuration": "Release" },
         { "name": "windows-vs2026-x64-dynamic-debug",   "configurePreset": "windows-vs2026-x64-dynamic", "configuration": "Debug"   },
+        { "name": "windows-vs2026-Win32-static-release","configurePreset": "windows-vs2026-Win32-static","configuration": "Release" },
+        { "name": "windows-vs2026-Win32-static-debug",  "configurePreset": "windows-vs2026-Win32-static","configuration": "Debug"   },
         { "name": "windows-vs2022-x64-static-release",  "configurePreset": "windows-vs2022-x64-static",  "configuration": "Release" },
         { "name": "windows-vs2022-x64-static-debug",    "configurePreset": "windows-vs2022-x64-static",  "configuration": "Debug"   },
         { "name": "windows-vs2022-x64-dynamic-release", "configurePreset": "windows-vs2022-x64-dynamic", "configuration": "Release" },
@@ -234,6 +245,9 @@ Notes:
   the `ExampleObjects` library and the `ExampleCpp` example executable (section
   1). To build only the libraries, add `"BUILD_EXAMPLES": false` to a preset's
   `cacheVariables`.
+- The `Win32` preset needs **32-bit** Boost libraries (e.g.
+  `libboost_*-vc143-mt-s-x32-1_83.lib`); point its `BOOST_LIBRARYDIR` at them.
+  A 32-bit XLL can only be loaded by a 32-bit Excel.
 - You only need the presets you intend to use - delete the others from your
   `CMakeUserPresets.json` if you build with just one compiler.
 

@@ -9,7 +9,9 @@ files and produce the same libraries.
 
 A standalone QuantLibAddin build consumes **prebuilt** QuantLib and ObjectHandler
 libraries (it does not rebuild them); you build those two prerequisites first,
-then point this build at them. This mirrors the project dependency chain
+then point this build at them. The **QuantExt** library (part of ORE, supplied
+by the `ore` submodule) is compiled as part of the QuantLibAddin build itself.
+This mirrors the project dependency chain
 `gensrc <- ObjectHandler <- QuantLibAddin <- QuantLibXL`.
 
 There are two ways to build the cmake projects in this repository:
@@ -40,7 +42,8 @@ A standalone cmake build produces two **static libraries** and one
 
 | Target | Kind | Description |
 |---|---|---|
-| `QuantLibObjects` | static library | the QuantLib/ObjectHandler wrapper layer |
+| `QuantExt` | static library | the QuantExt library from ORE (built from `ore\QuantExt`) |
+| `QuantLibObjects` | static library | the QuantLib/QuantExt/ObjectHandler wrapper layer |
 | `AddinCpp` | static library | the C++ add-in layer (links `QuantLibObjects`) |
 | `QLADemo` | executable | the C++ demo client (links `AddinCpp`) |
 
@@ -119,7 +122,7 @@ time - section 6 shows the exact command.
   workload, so if you installed that workload you already have it. Check with
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
-  workload. The cmake build is **x64 only**.
+  workload. Both **x64** and **Win32** (32-bit) are supported.
 
 The platform toolset is selected automatically by the generator named in the
 preset you choose (section 6); no manual toolset configuration is required:
@@ -133,7 +136,7 @@ preset you choose (section 6); no manual toolset configuration is required:
 
 QuantLib, ObjectHandler and QuantLibAddin all depend on Boost. You need the
 **compiled** Boost libraries, not just the headers (the build links the Boost
-`filesystem` and `serialization` components). Building Boost is outside the scope
+`filesystem`, `serialization`, `timer` and `thread` components). Building Boost is outside the scope
 of this document; these instructions assume you already have a Boost build
 available.
 
@@ -173,56 +176,54 @@ for a Basic build.
 ### 5.1 Clone the source code
 
 `gensrc`, `ObjectHandler` and `QuantLibAddin` are all contained in this single
-repository. Clone it:
+repository. QuantLib and QuantExt are supplied by the **ORE** submodule at
+`ore\` (ORE carries QuantLib as its own nested submodule). Clone with
+`--recurse-submodules` to fetch everything in one step:
 
 ```
-git clone <repo-host>/<owner>/QuantLibAddIn.git
+git clone --recurse-submodules <repo-host>/<owner>/QuantLibAddIn.git
 ```
 
-QuantLib is maintained as a **separate** repository and is deliberately excluded
-from this one (it is listed in `.gitignore`), so clone it yourself into a
-sub-folder named exactly `QuantLib` inside the working tree:
+If you cloned without that flag, fetch the submodules from the repository root:
 
 ```
 cd QuantLibAddin
-git clone <repo-host>/<owner>/QuantLib QuantLib
+git submodule update --init --recursive
 ```
 
-The folder name `QuantLib` **is case sensitive**. The explicit `QuantLib`
-argument at the end of the `git clone` command ensures the sources land in a
-folder named exactly `QuantLib`, regardless of what the source repository is
-named (some hosts or forks name it differently, e.g. `quantlib` or
-`QuantLib-fork`).
-
-After this step you have, side by side under the repository root:
+After this step you have, under the repository root:
 
 ```
 QuantLibAddin\         (the repository root - the outer folder)
   gensrc\
   ObjectHandler\
-  QuantLib\            (cloned separately, above)
+  ore\                 (submodule)
+    QuantLib\          (nested submodule)
+    QuantExt\
   QuantLibAddin\       (the subproject this document builds)
 ```
 
 ### 5.2 Build QuantLib
 
-Configure and build QuantLib into its own build tree, using the **same** toolset
-and CRT you intend to use for QuantLibAddin. For a VS 2026 static-CRT Release
-build:
+Configure and build QuantLib (from `ore\QuantLib`) into its own build tree, using
+the **same** toolset, platform and CRT you intend to use for QuantLibAddin. For a
+VS 2026 x64 static-CRT Release build:
 
 ```powershell
-cd QuantLibAddin\QuantLib
+cd QuantLibAddin\ore\QuantLib
 cmake -S . -B build\windows-vs2026-x64-static -G "Visual Studio 18 2026" -A x64 ^
       -DMSVC_LINK_DYNAMIC_RUNTIME=OFF ^
       -DBOOST_INCLUDEDIR=C:/repos/boost_1_83_0 ^
       -DBOOST_LIBRARYDIR=C:/repos/boost_1_83_0/stage/lib ^
-      -DQL_BUILD_EXAMPLES=OFF -DQL_BUILD_TEST_SUITE=OFF
-cmake --build build\windows-vs2026-x64-static --config Release
+      -DQL_BUILD_EXAMPLES=OFF -DQL_BUILD_TEST_SUITE=OFF -DQL_ENABLE_SESSIONS=ON
+cmake --build build\windows-vs2026-x64-static --config Release --target ql_library
 ```
 
-Use `-DMSVC_LINK_DYNAMIC_RUNTIME=ON` instead for a dynamic-CRT build, and
-`--config Debug` for Debug. QuantLib writes `QuantLibConfig.cmake` under
-`QuantLib\build\windows-vs2026-x64-static\cmake\`.
+Use `-DMSVC_LINK_DYNAMIC_RUNTIME=ON` instead for a dynamic-CRT build, `-A Win32`
+(with 32-bit Boost libraries) for a Win32 build, and `--config Debug` for Debug.
+`-DQL_ENABLE_SESSIONS=ON` is required: ObjectHandler and QuantLibAddin rely on
+QuantLib sessions. QuantLib writes `QuantLibConfig.cmake` under
+`ore\QuantLib\build\windows-vs2026-x64-static\cmake\`.
 
 ### 5.3 Build ObjectHandler
 
@@ -476,7 +477,7 @@ at configure time. The auto-generated sources are not present - this is a
 
 **CMake error: `Could NOT find Boost`** at configure time. `BOOST_INCLUDEDIR`
 or `BOOST_LIBRARYDIR` is missing or wrong in your `CMakeUserPresets.json`, or
-your Boost build is missing the `filesystem` / `serialization` components.
+your Boost build is missing one of the `filesystem` / `serialization` / `timer` / `thread` components.
 Re-check section 6.1: `BOOST_INCLUDEDIR` must point at the folder that contains
 the `boost\` sub-directory, and `BOOST_LIBRARYDIR` at the folder that contains
 the compiled `.lib` files.

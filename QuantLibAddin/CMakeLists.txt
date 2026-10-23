@@ -44,6 +44,10 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     # md/build_cmake.md).
     find_package(QuantLib CONFIG REQUIRED)
     find_package(ObjectHandler CONFIG REQUIRED)
+
+    # QuantExt is built from source (the ORE tree at <repo>/ore) as part of this
+    # build, against the prebuilt QuantLib found above.
+    include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/quantext.cmake")
 endif()
 
 # -----------------------------------------------------------------------
@@ -178,8 +182,6 @@ add_library(QuantLibObjects STATIC
     qlo/valueobjects/vo_qleengines.cpp
     qlo/valueobjects/vo_qlemodels.cpp
     qlo/valueobjects/vo_qlemathutilities.cpp
-    qlo/valueobjects/vo_qlequotes.cpp
-    qlo/valueobjects/vo_qletime.cpp
     qlo/valueobjects/vo_qlequotes.cpp
     qlo/valueobjects/vo_qletime.cpp
     qlo/valueobjects/vo_quotes.cpp
@@ -503,14 +505,11 @@ target_link_libraries(QuantLibObjects PUBLIC
     Boost::serialization
 )
 
-# QuantExt (from the nested ORE submodule) is available only in the integrated
-# (root) build, where the shim in cmake/quantext.cmake defines the target.  Link
-# it PUBLIC so consumers of QuantLibObjects (e.g. the XLL) can call into the
-# QuantExt wrappers.  Guarded so the standalone build (which has no QuantExt) is
-# unaffected.
-if(TARGET QuantExt::QuantExt)
-    target_link_libraries(QuantLibObjects PUBLIC QuantExt::QuantExt)
-endif()
+# QuantExt (from the ORE tree) is defined by the shim in cmake/quantext.cmake,
+# included by the root build or by the standalone block above.  Link it PUBLIC
+# so consumers of QuantLibObjects (e.g. the XLL) can call into the QuantExt
+# wrappers.
+target_link_libraries(QuantLibObjects PUBLIC QuantExt::QuantExt)
 
 # Namespaced alias so consumers (e.g. QuantLibXL) can link the same
 # QuantLibAddin::QuantLibObjects name whether QuantLibAddin is added in-tree or
@@ -567,6 +566,13 @@ endif()
 # hierarchy.
 # -----------------------------------------------------------------------
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    # QuantExt is exported too (under its own QuantExt:: namespace), because the
+    # exported QuantLibObjects links it and QuantExt has no build-tree package
+    # of its own.
+    export(TARGETS QuantExt
+        NAMESPACE QuantExt::
+        FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/QuantExtTargets.cmake")
+
     export(TARGETS QuantLibObjects
         NAMESPACE QuantLibAddin::
         FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/QuantLibAddinTargets.cmake")

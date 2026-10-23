@@ -111,7 +111,7 @@ them without needing Python.
   workload, so if you installed that workload you already have it. Check with
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
-  workload. The cmake build is **x64 only**.
+  workload. Both **x64** and **Win32** (32-bit) are supported.
 - **Linux (including WSL):** a C++20 compiler - **gcc/g++** (tested with gcc 11)
   - and CMake 3.15 or later. The `linux-gcc` preset uses the **Unix Makefiles**
   generator. WSL is a Linux environment, so the Windows presets above do not
@@ -131,8 +131,8 @@ compiler is gcc.
 ### 3.2 Boost
 
 Every project in the stack depends on Boost. You need the **compiled** Boost
-libraries, not just the headers (the build links the Boost `filesystem` and
-`serialization` components). Building Boost is outside the scope of this
+libraries, not just the headers (the build links the Boost `filesystem`,
+`serialization`, `timer` and `thread` components). Building Boost is outside the scope of this
 document; these instructions assume you already have a Boost build available.
 
 The build requires **Boost 1.58 or later**. It was tested using **Boost 1.83**.
@@ -154,9 +154,10 @@ and cmake applies them to every project in the build (QuantLib included).
 
 **On Linux** the shared `linux-gcc` preset instead expects Boost to be found
 automatically by `find_package` - typically the distribution packages
-(`libboost-filesystem-dev`, `libboost-serialization-dev`) or a vcpkg / conan
+(`libboost-filesystem-dev`, `libboost-serialization-dev`, `libboost-timer-dev`,
+`libboost-thread-dev`) or a vcpkg / conan
 install. If you point at a hand-built Boost (for example under WSL, where you
-may have compiled only `filesystem` and `serialization` from source), supply the
+may have compiled only the required components from source), supply the
 same `BOOST_*` variables in a Linux user preset (section 5.1).
 
 ### 3.3 Python 3 (Full build only)
@@ -272,6 +273,15 @@ Create it by copying the template below and adjusting the two Boost paths:
             }
         },
         {
+            "name": "windows-vs2026-Win32-static",
+            "displayName": "VS 2026 Win32 - static CRT",
+            "inherits": "windows-vs2026-Win32-static-base",
+            "cacheVariables": {
+                "BOOST_INCLUDEDIR": "C:/repos/boost_1_83_0",
+                "BOOST_LIBRARYDIR": "C:/repos/boost_1_83_0/stage32/lib"
+            }
+        },
+        {
             "name": "windows-vs2022-x64-static",
             "displayName": "VS 2022 x64 - static CRT",
             "inherits": "windows-vs2022-x64-static-base",
@@ -295,6 +305,8 @@ Create it by copying the template below and adjusting the two Boost paths:
         { "name": "windows-vs2026-x64-static-debug",    "configurePreset": "windows-vs2026-x64-static",  "configuration": "Debug"   },
         { "name": "windows-vs2026-x64-dynamic-release", "configurePreset": "windows-vs2026-x64-dynamic", "configuration": "Release" },
         { "name": "windows-vs2026-x64-dynamic-debug",   "configurePreset": "windows-vs2026-x64-dynamic", "configuration": "Debug"   },
+        { "name": "windows-vs2026-Win32-static-release","configurePreset": "windows-vs2026-Win32-static","configuration": "Release" },
+        { "name": "windows-vs2026-Win32-static-debug",  "configurePreset": "windows-vs2026-Win32-static","configuration": "Debug"   },
         { "name": "windows-vs2022-x64-static-release",  "configurePreset": "windows-vs2022-x64-static",  "configuration": "Release" },
         { "name": "windows-vs2022-x64-static-debug",    "configurePreset": "windows-vs2022-x64-static",  "configuration": "Debug"   },
         { "name": "windows-vs2022-x64-dynamic-release", "configurePreset": "windows-vs2022-x64-dynamic", "configuration": "Release" },
@@ -309,12 +321,15 @@ Notes:
   sub-folder (so that `#include <boost/config.hpp>` resolves).
 - `BOOST_LIBRARYDIR` is the directory that contains the compiled `.lib` files.
   Boost auto-linking is disabled in this build, so cmake selects the correct
-  libraries (`filesystem` and `serialization`) from that directory; you do not
+  libraries (`filesystem`, `serialization`, `timer` and `thread`) from that directory; you do not
   list individual libraries.
 - Paths in JSON use **forward slashes** (or escaped `\\`). The `static` presets
   request the static-runtime Boost libraries (`/MT`) and the `dynamic` presets
   the dynamic-runtime ones (`/MD`); this **must** match the runtime of the Boost
   libraries you point at (see the `LNK2038` note in section 10).
+- The `Win32` preset needs **32-bit** Boost libraries (e.g.
+  `libboost_*-vc143-mt-s-x32-1_83.lib`); point its `BOOST_LIBRARYDIR` at them.
+  A 32-bit XLL can only be loaded by a 32-bit Excel.
 - You only need the presets you intend to use - delete the others from your
   `CMakeUserPresets.json` if you build with just one compiler.
 
@@ -388,6 +403,9 @@ cmake --preset windows-vs2022-x64-static -DRUN_GENSRC=ON
 
 # VS 2022, dynamic CRT
 cmake --preset windows-vs2022-x64-dynamic -DRUN_GENSRC=ON
+
+# VS 2026, Win32 (32-bit), static CRT
+cmake --preset windows-vs2026-Win32-static -DRUN_GENSRC=ON
 ```
 
 gensrc runs once, during this configure step, and writes the generated sources
@@ -500,6 +518,11 @@ platform, the runtime variant and the version:
 | `windows-vs2022-x64-static`  | Debug   | `QuantLibXL-v143-x64-mt-sgd-1_42_0.xll` |
 | `windows-vs2022-x64-dynamic` | Release | `QuantLibXL-v143-x64-mt-1_42_0.xll` |
 | `windows-vs2022-x64-dynamic` | Debug   | `QuantLibXL-v143-x64-mt-gd-1_42_0.xll` |
+| `windows-vs2026-Win32-static` | Release | `QuantLibXL-v145-mt-s-1_42_0.xll` |
+| `windows-vs2026-Win32-static` | Debug   | `QuantLibXL-v145-mt-sgd-1_42_0.xll` |
+
+Win32 builds omit the `-x64` platform tag. A 32-bit XLL can only be loaded by a
+32-bit Excel.
 
 The C++ demo client `QLADemo` (built when you omit `--target`) is written
 alongside, under `build\<preset>\cpp\`, with the same toolset/runtime tags.
@@ -618,7 +641,7 @@ you ran a Basic build. Configure a **Full** build once with `-DRUN_GENSRC=ON`
 
 **CMake error: `Could NOT find Boost`** at configure time. `BOOST_INCLUDEDIR`
 or `BOOST_LIBRARYDIR` is missing or wrong in your `CMakeUserPresets.json`, or
-your Boost build is missing the `filesystem` / `serialization` components.
+your Boost build is missing one of the `filesystem` / `serialization` / `timer` / `thread` components.
 Re-check section 5: `BOOST_INCLUDEDIR` must point at the folder that contains
 the `boost\` sub-directory, and `BOOST_LIBRARYDIR` at the folder that contains
 the compiled `.lib` files.

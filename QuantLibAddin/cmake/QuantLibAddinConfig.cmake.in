@@ -6,11 +6,12 @@ include(CMakeFindDependencyMacro)
 find_dependency(QuantLib CONFIG)
 find_dependency(ObjectHandler CONFIG)
 
-# NOTE: QuantExt::QuantExt is linked into QuantLibObjects only in the integrated
-# (root) build, where it is supplied by the nested ORE submodule via
-# cmake/quantext.cmake.  That link is guarded by if(TARGET QuantExt::QuantExt),
-# so the standalone/exported target does not reference QuantExt and therefore no
-# find_dependency(QuantExt) is required here.  When ORE gains an installable
-# package config, add the corresponding find_dependency() call.
+# QuantLibObjects also links QuantExt, which the standalone QuantLibAddin build
+# compiles from the ORE tree and exports alongside QuantLibObjects.  QuantExt
+# needs the Boost timer and thread components in addition to serialization.
+find_dependency(Boost 1.58.0 COMPONENTS serialization timer thread)
+if(NOT TARGET QuantExt::QuantExt)
+	include("${CMAKE_CURRENT_LIST_DIR}/QuantExtTargets.cmake")
+endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/QuantLibAddinTargets.cmake")

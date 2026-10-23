@@ -5,7 +5,7 @@ prerequisites from source code using the hand-maintained Visual Studio
 solution files.
 
 > **Scope.** This covers the hand-maintained Visual Studio solution files. For
-> the cmake build see [`README_cmake_build.md`](README_cmake_build.md). The build was tested with VS 2026
+> the cmake build see [`build_cmake.md`](build_cmake.md). The build was tested with VS 2026
 > (v145 toolset) and VS 2022 (v143 toolset). Both **x64** and **Win32**
 > (32-bit) platforms build successfully; x64 is the default used in practice
 > (see section 5). Output XLLs are written to `QuantLibXL\xll\`. See sections
@@ -286,10 +286,7 @@ other. Build full only when gensrc metadata has changed; use basic otherwise.
 > - A 32-bit XLL can only be loaded by a 32-bit Excel; 64-bit Excel cannot load
 >   it.
 >
-> This Win32 support applies to the **hand-maintained Visual Studio solution
-> files only**. The cmake build is currently **x64 only** (see
-> [`README_cmake_build.md`](README_cmake_build.md)); use the Visual Studio
-> solutions if you need a 32-bit add-in.
+> The cmake build supports Win32 as well (see [`build_cmake.md`](build_cmake.md)).
 
 ---
 

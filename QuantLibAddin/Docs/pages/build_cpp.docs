@@ -33,11 +33,15 @@ environment.  Two builds are supported:
 \li the hand-maintained <b>Visual Studio</b> solution file, which runs on Windows;
 and
 \li the <b>cmake</b> build, which runs on Windows and on POSIX systems such as
-Linux.  On Windows the cmake build is x64 only.
+Linux.  On Windows both builds support the x64 and Win32 platforms.
 
 The source code is distributed as a single archive that bundles %QuantLibAddin
-together with gensrc and ObjectHandler.  The core %QuantLib library is released
-separately and must be downloaded alongside them.
+together with gensrc and ObjectHandler.  %QuantLibAddin also depends on
+<a href="https://github.com/OpenSourceRisk/Engine">ORE</a> (Open Source Risk
+Engine), which supplies both the %QuantLib library (the OpenSourceRisk fork of
+%QuantLib) and the QuantExt library.  ORE is released separately and must be
+downloaded and unpacked into a folder named <tt>ore</tt> inside the build root
+(see \ref build_cpp_ore).
 
 <dl>
 <dt>\ref build_cpp_prerequisites</dt>
@@ -45,6 +49,7 @@ separately and must be downloaded alongside them.
 <dt>\ref build_cpp_conventions</dt>
 <dt>\ref build_cpp_boost</dt>
 <dt>\ref build_cpp_python</dt>
+<dt>\ref build_cpp_ore</dt>
 </dl></dd>
 <dt>\ref build_cpp_vs</dt>
 <dd><dl>
@@ -106,6 +111,34 @@ on your machine, e.g:
     PYTHON=C:\Program Files\Python312\python.exe
 \endverbatim
 
+\subsection build_cpp_ore 1.4 ORE (QuantLib and QuantExt)
+
+%QuantLib and QuantExt are obtained from ORE, the Open Source Risk Engine:
+
+https://github.com/OpenSourceRisk/Engine
+
+ORE carries the OpenSourceRisk fork of %QuantLib as a git submodule, so a source
+download of ORE does not by itself contain %QuantLib.  The simplest approach is
+to clone ORE with its submodules directly into the build root, in a folder named
+<tt>ore</tt>:
+
+\verbatim
+git clone --recurse-submodules https://github.com/OpenSourceRisk/Engine.git ore
+\endverbatim
+
+If you download source archives instead, download ORE and the OpenSourceRisk
+fork of %QuantLib (https://github.com/OpenSourceRisk/QuantLib) separately,
+unpack ORE into <tt>ore</tt>, and unpack %QuantLib into <tt>ore\\QuantLib</tt>,
+removing any version suffix from the folder names.  Use the ORE version
+recommended in the release notes for this release.
+
+After this step the build root contains:
+
+\verbatim
+ore\QuantLib
+ore\QuantExt
+\endverbatim
+
 \section build_cpp_vs 2 Visual Studio
 
 \subsection build_cpp_vs_download 2.1 Download
@@ -113,12 +146,12 @@ on your machine, e.g:
 \subsubsection build_cpp_vs_directories 2.1.1 Directories
 
 The Visual Studio project files for %QuantLibAddin rely on relative pathnames to
-refer to the prerequisite projects %QuantLib, gensrc, and ObjectHandler.  In
-order for this to work, these projects must reside side by side in the directory
-tree, and the name of each project's parent directory must not include the
-version number (e.g.  \c %QuantLib not \c QuantLib-1.42.0).  The combined archive
-already contains gensrc, ObjectHandler and %QuantLibAddin in the correct layout,
-so you only need to add %QuantLib alongside them.
+refer to the prerequisite projects ORE (%QuantLib and QuantExt), gensrc, and
+ObjectHandler.  In order for this to work, these projects must reside in the
+directory layout shown below, and the folder names must not include version
+numbers (e.g. \c ore not \c Engine-1.8.17.0).  The combined archive already
+contains gensrc, ObjectHandler and %QuantLibAddin in the correct layout, so you
+only need to add ORE in the <tt>ore</tt> folder.
 
 Choose a parent directory on your hard drive under which the build tree will
 live.  You can use any path; for purposes of this tutorial the parent directory
@@ -130,7 +163,8 @@ have the following directory structure:
 \verbatim
 C:\QuantLibAddin-1.42.0\gensrc
 C:\QuantLibAddin-1.42.0\ObjectHandler
-C:\QuantLibAddin-1.42.0\QuantLib
+C:\QuantLibAddin-1.42.0\ore\QuantLib
+C:\QuantLibAddin-1.42.0\ore\QuantExt
 C:\QuantLibAddin-1.42.0\QuantLibAddin
 \endverbatim
 
@@ -147,15 +181,8 @@ uncompress it into the <i>parent</i> directory (e.g. <tt>C:\\</tt>) to obtain
 itself named <tt>QuantLibAddin-1.42.0</tt> or the projects will end up
 double-nested.  No separate per-project download of those projects is required.
 
-Download a copy of the source code for the OpenSourceRisk fork of QuantLib.
-At the time of this writing, that code has not been packaged for version 1.42.0.
-You will have to grab it from their repo:
-
-https://github.com/OpenSourceRisk/QuantLib
-
-Download it alongside the bundled
-projects, renaming the target directory to
-<tt>C:\\QuantLibAddin-1.42.0\\%QuantLib</tt>.
+Then obtain ORE as described in \ref build_cpp_ore, placing it in
+<tt>C:\\QuantLibAddin-1.42.0\\ore</tt>.
 
 \subsection build_cpp_vs_boostprops 2.2 Configure Boost
 
@@ -186,9 +213,9 @@ First create <tt>ObjectHandler\\boost.props</tt> - used by ObjectHandler and
 </Project>
 \endverbatim
 
-The %QuantLib project uses its own pair of sheets under <tt>%QuantLib\\MSVC</tt>,
+The %QuantLib project uses its own pair of sheets under <tt>ore\\%QuantLib\\MSVC</tt>,
 which are likewise absent (they are imported unconditionally, so both must
-exist).  Create the <tt>%QuantLib\\MSVC</tt> folder and add
+exist).  Create the <tt>ore\\%QuantLib\\MSVC</tt> folder and add
 <tt>quantlib.x64.user.props</tt> (used for both x64 configurations):
 \verbatim
 <?xml version="1.0" encoding="utf-8"?>
@@ -259,12 +286,14 @@ QuantLibAddin\lib\QuantLibObjects-v145-x64-mt-s-1_42_0.lib
 
 \section build_cpp_cmake 3 CMake
 
-The cmake build runs on both Windows and POSIX systems (e.g. Linux); on Windows
-it is x64 only.  It builds each project into its own build tree, so you build the
-prerequisites %QuantLib and ObjectHandler first and then point the
-%QuantLibAddin build at them.  To see the presets available on your platform, run
-<tt>cmake --list-presets</tt>; only presets whose host condition matches your
-current operating system are listed.
+The cmake build runs on Windows (x64 and Win32) and on POSIX systems (e.g.
+Linux).  The simplest approach, described here, configures and builds the whole
+stack - %QuantLib, QuantExt, ObjectHandler and %QuantLibAddin - in a single step
+from the build root.  (Each project can also be built on its own against prebuilt
+prerequisites; see the <tt>md/build_cmake.md</tt> file in each project folder.)
+To see the presets available on your platform, run <tt>cmake --list-presets</tt>
+from the build root; only presets whose host condition matches your current
+operating system are listed.
 
 \subsection build_cpp_cmake_download 3.1 Download
 
@@ -293,67 +322,76 @@ under a top-level <tt>%QuantLibAddin-1.42.0</tt> folder, so unpack it into
 <tt>QuantLibAddin-1.42.0</tt>) to obtain
 <tt>/home/username/build/QuantLibAddin-1.42.0</tt>.
 
-Download a copy of the source code for the OpenSourceRisk fork of QuantLib.
-At the time of this writing, that code has not been packaged for version 1.42.0.
-You will have to grab it from their repo:
-
-https://github.com/OpenSourceRisk/QuantLib
-
-Download it alongside the bundled
-projects, renaming the target directory to
-<tt>C:\\QuantLibAddin-1.42.0\\%QuantLib</tt>.
+Then obtain ORE as described in \ref build_cpp_ore, placing it in
+<tt>/home/username/build/QuantLibAddin-1.42.0/ore</tt>.
 
 After unpacking you will have, among others:
 \verbatim
+/home/username/build/QuantLibAddin-1.42.0/CMakeLists.txt
 /home/username/build/QuantLibAddin-1.42.0/gensrc
 /home/username/build/QuantLibAddin-1.42.0/ObjectHandler
-/home/username/build/QuantLibAddin-1.42.0/QuantLib
+/home/username/build/QuantLibAddin-1.42.0/ore/QuantLib
+/home/username/build/QuantLibAddin-1.42.0/ore/QuantExt
 /home/username/build/QuantLibAddin-1.42.0/QuantLibAddin
 \endverbatim
 
 \subsection build_cpp_cmake_build 3.2 Build
 
-The cmake build on Linux is driven by the preset <tt>linux-gcc</tt> (run
-<tt>cmake --list-presets</tt> to confirm it is available on your platform).  The
-<tt>-DRUN_GENSRC=ON</tt> option runs gensrc (a Python 3 script) to regenerate the
-auto-generated source code; it is required for the first build from a fresh
-release.
-
-On Windows there is no ready-made preset to select (the <tt>windows-...</tt>
-entries in <tt>CMakePresets.json</tt> are hidden base presets, not directly
-selectable), so drive the build with an explicit generator instead, for example:
-\verbatim
-cmake -S . -B build\windows-x64 -G "Visual Studio 18 2026" -A x64 ^
-    -DRUN_GENSRC=ON ^
-    -DBoost_USE_STATIC_RUNTIME=ON -DMSVC_LINK_DYNAMIC_RUNTIME=OFF ^
-    -DBOOST_INCLUDEDIR=C:\path\to\boost -DBOOST_LIBRARYDIR=C:\path\to\boost\stage\lib ^
-    -DCMAKE_PREFIX_PATH="..\QuantLib\build\windows-x64;..\ObjectHandler\build\windows-x64"
-cmake --build build\windows-x64 --config Release --target QLADemo
-\endverbatim
-
-Build the prerequisites %QuantLib and ObjectHandler first, then configure and
-build the %QuantLibAddin wrapper library and the C++ demo client
-(<tt>QLADemo</tt>), telling cmake where the prerequisite build trees are.  The
-Linux commands are:
+On Linux the build is driven by the preset <tt>linux-gcc</tt>, which finds
+Boost through cmake's <tt>find_package</tt> (the Boost components
+<tt>filesystem</tt>, <tt>serialization</tt>, <tt>timer</tt> and <tt>thread</tt>
+are required).  The <tt>-DRUN_GENSRC=ON</tt> option runs gensrc (a Python 3
+script) to regenerate the auto-generated source code:
 
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.0/QuantLibAddin
-cmake --preset linux-gcc -DRUN_GENSRC=ON \
-    -DCMAKE_PREFIX_PATH="../QuantLib/build/linux-gcc;../ObjectHandler/build/linux-gcc"
-cmake --build --preset linux-gcc --target QLADemo
+cd /home/username/build/QuantLibAddin-1.42.0
+cmake --preset linux-gcc -DRUN_GENSRC=ON
+cmake --build --preset linux-gcc --target QLADemo -j 2
 \endverbatim
 
-Building <tt>QLADemo</tt> first builds its prerequisites, the %QuantLibAddin
-wrapper library <tt>QuantLibObjects</tt> and the C++ addin library
-<tt>AddinCpp</tt>.
+Building <tt>QLADemo</tt> first builds its prerequisites: %QuantLib, QuantExt,
+ObjectHandler, the %QuantLibAddin wrapper library <tt>QuantLibObjects</tt> and
+the C++ addin library <tt>AddinCpp</tt>.  %QuantLib and QuantExt need a lot of
+memory per compile job, so keep the job count (<tt>-j</tt>) modest.
+
+On Windows, the presets that you select are defined in a file
+<tt>CMakeUserPresets.json</tt> that you create in the build root.  Each one
+inherits a base preset from <tt>CMakePresets.json</tt> and adds the location of
+your Boost build, for example:
+\verbatim
+{
+	"version": 6,
+	"configurePresets": [
+		{
+			"name": "windows-vs2026-x64-static",
+			"inherits": "windows-vs2026-x64-static-base",
+			"cacheVariables": {
+				"BOOST_INCLUDEDIR": "C:/path/to/boost",
+				"BOOST_LIBRARYDIR": "C:/path/to/boost/stage/lib"
+			}
+		}
+	]
+}
+\endverbatim
+
+The available base presets are <tt>windows-vs2026-x64-static-base</tt>,
+<tt>windows-vs2026-x64-dynamic-base</tt>, <tt>windows-vs2026-Win32-static-base</tt>
+and the corresponding <tt>windows-vs2022-...</tt> presets.  For a Win32 preset,
+point <tt>BOOST_LIBRARYDIR</tt> at 32-bit Boost libraries.  Then configure and
+build:
+\verbatim
+cd C:\QuantLibAddin-1.42.0
+cmake --preset windows-vs2026-x64-static -DRUN_GENSRC=ON
+cmake --build build\windows-vs2026-x64-static --config Release --target QLADemo
+\endverbatim
 
 \subsection build_cpp_cmake_test 3.3 Test
 
 The demo client is written to the preset's build tree under <tt>cpp/</tt>:
 
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.0/QuantLibAddin/build/linux-gcc/cpp
-./QLADemo
+cd /home/username/build/QuantLibAddin-1.42.0/build/linux-gcc/cpp
+./QLADemo-x64-mt-1_42_0
 \endverbatim
 
 This should generate output similar to the following:
@@ -381,28 +419,12 @@ int main()
 }
 \endverbatim
 
-To compile your program, ensure that the paths containing the %QuantLibAddin,
-ObjectHandler and %QuantLib headers are among those searched by your compiler,
-e.g:
-
-\verbatim
-g++ -I/home/username/build/QuantLibAddin-1.42.0/QuantLibAddin \
-    -I/home/username/build/QuantLibAddin-1.42.0/ObjectHandler \
-    -I/home/username/build/QuantLibAddin-1.42.0/QuantLib \
-    -c -o yourapp.o yourapp.cpp
-\endverbatim
-
-When linking your program use the -l option to tell gcc to link to the
-ObjectHandler, %QuantLib, and %QuantLibAddin libraries, and use -L to specify
-the paths containing those libraries, e.g:
-
-\verbatim
-g++ -o yourapp yourapp.o \
-    -L/home/username/build/QuantLibAddin-1.42.0/QuantLibAddin/build/linux-gcc \
-    -L/home/username/build/QuantLibAddin-1.42.0/ObjectHandler/build/linux-gcc \
-    -L/home/username/build/QuantLibAddin-1.42.0/QuantLib/build/linux-gcc \
-    -lQuantLibObjects -lObjectHandler -lQuantLib
-\endverbatim
+The simplest way to build your program is with cmake: add your executable to
+a cmake project that includes the build root with <tt>add_subdirectory</tt>, and
+link it to the target <tt>QuantLibAddin::QuantLibObjects</tt>, which brings in
+the include paths and libraries of %QuantLibAddin, ObjectHandler, QuantExt and
+%QuantLib.  The <tt>QLADemo</tt> client in
+<tt>QuantLibAddin/Clients/Cpp</tt> is an example.
 
 <div align="center"><small><a href="tutorials.html">back to tutorials index</a></small></div>
 

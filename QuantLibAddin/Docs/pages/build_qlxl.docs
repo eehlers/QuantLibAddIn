@@ -39,7 +39,9 @@ other than Microsoft Excel on Windows, return to the \ref tutorials index.
 \li the hand-maintained <b>Visual Studio</b> solution files, which run on Windows
 and build the C++ libraries and the Excel XLL; and
 \li the <b>cmake</b> build, which on Windows builds the same libraries and XLL.
-The cmake build is x64 only.
+
+Both builds support the x64 and Win32 platforms.  A 32-bit (Win32) XLL can only
+be loaded by a 32-bit Excel.
 
 \ref build_qlxl_builds \n
 \ref build_qlxl_prerequisites \n
@@ -115,35 +117,31 @@ on your machine, e.g:
 
 \section build_qlxl_directories 3 A Note on Directories
 
-You are now ready to proceed with the build.  The source code is distributed as
-two downloads:
+You are now ready to proceed with the build.  The source code is obtained in
+two parts:
 \li a single combined archive containing %QuantLibXL together with its sibling
-    projects gensrc, ObjectHandler and %QuantLibAddin; and
-\li the <a href="https://github.com/OpenSourceRisk/QuantLib">OpenSourceRisk fork
-    of QuantLib</a>, the core C++ analytics library, which is obtained separately
-    from its own repository (it is not packaged as a 1.42.0 release, so you clone
-    or download it directly - see section 4).
+	projects gensrc, ObjectHandler and %QuantLibAddin; and
+\li <a href="https://github.com/OpenSourceRisk/Engine">ORE</a> (Open Source Risk
+	Engine), which supplies the OpenSourceRisk fork of %QuantLib and the QuantExt
+	library.  ORE is obtained separately from its own repository (see section 4).
 
-The build refers to the prerequisite projects %QuantLib, ObjectHandler,
-%QuantLibAddin, and (for the Full build) gensrc using relative pathnames.  In
-order for this to work, these projects must reside side by side in the directory
-tree, and the name of each project's parent directory must not include the
-version number (e.g. \c %QuantLib not \c QuantLib-1.42.0).  The combined archive
-already contains gensrc, ObjectHandler, %QuantLibAddin and %QuantLibXL in the
-correct layout, so you only need to add %QuantLib alongside them.
+The build refers to the prerequisite projects using relative pathnames, so they
+must reside in the directory layout shown below, and the folder names must not
+include version numbers (e.g. \c ore not \c Engine-1.8.17.0).  The combined
+archive already contains gensrc, ObjectHandler, %QuantLibAddin and %QuantLibXL in
+the correct layout, so you only need to add ORE in a folder named <tt>ore</tt>.
 
 Choose a parent directory on your hard drive under which the build tree will
 live.  You can use any path; for purposes of this tutorial the parent directory
 is <tt>C:\\</tt>, so the build root becomes <tt>C:\\QuantLibAddin-1.42.0</tt>.
 Unpack the combined archive <i>into the parent</i> (e.g. <tt>C:\\</tt>), not into
-a folder that is itself named <tt>QuantLibAddin-1.42.0</tt>.  Then unpack %QuantLib
-alongside them and
-manually rename its target directory, removing the \c 1.42.0 suffix.  After all
-of the source code is unpacked you should have the following directory structure:
+a folder that is itself named <tt>QuantLibAddin-1.42.0</tt>.  After all of the
+source code is in place you should have the following directory structure:
 \verbatim
 C:\QuantLibAddin-1.42.0\gensrc (required only for the Full build)
 C:\QuantLibAddin-1.42.0\ObjectHandler
-C:\QuantLibAddin-1.42.0\QuantLib
+C:\QuantLibAddin-1.42.0\ore\QuantLib
+C:\QuantLibAddin-1.42.0\ore\QuantExt
 C:\QuantLibAddin-1.42.0\QuantLibAddin
 C:\QuantLibAddin-1.42.0\QuantLibXL
 \endverbatim
@@ -160,15 +158,22 @@ gensrc, ObjectHandler, %QuantLibAddin and %QuantLibXL, already laid out side by
 side under a top-level <tt>QuantLibAddin-1.42.0</tt> folder; no separate per-project
 download of those projects is required.
 
-Download a copy of the source code for the OpenSourceRisk fork of QuantLib.
-At the time of this writing, that code has not been packaged for version 1.42.0.
-You will have to grab it from their repo:
+Then obtain ORE.  ORE carries the OpenSourceRisk fork of %QuantLib as a git
+submodule, so the simplest approach is to clone ORE with its submodules directly
+into the build root, in a folder named <tt>ore</tt>:
 
-https://github.com/OpenSourceRisk/QuantLib
+\verbatim
+cd C:\QuantLibAddin-1.42.0
+git clone --recurse-submodules https://github.com/OpenSourceRisk/Engine.git ore
+\endverbatim
 
-Download it alongside the bundled
-projects, renaming the target directory to
-<tt>C:\\QuantLibAddin-1.42.0\\%QuantLib</tt>.
+If you download source archives instead, download ORE
+(https://github.com/OpenSourceRisk/Engine) and the OpenSourceRisk fork of
+%QuantLib (https://github.com/OpenSourceRisk/QuantLib) separately, unpack ORE
+into <tt>C:\\QuantLibAddin-1.42.0\\ore</tt> and %QuantLib into
+<tt>C:\\QuantLibAddin-1.42.0\\ore\\QuantLib</tt>, removing any version suffix
+from the folder names.  Use the ORE version recommended in the release notes for
+this release.
 
 \section build_qlxl_vs 5 Build QuantLibXL with Visual Studio
 
@@ -194,30 +199,60 @@ provided in the QuantLibXL installation document:
 
 \section build_qlxl_cmake 6 Build QuantLibXL with CMake
 
-The cmake build is x64 only.  It builds each project into its own build tree, so
-you build the prerequisites first and then point the %QuantLibXL build at them.
-There is no ready-made preset to select on Windows (the <tt>windows-...</tt>
-entries in <tt>CMakePresets.json</tt> are hidden base presets, not directly
-selectable), so drive the build with an explicit generator.  The
-<tt>-DRUN_GENSRC=ON</tt> option selects the <b>Full</b> build (it runs gensrc to
-regenerate the autogenerated source code and requires Python 3); omit it for a
-<b>Basic</b> build.
+The cmake build configures and builds the whole stack - %QuantLib, QuantExt,
+ObjectHandler, %QuantLibAddin and %QuantLibXL - in a single step from the build
+root.  (Each project can also be built on its own against prebuilt
+prerequisites; see the <tt>md/build_cmake.md</tt> file in each project folder.)
 
-Build %QuantLib, ObjectHandler and %QuantLibAddin first (see \ref build_cpp for
-the addin libraries), then configure and build the XLL:
-
+The presets that you select are defined in a file <tt>CMakeUserPresets.json</tt>
+that you create in the build root, <tt>C:\\QuantLibAddin-1.42.0</tt>.  Each
+preset inherits a base preset from <tt>CMakePresets.json</tt> and adds the
+location of your Boost build (the Boost components <tt>filesystem</tt>,
+<tt>serialization</tt>, <tt>timer</tt> and <tt>thread</tt> are required), for
+example:
 \verbatim
-cd C:\QuantLibAddin-1.42.0\QuantLibXL
-cmake -S . -B build\windows-x64 -G "Visual Studio 18 2026" -A x64 ^
-    -DRUN_GENSRC=ON ^
-    -DBoost_USE_STATIC_RUNTIME=ON -DMSVC_LINK_DYNAMIC_RUNTIME=OFF ^
-    -DBOOST_INCLUDEDIR=C:\path\to\boost -DBOOST_LIBRARYDIR=C:\path\to\boost\stage\lib ^
-    "-DCMAKE_PREFIX_PATH=../QuantLib/build/windows-x64;../ObjectHandler/build/windows-x64;../QuantLibAddin/build/windows-x64"
-cmake --build build\windows-x64 --config Release --target QuantLibXL
+{
+	"version": 6,
+	"configurePresets": [
+		{
+			"name": "windows-vs2026-x64-static",
+			"inherits": "windows-vs2026-x64-static-base",
+			"cacheVariables": {
+				"BOOST_INCLUDEDIR": "C:/path/to/boost",
+				"BOOST_LIBRARYDIR": "C:/path/to/boost/stage/lib"
+			}
+		},
+		{
+			"name": "windows-vs2026-Win32-static",
+			"inherits": "windows-vs2026-Win32-static-base",
+			"cacheVariables": {
+				"BOOST_INCLUDEDIR": "C:/path/to/boost",
+				"BOOST_LIBRARYDIR": "C:/path/to/boost/stage32/lib"
+			}
+		}
+	]
+}
 \endverbatim
 
-The build produces the same %QuantLibXL XLL described above.  Instructions for
-loading the addin are provided in the QuantLibXL installation document:
+The available base presets are <tt>windows-vs2026-x64-static-base</tt>,
+<tt>windows-vs2026-x64-dynamic-base</tt>, <tt>windows-vs2026-Win32-static-base</tt>
+and the corresponding <tt>windows-vs2022-...</tt> presets for VS 2022.  For a
+Win32 preset, point <tt>BOOST_LIBRARYDIR</tt> at 32-bit Boost libraries.
+
+The <tt>-DRUN_GENSRC=ON</tt> option selects the <b>Full</b> build (it runs gensrc
+to regenerate the autogenerated source code and requires Python 3); omit it for
+a <b>Basic</b> build.  Configure and build the XLL:
+
+\verbatim
+cd C:\QuantLibAddin-1.42.0
+cmake --preset windows-vs2026-x64-static -DRUN_GENSRC=ON
+cmake --build build\windows-vs2026-x64-static --config Release --target QuantLibXL
+\endverbatim
+
+The build creates the %QuantLibXL XLL file
+<tt>build\\windows-vs2026-x64-static\\xll\\QuantLibXL-v145-x64-mt-s-1_42_0.xll</tt>
+(for the Win32 preset, <tt>QuantLibXL-v145-mt-s-1_42_0.xll</tt>).  Instructions
+for loading the addin are provided in the QuantLibXL installation document:
 <a href="https://www.quantlib.org/quantlibxl/installation.html">https://www.quantlib.org/quantlibxl/installation.html</a>
 
 <div align="center"><small><a href="tutorials.html">back to tutorials index</a></small></div>

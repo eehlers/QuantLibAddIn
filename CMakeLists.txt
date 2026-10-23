@@ -67,7 +67,7 @@ endif()
 # Pulled from the nested ORE submodule via a shim that supplies just the ORE
 # variables qle needs, without dragging in ORE's global commonSettings.cmake.
 # -----------------------------------------------------------------------
-include(cmake/quantext.cmake)
+include(QuantLibAddin/cmake/quantext.cmake)
 
 # -----------------------------------------------------------------------
 # ObjectHandler static libs (ohlib + ohxllib) and xlsdk

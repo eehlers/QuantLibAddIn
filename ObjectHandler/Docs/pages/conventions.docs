@@ -66,7 +66,7 @@ and QuantLibXL.
 <table border="1">
 <tr><td><b>Build system</b></td><td><b>QuantLib</b></td><td><b>QuantLibAddin et al</b></td></tr>
 <tr><td>Visual Studio solution files (Windows)</td><td>VS 2010 - 2026 (toolsets v100 - v145)</td><td>VS 2022 and 2026 only (v143, v145)</td></tr>
-<tr><td>CMake (Windows and POSIX)</td><td>Win32 and x64</td><td>x64 only (at present)</td></tr>
+<td>Win32 and x64</td><td>Win32 and x64</td></tr>
 <tr><td>Automake / Autoconf (POSIX)</td><td>Still maintained (builds the C++ libraries)</td><td>Present, but not updated for the latest release</td></tr>
 </table>
 

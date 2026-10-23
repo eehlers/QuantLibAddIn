@@ -84,6 +84,72 @@
 						}
 				},
 				{
+						"name": "windows-vs2026-Win32-base",
+						"hidden": true,
+						"generator": "Visual Studio 18 2026",
+						"binaryDir": "${sourceDir}/build/${presetName}",
+						"architecture": {
+								"value": "Win32",
+								"strategy": "set"
+						},
+						"cacheVariables": {
+								"BUILD_EXAMPLES": true
+						},
+						"condition": {
+								"type": "equals",
+								"lhs": "${hostSystemName}",
+								"rhs": "Windows"
+						},
+						"vendor": {
+								"microsoft.com/VisualStudioSettings/CMake/1.0": {
+										"intelliSenseMode": "windows-msvc-x86",
+										"hostOS": ["Windows"]
+								}
+						}
+				},
+				{
+						"name": "windows-vs2026-Win32-static-base",
+						"hidden": true,
+						"inherits": "windows-vs2026-Win32-base",
+						"cacheVariables": {
+								"MSVC_LINK_DYNAMIC_RUNTIME": false,
+								"Boost_USE_STATIC_RUNTIME": true
+						}
+				},
+				{
+						"name": "windows-vs2022-Win32-base",
+						"hidden": true,
+						"generator": "Visual Studio 17 2022",
+						"binaryDir": "${sourceDir}/build/${presetName}",
+						"architecture": {
+								"value": "Win32",
+								"strategy": "set"
+						},
+						"cacheVariables": {
+								"BUILD_EXAMPLES": true
+						},
+						"condition": {
+								"type": "equals",
+								"lhs": "${hostSystemName}",
+								"rhs": "Windows"
+						},
+						"vendor": {
+								"microsoft.com/VisualStudioSettings/CMake/1.0": {
+										"intelliSenseMode": "windows-msvc-x86",
+										"hostOS": ["Windows"]
+								}
+						}
+				},
+				{
+						"name": "windows-vs2022-Win32-static-base",
+						"hidden": true,
+						"inherits": "windows-vs2022-Win32-base",
+						"cacheVariables": {
+								"MSVC_LINK_DYNAMIC_RUNTIME": false,
+								"Boost_USE_STATIC_RUNTIME": true
+						}
+				},
+				{
 						"name": "linux-gcc",
 						"displayName": "Linux GCC (system Boost)",
 						"description": "Native Linux build using gcc and system Boost via find_package.",
