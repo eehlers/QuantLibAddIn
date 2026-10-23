@@ -14,153 +14,153 @@
 #                  (mirrors the Linux job of .github/workflows/build-source.yml).
 
 default:
-	interruptible: true
+  interruptible: true
 
 workflow:
-	rules:
-		- if: $GITLAB_USER_LOGIN =~ /vault_pipeline_.*/
-			when: never
-		- if: $CI_PIPELINE_SOURCE == "web"
-		- if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  rules:
+    - if: $GITLAB_USER_LOGIN =~ /vault_pipeline_.*/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 include:
-	- component: gitlab.dx1.lseg.com/app/app-51172/ci/components/auto-vault@release/1.x.x-stable
-		rules:
-			- if: $GITLAB_USER_LOGIN =~ /vault_pipeline_.*/
-				when: never
-			- when: always
-		inputs:
-			enable-cd-user-token: false
+  - component: gitlab.dx1.lseg.com/app/app-51172/ci/components/auto-vault@release/1.x.x-stable
+    rules:
+      - if: $GITLAB_USER_LOGIN =~ /vault_pipeline_.*/
+        when: never
+      - when: always
+    inputs:
+      enable-cd-user-token: false
 
 stages:
-	- .pre
-	- build
-	- package
+  - .pre
+  - build
+  - package
 
 variables:
-	QLXL_VERSION: "1.42.0"
-	DOCKER_REL_REPO: "artifactory.lseg.com/app-51172-docker-rel/"
-	ORE_BUILD_VERSION: "1.0.0-stable"
-	RUNNER_TAG: "acadia_ore_amd64"
-	BUILD_JOBS: "8"
-	RUN_LINUX_BUILD:
-		value: "TRUE"
-		options:
-			- "TRUE"
-			- "FALSE"
-		description: "Build QuantLibAddin on Linux and run QLADemo"
-	BUILD_DOCS:
-		value: "TRUE"
-		options:
-			- "TRUE"
-			- "FALSE"
-		description: "Build the Doxygen HTML documentation"
-	BUILD_SOURCE:
-		value: "TRUE"
-		options:
-			- "TRUE"
-			- "FALSE"
-		description: "Build the source tarball"
+  QLXL_VERSION: "1.42.0"
+  DOCKER_REL_REPO: "artifactory.lseg.com/app-51172-docker-rel/"
+  ORE_BUILD_VERSION: "1.0.0-stable"
+  RUNNER_TAG: "acadia_ore_amd64"
+  BUILD_JOBS: "8"
+  RUN_LINUX_BUILD:
+    value: "TRUE"
+    options:
+      - "TRUE"
+      - "FALSE"
+    description: "Build QuantLibAddin on Linux and run QLADemo"
+  BUILD_DOCS:
+    value: "TRUE"
+    options:
+      - "TRUE"
+      - "FALSE"
+    description: "Build the Doxygen HTML documentation"
+  BUILD_SOURCE:
+    value: "TRUE"
+    options:
+      - "TRUE"
+      - "FALSE"
+    description: "Build the source tarball"
 
 .linux-image:
-	image:
-		name: "${DOCKER_REL_REPO}ore-build-dependencies:${ORE_BUILD_VERSION}"
-		pull_policy: always
-	needs:
-		- job: pre-docker-runner-auth
-			optional: true
+  image:
+    name: "${DOCKER_REL_REPO}ore-build-dependencies:${ORE_BUILD_VERSION}"
+    pull_policy: always
+  needs:
+    - job: pre-docker-runner-auth
+      optional: true
 
 linux-build:
-	stage: build
-	extends: .linux-image
-	tags:
-		- ${RUNNER_TAG}
-	timeout: 3 hours
-	variables:
-		GIT_DEPTH: 0
-		GIT_SUBMODULE_STRATEGY: recursive
-		GIT_SUBMODULE_DEPTH: 0
-	script:
-		- git submodule status --recursive
-		- cmake --preset linux-gcc -G Ninja -DRUN_GENSRC=ON
-		- cmake --build build/linux-gcc -j "${BUILD_JOBS}"
-		- demo=$(find "${CI_PROJECT_DIR}/build/linux-gcc" -type f -name 'QLADemo*' -perm -u+x | head -n 1)
-		- test -n "$demo"
-		- mkdir -p qla_run
-		- cd qla_run
-		- '"$demo" | tee qlademo.out'
-		- grep -q "option PV" qlademo.out
-	artifacts:
-		when: always
-		expire_in: 1 week
-		paths:
-			- qla_run/
-	rules:
-		- if: $RUN_LINUX_BUILD == "FALSE"
-			when: never
-		- when: on_success
+  stage: build
+  extends: .linux-image
+  tags:
+    - ${RUNNER_TAG}
+  timeout: 3 hours
+  variables:
+    GIT_DEPTH: 0
+    GIT_SUBMODULE_STRATEGY: recursive
+    GIT_SUBMODULE_DEPTH: 0
+  script:
+    - git submodule status --recursive
+    - cmake --preset linux-gcc -G Ninja -DRUN_GENSRC=ON
+    - cmake --build build/linux-gcc -j "${BUILD_JOBS}"
+    - demo=$(find "${CI_PROJECT_DIR}/build/linux-gcc" -type f -name 'QLADemo*' -perm -u+x | head -n 1)
+    - test -n "$demo"
+    - mkdir -p qla_run
+    - cd qla_run
+    - '"$demo" | tee qlademo.out'
+    - grep -q "option PV" qlademo.out
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - qla_run/
+  rules:
+    - if: $RUN_LINUX_BUILD == "FALSE"
+      when: never
+    - when: on_success
 
 docs:
-	stage: build
-	extends: .linux-image
-	tags:
-		- LSEG
-	variables:
-		GIT_SUBMODULE_STRATEGY: none
-	script:
-		- |
-			set -e
-			build_one() {
-				cmake -S "$1" -B "build/$2"
-				cmake --build "build/$2" --target "$3"
-				mkdir -p "dist/QuantLibXL-docs-${QLXL_VERSION}/$2"
-				cp -r "build/$2/$3/html/." "dist/QuantLibXL-docs-${QLXL_VERSION}/$2/"
-			}
-			build_one gensrc/Docs        gensrc        gensrc-docs
-			build_one ObjectHandler/Docs objecthandler ObjectHandler-docs
-			build_one QuantLibAddin/Docs quantlibaddin QuantLibAddin-docs
-			build_one QuantLibXL/Docs    quantlibxl    QuantLibXL-docs
-			find "dist" -name index.html | sort
-	artifacts:
-		expire_in: 1 week
-		paths:
-			- dist/
-	rules:
-		- if: $BUILD_DOCS == "FALSE"
-			when: never
-		- when: on_success
+  stage: build
+  extends: .linux-image
+  tags:
+    - LSEG
+  variables:
+    GIT_SUBMODULE_STRATEGY: none
+  script:
+    - |
+      set -e
+      build_one() {
+        cmake -S "$1" -B "build/$2"
+        cmake --build "build/$2" --target "$3"
+        mkdir -p "dist/QuantLibXL-docs-${QLXL_VERSION}/$2"
+        cp -r "build/$2/$3/html/." "dist/QuantLibXL-docs-${QLXL_VERSION}/$2/"
+      }
+      build_one gensrc/Docs        gensrc        gensrc-docs
+      build_one ObjectHandler/Docs objecthandler ObjectHandler-docs
+      build_one QuantLibAddin/Docs quantlibaddin QuantLibAddin-docs
+      build_one QuantLibXL/Docs    quantlibxl    QuantLibXL-docs
+      find "dist" -name index.html | sort
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - dist/
+  rules:
+    - if: $BUILD_DOCS == "FALSE"
+      when: never
+    - when: on_success
 
 source-tar:
-	stage: package
-	extends: .linux-image
-	tags:
-		- LSEG
-	variables:
-		GIT_SUBMODULE_STRATEGY: none
-	script:
-		- |
-			set -e
-			( cd ObjectHandler/gensrc && python3 "${CI_PROJECT_DIR}/gensrc/gensrc.py" -xdlv --oh_dir=.. )
-			( cd QuantLibAddin/gensrc && python3 "${CI_PROJECT_DIR}/gensrc/gensrc.py" -a --oh_dir=../../ObjectHandler )
-			root="dist/QuantLibAddin-${QLXL_VERSION}"
-			mkdir -p "$root"
-			tar --exclude='./.git' --exclude='./dist' --exclude='./ore' \
-					--exclude='./build*' --exclude='./out' --exclude='./.vs' \
-					--exclude='__pycache__' --exclude='*.pyc' \
-					-cf - . | tar -xf - -C "$root"
-			find "$root" -type f \
-				\( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.c' \
-					 -o -name '*.py' -o -name '*.txt' -o -name '*.docs' -o -name '*.md' \
-					 -o -name '*.xml' -o -name '*.vcxproj' -o -name '*.sln' -o -name '*.filters' \
-					 -o -name '*.props' -o -name '*.cmake' -o -name '*.yml' -o -name '*.yaml' \
-					 -o -name '*.i' -o -name '*.idl' -o -name '*.bas' -o -name '*.cls' \) \
-				-exec sed -i 's/\r$//' {} +
-			( cd dist && tar czf "../QuantLibAddin-${QLXL_VERSION}.tar.gz" "QuantLibAddin-${QLXL_VERSION}" )
-	artifacts:
-		expire_in: 1 week
-		paths:
-			- QuantLibAddin-${QLXL_VERSION}.tar.gz
-	rules:
-		- if: $BUILD_SOURCE == "FALSE"
-			when: never
-		- when: on_success
+  stage: package
+  extends: .linux-image
+  tags:
+    - LSEG
+  variables:
+    GIT_SUBMODULE_STRATEGY: none
+  script:
+    - |
+      set -e
+      ( cd ObjectHandler/gensrc && python3 "${CI_PROJECT_DIR}/gensrc/gensrc.py" -xdlv --oh_dir=.. )
+      ( cd QuantLibAddin/gensrc && python3 "${CI_PROJECT_DIR}/gensrc/gensrc.py" -a --oh_dir=../../ObjectHandler )
+      root="dist/QuantLibAddin-${QLXL_VERSION}"
+      mkdir -p "$root"
+      tar --exclude='./.git' --exclude='./dist' --exclude='./ore' \
+          --exclude='./build*' --exclude='./out' --exclude='./.vs' \
+          --exclude='__pycache__' --exclude='*.pyc' \
+          -cf - . | tar -xf - -C "$root"
+      find "$root" -type f \
+        \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.c' \
+           -o -name '*.py' -o -name '*.txt' -o -name '*.docs' -o -name '*.md' \
+           -o -name '*.xml' -o -name '*.vcxproj' -o -name '*.sln' -o -name '*.filters' \
+           -o -name '*.props' -o -name '*.cmake' -o -name '*.yml' -o -name '*.yaml' \
+           -o -name '*.i' -o -name '*.idl' -o -name '*.bas' -o -name '*.cls' \) \
+        -exec sed -i 's/\r$//' {} +
+      ( cd dist && tar czf "../QuantLibAddin-${QLXL_VERSION}.tar.gz" "QuantLibAddin-${QLXL_VERSION}" )
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - QuantLibAddin-${QLXL_VERSION}.tar.gz
+  rules:
+    - if: $BUILD_SOURCE == "FALSE"
+      when: never
+    - when: on_success
