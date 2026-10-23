@@ -10,6 +10,9 @@
     <Filter Include="conversions">
       <UniqueIdentifier>{6a3c6d16-1cdc-4619-86d7-a8862aedfc1f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="QuantExt">
+      <UniqueIdentifier>{f024a457-d3dc-527f-847f-8265dc04ee35}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="register\addin.cpp">
@@ -181,9 +184,6 @@
       <Filter>register</Filter>
     </ClCompile>
     <ClCompile Include="register\register_swap.cpp">
-      <Filter>register</Filter>
-    </ClCompile>
-    <ClCompile Include="register\register_quantext.cpp">
       <Filter>register</Filter>
     </ClCompile>
     <ClCompile Include="register\register_swaption.cpp">
@@ -375,9 +375,6 @@
     <ClCompile Include="functions\swap.cpp">
       <Filter>functions</Filter>
     </ClCompile>
-    <ClCompile Include="functions\quantext.cpp">
-      <Filter>functions</Filter>
-    </ClCompile>
     <ClCompile Include="functions\swaption.cpp">
       <Filter>functions</Filter>
     </ClCompile>
@@ -421,6 +418,156 @@
     </ClCompile>
     <ClCompile Include="register\register_calibrationhelpers.cpp">
       <Filter>register</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_fxforward.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlecashflows.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleindexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlepricingengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleratehelpers.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleyieldtermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qledefaulttermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlevolatilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlecorrelation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlepricecurves.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleinflation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlebasicinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlebondinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleoptioninstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlecreditinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleswapinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlemodels.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlemathutilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleinstrumentinspectors.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qleinspectors.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlecalendars.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qlequotes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="register\register_qletime.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\fxforward.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlecashflows.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleindexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlepricingengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleratehelpers.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleyieldtermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qledefaulttermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlevolatilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlecorrelation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlepricecurves.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleinflation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlebasicinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlebondinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleoptioninstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlecreditinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleswapinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlemodels.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlemathutilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleinstrumentinspectors.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qleinspectors.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlecalendars.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qlequotes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="functions\qletime.cpp">
+      <Filter>QuantExt</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

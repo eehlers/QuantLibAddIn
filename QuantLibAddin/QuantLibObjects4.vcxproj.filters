@@ -73,6 +73,9 @@
     <Filter Include="credit">
       <UniqueIdentifier>{ccd99a6d-175e-4f4f-b645-0842651abc04}</UniqueIdentifier>
     </Filter>
+    <Filter Include="QuantExt">
+      <UniqueIdentifier>{f163817a-3250-5491-b530-95e923e406b5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="qlo\enumerations\register\register_all.cpp">
@@ -240,9 +243,6 @@
     <ClCompile Include="qlo\valueobjects\vo_swap.cpp">
       <Filter>valueobjects</Filter>
     </ClCompile>
-    <ClCompile Include="qlo\valueobjects\vo_quantext.cpp">
-      <Filter>valueobjects</Filter>
-    </ClCompile>
     <ClCompile Include="qlo\valueobjects\vo_swaption.cpp">
       <Filter>valueobjects</Filter>
     </ClCompile>
@@ -349,12 +349,6 @@
       <Filter>Instruments</Filter>
     </ClCompile>
     <ClCompile Include="qlo\swap.cpp">
-      <Filter>Instruments</Filter>
-    </ClCompile>
-    <ClCompile Include="qlo\quantext.cpp">
-      <Filter>Instruments</Filter>
-    </ClCompile>
-    <ClCompile Include="qlo\qxratehelpers.cpp">
       <Filter>Instruments</Filter>
     </ClCompile>
     <ClCompile Include="qlo\swaption.cpp">
@@ -603,9 +597,6 @@
     <ClCompile Include="qlo\serialization\create\create_swap.cpp">
       <Filter>serialization\create</Filter>
     </ClCompile>
-    <ClCompile Include="qlo\serialization\create\create_quantext.cpp">
-      <Filter>serialization\create</Filter>
-    </ClCompile>
     <ClCompile Include="qlo\serialization\create\create_swaption.cpp">
       <Filter>serialization\create</Filter>
     </ClCompile>
@@ -774,9 +765,6 @@
     <ClCompile Include="qlo\serialization\register\serialization_swap.cpp">
       <Filter>serialization\register</Filter>
     </ClCompile>
-    <ClCompile Include="qlo\serialization\register\serialization_quantext.cpp">
-      <Filter>serialization\register</Filter>
-    </ClCompile>
     <ClCompile Include="qlo\serialization\register\serialization_swaption.cpp">
       <Filter>serialization\register</Filter>
     </ClCompile>
@@ -863,6 +851,276 @@
     </ClCompile>
     <ClCompile Include="qlo\calibrationhelpers.cpp">
       <Filter>ShortRateModels</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_fxforward.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlecashflows.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleindexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlepricingengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleratehelpers.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleyieldtermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qledefaulttermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlevolatilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlecorrelation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlepricecurves.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleinflation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlebasicinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlebondinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleoptioninstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlecreditinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleswapinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qleengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlemodels.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlemathutilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qlequotes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\valueobjects\vo_qletime.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\cashflows.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\iborindexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\indexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\instruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\pricingengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\ratehelpers.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\yieldtermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\volatilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\pricecurves.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\inflation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\basicinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\bondinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\optioninstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\creditinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\swapinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\engines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\models.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\mathutilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\instrumentinspectors.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\inspectors.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\calendars.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\quotes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\qle\time.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\fxforward.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_fxforward.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlecashflows.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleindexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlepricingengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleratehelpers.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleyieldtermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qledefaulttermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlevolatilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlecorrelation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlepricecurves.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleinflation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlebasicinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlebondinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleoptioninstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlecreditinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleswapinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qleengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlemodels.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlemathutilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qlequotes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\create\create_qletime.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_fxforward.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlecashflows.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleindexes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlepricingengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleratehelpers.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleyieldtermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qledefaulttermstructures.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlevolatilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlecorrelation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlepricecurves.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleinflation.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlebasicinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlebondinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleoptioninstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlecreditinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleswapinstruments.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qleengines.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlemodels.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlemathutilities.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qlequotes.cpp">
+      <Filter>QuantExt</Filter>
+    </ClCompile>
+    <ClCompile Include="qlo\serialization\register\serialization_qletime.cpp">
+      <Filter>QuantExt</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1052,9 +1310,6 @@
     <ClInclude Include="qlo\valueobjects\vo_swap.hpp">
       <Filter>valueobjects</Filter>
     </ClInclude>
-    <ClInclude Include="qlo\valueobjects\vo_quantext.hpp">
-      <Filter>valueobjects</Filter>
-    </ClInclude>
     <ClInclude Include="qlo\valueobjects\vo_swaption.hpp">
       <Filter>valueobjects</Filter>
     </ClInclude>
@@ -1167,12 +1422,6 @@
       <Filter>Instruments</Filter>
     </ClInclude>
     <ClInclude Include="qlo\swap.hpp">
-      <Filter>Instruments</Filter>
-    </ClInclude>
-    <ClInclude Include="qlo\quantext.hpp">
-      <Filter>Instruments</Filter>
-    </ClInclude>
-    <ClInclude Include="qlo\qxratehelpers.hpp">
       <Filter>Instruments</Filter>
     </ClInclude>
     <ClInclude Include="qlo\swaption.hpp">
@@ -1499,9 +1748,6 @@
     <ClInclude Include="qlo\serialization\create\create_swap.hpp">
       <Filter>serialization\create</Filter>
     </ClInclude>
-    <ClInclude Include="qlo\serialization\create\create_quantext.hpp">
-      <Filter>serialization\create</Filter>
-    </ClInclude>
     <ClInclude Include="qlo\serialization\create\create_swaption.hpp">
       <Filter>serialization\create</Filter>
     </ClInclude>
@@ -1674,9 +1920,6 @@
       <Filter>serialization\register</Filter>
     </ClInclude>
     <ClInclude Include="qlo\serialization\register\serialization_swap.hpp">
-      <Filter>serialization\register</Filter>
-    </ClInclude>
-    <ClInclude Include="qlo\serialization\register\serialization_quantext.hpp">
       <Filter>serialization\register</Filter>
     </ClInclude>
     <ClInclude Include="qlo\serialization\register\serialization_swaption.hpp">

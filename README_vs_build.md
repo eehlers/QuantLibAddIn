@@ -193,6 +193,14 @@ written to `QuantExt\lib` and are named as `qle\auto_link.hpp` expects
 (e.g. `QuantExt-x64-mt-s.lib`); QuantLibObjects defines
 `QLA_AUTOLINK_QUANTEXT` so the XLL links them automatically.
 
+The source lists of the add-in projects (`QuantLibAddin\QuantLibObjects*.vcxproj`,
+`QuantLibAddin\Addins\Cpp\AddinCpp.vcxproj` and
+`QuantLibXL\qlxl\QuantLibXL*.vcxproj`) are maintained by hand and must match the
+cmake source lists in `QuantLibAddin\CMakeLists.txt` and
+`QuantLibXL\CMakeLists.txt`. When gensrc produces a new category of functions
+(e.g. a new `qle*` file), add the generated `.cpp` files to these projects as
+well as to the cmake lists.
+
 ---
 
 ## 4 Build Steps
@@ -237,7 +245,7 @@ Choose **Build > Build Solution** (`Ctrl+Shift+B`).
 For the Full build, the gensrc projects (`ohgensrc`, `qlgensrc`) run first,
 invoking `nmake` and Python to regenerate source files. Compilation of all
 other projects follows automatically in dependency order:
-`QuantLib` → `QuantExt` → `xlsdk`, `apr`, `aprutil`, `log4cxx`, `ohxllib` →
+`QuantLib` → `QuantExt` → `xlsdk`, `ohxllib` →
 `QuantLibObjects` → `QuantLibXLStatic`.
 
 ---
@@ -275,9 +283,8 @@ other. Build full only when gensrc metadata has changed; use basic otherwise.
 
 > **Win32 (32-bit) build.** Both solutions declare the four Win32
 > configurations alongside the x64 ones (hence the Win32 rows in the table
-> above). The Win32 build was verified (`Release (static runtime)`, basic and
-> full solutions, VS 2026 / v145) before QuantExt was added; the Win32 build
-> with QuantExt has not yet been verified. x64 nonetheless
+> above). The Win32 build is verified (`Release (static runtime)`, basic and
+> full solutions, VS 2026 / v145), including QuantExt. x64 nonetheless
 > remains the default this project uses in practice. Two caveats if you build
 > Win32:
 >

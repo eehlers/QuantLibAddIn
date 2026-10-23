@@ -190,6 +190,14 @@ solution file per compiler version.
 
 Choose configuration <tt>Release (static runtime)</tt> and platform <tt>x64</tt>
 (<tt>Win32</tt> is also supported), then do <tt>Build | Build Solution</tt>.
+The solution builds %QuantLib (<tt>ore\\%QuantLib\\QuantLib.vcxproj</tt>),
+QuantExt (<tt>QuantExt\\QuantExt.vcxproj</tt>), ObjectHandler, %QuantLibAddin
+and %QuantLibXL in dependency order.
+
+Before building, create the Boost property sheets described in
+\ref build_cpp_vs_boostprops (<tt>ObjectHandler\\boost.props</tt> and the two
+<tt>ore\\%QuantLib\\MSVC</tt> sheets).  For the Win32 platform, point them at
+32-bit Boost libraries; a 32-bit XLL can only be loaded by a 32-bit Excel.
 
 The build process creates the %QuantLibXL XLL file
 <tt>QuantLibXL\\xll\\QuantLibXL-v145-x64-mt-s-1_42_0.xll</tt> (the exact name

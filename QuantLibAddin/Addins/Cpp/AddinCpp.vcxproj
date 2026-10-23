@@ -347,7 +347,6 @@
     <ClInclude Include="smilesection.hpp" />
     <ClInclude Include="statistics.hpp" />
     <ClInclude Include="swap.hpp" />
-    <ClInclude Include="quantext.hpp" />
     <ClInclude Include="swaption.hpp" />
     <ClInclude Include="swaptionvolstructure.hpp" />
     <ClInclude Include="termstructures.hpp" />
@@ -406,7 +405,6 @@
     <ClCompile Include="smilesection.cpp" />
     <ClCompile Include="statistics.cpp" />
     <ClCompile Include="swap.cpp" />
-    <ClCompile Include="quantext.cpp" />
     <ClCompile Include="swaption.cpp" />
     <ClCompile Include="swaptionvolstructure.cpp" />
     <ClCompile Include="termstructures.cpp" />

@@ -240,7 +240,12 @@ used to open the solution (VS 2022 / v143 and VS 2026 / v145 are supported), so
 there is no longer a separate solution file per compiler version.
 
 Open the solution, choose configuration <tt>Release (static runtime)</tt> and
-platform <tt>x64</tt>, and execute menu item <tt>Build | Build Solution</tt>.
+platform <tt>x64</tt> (<tt>Win32</tt> is also supported; point the Win32 Boost
+property sheets at 32-bit Boost libraries), and execute menu item
+<tt>Build | Build Solution</tt>.  The solution builds %QuantLib
+(<tt>ore\\%QuantLib\\QuantLib.vcxproj</tt>), QuantExt
+(<tt>QuantExt\\QuantExt.vcxproj</tt>), ObjectHandler and %QuantLibAddin in
+dependency order.
 
 \subsection build_cpp_vs_test 2.4 Test
 
