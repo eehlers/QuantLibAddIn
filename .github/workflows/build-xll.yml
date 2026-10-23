@@ -5,20 +5,24 @@
 # windows-latest runner (Visual Studio 2026, toolset v145) and uploads each
 # XLL as a build artifact.
 #
-# QuantLib is not committed to this repository (it is .gitignore'd), so it is
-# cloned at build time from the same owner as this repository:
-#   OpenSourceRisk/QuantLibAddIn  -> clones OpenSourceRisk/QuantLib
-#   eehlers/QuantLibAddIn         -> clones eehlers/QuantLib
-# The add-in build always expects the sources in a camel-case "QuantLib"
-# folder at the repository root.
+# QuantLib and QuantExt come from the "ore" submodule (ORE, with QuantLib as
+# its nested submodule at ore/QuantLib).  The URL recorded in .gitmodules is
+# not reachable from GitHub, so the submodule URL is overridden with the
+# public ORE repository (input ore_url) before the submodules are fetched.
+# By default the ORE commit pinned in this repository is checked out; set
+# ore_ref to build against a different branch, tag or SHA.
 
 on:
   workflow_dispatch:
     inputs:
-      quantlib_ref:
-        description: "QuantLib git ref (branch, tag or SHA) to build against"
+      ore_url:
+        description: "ORE repository URL used for the ore submodule"
         required: true
-        default: "master"
+        default: "https://github.com/OpenSourceRisk/Engine.git"
+      ore_ref:
+        description: "ORE git ref (branch, tag or SHA). Leave empty to use the commit pinned in this repository."
+        required: false
+        default: ""
       boost_version:
         description: "Boost version to build (dotted, e.g. 1.89.0). Must be new enough for the VS 2026 / v145 toolset."
         required: true
@@ -90,23 +94,28 @@ jobs:
       - name: Checkout QuantLibAddin
         uses: actions/checkout@v4
 
-      - name: Clone QuantLib (same owner as this repo)
-        shell: pwsh
+      - name: Fetch ORE and QuantLib submodules
+        shell: bash
         run: |
-          $owner = "${{ github.repository_owner }}"
-          $url   = "https://github.com/$owner/QuantLib.git"
-          Write-Host "Cloning $url @ ${{ github.event.inputs.quantlib_ref }} into QuantLib/"
-          git clone --depth 1 --branch "${{ github.event.inputs.quantlib_ref }}" $url QuantLib
-          if ($LASTEXITCODE -ne 0) {
-              Write-Host "Branch/tag clone failed; falling back to default branch + checkout"
-              git clone $url QuantLib
-              if ($LASTEXITCODE -ne 0) { throw "git clone of $url failed" }
-              git -C QuantLib checkout "${{ github.event.inputs.quantlib_ref }}"
-              if ($LASTEXITCODE -ne 0) { throw "git checkout of ${{ github.event.inputs.quantlib_ref }} failed" }
-          }
-          if (-not (Test-Path "QuantLib/ql/version.hpp")) {
-              throw "QuantLib sources not found after clone (QuantLib/ql/version.hpp missing)"
-          }
+          set -e
+          ore_url="${{ inputs.ore_url }}"
+          ore_ref="${{ inputs.ore_ref }}"
+          # Repoint the ore submodule at the public ORE repository.  ORE's own
+          # submodule URLs are relative (../QuantLib), so ore/QuantLib then
+          # resolves next to it on the same host.
+          git submodule init ore
+          git config submodule.ore.url "$ore_url"
+          if [ -z "$ore_ref" ]; then
+            git submodule update --init ore
+          else
+            rm -rf ore
+            git clone "$ore_url" ore
+            git -C ore checkout "$ore_ref"
+          fi
+          git -C ore submodule update --init QuantLib
+          git submodule status --recursive ore
+          test -f ore/QuantLib/ql/version.hpp
+          test -f ore/QuantExt/CMakeLists.txt
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -128,7 +137,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.BOOST_ROOT_DIR }}
-          key: boost-${{ steps.boost.outputs.version }}-${{ matrix.arch }}-vc145-static-v1
+          key: boost-${{ steps.boost.outputs.version }}-${{ matrix.arch }}-vc145-static-v2
 
       - name: Build Boost (${{ matrix.arch }})
         if: steps.boost-cache.outputs.cache-hit != 'true'
@@ -176,6 +185,7 @@ jobs:
               --stagedir=${{ matrix.boost_stage }} ^
               --with-filesystem --with-serialization --with-system ^
               --with-thread --with-date_time --with-chrono --with-atomic ^
+              --with-timer ^
               stage || exit /b 1
 
       - name: Configure (CMake, VS 2026 ${{ matrix.arch }}, static Release)
@@ -289,7 +299,7 @@ jobs:
           name: QuantLibXL ${{ env.QLXL_VERSION }}
           body: |
             QuantLibXL ${{ env.QLXL_VERSION }} Excel add-ins (static-CRT Release, VS 2026 / v145)
-            built against QuantLib `${{ inputs.quantlib_ref }}` and Boost ${{ inputs.boost_version }}.
+            built against ORE `${{ inputs.ore_ref || 'pinned submodule commit' }}` and Boost ${{ inputs.boost_version }}.
 
             **Download `${{ env.ZIP_NAME }}`** below. (The "Source code (zip/tar.gz)"
             entries are GitHub's automatically generated repository snapshots, not
