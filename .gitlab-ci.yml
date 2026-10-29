@@ -82,12 +82,15 @@ linux-build:
   script:
     - |
       set -e
+      git submodule init ore
       if [ -n "${ORE_READ_TOKEN}" ]; then
-        git config --global url."https://oauth2:${ORE_READ_TOKEN}@${CI_SERVER_HOST}/".insteadOf "https://${CI_SERVER_HOST}/"
+        echo "Fetching submodules with ORE_READ_TOKEN"
+        ore_url=$(git config -f .gitmodules submodule.ore.url)
+        git config submodule.ore.url "$(echo "$ore_url" | sed "s|https://|https://oauth2:${ORE_READ_TOKEN}@|")"
       else
-        git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/".insteadOf "https://${CI_SERVER_HOST}/"
+        echo "ORE_READ_TOKEN not set; fetching submodules with the CI job token"
       fi
-      git submodule update --init ore
+      git submodule update ore
       git -C ore submodule update --init QuantLib
       git submodule status --recursive
     - cmake --preset linux-gcc -G Ninja -DRUN_GENSRC=ON
