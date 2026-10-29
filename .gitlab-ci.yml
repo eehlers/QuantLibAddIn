@@ -72,7 +72,7 @@ linux-build:
     - ${RUNNER_TAG}
   timeout: 3 hours
   variables:
-    APT_PACKAGES: "cmake ninja-build python3 git libboost-filesystem-dev libboost-serialization-dev libboost-timer-dev libboost-thread-dev libboost-date-time-dev libboost-chrono-dev libboost-atomic-dev libboost-system-dev"
+    libboost-filesystem1.81-dev libboost-serialization1.81-dev libboost-timer1.81-dev libboost-thread1.81-dev libboost-date-time1.81-dev libboost-chrono1.81-dev libboost-atomic1.81-dev libboost-system1.81-dev"
     GIT_DEPTH: 0
     # Submodules are fetched in the script.  ORE_READ_TOKEN (a masked CI/CD
     # variable holding a token with read_repository scope) is used when set;
