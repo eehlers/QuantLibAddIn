@@ -23,26 +23,18 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "web"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-include:
-  - component: gitlab.dx1.lseg.com/app/app-51172/ci/components/auto-vault@release/1.x.x-stable
-    rules:
-      - if: $GITLAB_USER_LOGIN =~ /vault_pipeline_.*/
-        when: never
-      - when: always
-    inputs:
-      enable-cd-user-token: false
-
 stages:
-  - .pre
   - build
   - package
 
 variables:
   QLXL_VERSION: "1.42.0"
-  DOCKER_REL_REPO: "artifactory.lseg.com/app-51172-docker-rel/"
-  ORE_BUILD_VERSION: "1.0.0-stable"
-  RUNNER_TAG: "acadia_ore_amd64"
-  BUILD_JOBS: "8"
+  # gcc 14.2 (Debian) image from the DX1 image library.  It is pulled from
+  # the DX1 GitLab registry, so no Vault/Artifactory credentials are needed
+  # and the pipeline also runs in personal forks.
+  BUILD_IMAGE: "registry.dx1.lseg.com/ci/stable/docker-images/image-library-v2/stable/lseg-cfamily:2026-10-02-3859937c"
+  RUNNER_TAG: "LSEG"
+  BUILD_JOBS: "4"
   RUN_LINUX_BUILD:
     value: "TRUE"
     options:
@@ -64,11 +56,14 @@ variables:
 
 .linux-image:
   image:
-    name: "${DOCKER_REL_REPO}ore-build-dependencies:${ORE_BUILD_VERSION}"
-    pull_policy: always
-  needs:
-    - job: pre-docker-runner-auth
-      optional: true
+    name: "${BUILD_IMAGE}"
+  before_script:
+    - |
+      set -e
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends ${APT_PACKAGES} > /dev/null
+      gcc --version | head -n 1; cmake --version | head -n 1; python3 --version
 
 linux-build:
   stage: build
@@ -77,6 +72,7 @@ linux-build:
     - ${RUNNER_TAG}
   timeout: 3 hours
   variables:
+    APT_PACKAGES: "cmake ninja-build python3 git libboost-filesystem-dev libboost-serialization-dev libboost-timer-dev libboost-thread-dev libboost-date-time-dev libboost-chrono-dev libboost-atomic-dev libboost-system-dev"
     GIT_DEPTH: 0
     GIT_SUBMODULE_STRATEGY: recursive
     GIT_SUBMODULE_DEPTH: 0
@@ -104,8 +100,9 @@ docs:
   stage: build
   extends: .linux-image
   tags:
-    - LSEG
+    - ${RUNNER_TAG}
   variables:
+    APT_PACKAGES: "cmake make python3 doxygen graphviz"
     GIT_SUBMODULE_STRATEGY: none
   script:
     - |
@@ -134,8 +131,9 @@ source-tar:
   stage: package
   extends: .linux-image
   tags:
-    - LSEG
+    - ${RUNNER_TAG}
   variables:
+    APT_PACKAGES: "python3"
     GIT_SUBMODULE_STRATEGY: none
   script:
     - |
