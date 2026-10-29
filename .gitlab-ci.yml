@@ -74,10 +74,22 @@ linux-build:
   variables:
     APT_PACKAGES: "cmake ninja-build python3 git libboost-filesystem-dev libboost-serialization-dev libboost-timer-dev libboost-thread-dev libboost-date-time-dev libboost-chrono-dev libboost-atomic-dev libboost-system-dev"
     GIT_DEPTH: 0
-    GIT_SUBMODULE_STRATEGY: recursive
-    GIT_SUBMODULE_DEPTH: 0
+    # Submodules are fetched in the script.  ORE_READ_TOKEN (a masked CI/CD
+    # variable holding a token with read_repository scope) is used when set;
+    # otherwise the job token is used, which requires this project to be on
+    # the job token allowlist of qs/ore and qs/QuantLib.
+    GIT_SUBMODULE_STRATEGY: none
   script:
-    - git submodule status --recursive
+    - |
+      set -e
+      if [ -n "${ORE_READ_TOKEN}" ]; then
+        git config --global url."https://oauth2:${ORE_READ_TOKEN}@${CI_SERVER_HOST}/".insteadOf "https://${CI_SERVER_HOST}/"
+      else
+        git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/".insteadOf "https://${CI_SERVER_HOST}/"
+      fi
+      git submodule update --init ore
+      git -C ore submodule update --init QuantLib
+      git submodule status --recursive
     - cmake --preset linux-gcc -G Ninja -DRUN_GENSRC=ON
     - cmake --build build/linux-gcc -j "${BUILD_JOBS}"
     - demo=$(find "${CI_PROJECT_DIR}/build/linux-gcc" -type f -name 'QLADemo*' -perm -u+x | head -n 1)
