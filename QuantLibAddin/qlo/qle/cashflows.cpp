@@ -70,12 +70,6 @@
 
 namespace QuantLibAddin {
 
-		namespace {
-				inline QuantLib::Real nullIfZero(QuantLib::Real x) { return x == 0.0 ? QuantLib::Null<QuantLib::Real>() : x; }
-				inline std::vector<QuantLib::Real> orDefault(const std::vector<QuantLib::Real>& v, QuantLib::Real d) {
-						return v.empty() ? std::vector<QuantLib::Real>(1, d) : v;
-				}
-		}
 
 		FXLinkedCashFlowLeg::FXLinkedCashFlowLeg(
 						const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
@@ -191,10 +185,10 @@ namespace QuantLibAddin {
 				leg.withNotionals(nominals)
 						.withPaymentDayCounter(paymentDayCounter)
 						.withPaymentAdjustment(paymentConvention)
-						.withPaymentCalendar(paymentCalendar.empty() ? schedule->calendar() : paymentCalendar)
+						.withPaymentCalendar(paymentCalendar)
 						.withPaymentLag(static_cast<int>(paymentLag))
-						.withGearings(orDefault(gearings, 1.0))
-						.withSpreads(orDefault(spreads, 0.0))
+						.withGearings(gearings)
+						.withSpreads(spreads)
 						.withLookback(lookbackDays * QuantLib::Days)
 						.withRateCutoff(rateCutoff)
 						.withFixingDays(fixingDays)
@@ -202,9 +196,9 @@ namespace QuantLibAddin {
 						.withLocalCapFloor(localCapFloor)
 						.withInArrears(inArrears)
 						.withTelescopicValueDates(telescopicValueDates)
-						.withObservationShift(observationShift);
-				if (!caps.empty()) leg.withCaps(caps);
-				if (!floors.empty()) leg.withFloors(floors);
+						.withObservationShift(observationShift)
+						.withCaps(caps)
+						.withFloors(floors);
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(leg));
 		}
 
@@ -235,10 +229,10 @@ namespace QuantLibAddin {
 				leg.withNotionals(nominals)
 						.withPaymentDayCounter(paymentDayCounter)
 						.withPaymentAdjustment(paymentConvention)
-						.withPaymentCalendar(paymentCalendar.empty() ? schedule->calendar() : paymentCalendar)
+						.withPaymentCalendar(paymentCalendar)
 						.withPaymentLag(static_cast<int>(paymentLag))
-						.withGearings(orDefault(gearings, 1.0))
-						.withSpreads(orDefault(spreads, 0.0))
+						.withGearings(gearings)
+						.withSpreads(spreads)
 						.withLookback(lookbackDays * QuantLib::Days)
 						.withRateCutoff(rateCutoff)
 						.withFixingDays(fixingDays)
@@ -246,9 +240,9 @@ namespace QuantLibAddin {
 						.withLocalCapFloor(localCapFloor)
 						.withInArrears(inArrears)
 						.withTelescopicValueDates(telescopicValueDates)
-						.withObservationShift(observationShift);
-				if (!caps.empty()) leg.withCaps(caps);
-				if (!floors.empty()) leg.withFloors(floors);
+						.withObservationShift(observationShift)
+						.withCaps(caps)
+						.withFloors(floors);
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(leg));
 		}
 
@@ -276,9 +270,9 @@ namespace QuantLibAddin {
 								.withPaymentDayCounter(paymentDayCounter)
 								.withPaymentAdjustment(paymentConvention)
 								.withType(t)
-								.withGearings(orDefault(gearings, 1.0))
-								.withSpreads(orDefault(spreads, 0.0))
-								.withPaymentCalendar(paymentCalendar.empty() ? schedule->calendar() : paymentCalendar)
+								.withGearings(gearings)
+								.withSpreads(spreads)
+								.withPaymentCalendar(paymentCalendar)
 								.withPaymentLag(static_cast<int>(paymentLag))));
 		}
 
@@ -345,11 +339,11 @@ namespace QuantLibAddin {
 				leg.withNotionals(nominals)
 						.withPaymentDayCounter(paymentDayCounter)
 						.withPaymentAdjustment(paymentConvention)
-						.withGearings(orDefault(gearings, 1.0))
-						.withSpreads(orDefault(spreads, 0.0));
-				if (!fixingDays.empty()) leg.withFixingDays(fixingDays);
-				if (!caps.empty()) leg.withCaps(caps);
-				if (!floors.empty()) leg.withFloors(floors);
+						.withGearings(gearings)
+						.withSpreads(spreads)
+						.withFixingDays(fixingDays)
+						.withCaps(caps)
+						.withFloors(floors);
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(leg));
 		}
 
@@ -375,10 +369,10 @@ namespace QuantLibAddin {
 						.withPaymentAdjustment(paymentConvention)
 						.withReturnType(QuantExt::parseEquityReturnType(returnType))
 						.withDividendFactor(dividendFactor)
-						.withInitialPrice(nullIfZero(initialPrice))
+						.withInitialPrice(initialPrice)
 						.withFixingDays(fixingDays)
 						.withNotionalReset(notionalReset)
-						.withQuantity(nullIfZero(quantity));
+						.withQuantity(quantity);
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(leg));
 		}
 
@@ -410,11 +404,11 @@ namespace QuantLibAddin {
 						.withPaymentAdjustment(paymentConvention)
 						.withTotalReturn(totalReturn)
 						.withDividendFactor(dividendFactor)
-						.withInitialPrice(nullIfZero(initialPrice))
+						.withInitialPrice(initialPrice)
 						.withFixingDays(fixingDays)
 						.withNotionalReset(notionalReset)
-						.withQuantity(nullIfZero(quantity))
-						.withMultiplier(multiplier == 0.0 ? 1.0 : multiplier);
+						.withQuantity(quantity)
+						.withMultiplier(multiplier);
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(leg));
 		}
 
@@ -432,11 +426,11 @@ namespace QuantLibAddin {
 				if (bond) {
 						libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(
 								QuantExt::BondTRSLeg(valuationDates, paymentDates, notional, index, fxIndex)
-										.withInitialPrice(nullIfZero(initialPrice))));
+										.withInitialPrice(initialPrice)));
 				} else {
 						libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(
 								QuantExt::TRSLeg(valuationDates, paymentDates, notional, index, fxIndex)
-										.withInitialPrice(nullIfZero(initialPrice))));
+										.withInitialPrice(initialPrice)));
 				}
 		}
 

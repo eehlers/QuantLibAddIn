@@ -267,7 +267,7 @@
 						<tensorRank>scalar</tensorRank>
 						<description>payment business day convention.</description>
 					</Parameter>
-					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+					<Parameter name='PaymentCalendar' default='"Calendar"'>
 						<type>QuantLib::Calendar</type>
 						<tensorRank>scalar</tensorRank>
 						<description>payment calendar (defaults to the schedule calendar).</description>
@@ -374,7 +374,7 @@
 						<tensorRank>scalar</tensorRank>
 						<description>payment business day convention.</description>
 					</Parameter>
-					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+					<Parameter name='PaymentCalendar' default='"Calendar"'>
 						<type>QuantLib::Calendar</type>
 						<tensorRank>scalar</tensorRank>
 						<description>payment calendar (defaults to the schedule calendar).</description>
@@ -496,7 +496,7 @@
 						<tensorRank>vector</tensorRank>
 						<description>spreads (one, or one per period; default 0).</description>
 					</Parameter>
-					<Parameter name='PaymentCalendar' default='"NullCalendar"'>
+					<Parameter name='PaymentCalendar' default='"Calendar"'>
 						<type>QuantLib::Calendar</type>
 						<tensorRank>scalar</tensorRank>
 						<description>payment calendar (defaults to the schedule calendar).</description>
@@ -677,10 +677,10 @@
 						<tensorRank>scalar</tensorRank>
 						<description>dividend factor.</description>
 					</Parameter>
-					<Parameter name='InitialPrice' default='0.0'>
+					<Parameter name='InitialPrice' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>initial price (0 = use the fixing).</description>
+						<description>initial price (optional; if omitted the first fixing is used).</description>
 					</Parameter>
 					<Parameter name='FixingDays' default='0'>
 						<type>QuantLib::Natural</type>
@@ -692,10 +692,10 @@
 						<tensorRank>scalar</tensorRank>
 						<description>TRUE to reset the notional each period.</description>
 					</Parameter>
-					<Parameter name='Quantity' default='0.0'>
+					<Parameter name='Quantity' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>quantity (0 = derive from notional).</description>
+						<description>quantity (optional; if omitted it is derived from the notional).</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>
@@ -759,10 +759,10 @@
 						<tensorRank>scalar</tensorRank>
 						<description>dividend factor.</description>
 					</Parameter>
-					<Parameter name='InitialPrice' default='0.0'>
+					<Parameter name='InitialPrice' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>initial price (0 = use the fixing).</description>
+						<description>initial price (optional; if omitted the first fixing is used).</description>
 					</Parameter>
 					<Parameter name='FixingDays' default='0'>
 						<type>QuantLib::Natural</type>
@@ -774,15 +774,15 @@
 						<tensorRank>scalar</tensorRank>
 						<description>TRUE to reset the notional each period.</description>
 					</Parameter>
-					<Parameter name='Quantity' default='0.0'>
+					<Parameter name='Quantity' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>quantity (0 = derive from notional).</description>
+						<description>quantity (optional; if omitted it is derived from the notional).</description>
 					</Parameter>
-					<Parameter name='Multiplier' default='0.0'>
+					<Parameter name='Multiplier' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>multiplier (0 = 1).</description>
+						<description>multiplier (optional).</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>
@@ -821,10 +821,10 @@
 						<tensorRank>scalar</tensorRank>
 						<description>optional FxIndex object ID converting to the leg currency.</description>
 					</Parameter>
-					<Parameter name='InitialPrice' default='0.0'>
+					<Parameter name='InitialPrice' default='QuantLib::Null&lt;QuantLib::Real&gt;()'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>initial price (0 = use the fixing).</description>
+						<description>initial price (optional; if omitted the first fixing is used).</description>
 					</Parameter>
 					<Parameter name='Bond' default='false'>
 						<type>bool</type>

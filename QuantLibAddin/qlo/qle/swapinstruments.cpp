@@ -54,6 +54,10 @@ namespace QuantLibAddin {
 						QL_REQUIRE(v.size() == n, what << " has size " << v.size() << ", expected 1 or " << n);
 						return v;
 				}
+				// Excel cannot express Null<Real> inside an array, so an omitted cap/floor vector means none
+				std::vector<QuantLib::Real> nullIfOmitted(const std::vector<QuantLib::Real>& v, QuantLib::Size n) {
+						return v.empty() ? std::vector<QuantLib::Real>(n, QuantLib::Null<QuantLib::Real>()) : v;
+				}
 				std::vector<QuantLib::Leg> toLegs(const std::vector<shared_ptr<Leg> >& legs) {
 						std::vector<QuantLib::Leg> r;
 						for (QuantLib::Size i = 0; i < legs.size(); ++i) {
@@ -66,29 +70,22 @@ namespace QuantLibAddin {
 		}
 
 		QleFlexiSwap::QleFlexiSwap(const QleSProps& properties, QuantLib::VanillaSwap::Type type,
-															 const std::vector<QuantLib::Real>& fixedNominal,
-															 const shared_ptr<QuantLib::Schedule>& fixedSchedule,
-															 const std::vector<QuantLib::Real>& fixedRate, const QuantLib::DayCounter& fixedDayCount,
-															 const shared_ptr<QuantLib::Schedule>& floatingSchedule,
-															 const shared_ptr<QuantLib::IborIndex>& iborIndex,
-															 const std::vector<QuantLib::Real>& gearing, const std::vector<QuantLib::Real>& spread,
-															 const QuantLib::DayCounter& floatingDayCount,
-															 const std::vector<QuantLib::Real>& lowerNotionalBound,
-															 QuantLib::Position::Type optionPosition, bool permanent)
+													 const std::vector<QuantLib::Real>& fixedNominal,
+													 const std::vector<QuantLib::Real>& floatingNominal,
+													 const shared_ptr<QuantLib::Schedule>& fixedSchedule,
+													 const std::vector<QuantLib::Real>& fixedRate, const QuantLib::DayCounter& fixedDayCount,
+													 const shared_ptr<QuantLib::Schedule>& floatingSchedule,
+													 const shared_ptr<QuantLib::IborIndex>& iborIndex,
+													 const std::vector<QuantLib::Real>& gearing, const std::vector<QuantLib::Real>& spread,
+													 const std::vector<QuantLib::Real>& cappedRate, const std::vector<QuantLib::Real>& flooredRate,
+													 const QuantLib::DayCounter& floatingDayCount,
+													 const std::vector<QuantLib::Real>& lowerNotionalBound,
+													 QuantLib::Position::Type optionPosition, bool permanent)
 		: Instrument(properties, permanent) {
-				QuantLib::Size nFix = fixedSchedule->size() - 1, nFlt = floatingSchedule->size() - 1;
-				QL_REQUIRE(nFix > 0 && nFlt % nFix == 0, "number of floating periods (" << nFlt
-																								 << ") must be a multiple of the number of fixed periods (" << nFix << ")");
-				std::vector<QuantLib::Real> fixN = expand(fixedNominal, nFix, 0.0, "FixedNominal");
-				std::vector<QuantLib::Real> fltN;
-				for (QuantLib::Size i = 0; i < nFlt; ++i)
-						fltN.push_back(fixN[i / (nFlt / nFix)]);
 				libraryObject_ = InstPtr(new QuantExt::FlexiSwap(
-						type, fixN, fltN, *fixedSchedule, expand(fixedRate, nFix, 0.0, "FixedRate"), fixedDayCount,
-						*floatingSchedule, iborIndex, expand(gearing, nFlt, 1.0, "Gearing"), expand(spread, nFlt, 0.0, "Spread"),
-						std::vector<QuantLib::Real>(nFlt, QuantLib::Null<QuantLib::Real>()),
-						std::vector<QuantLib::Real>(nFlt, QuantLib::Null<QuantLib::Real>()), floatingDayCount,
-						expand(lowerNotionalBound, nFix, 0.0, "LowerNotionalBound"), optionPosition));
+						type, fixedNominal, floatingNominal, *fixedSchedule, fixedRate, fixedDayCount, *floatingSchedule, iborIndex,
+						gearing, spread, nullIfOmitted(cappedRate, floatingNominal.size()),
+						nullIfOmitted(flooredRate, floatingNominal.size()), floatingDayCount, lowerNotionalBound, optionPosition));
 		}
 
 		QleBalanceGuaranteedSwap::QleBalanceGuaranteedSwap(
@@ -97,17 +94,16 @@ namespace QuantLibAddin {
 				const shared_ptr<QuantLib::Schedule>& fixedSchedule, const std::vector<QuantLib::Real>& fixedRate,
 				const QuantLib::DayCounter& fixedDayCount, const shared_ptr<QuantLib::Schedule>& floatingSchedule,
 				const shared_ptr<QuantLib::IborIndex>& iborIndex, const std::vector<QuantLib::Real>& gearing,
-				const std::vector<QuantLib::Real>& spread, const QuantLib::DayCounter& floatingDayCount, bool permanent)
+				const std::vector<QuantLib::Real>& spread, const std::vector<QuantLib::Real>& cappedRate,
+				const std::vector<QuantLib::Real>& flooredRate, const QuantLib::DayCounter& floatingDayCount, bool permanent)
 		: Instrument(properties, permanent) {
 				std::vector<std::vector<QuantLib::Real> > tn(trancheNominals.rows());
 				for (QuantLib::Size i = 0; i < trancheNominals.rows(); ++i)
 						tn[i] = std::vector<QuantLib::Real>(trancheNominals.row_begin(i), trancheNominals.row_end(i));
-				QuantLib::Size nFix = fixedSchedule->size() - 1, nFlt = floatingSchedule->size() - 1;
 				libraryObject_ = InstPtr(new QuantExt::BalanceGuaranteedSwap(
-						type, tn, *nominalSchedule, referencedTranche, *fixedSchedule, expand(fixedRate, nFix, 0.0, "FixedRate"),
-						fixedDayCount, *floatingSchedule, iborIndex, expand(gearing, nFlt, 1.0, "Gearing"),
-						expand(spread, nFlt, 0.0, "Spread"), std::vector<QuantLib::Real>(nFlt, QuantLib::Null<QuantLib::Real>()),
-						std::vector<QuantLib::Real>(nFlt, QuantLib::Null<QuantLib::Real>()), floatingDayCount));
+						type, tn, *nominalSchedule, referencedTranche, *fixedSchedule, fixedRate, fixedDayCount, *floatingSchedule,
+						iborIndex, gearing, spread, nullIfOmitted(cappedRate, floatingSchedule->size() - 1),
+						nullIfOmitted(flooredRate, floatingSchedule->size() - 1), floatingDayCount));
 		}
 
 		QleRiskParticipationAgreement::QleRiskParticipationAgreement(

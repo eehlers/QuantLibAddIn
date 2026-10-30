@@ -52,7 +52,12 @@
 					<Parameter name='FixedNominal'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>fixed nominal, one or one per fixed period.</description>
+						<description>fixed nominal, one per fixed period.</description>
+					</Parameter>
+					<Parameter name='FloatNominal'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floating nominal, one per floating period.</description>
 					</Parameter>
 					<Parameter name='FixedSchedule'>
 						<type>QuantLib::Schedule</type>
@@ -62,7 +67,7 @@
 					<Parameter name='FixedRate'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>fixed rate, one or one per fixed period.</description>
+						<description>fixed rate, one per fixed period.</description>
 					</Parameter>
 					<Parameter name='FixedDayCounter' default='"Actual/360"'>
 						<type>QuantLib::DayCounter</type>
@@ -79,15 +84,25 @@
 						<tensorRank>scalar</tensorRank>
 						<description>IborIndex object ID.</description>
 					</Parameter>
-					<Parameter name='Gearing' default='std::vector&lt;double&gt;()'>
+					<Parameter name='Gearing'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>gearing, one or one per floating period.</description>
+						<description>gearing, one per floating period.</description>
 					</Parameter>
-					<Parameter name='Spread' default='std::vector&lt;double&gt;()'>
+					<Parameter name='Spread'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>spread, one or one per floating period.</description>
+						<description>spread, one per floating period.</description>
+					</Parameter>
+					<Parameter name='CappedRate' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>capped rate, one per floating period (omit for no caps).</description>
+					</Parameter>
+					<Parameter name='FlooredRate' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floored rate, one per floating period (omit for no floors).</description>
 					</Parameter>
 					<Parameter name='FloatDayCounter' default='"Actual/360"'>
 						<type>QuantLib::DayCounter</type>
@@ -97,7 +112,7 @@
 					<Parameter name='LowerNtlBound'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>lower notional bound, one or one per fixed period.</description>
+						<description>lower notional bound, one per fixed period.</description>
 					</Parameter>
 					<Parameter name='Position' default='"Long"'>
 						<type>QuantLib::Position::Type</type>
@@ -144,7 +159,7 @@
 					<Parameter name='FixedRate'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>fixed rate, one or one per fixed period.</description>
+						<description>fixed rate, one per fixed period.</description>
 					</Parameter>
 					<Parameter name='FixedDayCounter' default='"Actual/360"'>
 						<type>QuantLib::DayCounter</type>
@@ -161,15 +176,25 @@
 						<tensorRank>scalar</tensorRank>
 						<description>IborIndex object ID.</description>
 					</Parameter>
-					<Parameter name='Gearing' default='std::vector&lt;double&gt;()'>
+					<Parameter name='Gearing'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>gearing, one or one per floating period.</description>
+						<description>gearing, one per floating period.</description>
 					</Parameter>
-					<Parameter name='Spread' default='std::vector&lt;double&gt;()'>
+					<Parameter name='Spread'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>spread, one or one per floating period.</description>
+						<description>spread, one per floating period.</description>
+					</Parameter>
+					<Parameter name='CappedRate' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>capped rate, one per floating period (omit for no caps).</description>
+					</Parameter>
+					<Parameter name='FlooredRate' default='std::vector&lt;double&gt;()'>
+						<type>double</type>
+						<tensorRank>vector</tensorRank>
+						<description>floored rate, one per floating period (omit for no floors).</description>
 					</Parameter>
 					<Parameter name='FloatDayCounter' default='"Actual/360"'>
 						<type>QuantLib::DayCounter</type>

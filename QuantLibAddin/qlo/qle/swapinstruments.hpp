@@ -50,11 +50,13 @@ namespace QuantLibAddin {
 			public:
 				QleFlexiSwap(const QleSProps& properties, QuantLib::VanillaSwap::Type type,
 										 const std::vector<QuantLib::Real>& fixedNominal,
+										 const std::vector<QuantLib::Real>& floatingNominal,
 										 const boost::shared_ptr<QuantLib::Schedule>& fixedSchedule,
 										 const std::vector<QuantLib::Real>& fixedRate, const QuantLib::DayCounter& fixedDayCount,
 										 const boost::shared_ptr<QuantLib::Schedule>& floatingSchedule,
 										 const boost::shared_ptr<QuantLib::IborIndex>& iborIndex,
 										 const std::vector<QuantLib::Real>& gearing, const std::vector<QuantLib::Real>& spread,
+										 const std::vector<QuantLib::Real>& cappedRate, const std::vector<QuantLib::Real>& flooredRate,
 										 const QuantLib::DayCounter& floatingDayCount,
 										 const std::vector<QuantLib::Real>& lowerNotionalBound,
 										 QuantLib::Position::Type optionPosition, bool permanent);
@@ -73,6 +75,8 @@ namespace QuantLibAddin {
 																 const boost::shared_ptr<QuantLib::IborIndex>& iborIndex,
 																 const std::vector<QuantLib::Real>& gearing,
 																 const std::vector<QuantLib::Real>& spread,
+																 const std::vector<QuantLib::Real>& cappedRate,
+																 const std::vector<QuantLib::Real>& flooredRate,
 																 const QuantLib::DayCounter& floatingDayCount, bool permanent);
 		};
 
