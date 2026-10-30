@@ -194,18 +194,6 @@ namespace QuantLibAddin {
             bool permanent);
     };
 
-    class DatedOISRateHelper : public RateHelper {
-      public:
-        DatedOISRateHelper(
-            const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-            const QuantLib::Date& startDate,
-            const QuantLib::Date& endDate,
-            const QuantLib::Handle<QuantLib::Quote>& fixedRate,
-            const boost::shared_ptr<QuantLib::OvernightIndex>& overnightIndex,
-            const QuantLib::Handle<QuantLib::YieldTermStructure>& discount,
-            bool permanent);
-    };
-
     class OvernightIndexFutureRateHelper : public RateHelper {
     public:
         OvernightIndexFutureRateHelper(

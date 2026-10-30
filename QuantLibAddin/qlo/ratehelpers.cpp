@@ -271,18 +271,6 @@ namespace QuantLibAddin {
         quoteName_ = f(properties->getSystemProperty("FixedRate"));
     }
 
-    DatedOISRateHelper::DatedOISRateHelper(
-                        const shared_ptr<ValueObject>& properties,
-                        const QuantLib::Date& startDate,
-                        const QuantLib::Date& endDate,
-                        const QuantLib::Handle<QuantLib::Quote>& fixedRate,
-                        const shared_ptr<QuantLib::OvernightIndex>& overnightIndex,
-                        const QuantLib::Handle<QuantLib::YieldTermStructure>& discount,
-                        bool permanent)
-    : RateHelper(properties, permanent) {
-        QL_FAIL("DatedOISRateHelper has been removed from the ORE QuantLib fork.");
-    }
-
     OvernightIndexFutureRateHelper::OvernightIndexFutureRateHelper(
         const shared_ptr<ValueObject>& properties,
         const QuantLib::Handle<QuantLib::Quote>& price,

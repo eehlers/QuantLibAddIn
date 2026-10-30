@@ -512,7 +512,6 @@
     <ClCompile Include="qlo\btp.cpp" />
     <ClCompile Include="qlo\capfloor.cpp" />
     <ClCompile Include="qlo\cliquetoption.cpp" />
-    <ClCompile Include="qlo\dividendvanillaoption.cpp" />
     <ClCompile Include="qlo\europeanoption.cpp" />
     <ClCompile Include="qlo\forwardrateagreement.cpp" />
     <ClCompile Include="qlo\fxforward.cpp" />
@@ -876,7 +875,6 @@
     <ClInclude Include="qlo\btp.hpp" />
     <ClInclude Include="qlo\capfloor.hpp" />
     <ClInclude Include="qlo\cliquetoption.hpp" />
-    <ClInclude Include="qlo\dividendvanillaoption.hpp" />
     <ClInclude Include="qlo\europeanoption.hpp" />
     <ClInclude Include="qlo\forwardrateagreement.hpp" />
     <ClInclude Include="qlo\fxforward.hpp" />

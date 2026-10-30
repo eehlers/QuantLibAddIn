@@ -154,40 +154,6 @@
       </ParameterList>
     </Constructor>
 
-    <Constructor name='qlDividendVanillaOption'>
-      <libraryFunction>DividendVanillaOption</libraryFunction>
-      <SupportedPlatforms>
-        <!--SupportedPlatform name='Excel' calcInWizard='false'/-->
-        <SupportedPlatform name='Excel'/>
-        <SupportedPlatform name='Cpp'/>
-        <SupportedPlatform name='Calc'/>        
-      </SupportedPlatforms>
-      <ParameterList>
-        <Parameters>
-          <Parameter name='Payoff'>
-            <type>QuantLib::StrikedTypePayoff</type>
-            <tensorRank>scalar</tensorRank>
-            <description>StrikedTypePayoff object ID.</description>
-          </Parameter>
-          <Parameter name='Exercise'>
-            <type>QuantLib::Exercise</type>
-            <tensorRank>scalar</tensorRank>
-            <description>Exercise object ID.</description>
-          </Parameter>
-          <Parameter name='DividendDates' exampleValue ='1Y,2Y'>
-            <type>QuantLib::Date</type>
-            <tensorRank>vector</tensorRank>
-            <description>vector of dividend dates.</description>
-          </Parameter>
-          <Parameter name='Dividends' exampleValue ='0.01,0.01'>
-            <type>QuantLib::Real</type>
-            <tensorRank>vector</tensorRank>
-            <description>vector of dividends.</description>
-          </Parameter>
-        </Parameters>
-      </ParameterList>
-    </Constructor>
-
     <Constructor name='qlForwardVanillaOption'>
       <libraryFunction>ForwardVanillaOption</libraryFunction>
       <SupportedPlatforms>

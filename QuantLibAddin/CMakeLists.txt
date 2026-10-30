@@ -243,7 +243,6 @@ add_library(QuantLibObjects STATIC
     qlo/btp.cpp
     qlo/capfloor.cpp
     qlo/cliquetoption.cpp
-    qlo/dividendvanillaoption.cpp
     qlo/europeanoption.cpp
     qlo/forwardrateagreement.cpp
     qlo/fxforward.cpp

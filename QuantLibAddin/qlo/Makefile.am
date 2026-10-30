@@ -38,7 +38,6 @@ include_HEADERS = \
     date.hpp \
     defaultbasket.hpp \
     defaulttermstructures.hpp \
-    dividendvanillaoption.hpp \
     driftcalculators.hpp \
     europeanoption.hpp \
     evolutiondescription.hpp \
@@ -126,7 +125,6 @@ libQuantLibAddin_la_SOURCES = \
     date.cpp \
     defaultbasket.cpp \
     defaulttermstructures.cpp \
-    dividendvanillaoption.cpp \
     driftcalculators.cpp \
     europeanoption.cpp \
     evolutiondescription.cpp \

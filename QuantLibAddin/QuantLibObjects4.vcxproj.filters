@@ -321,9 +321,6 @@
     <ClCompile Include="qlo\cliquetoption.cpp">
       <Filter>Instruments</Filter>
     </ClCompile>
-    <ClCompile Include="qlo\dividendvanillaoption.cpp">
-      <Filter>Instruments</Filter>
-    </ClCompile>
     <ClCompile Include="qlo\europeanoption.cpp">
       <Filter>Instruments</Filter>
     </ClCompile>
@@ -1389,9 +1386,6 @@
       <Filter>Instruments</Filter>
     </ClInclude>
     <ClInclude Include="qlo\cliquetoption.hpp">
-      <Filter>Instruments</Filter>
-    </ClInclude>
-    <ClInclude Include="qlo\dividendvanillaoption.hpp">
       <Filter>Instruments</Filter>
     </ClInclude>
     <ClInclude Include="qlo\europeanoption.hpp">

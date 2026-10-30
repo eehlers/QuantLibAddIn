@@ -23,7 +23,6 @@
 #include <qlo/asianoption.hpp>
 #include <qlo/barrieroption.hpp>
 #include <qlo/cliquetoption.hpp>
-#include <qlo/dividendvanillaoption.hpp>
 #include <qlo/europeanoption.hpp>
 #include <qlo/forwardvanillaoption.hpp>
 #include <qlo/quantoforwardvanillaoption.hpp>

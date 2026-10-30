@@ -34,7 +34,6 @@
 #include <qlo/couponvectors.hpp>
 #include <qlo/curvestate.hpp>
 #include <qlo/date.hpp>
-#include <qlo/dividendvanillaoption.hpp>
 #include <qlo/driftcalculators.hpp>
 #include <qlo/europeanoption.hpp>
 #include <qlo/exercise.hpp>
