@@ -26,173 +26,20 @@
 <strong>Release X.YZ - MMMM YYYY</strong>
 
 - C++20 is now the minimum language standard (the same as ORE), on Windows and
-  Linux; QuantLib, QuantExt and the addin are built uniformly as C++20 and older
+  Linux; %QuantLib, %QuantExt and the addin are built uniformly as C++20 and older
   standards are rejected at configure time
 
-- Added QuantExt support via a nested ORE submodule, with QuantExt exports in
-  qle-prefixed function categories (qleindexes, qlecashflows, qleinstruments,
-  qlepricingengines, qleratehelpers); all QuantExt functions use the qle prefix
+- In the previous release we had the ORE fork of %QuantLib as a submodule, now
+  we have the entire ORE repo as a submodule, and from that we export both the
+  ORE fork of %QuantLib, and the %QuantExt module, using the qle prefix.
 
-- Exported QuantExt rate helpers: qleImmFraRateHelper; the overnight-indexed-swap
-  helpers qleOISRateHelper, qleDatedOISRateHelper and qleAverageOISRateHelper;
-  the basis helpers qleBasisTwoSwapHelper, qleSubPeriodsSwapHelper and
-  qleTenorBasisSwapHelper; and the cross-currency helpers
-  qleCrossCcyBasisSwapHelper, qleCrossCcyBasisMtMResetSwapHelper,
-  qleCrossCcyFixFloatSwapHelper and qleCrossCcyFixFloatMtMResetSwapHelper
+- Exported 904 %QuantExt functions, in categories rate helpers, indexes,
+  cashflows, instruments, pricing engines, models, yield/default/inflation/
+  volatility/correlation/price term structures, calendars, currencies, quotes
+  and math utilities, with example spreadsheets in directory
+  %QuantLibXL/StandaloneExamples/%QuantExt
 
-- Exported QuantExt math and utilities (qlemathutilities): quadratic and
-  log-quadratic interpolation; matrix exponential and logarithm, block
-  matrix inverse, incomplete matrix filling; Kendall rank correlation;
-  delta and delta-gamma VaR (normal, Cornish-Fisher, saddlepoint); traffic
-  light bounds and overlapping P&L decorrelation; barrier check; CPI
-  seasonalisation; new example workbook QuantExt/QuantExtMathUtilities.xlsx
-
-- Exported QuantExt models (qlemodels): IR LGM1F constant, piecewise
-  constant and piecewise linear, FX and equity Black-Scholes, IR Hull-White,
-  commodity Schwartz and IR CIR++ parametrizations; LinearGaussMarkovModel,
-  HwModel, CommoditySchwartzModel and CrossAssetModel; LGM implied yield
-  term structure; analytic LGM and HW swaption, CC-LGM FX option, cross
-  asset LGM equity option and Schwartz future option engines; normal SABR,
-  exact Bachelier implied volatility and transition matrix functions; model
-  inspectors; new example workbook QuantExt/QuantExtModels.xlsx
-
-- Exported further QuantExt pricing engines (qleengines): 38 engine
-  constructors covering discounting (deposit, FX forward, cross currency
-  swap, equity/commodity forward, risky/forward bond, bond TRS/future/repo,
-  payment, cash position), delta/gamma (swap, currency swap, FX forward,
-  European option, Black/Bachelier swaption), option (European, forward,
-  cash settled, digital American, barrier, double barrier, Barone-Adesi
-  Whaley, cash settled American, FX digital call spread, outperformance),
-  bond option, index CDS, credit linked swap, CPI cap/floor, commodity
-  swaption/APO/spread option and variance swap engines; new example workbook
-  QuantExt/QuantExtEngines.xlsx
-
-- Exported QuantExt swap instruments (qleswapinstruments):
-  qleFlexiSwap, qleBalanceGuaranteedSwap, qleRiskParticipationAgreement,
-  qleMultiCcyCompositeInstrument, qleMakeAverageOIS, qleMakeOISCapFloor,
-  qleFlexiSwapLowerNotionalBound, qleBalanceGuaranteedSwapTrancheNominals,
-  qleRiskParticipationAgreementMaturity, qleMultiCcyCompositeMultipliers and
-  qleAverageOISFixedRate; new example workbook
-  QuantExt/QuantExtSwapInstruments.xlsx
-
-- Exported QuantExt credit instruments (qlecreditinstruments):
-  qleCdsOption, qleIndexCreditDefaultSwap, qleIndexCdsOption,
-  qleMakeCreditDefaultSwap, qleCreditLinkedSwap, qleCdsOptionUnderlyingSpread,
-  qleIndexCdsUnderlyingNotionals, qleIndexCdsOptionUnderlyingNotional and
-  qleCreditLinkedSwapMaturity; new example workbook
-  QuantExt/QuantExtCreditInstruments.xlsx
-
-- Exported QuantExt option instruments (qleoptioninstruments):
-  qleCashSettledAmericanOption, qleCliquetOption, qleOutperformanceOption,
-  qleGenericSwaption, qleMultiLegOption, qlePairwiseVarianceSwap,
-  qleRebatedExercise, qleRebatedExerciseRebates, qleRebatedExercisePaymentDates,
-  qleCliquetValuationDates, qleOutperformanceOptionData,
-  qleMultiLegOptionMaturityDate and qlePairwiseVarianceSwapStrikes; new example
-  workbook QuantExt/QuantExtOptionInstruments.xlsx
-
-- Exported QuantExt bond-related instruments (qlebondinstruments):
-  qleMoneyMarketFuture, qleBondFuture, qleBondFutureOption, qleBondRepo,
-  qleForwardBond, qleBondTRS, qleBondOption, qleCallableBond, qleConvertibleBond,
-  qleMoneyMarketFutureDates, qleBondFutureContractNotional,
-  qleBondRepoSecurityMultiplier, qleBondTRSPriceNotional, qleCallableBondCallDates
-  and qleConvertibleBondConversionRatio; new example workbook
-  QuantExt/QuantExtBondInstruments.xlsx
-
-- Exported QuantExt basic instruments (qlebasicinstruments): qleDeposit,
-  qleFxForward, qlePayment, qleCashPosition, qleNullInstrument, qleEquityForward,
-  qleCommodityForward, qleVarianceSwap2, qleVanillaForwardOption,
-  qleCashSettledEuropeanOption, qleTenorBasisSwap, qleSubPeriodsSwap,
-  qleCrossCcySwap, qleCrossCcyBasisSwap, qleCrossCcyFixFloatSwap,
-  qleCrossCcyBasisMtMResetSwap, qleCrossCcyFixFloatMtMResetSwap, qleAverageOIS,
-  qleFixedBMASwap, qleBRLCdiSwap, qleDepositDates, qleFxForwardNominals,
-  qleCashPositionAmount and qleForwardQuantityStrike; new example workbook
-  QuantExt/QuantExtBasicInstruments.xlsx
-
-- Exported QuantExt inflation term structures and volatilities (qleinflation):
-  qleInterpolatedZeroInflationCurve, qleInterpolatedYoYInflationCurve,
-  qleSpreadedZeroInflationCurve, qleSpreadedYoYInflationCurve,
-  qleZeroInflationCurveObserverMoving, qleYoYInflationCurveObserverMoving,
-  qleConstantCPIVolatility, qleInterpolatedCPIVolatilitySurface,
-  qleSpreadedCPIVolatilitySurface, qleConstantYoYOptionletVolatility,
-  qleSpreadedYoYVolatilitySurface, qleDynamicYoYOptionletVolatilitySurface,
-  qleStrippedYoYInflationOptionletVol, qleZeroInflationTSZeroRate,
-  qleYoYInflationTSYoYRate, qleCPIVolatility and qleYoYOptionletVolatility; new
-  example workbook QuantExt/QuantExtInflation.xlsx
-
-- Exported QuantExt correlation and price term structures (qlecorrelation,
-  qlepricecurves): qleFlatCorrelation, qleInterpolatedCorrelationCurve,
-  qleSpreadedCorrelationCurve, qleNegativeCorrelation, qleCorrelationValue,
-  qleCorrelationTSCorrelation, qleInterpolatedPriceCurve,
-  qleSpreadedPriceTermStructure, qleCrossCurrencyPriceTermStructure,
-  qlePriceTermStructureAdapter, qleDerivedPriceQuote and qlePriceTSPrice; new
-  example workbook QuantExt/QuantExtCorrPrice.xlsx
-
-- Exported QuantExt credit and volatility term structures
-  (qledefaulttermstructures, qlevolatilities): qleAdjustedDefaultCurve,
-  qleHazardSpreadedDefaultCurve, qleImpliedDefaultCurve,
-  qleTermInterpolatedDefaultCurve, qleInterpolatedHazardRateCurve,
-  qleSurvivalProbabilityCurve, qleSurvivalProbabilityCurveFromYield,
-  qleSpreadedSurvivalProbabilityCurve, qleMultiSectionDefaultCurve,
-  qleGeneratorDefaultCurve, qleBlackInvertedVol, qleBlackMonotoneVarVol,
-  qleBlackVolConstantSpread, qleBlackVarianceCurve3,
-  qleBlackVarianceSurfaceMoneynessSpot, qleBlackVarianceSurfaceMoneynessForward,
-  qleBlackVarianceSurfaceSparse, qleFxBlackVannaVolgaSurface,
-  qleSpreadedBlackVolatilityCurve, qleBlackVolatilityWithATM,
-  qleSpreadedOptionletVolatility, qleOptionletCurve,
-  qleProxyOptionletVolatility and qleSwaptionVolatilityConstantSpread; new
-  example workbook QuantExt/QuantExtVolCredit.xlsx
-
-- Exported QuantExt yield term structures (qleyieldtermstructures):
-  qleDiscountRatioModifiedCurve, qleInterpolatedDiscountCurve,
-  qleInterpolatedDiscountCurve2, qleSpreadedDiscountCurve,
-  qleWeightedYieldTermStructure, qleBondYieldShiftedCurve,
-  qleEffectiveBondDiscountCurve, qleSpreadedIndexYieldCurve,
-  qleIborFallbackCurve, qleImpliedTermStructure, qleFlatForwardDividendCurve
-  and qleEquityAnnouncedDividends; added BRL CDI rate helpers
-  qleBRLCdiRateHelper and qleDatedBRLCdiRateHelper to qleratehelpers; new
-  example workbook QuantExt/QuantExtYieldCurves.xlsx
-
-- Exported QuantExt cashflows, legs and coupon pricers (qlecashflows):
-  qleOvernightLeg, qleAverageONLeg, qleSubPeriodsLeg, qleCmbLeg,
-  qleDurationAdjustedCmsLeg, qleEquityLeg, qleEquityMarginLeg, qleTRSLeg,
-  qleIndexedCouponLeg, qleScaledLeg, qleTypedCashFlowLeg,
-  qleZeroFixedCouponLeg, qleIborFraCouponLeg, qleInterpolatedIborLeg,
-  qleFixedRateFXLinkedNotionalLeg, the coupon pricers
-  qleOvernightIndexedCouponPricer, qleAverageONIndexedCouponPricer,
-  qleBlackOvernightIndexedCouponPricer, qleBlackAverageONIndexedCouponPricer,
-  qleBlackAverageBMACouponPricer, qleSubPeriodsCouponPricer,
-  qleBRLCdiCouponPricer, qleCmbCouponPricer,
-  qleBlackInterpolatedIborCouponPricer, qleBlackIborQuantoCouponPricer,
-  qleRangeAccrualPricerByCallSpread, qleDurationAdjustedCmsCouponTsrPricer,
-  and qleCashFlowsSumCashflows, qleCashFlowsCouponRates,
-  qleCashFlowsCouponDcfRates, qleCashFlowsSpreadNpv; new example workbook
-  QuantExt/QuantExtCashFlows.xlsx
-
-- Exported QuantExt indexes (qleindexes): the 52 QuantExt ibor, overnight and
-  term-rate indexes (qleCHFSaron, qleCORRA, qleSofrTerm, qleSoniaTerm,
-  qleSEKStibor, qleBRLCdi, ...), qleGenericIborIndex,
-  qleIborIndexWithFixingOverride, qleFallbackIborIndex,
-  qleFallbackOvernightIndex, qleInterpolatedIborIndex, qleBMAIndexWrapper,
-  qleGenericIndex, qleCompositeIndex, qleEquityIndex,
-  qleEquityIndexAddDividend, qleEquityIndexDividendsBetweenDates,
-  qleCompoEquityIndex, qleBondIndex, qleBondFuturesIndex, qleBondFutureQuote,
-  qleConstantMaturityBondIndex, the QuantExt CPI indexes (qleBEHICP, qleCACPI,
-  qleDECPI, qleDKCPI, qleESCPI, qleFRCPI, qleSECPI), qleCommoditySpotIndex and
-  qleCommodityFuturesIndex; new example workbook QuantExt/QuantExtIndexes.xlsx
-
-- Exported QuantExt calendars, currencies, time utilities and quotes
-  (qlecalendars, qlequotes, qletime): qleFxCurrencySettlementRule,
-  qleFxSettlementConvention, qleFxSpotDate, qleFxShortDates,
-  qleFxSettlementConventionMaxLag, qlePeriodToTime, qleImplyIndexTerm,
-  qleLowerDate, qleTenorFromLength, qleDaylightSavingCorrection,
-  qleDateFromTime, qleLastWeekday, qleLogQuote, qleExceptionQuote,
-  qleAmendedCalendar and qleConfigurableCurrency; added the QuantExt calendars
-  (including ICE, CME, WMR, Switzerland::SIX and RussiaModified), the
-  currencies AOA, EGP, ETB, GHS, KES, MAD, MUR, TND, UGX, XOF, ZMW, XAU, XAG,
-  XPT and XPD, and the Month and Year day counters; new example workbook
-  QuantExt/QuantExtTimeCalendars.xlsx
-
-- Added optional index-given flags to the QuantExt rate helpers
+- Added optional index-given flags to the %QuantExt rate helpers
   (OnIndexGiven for qleOISRateHelper and qleAverageOISRateHelper,
   PayIndexGiven/ReceiveIndexGiven for qleTenorBasisSwapHelper,
   LongIndexGiven/ShortIndexGiven for qleBasisTwoSwapHelper); the default TRUE
@@ -209,19 +56,10 @@
 
 - Added the 30/360 (USA) day counter
 
-- Exported QuantExt FX and cross-currency swap functionality: qleFxIndex (FX
-  spot quote, optional source/target discount curves for forecasting; fixings
-  managed with the existing qlIndex functions) with the qleFxIndexSourceCurrency
-  and qleFxIndexTargetCurrency inspectors; qleFXLinkedCashFlowLeg and
-  qleFloatingRateFXLinkedNotionalLeg; qleCurrencySwap (multi-leg, with physical
-  settlement and resettable flags) with the qleCurrencySwapLegNPV,
-  qleCurrencySwapInCcyLegNPV and qleCurrencySwapLegCurrency inspectors; and
-  qleDiscountingCurrencySwapEngine
-
 <strong>Release 1.42
 
 - Added qlRiskyBondEngine pricing engine, qlFraAmount FRA payoff function, and renamed qlFRAforwardRate
-  to qlFraForwardRate; removed qlFixedRateBond2: deleted the QuantLibAddin wrapper constructor that accepted
+  to qlFraForwardRate; removed qlFixedRateBond2: deleted the %QuantLibAddin wrapper constructor that accepted
   a vector of InterestRate objects as coupons, on the grounds that the same bond can be constructed via the
   simpler qlFixedRateBond interface which takes raw Rate values and a DayCounter directly (thanks to Francois Botha)
 
@@ -246,45 +84,9 @@
 - Visual Studio project files: Redirect Debug PDB output to OutDir to avoid
   mspdbsrv post-build copy lock
 
-- Updated for compatibility with the ORE fork of QuantLib:
-
-  - qlCalendarHolidayList: Calendar::holidayList() changed from static to instance
-    method; updated gensrc metadata from Procedure/alias to EnumerationMember
-
-  - qlCalendarAdvance: Calendar::advance() gained an optional 5th parameter;
-    suppressed in gensrc metadata and reimplemented manually in manual.cpp /
-    loop_calendar_manual.hpp with the correct cmf5 bind signature
-
-  - qlBondAtmRateFromYieldTermStructure, qlBondYieldFromCleanPrice,
-    qlBondZSpreadFromCleanPrice: BondFunctions now requires Bond::Price wrapper
-    for clean price arguments; suppressed in gensrc metadata (bonds.xml)
-
-  - qlModelG2Calibrate, qlOneFactorAffineModelCalibrate: CalibratedModel::calibrate()
-    now takes CalibrationHelper instead of BlackCalibrationHelper; suppressed in
-    gensrc metadata (calibrationhelpers.xml)
-
-  - qlFRAforwardValue, qlFRAspotValue: ForwardRateAgreement::forwardValue() and
-    spotValue() removed; suppressed in gensrc metadata (forwardrateagreement.xml)
-
-  - qlBucketAnalysis, qlBucketAnalysisDelta, qlBucketAnalysisDelta2:
-    SensitivityAnalysis and underlying bucket analysis removed; suppressed in
-    gensrc metadata (quotes.xml); enum definition removed from QuantLibAddin
-
-  - qlRiskyFixedBond: QuantLib::RiskyFixedBond removed; suppressed in gensrc
-    metadata (credit.xml); class commented out in credit.hpp/credit.cpp
-
-  - qlCaAsianOption, qlDaAsianOption: confirmed working under the ORE fork;
-    no changes required
-
-  - OvernightIndexedSwap::Type collapsed into VanillaSwap::Type (both are
-    Swap::Type); removed duplicate registration from enumeratedtypes.xml,
-    types.xml, and overnightindexedswap.xml to avoid heap corruption on unload
-
-  - CmsMarketCalibration: updated include from swaptionvolcube1.hpp to
-    sabrswaptionvolatilitycube.hpp in gensrc metadata (cmsmarketcalibration.xml)
-
-  - swaptionvolstructure.cpp, dividendvanillaoption.cpp, credit.cpp: updated for
-    renamed/removed QuantLib classes
+- Updated for compatibility with the ORE fork of %QuantLib: adapted functions to
+  changed %QuantLib interfaces (e.g. qlCalendarAdvance, qlCalendarHolidayList)
+  and suppressed functions whose underlying %QuantLib classes were removed
 
 <strong>Release 1.22.0 - May 2021</strong>
 
