@@ -77,7 +77,7 @@
 						<description>strike (spread or price); default uses the CDS running spread.</description>
 					</Parameter>
 					<Parameter name='StrikeType' default='"Spread"'>
-						<type>string</type>
+						<type>QuantExt::CdsOption::StrikeType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Spread or Price.</description>
 					</Parameter>
@@ -186,7 +186,7 @@
 						<description>strike (spread or price).</description>
 					</Parameter>
 					<Parameter name='StrikeType' default='"Spread"'>
-						<type>string</type>
+						<type>QuantExt::CdsOption::StrikeType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Spread or Price.</description>
 					</Parameter>
@@ -295,7 +295,7 @@
 						<description>TRUE for paid legs, one per leg.</description>
 					</Parameter>
 					<Parameter name='LegTypes'>
-						<type>string</type>
+						<type>QuantExt::CreditLinkedSwap::LegType</type>
 						<tensorRank>vector</tensorRank>
 						<description>IndependentPayments, ContingentPayments, DefaultPayments or RecoveryPayments, one per leg.</description>
 					</Parameter>
@@ -310,7 +310,7 @@
 						<description>fixed recovery rate.</description>
 					</Parameter>
 					<Parameter name='DefaultPayTime' default='"atDefault"'>
-						<type>string</type>
+						<type>QuantLib::CreditDefaultSwap::ProtectionPaymentTime</type>
 						<tensorRank>scalar</tensorRank>
 						<description>atDefault, atPeriodEnd or atMaturity.</description>
 					</Parameter>
@@ -639,7 +639,7 @@
 						<description>TRUE to settle accrual on default.</description>
 					</Parameter>
 					<Parameter name='ProtectionPaymentTime' default='"atDefault"'>
-						<type>string</type>
+						<type>QuantLib::CreditDefaultSwap::ProtectionPaymentTime</type>
 						<tensorRank>scalar</tensorRank>
 						<description>atDefault, atPeriodEnd or atMaturity.</description>
 					</Parameter>

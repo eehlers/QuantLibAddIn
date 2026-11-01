@@ -252,7 +252,7 @@ namespace QuantLibAddin {
 																			 const std::vector<QuantLib::Real>& nominals,
 																			 const QuantLib::DayCounter& paymentDayCounter,
 																			 QuantLib::BusinessDayConvention paymentConvention,
-																			 const std::string& type,
+																			 QuantExt::SubPeriodsCoupon1::Type type,
 																			 const std::vector<QuantLib::Real>& gearings,
 																			 const std::vector<QuantLib::Real>& spreads,
 																			 const QuantLib::Calendar& paymentCalendar,
@@ -260,16 +260,12 @@ namespace QuantLibAddin {
 																			 bool permanent)
 		: Leg(properties, permanent)
 		{
-				QuantExt::SubPeriodsCoupon1::Type t;
-				if (type == "Averaging") t = QuantExt::SubPeriodsCoupon1::Averaging;
-				else if (type == "Compounding") t = QuantExt::SubPeriodsCoupon1::Compounding;
-				else QL_FAIL("SubPeriods type '" << type << "' not recognised (Averaging, Compounding)");
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(
 						QuantExt::SubPeriodsLeg1(*schedule, index)
 								.withNotionals(nominals)
 								.withPaymentDayCounter(paymentDayCounter)
 								.withPaymentAdjustment(paymentConvention)
-								.withType(t)
+								.withType(type)
 								.withGearings(gearings)
 								.withSpreads(spreads)
 								.withPaymentCalendar(paymentCalendar)
@@ -472,22 +468,14 @@ namespace QuantLibAddin {
 		QleTypedCashFlowLeg::QleTypedCashFlowLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 																						 const std::vector<QuantLib::Real>& amounts,
 																						 const std::vector<QuantLib::Date>& dates,
-																						 const std::string& type,
+																						 QuantExt::TypedCashFlow::Type type,
 																						 bool permanent)
 		: Leg(properties, permanent)
 		{
 				QL_REQUIRE(amounts.size() == dates.size(), "Amounts (" << amounts.size() << ") and Dates (" << dates.size() << ") must have the same size");
-				typedef QuantExt::TypedCashFlow::Type T;
-				T t;
-				if (type == "Interest") t = T::Interest;
-				else if (type == "Notional") t = T::Notional;
-				else if (type == "Fee") t = T::Fee;
-				else if (type == "Premium") t = T::Premium;
-				else if (type == "Unspecified" || type.empty()) t = T::Unspecified;
-				else QL_FAIL("TypedCashFlow type '" << type << "' not recognised (Interest, Notional, Fee, Premium, Unspecified)");
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg());
 				for (QuantLib::Size i = 0; i < amounts.size(); ++i)
-						libraryObject_->push_back(boost::shared_ptr<QuantLib::CashFlow>(new QuantExt::TypedCashFlow(amounts[i], dates[i], t)));
+						libraryObject_->push_back(boost::shared_ptr<QuantLib::CashFlow>(new QuantExt::TypedCashFlow(amounts[i], dates[i], type)));
 		}
 
 		QleZeroFixedCouponLeg::QleZeroFixedCouponLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
@@ -527,7 +515,7 @@ namespace QuantLibAddin {
 								QuantLib::Real notional,
 								QuantLib::Real fixedRate,
 								const QuantLib::DayCounter& paymentDayCounter,
-								const std::string& interpolation,
+								QuantLib::CPI::InterpolationType interpolation,
 								bool subtractInflationNominal,
 								QuantLib::Real cap,
 								QuantLib::Real floor,
@@ -538,14 +526,9 @@ namespace QuantLibAddin {
 		{
 				boost::shared_ptr<QuantLib::ZeroInflationIndex> zi = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
 				QL_REQUIRE(zi, "index is not a ZeroInflationIndex");
-				QuantLib::CPI::InterpolationType it;
-				if (interpolation == "Flat") it = QuantLib::CPI::Flat;
-				else if (interpolation == "Linear") it = QuantLib::CPI::Linear;
-				else if (interpolation == "AsIndex") it = QuantLib::CPI::AsIndex;
-				else QL_FAIL("CPI interpolation '" << interpolation << "' not recognised (Flat, Linear, AsIndex)");
 				QuantExt::CPILeg builder(*schedule, zi, rateCurve, baseCPI, observationLag);
 				builder.withNotionals(notional).withFixedRates(fixedRate).withPaymentDayCounter(paymentDayCounter)
-						.withObservationInterpolation(it).withSubtractInflationNominal(subtractInflationNominal);
+						.withObservationInterpolation(interpolation).withSubtractInflationNominal(subtractInflationNominal);
 				bool hasOption = cap != QuantLib::Null<QuantLib::Real>() || floor != QuantLib::Null<QuantLib::Real>();
 				if (cap != QuantLib::Null<QuantLib::Real>()) builder.withCaps(cap).withFinalFlowCap(cap);
 				if (floor != QuantLib::Null<QuantLib::Real>()) builder.withFloors(floor).withFinalFlowFloor(floor);
@@ -573,7 +556,7 @@ namespace QuantLibAddin {
 		QleYoYInflationLeg::QleYoYInflationLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 				const boost::shared_ptr<QuantLib::Schedule>& schedule, const QuantLib::Calendar& paymentCalendar,
 				const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& observationLag,
-				const std::string& interpolation, const std::vector<QuantLib::Real>& notionals,
+				QuantLib::CPI::InterpolationType interpolation, const std::vector<QuantLib::Real>& notionals,
 				const QuantLib::DayCounter& paymentDayCounter, QuantLib::BusinessDayConvention paymentAdjustment,
 				QuantLib::Natural fixingDays, QuantLib::Real gearing, QuantLib::Real spread,
 				QuantLib::Real cap, QuantLib::Real floor, const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
@@ -583,12 +566,7 @@ namespace QuantLibAddin {
 		{
 				boost::shared_ptr<QuantLib::YoYInflationIndex> yi = boost::dynamic_pointer_cast<QuantLib::YoYInflationIndex>(index);
 				QL_REQUIRE(yi, "index is not a YoYInflationIndex (see qleYoYInflationIndexWrapper)");
-				QuantLib::CPI::InterpolationType it;
-				if (interpolation == "Flat") it = QuantLib::CPI::Flat;
-				else if (interpolation == "Linear") it = QuantLib::CPI::Linear;
-				else if (interpolation == "AsIndex") it = QuantLib::CPI::AsIndex;
-				else QL_FAIL("CPI interpolation '" << interpolation << "' not recognised (Flat, Linear, AsIndex)");
-				QuantExt::yoyInflationLeg builder(*schedule, paymentCalendar, yi, observationLag, it);
+				QuantExt::yoyInflationLeg builder(*schedule, paymentCalendar, yi, observationLag, interpolation);
 				builder.withNotionals(notionals).withPaymentDayCounter(paymentDayCounter).withPaymentAdjustment(paymentAdjustment)
 						.withFixingDays(fixingDays).withGearings(gearing).withSpreads(spread).withRateCurve(rateCurve)
 						.withInflationNotional(addInflationNotional);
@@ -615,17 +593,12 @@ namespace QuantLibAddin {
 		}
 
 		QleYoYInflationCapFloor::QleYoYInflationCapFloor(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-				const std::string& capFloorType, const QuantLib::Leg& yoyLeg,
+				QuantLib::YoYInflationCapFloor::Type capFloorType, const QuantLib::Leg& yoyLeg,
 				const std::vector<QuantLib::Rate>& capRates, const std::vector<QuantLib::Rate>& floorRates, bool permanent)
 		: Instrument(properties, permanent)
 		{
-				QuantLib::YoYInflationCapFloor::Type type;
-				if (capFloorType == "Cap") type = QuantLib::YoYInflationCapFloor::Cap;
-				else if (capFloorType == "Floor") type = QuantLib::YoYInflationCapFloor::Floor;
-				else if (capFloorType == "Collar") type = QuantLib::YoYInflationCapFloor::Collar;
-				else QL_FAIL("cap/floor type '" << capFloorType << "' not recognised (Cap, Floor, Collar)");
 				libraryObject_ = boost::shared_ptr<QuantLib::Instrument>(
-						new QuantLib::YoYInflationCapFloor(type, yoyLeg, capRates, floorRates));
+						new QuantLib::YoYInflationCapFloor(capFloorType, yoyLeg, capRates, floorRates));
 		}
 
 		QleInterpolatedIborLeg::QleInterpolatedIborLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
@@ -681,13 +654,9 @@ namespace QuantLibAddin {
 		}
 
 		QleAverageONIndexedCouponPricer::QleAverageONIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-																																		 const std::string& approximation, bool permanent)
+																																		 QuantExt::AverageONIndexedCouponPricer::Approximation approximation, bool permanent)
 		: FloatingRateCouponPricer(properties, permanent) {
-				QuantExt::AverageONIndexedCouponPricer::Approximation a;
-				if (approximation == "Takada") a = QuantExt::AverageONIndexedCouponPricer::Takada;
-				else if (approximation == "None") a = QuantExt::AverageONIndexedCouponPricer::None;
-				else QL_FAIL("Approximation '" << approximation << "' not recognised (Takada, None)");
-				libraryObject_ = boost::shared_ptr<QuantLib::FloatingRateCouponPricer>(new QuantExt::AverageONIndexedCouponPricer(a));
+				libraryObject_ = boost::shared_ptr<QuantLib::FloatingRateCouponPricer>(new QuantExt::AverageONIndexedCouponPricer(approximation));
 		}
 
 		QleBlackOvernightIndexedCouponPricer::QleBlackOvernightIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
@@ -728,15 +697,11 @@ namespace QuantLibAddin {
 
 		QleBlackInterpolatedIborCouponPricer::QleBlackInterpolatedIborCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 																																							 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
-																																							 const std::string& timingAdjustment,
+																																							 QuantExt::BlackInterpolatedIborCouponPricer::TimingAdjustment timingAdjustment,
 																																							 const QuantLib::Handle<QuantLib::Quote>& correlation,
 																																							 bool permanent)
 		: FloatingRateCouponPricer(properties, permanent) {
-				QuantExt::BlackInterpolatedIborCouponPricer::TimingAdjustment ta;
-				if (timingAdjustment == "Black76") ta = QuantExt::BlackInterpolatedIborCouponPricer::Black76;
-				else if (timingAdjustment == "BivariateLognormal") ta = QuantExt::BlackInterpolatedIborCouponPricer::BivariateLognormal;
-				else QL_FAIL("TimingAdjustment '" << timingAdjustment << "' not recognised (Black76, BivariateLognormal)");
-				libraryObject_ = boost::shared_ptr<QuantLib::FloatingRateCouponPricer>(new QuantExt::BlackInterpolatedIborCouponPricer(vol, ta, correlation));
+				libraryObject_ = boost::shared_ptr<QuantLib::FloatingRateCouponPricer>(new QuantExt::BlackInterpolatedIborCouponPricer(vol, timingAdjustment, correlation));
 		}
 
 		QleBlackIborQuantoCouponPricer::QleBlackIborQuantoCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,

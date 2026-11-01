@@ -97,7 +97,7 @@
 						<description>price spread quotes (IDs or numbers).</description>
 					</Parameter>
 					<Parameter name='RollDown' default='"Forward"'>
-						<type>string</type>
+						<type>QuantExt::PriceCurveRollDown</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Forward or Spot.</description>
 					</Parameter>

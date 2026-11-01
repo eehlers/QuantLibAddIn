@@ -367,7 +367,7 @@
 						<description>cap/floor start date (empty: evaluation date).</description>
 					</Parameter>
 					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
-						<type>string</type>
+						<type>QuantLib::VolatilityType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>ShiftedLognormal or Normal.</description>
 					</Parameter>
@@ -389,7 +389,7 @@
 			<ParameterList>
 				<Parameters>
 					<Parameter name='QuotePref' default='"CapFloor"'>
-						<type>string</type>
+						<type>QuantExt::PriceQuotePreference</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Cap, Floor or CapFloor: which quotes take priority where both exist.</description>
 					</Parameter>
@@ -552,7 +552,7 @@
 						<description>index frequency.</description>
 					</Parameter>
 					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
-						<type>string</type>
+						<type>QuantLib::VolatilityType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>ShiftedLognormal or Normal.</description>
 					</Parameter>
@@ -613,7 +613,7 @@
 						<description>source YoYOptionletVolatilitySurface object ID.</description>
 					</Parameter>
 					<Parameter name='DecayMode' default='"ConstantVariance"'>
-						<type>string</type>
+						<type>QuantExt::ReactionToTimeDecay</type>
 						<tensorRank>scalar</tensorRank>
 						<description>ConstantVariance or ForwardForwardVariance.</description>
 					</Parameter>
@@ -675,7 +675,7 @@
 						<description>optionlet volatilities (dates x strikes).</description>
 					</Parameter>
 					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
-						<type>string</type>
+						<type>QuantLib::VolatilityType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>ShiftedLognormal or Normal.</description>
 					</Parameter>

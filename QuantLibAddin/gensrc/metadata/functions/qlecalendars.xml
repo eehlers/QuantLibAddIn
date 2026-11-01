@@ -84,7 +84,7 @@
 						<description>closest-rounding precision; negative for no rounding.</description>
 					</Parameter>
 					<Parameter name='CurrencyType' default='"Major"'>
-						<type>string</type>
+						<type>QuantExt::ConfigurableCurrency::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Major, Metal or Crypto.</description>
 					</Parameter>

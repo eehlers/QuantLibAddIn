@@ -36,6 +36,7 @@
 #include <ql/time/date.hpp>
 #include <ql/termstructures/inflationtermstructure.hpp>
 #include <vector>
+#include <ql/quotes/deltavolquote.hpp>
 
 namespace QuantLibAddin {
 
@@ -72,10 +73,10 @@ namespace QuantLibAddin {
 		QuantLib::Real qleDeseasonalizeCPI(const QuantLib::Date& observationDate, QuantLib::Real cpi,
 				const QuantLib::Handle<QuantLib::ZeroInflationTermStructure>& ts);
 
-		QuantLib::Real qleGetStrikeFromDelta(QuantLib::Option::Type optionType, QuantLib::Real delta, const std::string& deltaType,
+		QuantLib::Real qleGetStrikeFromDelta(QuantLib::Option::Type optionType, QuantLib::Real delta, QuantLib::DeltaVolQuote::DeltaType deltaType,
 				QuantLib::Real spot, QuantLib::Real domDiscount, QuantLib::Real forDiscount,
 				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real t, QuantLib::Real accuracy);
-		QuantLib::Real qleGetAtmStrike(const std::string& deltaType, const std::string& atmType,
+		QuantLib::Real qleGetAtmStrike(QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType,
 				QuantLib::Real spot, QuantLib::Real domDiscount, QuantLib::Real forDiscount,
 				const QuantLib::Handle<QuantLib::BlackVolTermStructure>& vol, QuantLib::Real t, QuantLib::Real accuracy, QuantLib::Size maxIterations);
 		QuantLib::Real qleConvertSwaptionVolatility(const QuantLib::Date& asof, const QuantLib::Period& optionTenor, const QuantLib::Period& swapTenor,

@@ -333,7 +333,7 @@
 			<ParameterList>
 				<Parameters>
 					<Parameter name='MatrixType' default='"Generator"'>
-						<type>string</type>
+						<type>QuantExt::GeneratorDefaultProbabilityTermStructure::MatrixType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Generator, or Transition (annual; requires ORE built with Eigen).</description>
 					</Parameter>

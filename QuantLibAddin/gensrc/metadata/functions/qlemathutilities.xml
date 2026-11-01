@@ -597,7 +597,7 @@
 						<description>delta.</description>
 					</Parameter>
 					<Parameter name='DeltaType' default='"Spot"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>delta type: Spot, Fwd, PaSpot or PaFwd.</description>
 					</Parameter>
@@ -649,12 +649,12 @@
 			<ParameterList>
 				<Parameters>
 					<Parameter name='DeltaType' default='"Spot"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>delta type: Spot, Fwd, PaSpot or PaFwd.</description>
 					</Parameter>
 					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>ATM type: AtmSpot, AtmFwd, AtmDeltaNeutral, AtmVegaMax, AtmGammaMax, AtmPutCall50.</description>
 					</Parameter>

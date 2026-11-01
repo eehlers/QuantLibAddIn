@@ -35,6 +35,7 @@
 
 #include <string>
 #include <vector>
+#include <qle/termstructures/dynamicstype.hpp>
 
 namespace QuantLibAddin {
 
@@ -103,7 +104,7 @@ namespace QuantLibAddin {
 			public:
 				QleSpreadedPriceTermStructure(const QleProps& properties, const QlePriceHandle& reference,
 						const std::vector<QuantLib::Date>& dates, const std::vector<QleQuoteHandle>& spreads,
-						const std::string& rollDown, const std::string& interpolation, bool permanent);
+						QuantExt::PriceCurveRollDown rollDown, const std::string& interpolation, bool permanent);
 		};
 
 		class QleCrossCurrencyPriceTermStructure : public PriceTermStructure {

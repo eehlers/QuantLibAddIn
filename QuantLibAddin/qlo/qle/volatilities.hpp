@@ -45,6 +45,15 @@
 #include <qle/termstructures/creditvolcurve.hpp>
 #include <string>
 #include <vector>
+#include <ql/exercise.hpp>
+#include <ql/option.hpp>
+#include <ql/quotes/deltavolquote.hpp>
+#include <ql/termstructures/volatility/volatilitytype.hpp>
+#include <qle/termstructures/generatordefaulttermstructure.hpp>
+#include <qle/termstructures/capfloortermvolsurface.hpp>
+#include <qle/termstructures/blackvolsurfaceabsolute.hpp>
+#include <qle/termstructures/blackvolsurfacebfrr.hpp>
+#include <qle/termstructures/blackvolsurfacedelta.hpp>
 
 namespace QuantLibAddin {
 
@@ -121,7 +130,7 @@ namespace QuantLibAddin {
 
 		class QleGeneratorDefaultCurve : public DefaultProbabilityTermStructure {
 			public:
-				QleGeneratorDefaultCurve(const QleProps& properties, const std::string& matrixType,
+				QleGeneratorDefaultCurve(const QleProps& properties, QuantExt::GeneratorDefaultProbabilityTermStructure::MatrixType matrixType,
 						const QuantLib::Matrix& matrix, QuantLib::Size initialState, const QuantLib::Date& referenceDate,
 						const QuantLib::DayCounter& dayCounter, bool permanent);
 		};
@@ -234,7 +243,7 @@ namespace QuantLibAddin {
 				QleOptionletCurve(const QleProps& properties, const std::vector<QuantLib::Date>& dates,
 						const std::vector<QuantLib::Real>& vols, QuantLib::BusinessDayConvention bdc,
 						const QuantLib::DayCounter& dayCounter, const QuantLib::Calendar& calendar,
-						const std::string& volatilityType, QuantLib::Real displacement, bool flatFirstPeriod,
+						QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool flatFirstPeriod,
 						bool permanent);
 		};
 
@@ -276,7 +285,7 @@ namespace QuantLibAddin {
 						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc,
 						const std::vector<QuantLib::Period>& optionTenors, const std::vector<QuantLib::Rate>& strikes,
 						const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dc,
-						const std::string& interpolation, bool permanent);
+						QuantExt::CapFloorTermVolSurfaceExact::InterpolationMethod interpolation, bool permanent);
 		};
 
 		class QleOptionletStripper1 : public OptionletStripper {
@@ -285,7 +294,7 @@ namespace QuantLibAddin {
 						const boost::shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface,
 						const boost::shared_ptr<QuantLib::IborIndex>& index, QuantLib::Rate switchStrike,
 						QuantLib::Real accuracy, QuantLib::Natural maxIterations, const QleYtsHandle& discount,
-						const std::string& volatilityType, QuantLib::Real displacement, bool permanent);
+						QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent);
 		};
 
 		class QleStrippedOptionletAdapter : public OptionletVolatilityStructure {
@@ -302,9 +311,9 @@ namespace QuantLibAddin {
 						const std::vector<std::vector<QuantLib::Real> >& vols, const QuantLib::DayCounter& dayCounter,
 						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, QuantLib::Natural spotDays,
 						const QuantLib::Calendar& spotCalendar, const QleYtsHandle& domTS, const QleYtsHandle& forTS,
-						const std::string& deltaType, const std::string& atmType, const std::string& switchTenor,
-						const std::string& longTermDeltaType, const std::string& longTermAtmType,
-						const std::string& smileInterpolation, bool flatExtrapolation, bool permanent);
+						QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType, const std::string& switchTenor,
+						QuantLib::DeltaVolQuote::DeltaType longTermDeltaType, QuantLib::DeltaVolQuote::AtmType longTermAtmType,
+						QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation smileInterpolation, bool flatExtrapolation, bool permanent);
 		};
 
 		class QleBlackVolatilitySurfaceDelta : public BlackVolTermStructure {
@@ -314,9 +323,9 @@ namespace QuantLibAddin {
 						const std::vector<QuantLib::Real>& callDeltas, bool hasAtm,
 						const std::vector<std::vector<QuantLib::Real> >& vols, const QuantLib::DayCounter& dayCounter,
 						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, const QleYtsHandle& domTS,
-						const QleYtsHandle& forTS, const std::string& deltaType, const std::string& atmType,
-						const std::string& switchTenor, const std::string& longTermDeltaType,
-						const std::string& longTermAtmType, const std::string& interpolation, bool flatStrikeExtrapolation,
+						const QleYtsHandle& forTS, QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType,
+						const std::string& switchTenor, QuantLib::DeltaVolQuote::DeltaType longTermDeltaType,
+						QuantLib::DeltaVolQuote::AtmType longTermAtmType, QuantExt::InterpolatedSmileSection::InterpolationMethod interpolation, bool flatStrikeExtrapolation,
 						bool permanent);
 		};
 
@@ -329,9 +338,9 @@ namespace QuantLibAddin {
 						const std::vector<QuantLib::Real>& atmQuotes, const QuantLib::DayCounter& dayCounter,
 						const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, QuantLib::Natural spotDays,
 						const QuantLib::Calendar& spotCalendar, const QleYtsHandle& domTS, const QleYtsHandle& forTS,
-						const std::string& deltaType, const std::string& atmType, const std::string& switchTenor,
-						const std::string& longTermDeltaType, const std::string& longTermAtmType,
-						const std::string& rrInFavorOf, bool butterflyIsBrokerStyle, const std::string& smileInterpolation,
+						QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType, const std::string& switchTenor,
+						QuantLib::DeltaVolQuote::DeltaType longTermDeltaType, QuantLib::DeltaVolQuote::AtmType longTermAtmType,
+						QuantLib::Option::Type rrInFavorOf, bool butterflyIsBrokerStyle, QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation smileInterpolation,
 						bool permanent);
 		};
 
@@ -397,7 +406,7 @@ namespace QuantLibAddin {
 						const boost::shared_ptr<QuantExt::EquityIndex2>& equityIndex,
 						const boost::shared_ptr<QuantLib::TermStructure>& callSurface,
 						const boost::shared_ptr<QuantLib::TermStructure>& putSurface, const QuantLib::Calendar& calendar,
-						const QuantLib::DayCounter& dayCounter, const std::string& exerciseType, bool preferOutOfTheMoney,
+						const QuantLib::DayCounter& dayCounter, QuantLib::Exercise::Type exerciseType, bool preferOutOfTheMoney,
 						bool permanent);
 		};
 
@@ -407,12 +416,12 @@ namespace QuantLibAddin {
 		std::vector<QuantLib::Real> qleEquityForwardCurveStripperForwards(
 				const boost::shared_ptr<QuantLib::TermStructure>& callSurface,
 				const boost::shared_ptr<QuantLib::TermStructure>& putSurface, const QleYtsHandle& forecastCurve,
-				const QleQuoteHandle& spot, const std::string& exerciseType);
+				const QleQuoteHandle& spot, QuantLib::Exercise::Type exerciseType);
 
 		std::vector<QuantLib::Real> qleVannaVolgaSmileVolatility(QuantLib::Real spot, QuantLib::Real rd,
 				QuantLib::Real rf, QuantLib::Time t, QuantLib::Real atmVol, QuantLib::Real rr, QuantLib::Real bf,
-				const std::vector<QuantLib::Real>& strikes, bool firstApprox, const std::string& atmType,
-				const std::string& deltaType, QuantLib::Real delta);
+				const std::vector<QuantLib::Real>& strikes, bool firstApprox, QuantLib::DeltaVolQuote::AtmType atmType,
+				QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::Real delta);
 
 		std::vector<std::vector<ObjectHandler::property_t> > qleBlackVolatilitySurfaceBFRRSmileStatus(
 				const boost::shared_ptr<QuantLib::BlackVolTermStructure>& surface);
@@ -439,7 +448,7 @@ namespace QuantLibAddin {
 						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 						const std::vector<QuantLib::Date>& expiries, const std::vector<QuantLib::Period>& terms,
 						const std::vector<QuantLib::Real>& strikes, const std::vector<QleQuoteHandle>& vols,
-						const std::string& type, bool permanent);
+						QuantExt::CreditVolCurve::Type type, bool permanent);
 		};
 
 		class QleSpreadedCreditVolCurve : public CreditVolCurve {
@@ -461,7 +470,7 @@ namespace QuantLibAddin {
 		};
 
 		QuantLib::Real qleCreditVolCurveVolatility(const QleCreditVolHandle& curve, const QuantLib::Date& expiry,
-				QuantLib::Real underlyingLength, QuantLib::Real strike, const std::string& type);
+				QuantLib::Real underlyingLength, QuantLib::Real strike, QuantExt::CreditVolCurve::Type type);
 
 }
 

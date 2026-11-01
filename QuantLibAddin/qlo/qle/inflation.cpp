@@ -57,16 +57,6 @@ namespace QuantLibAddin {
 								t.push_back(dc.yearFraction(ref, d));
 						return t;
 				}
-				QuantLib::VolatilityType toVolType(const std::string& s) {
-						if (s == "Normal") return QuantLib::Normal;
-						if (s == "ShiftedLognormal" || s == "Lognormal") return QuantLib::ShiftedLognormal;
-						QL_FAIL("unknown volatility type '" << s << "' (Normal, ShiftedLognormal)");
-				}
-				QuantExt::ReactionToTimeDecay toDecay(const std::string& s) {
-						if (s == "ConstantVariance") return QuantExt::ConstantVariance;
-						if (s == "ForwardForwardVariance") return QuantExt::ForwardForwardVariance;
-						QL_FAIL("unknown decay mode '" << s << "' (ConstantVariance, ForwardForwardVariance)");
-				}
 				std::vector<std::vector<QleQuoteHandle> > toQuotes(const QuantLib::Matrix& m) {
 						std::vector<std::vector<QleQuoteHandle> > q(m.rows());
 						for (QuantLib::Size i = 0; i < m.rows(); ++i)
@@ -162,7 +152,7 @@ namespace QuantLibAddin {
 				QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar,
 				QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 				const QuantLib::Period& observationLag, const QuantLib::Date& capFloorStartDate,
-				const std::string& volatilityType, QuantLib::Real displacement, bool permanent)
+				QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent)
 		: CPIVolatilitySurface(properties, permanent) {
 				shared_ptr<QuantLib::ZeroInflationIndex> zii = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
 				QL_REQUIRE(zii, "index is not a ZeroInflationIndex");
@@ -170,11 +160,11 @@ namespace QuantLibAddin {
 						"vols matrix must be option tenors x strikes");
 				libraryObject_ = ExtPtr(new QuantExt::InterpolatedCPIVolatilitySurface<QuantLib::Bilinear>(
 						optionTenors, strikes, toQuotes(vols), zii, false, settlementDays, calendar, bdc, dayCounter,
-						observationLag, capFloorStartDate, QuantLib::Bilinear(), toVolType(volatilityType), displacement));
+						observationLag, capFloorStartDate, QuantLib::Bilinear(), volatilityType, displacement));
 		}
 
 		QleCPIPriceVolatilitySurface::QleCPIPriceVolatilitySurface(const QleProps& properties,
-				const std::string& priceQuotePreference, const QuantLib::Period& observationLag,
+				QuantExt::PriceQuotePreference priceQuotePreference, const QuantLib::Period& observationLag,
 				const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 				const shared_ptr<QuantLib::Index>& index, const QleZeroInflHandle& inflationCurve,
 				const QuantLib::Handle<QuantLib::YieldTermStructure>& discountCurve,
@@ -186,18 +176,13 @@ namespace QuantLibAddin {
 				shared_ptr<QuantLib::ZeroInflationIndex> zii = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(index);
 				QL_REQUIRE(zii, "index is not a ZeroInflationIndex");
 				zii = boost::dynamic_pointer_cast<QuantLib::ZeroInflationIndex>(zii->clone(inflationCurve));
-				QuantExt::PriceQuotePreference pref;
-				if (priceQuotePreference == "Cap") pref = QuantExt::Cap;
-				else if (priceQuotePreference == "Floor") pref = QuantExt::Floor;
-				else if (priceQuotePreference == "CapFloor") pref = QuantExt::CapFloor;
-				else QL_FAIL("unknown price quote preference '" << priceQuotePreference << "' (Cap, Floor, CapFloor)");
 				shared_ptr<QuantExt::CPICapFloorEngine> engine;
 				if (bachelier)
 						engine = boost::make_shared<QuantExt::CPIBachelierCapFloorEngine>(discountCurve, QleCPIVolHandle());
 				else
 						engine = boost::make_shared<QuantExt::CPIBlackCapFloorEngine>(discountCurve, QleCPIVolHandle());
 				libraryObject_ = ExtPtr(new QuantExt::CPIPriceVolatilitySurface<QuantLib::Linear, QuantLib::Linear>(
-						pref, observationLag, calendar, bdc, dayCounter, zii, discountCurve, capStrikes, floorStrikes,
+						priceQuotePreference, observationLag, calendar, bdc, dayCounter, zii, discountCurve, capStrikes, floorStrikes,
 						maturities, capPrices, floorPrices, engine, quotedInstrumentsAreInterpolated, capFloorStartDate,
 						false, true, true, bachelier ? QuantLib::Normal : QuantLib::ShiftedLognormal, 0.0));
 		}
@@ -217,10 +202,10 @@ namespace QuantLibAddin {
 				QuantLib::Volatility vol, QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar,
 				QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 				const QuantLib::Period& observationLag, QuantLib::Frequency frequency,
-				const std::string& volatilityType, QuantLib::Real displacement, bool permanent)
+				QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent)
 		: YoYOptionletVolatilitySurface(properties, permanent) {
 				libraryObject_ = ExtPtr(new QuantLib::ConstantYoYOptionletVolatility(vol, settlementDays, calendar, bdc,
-						dayCounter, observationLag, frequency, false, -1.0, 100.0, toVolType(volatilityType), displacement));
+						dayCounter, observationLag, frequency, false, -1.0, 100.0, volatilityType, displacement));
 		}
 
 		QleSpreadedYoYVolatilitySurface::QleSpreadedYoYVolatilitySurface(const QleProps& properties,
@@ -231,10 +216,10 @@ namespace QuantLibAddin {
 		}
 
 		QleDynamicYoYOptionletVolatilitySurface::QleDynamicYoYOptionletVolatilitySurface(const QleProps& properties,
-				const QleYoYVolHandle& source, const std::string& decayMode, bool permanent)
+				const QleYoYVolHandle& source, QuantExt::ReactionToTimeDecay decayMode, bool permanent)
 		: YoYOptionletVolatilitySurface(properties, permanent) {
 				QL_REQUIRE(!source.empty(), "empty source vol");
-				libraryObject_ = ExtPtr(new QuantExt::DynamicYoYOptionletVolatilitySurface(source.currentLink(), toDecay(decayMode)));
+				libraryObject_ = ExtPtr(new QuantExt::DynamicYoYOptionletVolatilitySurface(source.currentLink(), decayMode));
 		}
 
 		QleStrippedYoYInflationOptionletVol::QleStrippedYoYInflationOptionletVol(const QleProps& properties,
@@ -242,13 +227,13 @@ namespace QuantLibAddin {
 				const QuantLib::DayCounter& dayCounter, const QuantLib::Period& observationLag,
 				QuantLib::Frequency frequency, const std::vector<QuantLib::Date>& optionletDates,
 				const std::vector<QuantLib::Real>& strikes, const QuantLib::Matrix& vols,
-				const std::string& volatilityType, QuantLib::Real displacement, bool permanent)
+				QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent)
 		: YoYOptionletVolatilitySurface(properties, permanent) {
 				QL_REQUIRE(vols.rows() == optionletDates.size() && vols.columns() == strikes.size(),
 						"vols matrix must be optionlet dates x strikes");
 				libraryObject_ = ExtPtr(new QuantExt::StrippedYoYInflationOptionletVol(settlementDays, calendar, bdc,
 						dayCounter, observationLag, frequency, false, optionletDates, strikes, toQuotes(vols),
-						toVolType(volatilityType), displacement));
+						volatilityType, displacement));
 		}
 
 		std::vector<QuantLib::Real> qleZeroInflationTSZeroRate(const QleZeroInflHandle& curve,

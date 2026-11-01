@@ -56,6 +56,25 @@
 #include <qle/currencies/metals.hpp>
 #include <qle/time/monthcounter.hpp>
 #include <qle/time/yearcounter.hpp>
+#include <ql/exercise.hpp>
+#include <ql/indexes/inflationindex.hpp>
+#include <ql/instruments/creditdefaultswap.hpp>
+#include <ql/instruments/inflationcapfloor.hpp>
+#include <ql/quotes/deltavolquote.hpp>
+#include <qle/cashflows/averageonindexedcouponpricer.hpp>
+#include <qle/cashflows/interpolatediborcouponpricer.hpp>
+#include <qle/cashflows/typedcashflow.hpp>
+#include <qle/currencies/configurablecurrency.hpp>
+#include <qle/instruments/cdsoption.hpp>
+#include <qle/instruments/creditlinkedswap.hpp>
+#include <qle/termstructures/blackvolsurfaceabsolute.hpp>
+#include <qle/termstructures/blackvolsurfacebfrr.hpp>
+#include <qle/termstructures/blackvolsurfacedelta.hpp>
+#include <qle/termstructures/capfloortermvolsurface.hpp>
+#include <qle/termstructures/creditvolcurve.hpp>
+#include <qle/termstructures/dynamicstype.hpp>
+#include <qle/termstructures/generatordefaulttermstructure.hpp>
+#include <qle/termstructures/strippedcpivolatilitystructure.hpp>
 
 #include <oh/enumerations/typefactory.hpp>
 

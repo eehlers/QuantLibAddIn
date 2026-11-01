@@ -482,7 +482,7 @@
 						<description>payment business day convention.</description>
 					</Parameter>
 					<Parameter name='SubPeriodsType' default='"Compounding"'>
-						<type>string</type>
+						<type>QuantExt::SubPeriodsCoupon1::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>sub-period aggregation: Averaging or Compounding.</description>
 					</Parameter>
@@ -925,7 +925,7 @@
 						<description>payment dates.</description>
 					</Parameter>
 					<Parameter name='FlowType' default='"Unspecified"'>
-						<type>string</type>
+						<type>QuantExt::TypedCashFlow::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Interest, Notional, Fee, Premium or Unspecified.</description>
 					</Parameter>
@@ -1068,7 +1068,7 @@
 						<description>payment day counter.</description>
 					</Parameter>
 					<Parameter name='Interpolation' default='"Flat"'>
-						<type>string</type>
+						<type>QuantLib::CPI::InterpolationType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>CPI observation interpolation: Flat, Linear or AsIndex.</description>
 					</Parameter>
@@ -1131,7 +1131,7 @@
 						<description>observation lag (e.g. 3M).</description>
 					</Parameter>
 					<Parameter name='Interpolation' default='"Flat"'>
-						<type>string</type>
+						<type>QuantLib::CPI::InterpolationType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>CPI interpolation: Flat, Linear or AsIndex.</description>
 					</Parameter>
@@ -1210,7 +1210,7 @@
 			<ParameterList>
 				<Parameters>
 					<Parameter name='CapFloorType'>
-						<type>string</type>
+						<type>QuantLib::YoYInflationCapFloor::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Cap, Floor or Collar.</description>
 					</Parameter>
@@ -1344,7 +1344,7 @@
 			<ParameterList>
 				<Parameters>
 					<Parameter name='Approximation' default='"Takada"'>
-						<type>string</type>
+						<type>QuantExt::AverageONIndexedCouponPricer::Approximation</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Takada or None.</description>
 					</Parameter>
@@ -1454,7 +1454,7 @@
 						<description>caplet volatility object ID.</description>
 					</Parameter>
 					<Parameter name='TimingAdjustment' default='"Black76"'>
-						<type>string</type>
+						<type>QuantExt::BlackInterpolatedIborCouponPricer::TimingAdjustment</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Black76 or BivariateLognormal.</description>
 					</Parameter>

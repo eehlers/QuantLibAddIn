@@ -40,6 +40,8 @@
 
 #include <string>
 #include <vector>
+#include <qle/termstructures/dynamicstype.hpp>
+#include <qle/termstructures/strippedcpivolatilitystructure.hpp>
 
 namespace QuantLibAddin {
 
@@ -131,13 +133,13 @@ namespace QuantLibAddin {
 						const boost::shared_ptr<QuantLib::Index>& index, QuantLib::Natural settlementDays,
 						const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc,
 						const QuantLib::DayCounter& dayCounter, const QuantLib::Period& observationLag,
-						const QuantLib::Date& capFloorStartDate, const std::string& volatilityType,
+						const QuantLib::Date& capFloorStartDate, QuantLib::VolatilityType volatilityType,
 						QuantLib::Real displacement, bool permanent);
 		};
 
 		class QleCPIPriceVolatilitySurface : public CPIVolatilitySurface {
 			public:
-				QleCPIPriceVolatilitySurface(const QleProps& properties, const std::string& priceQuotePreference,
+				QleCPIPriceVolatilitySurface(const QleProps& properties, QuantExt::PriceQuotePreference priceQuotePreference,
 						const QuantLib::Period& observationLag, const QuantLib::Calendar& calendar,
 						QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 						const boost::shared_ptr<QuantLib::Index>& index, const QleZeroInflHandle& inflationCurve,
@@ -163,7 +165,7 @@ namespace QuantLibAddin {
 						QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar,
 						QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 						const QuantLib::Period& observationLag, QuantLib::Frequency frequency,
-						const std::string& volatilityType, QuantLib::Real displacement, bool permanent);
+						QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent);
 		};
 
 		class QleSpreadedYoYVolatilitySurface : public YoYOptionletVolatilitySurface {
@@ -176,7 +178,7 @@ namespace QuantLibAddin {
 		class QleDynamicYoYOptionletVolatilitySurface : public YoYOptionletVolatilitySurface {
 			public:
 				QleDynamicYoYOptionletVolatilitySurface(const QleProps& properties, const QleYoYVolHandle& source,
-						const std::string& decayMode, bool permanent);
+						QuantExt::ReactionToTimeDecay decayMode, bool permanent);
 		};
 
 		class QleStrippedYoYInflationOptionletVol : public YoYOptionletVolatilitySurface {
@@ -186,7 +188,7 @@ namespace QuantLibAddin {
 						const QuantLib::DayCounter& dayCounter, const QuantLib::Period& observationLag,
 						QuantLib::Frequency frequency, const std::vector<QuantLib::Date>& optionletDates,
 						const std::vector<QuantLib::Real>& strikes, const QuantLib::Matrix& vols,
-						const std::string& volatilityType, QuantLib::Real displacement, bool permanent);
+						QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent);
 		};
 
 		// queries

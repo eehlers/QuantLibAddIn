@@ -86,11 +86,6 @@ namespace QuantLibAddin {
 								t.push_back(dc.yearFraction(ref, d));
 						return t;
 				}
-				QuantLib::VolatilityType toVolType(const std::string& s) {
-						if (s == "Normal") return QuantLib::Normal;
-						if (s == "ShiftedLognormal" || s == "Lognormal") return QuantLib::ShiftedLognormal;
-						QL_FAIL("unknown volatility type '" << s << "' (Normal, ShiftedLognormal)");
-				}
 		}
 
 		QleAdjustedDefaultCurve::QleAdjustedDefaultCurve(const QleProps& properties, const QleDptsHandle& source,
@@ -181,16 +176,12 @@ namespace QuantLibAddin {
 						switchDates, recoveryRate, dayCounter, extrapolate));
 		}
 
-		QleGeneratorDefaultCurve::QleGeneratorDefaultCurve(const QleProps& properties, const std::string& matrixType,
+		QleGeneratorDefaultCurve::QleGeneratorDefaultCurve(const QleProps& properties, QuantExt::GeneratorDefaultProbabilityTermStructure::MatrixType matrixType,
 				const QuantLib::Matrix& matrix, QuantLib::Size initialState, const QuantLib::Date& referenceDate,
 				const QuantLib::DayCounter& dayCounter, bool permanent)
 		: DefaultProbabilityTermStructure(properties, permanent) {
 				typedef QuantExt::GeneratorDefaultProbabilityTermStructure C;
-				C::MatrixType t;
-				if (matrixType == "Transition") t = C::MatrixType::Transition;
-				else if (matrixType == "Generator") t = C::MatrixType::Generator;
-				else QL_FAIL("unknown matrix type '" << matrixType << "' (Transition, Generator)");
-				libraryObject_ = ExtPtr(new C(t, matrix, initialState, referenceDate, QuantLib::NullCalendar(), dayCounter));
+				libraryObject_ = ExtPtr(new C(matrixType, matrix, initialState, referenceDate, QuantLib::NullCalendar(), dayCounter));
 		}
 
 		QleBlackInvertedVol::QleBlackInvertedVol(const QleProps& properties, const QleBlackVolHandle& vol,
@@ -306,10 +297,10 @@ namespace QuantLibAddin {
 		QleOptionletCurve::QleOptionletCurve(const QleProps& properties, const std::vector<QuantLib::Date>& dates,
 				const std::vector<QuantLib::Real>& vols, QuantLib::BusinessDayConvention bdc,
 				const QuantLib::DayCounter& dayCounter, const QuantLib::Calendar& calendar,
-				const std::string& volatilityType, QuantLib::Real displacement, bool flatFirstPeriod, bool permanent)
+				QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool flatFirstPeriod, bool permanent)
 		: OptionletVolatilityStructure(properties, permanent) {
 				libraryObject_ = ExtPtr(new QuantExt::OptionletCurve(dates, vols, bdc, dayCounter, calendar,
-						toVolType(volatilityType), displacement, flatFirstPeriod));
+						volatilityType, displacement, flatFirstPeriod));
 		}
 
 		QleProxyOptionletVolatility::QleProxyOptionletVolatility(const QleProps& properties,
@@ -348,27 +339,23 @@ namespace QuantLibAddin {
 				QuantLib::Natural settlementDays, const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc,
 				const std::vector<QuantLib::Period>& optionTenors, const std::vector<QuantLib::Rate>& strikes,
 				const std::vector<std::vector<QleQuoteHandle> >& vols, const QuantLib::DayCounter& dc,
-				const std::string& interpolation, bool permanent)
+				QuantExt::CapFloorTermVolSurfaceExact::InterpolationMethod interpolation, bool permanent)
 		: CapFloorTermVolatilityStructure(properties, permanent) {
-				QuantExt::CapFloorTermVolSurfaceExact::InterpolationMethod m;
-				if (interpolation == "BicubicSpline") m = QuantExt::CapFloorTermVolSurfaceExact::BicubicSpline;
-				else if (interpolation == "Bilinear") m = QuantExt::CapFloorTermVolSurfaceExact::Bilinear;
-				else QL_FAIL("unknown interpolation '" << interpolation << "' (BicubicSpline, Bilinear)");
 				libraryObject_ = ExtPtr(new QuantExt::CapFloorTermVolSurfaceExact(settlementDays, calendar, bdc,
-						optionTenors, strikes, vols, dc, m));
+						optionTenors, strikes, vols, dc, interpolation));
 		}
 
 		QleOptionletStripper1::QleOptionletStripper1(const QleProps& properties,
 				const shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface,
 				const shared_ptr<QuantLib::IborIndex>& index, QuantLib::Rate switchStrike,
 				QuantLib::Real accuracy, QuantLib::Natural maxIterations, const QleYtsHandle& discount,
-				const std::string& volatilityType, QuantLib::Real displacement, bool permanent)
+				QuantLib::VolatilityType volatilityType, QuantLib::Real displacement, bool permanent)
 		: OptionletStripper(properties, permanent) {
 				shared_ptr<QuantExt::CapFloorTermVolSurface> s =
 						boost::dynamic_pointer_cast<QuantExt::CapFloorTermVolSurface>(surface);
 				QL_REQUIRE(s, "surface is not a QuantExt CapFloorTermVolSurface (use qleCapFloorTermVolSurfaceExact)");
 				libraryObject_ = shared_ptr<QuantLib::StrippedOptionletBase>(new QuantExt::OptionletStripper1(s, index, switchStrike, accuracy,
-						maxIterations, discount, toVolType(volatilityType), displacement));
+						maxIterations, discount, volatilityType, displacement));
 		}
 
 		namespace {
@@ -400,23 +387,6 @@ namespace QuantLibAddin {
 		}
 
 		namespace {
-				QuantLib::DeltaVolQuote::DeltaType qleDt(const std::string& s) {
-						if (s == "Spot") return QuantLib::DeltaVolQuote::Spot;
-						if (s == "Fwd") return QuantLib::DeltaVolQuote::Fwd;
-						if (s == "PaSpot") return QuantLib::DeltaVolQuote::PaSpot;
-						if (s == "PaFwd") return QuantLib::DeltaVolQuote::PaFwd;
-						QL_FAIL("unknown delta type '" << s << "', expected Spot, Fwd, PaSpot or PaFwd");
-				}
-				QuantLib::DeltaVolQuote::AtmType qleAt(const std::string& s) {
-						if (s == "AtmNull") return QuantLib::DeltaVolQuote::AtmNull;
-						if (s == "AtmSpot") return QuantLib::DeltaVolQuote::AtmSpot;
-						if (s == "AtmFwd") return QuantLib::DeltaVolQuote::AtmFwd;
-						if (s == "AtmDeltaNeutral") return QuantLib::DeltaVolQuote::AtmDeltaNeutral;
-						if (s == "AtmVegaMax") return QuantLib::DeltaVolQuote::AtmVegaMax;
-						if (s == "AtmGammaMax") return QuantLib::DeltaVolQuote::AtmGammaMax;
-						if (s == "AtmPutCall50") return QuantLib::DeltaVolQuote::AtmPutCall50;
-						QL_FAIL("unknown ATM type '" << s << "'");
-				}
 				QuantLib::Matrix qleMatrix(const std::vector<std::vector<QuantLib::Real> >& m) {
 						QL_REQUIRE(!m.empty(), "empty matrix");
 						QuantLib::Matrix r(m.size(), m[0].size());
@@ -426,11 +396,6 @@ namespace QuantLibAddin {
 										r[i][j] = m[i][j];
 						}
 						return r;
-				}
-				QuantLib::Exercise::Type qleExType(const std::string& s) {
-						if (s == "European") return QuantLib::Exercise::European;
-						if (s == "American") return QuantLib::Exercise::American;
-						QL_FAIL("unknown exercise type '" << s << "' (European, American)");
 				}
 				template <class T>
 				shared_ptr<T> qleVCast(const shared_ptr<QuantLib::Index>& p, const char* what) {
@@ -450,17 +415,13 @@ namespace QuantLibAddin {
 				const std::vector<std::vector<QuantLib::Real> >& strikes, const std::vector<std::vector<QuantLib::Real> >& vols,
 				const QuantLib::DayCounter& dayCounter, const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
 				QuantLib::Natural spotDays, const QuantLib::Calendar& spotCalendar, const QleYtsHandle& domTS,
-				const QleYtsHandle& forTS, const std::string& deltaType, const std::string& atmType,
-				const std::string& switchTenor, const std::string& longTermDeltaType, const std::string& longTermAtmType,
-				const std::string& smileInterpolation, bool flatExtrapolation, bool permanent)
+				const QleYtsHandle& forTS, QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType,
+				const std::string& switchTenor, QuantLib::DeltaVolQuote::DeltaType longTermDeltaType, QuantLib::DeltaVolQuote::AtmType longTermAtmType,
+				QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation smileInterpolation, bool flatExtrapolation, bool permanent)
 		: BlackVolTermStructure(properties, permanent) {
-				QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation si;
-				if (smileInterpolation == "Linear") si = QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation::Linear;
-				else if (smileInterpolation == "Cubic") si = QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation::Cubic;
-				else QL_FAIL("unknown smile interpolation '" << smileInterpolation << "' (Linear, Cubic)");
 				libraryObject_ = ExtPtr(new QuantExt::BlackVolatilitySurfaceAbsolute(referenceDate, dates, strikes, vols,
-						dayCounter, calendar, spot, spotDays, spotCalendar, domTS, forTS, qleDt(deltaType), qleAt(atmType),
-						QuantLib::PeriodParser::parse(switchTenor), qleDt(longTermDeltaType), qleAt(longTermAtmType), si,
+						dayCounter, calendar, spot, spotDays, spotCalendar, domTS, forTS, deltaType, atmType,
+						QuantLib::PeriodParser::parse(switchTenor), longTermDeltaType, longTermAtmType, smileInterpolation,
 						flatExtrapolation));
 		}
 
@@ -469,21 +430,14 @@ namespace QuantLibAddin {
 				const std::vector<QuantLib::Real>& putDeltas, const std::vector<QuantLib::Real>& callDeltas, bool hasAtm,
 				const std::vector<std::vector<QuantLib::Real> >& vols, const QuantLib::DayCounter& dayCounter,
 				const QuantLib::Calendar& calendar, const QleQuoteHandle& spot, const QleYtsHandle& domTS,
-				const QleYtsHandle& forTS, const std::string& deltaType, const std::string& atmType,
-				const std::string& switchTenor, const std::string& longTermDeltaType, const std::string& longTermAtmType,
-				const std::string& interpolation, bool flatStrikeExtrapolation, bool permanent)
+				const QleYtsHandle& forTS, QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType,
+				const std::string& switchTenor, QuantLib::DeltaVolQuote::DeltaType longTermDeltaType, QuantLib::DeltaVolQuote::AtmType longTermAtmType,
+				QuantExt::InterpolatedSmileSection::InterpolationMethod interpolation, bool flatStrikeExtrapolation, bool permanent)
 		: BlackVolTermStructure(properties, permanent) {
-				typedef QuantExt::InterpolatedSmileSection::InterpolationMethod IM;
-				IM im;
-				if (interpolation == "Linear") im = IM::Linear;
-				else if (interpolation == "NaturalCubic") im = IM::NaturalCubic;
-				else if (interpolation == "FinancialCubic") im = IM::FinancialCubic;
-				else if (interpolation == "CubicSpline") im = IM::CubicSpline;
-				else QL_FAIL("unknown interpolation '" << interpolation << "' (Linear, NaturalCubic, FinancialCubic, CubicSpline)");
 				libraryObject_ = ExtPtr(new QuantExt::BlackVolatilitySurfaceDelta(referenceDate, dates, putDeltas, callDeltas,
-						hasAtm, qleMatrix(vols), dayCounter, calendar, spot, domTS, forTS, qleDt(deltaType), qleAt(atmType),
-						QuantLib::ext::nullopt, QuantLib::PeriodParser::parse(switchTenor), qleDt(longTermDeltaType),
-						qleAt(longTermAtmType), QuantLib::ext::nullopt, im, flatStrikeExtrapolation));
+						hasAtm, qleMatrix(vols), dayCounter, calendar, spot, domTS, forTS, deltaType, atmType,
+						QuantLib::ext::nullopt, QuantLib::PeriodParser::parse(switchTenor), longTermDeltaType,
+						longTermAtmType, QuantLib::ext::nullopt, interpolation, flatStrikeExtrapolation));
 		}
 
 		QleBlackVolatilitySurfaceBFRR::QleBlackVolatilitySurfaceBFRR(const QleProps& properties,
@@ -492,23 +446,15 @@ namespace QuantLibAddin {
 				const std::vector<std::vector<QuantLib::Real> >& rrQuotes, const std::vector<QuantLib::Real>& atmQuotes,
 				const QuantLib::DayCounter& dayCounter, const QuantLib::Calendar& calendar, const QleQuoteHandle& spot,
 				QuantLib::Natural spotDays, const QuantLib::Calendar& spotCalendar, const QleYtsHandle& domTS,
-				const QleYtsHandle& forTS, const std::string& deltaType, const std::string& atmType,
-				const std::string& switchTenor, const std::string& longTermDeltaType, const std::string& longTermAtmType,
-				const std::string& rrInFavorOf, bool butterflyIsBrokerStyle, const std::string& smileInterpolation,
+				const QleYtsHandle& forTS, QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::DeltaVolQuote::AtmType atmType,
+				const std::string& switchTenor, QuantLib::DeltaVolQuote::DeltaType longTermDeltaType, QuantLib::DeltaVolQuote::AtmType longTermAtmType,
+				QuantLib::Option::Type rrInFavorOf, bool butterflyIsBrokerStyle, QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation smileInterpolation,
 				bool permanent)
 		: BlackVolTermStructure(properties, permanent) {
-				QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation si;
-				if (smileInterpolation == "Linear") si = QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation::Linear;
-				else if (smileInterpolation == "Cubic") si = QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation::Cubic;
-				else QL_FAIL("unknown smile interpolation '" << smileInterpolation << "' (Linear, Cubic)");
-				QuantLib::Option::Type rr;
-				if (rrInFavorOf == "Call") rr = QuantLib::Option::Call;
-				else if (rrInFavorOf == "Put") rr = QuantLib::Option::Put;
-				else QL_FAIL("unknown risk reversal side '" << rrInFavorOf << "' (Call, Put)");
 				libraryObject_ = ExtPtr(new QuantExt::BlackVolatilitySurfaceBFRR(referenceDate, dates, deltas, bfQuotes,
 						rrQuotes, atmQuotes, dayCounter, calendar, spot, spotDays, spotCalendar, domTS, forTS,
-						qleDt(deltaType), qleAt(atmType), QuantLib::PeriodParser::parse(switchTenor),
-						qleDt(longTermDeltaType), qleAt(longTermAtmType), rr, butterflyIsBrokerStyle, si));
+						deltaType, atmType, QuantLib::PeriodParser::parse(switchTenor),
+						longTermDeltaType, longTermAtmType, rrInFavorOf, butterflyIsBrokerStyle, smileInterpolation));
 		}
 
 		QleBlackVarianceSurfaceStdDevs::QleBlackVarianceSurfaceStdDevs(const QleProps& properties,
@@ -573,12 +519,12 @@ namespace QuantLibAddin {
 		QleEquityOptionSurfaceStripper::QleEquityOptionSurfaceStripper(const QleProps& properties,
 				const shared_ptr<QuantExt::EquityIndex2>& equityIndex, const shared_ptr<QuantLib::TermStructure>& callSurface,
 				const shared_ptr<QuantLib::TermStructure>& putSurface, const QuantLib::Calendar& calendar,
-				const QuantLib::DayCounter& dayCounter, const std::string& exerciseType, bool preferOutOfTheMoney,
+				const QuantLib::DayCounter& dayCounter, QuantLib::Exercise::Type exerciseType, bool preferOutOfTheMoney,
 				bool permanent)
 		: BlackVolTermStructure(properties, permanent) {
 				shared_ptr<QuantExt::EquityOptionSurfaceStripper> s(new QuantExt::EquityOptionSurfaceStripper(
 						QuantLib::Handle<QuantExt::EquityIndex2>(equityIndex), qlePriceSurface(callSurface),
-						qlePriceSurface(putSurface), calendar, dayCounter, qleExType(exerciseType), true, true,
+						qlePriceSurface(putSurface), calendar, dayCounter, exerciseType, true, true,
 						QuantLib::BlackVolTimeExtrapolation::Type::FlatVolatility, preferOutOfTheMoney));
 				libraryObject_ = ExtPtr(s->volSurface());
 		}
@@ -590,20 +536,20 @@ namespace QuantLibAddin {
 
 		std::vector<QuantLib::Real> qleEquityForwardCurveStripperForwards(const shared_ptr<QuantLib::TermStructure>& callSurface,
 				const shared_ptr<QuantLib::TermStructure>& putSurface, const QleYtsHandle& forecastCurve,
-				const QleQuoteHandle& spot, const std::string& exerciseType) {
+				const QleQuoteHandle& spot, QuantLib::Exercise::Type exerciseType) {
 				QleYtsHandle fc = forecastCurve;
 				QleQuoteHandle sp = spot;
 				QuantExt::EquityForwardCurveStripper s(qlePriceSurface(callSurface), qlePriceSurface(putSurface), fc, sp,
-						qleExType(exerciseType));
+						exerciseType);
 				return s.forwards();
 		}
 
 		std::vector<QuantLib::Real> qleVannaVolgaSmileVolatility(QuantLib::Real spot, QuantLib::Real rd, QuantLib::Real rf,
 				QuantLib::Time t, QuantLib::Real atmVol, QuantLib::Real rr, QuantLib::Real bf,
-				const std::vector<QuantLib::Real>& strikes, bool firstApprox, const std::string& atmType,
-				const std::string& deltaType, QuantLib::Real delta) {
-				QuantExt::VannaVolgaSmileSection s(spot, rd, rf, t, atmVol, rr, bf, firstApprox, qleAt(atmType),
-						qleDt(deltaType), delta);
+				const std::vector<QuantLib::Real>& strikes, bool firstApprox, QuantLib::DeltaVolQuote::AtmType atmType,
+				QuantLib::DeltaVolQuote::DeltaType deltaType, QuantLib::Real delta) {
+				QuantExt::VannaVolgaSmileSection s(spot, rd, rf, t, atmVol, rr, bf, firstApprox, atmType,
+						deltaType, delta);
 				std::vector<QuantLib::Real> r;
 				for (QuantLib::Real k : strikes)
 						r.push_back(s.volatility(k));
@@ -664,13 +610,6 @@ namespace QuantLibAddin {
 				return s->volSpreads(strikeIndex);
 		}
 
-		namespace {
-				QuantExt::CreditVolCurve::Type qleCreditVolType(const std::string& s) {
-						if (s == "Spread") return QuantExt::CreditVolCurve::Type::Spread;
-						if (s == "Price") return QuantExt::CreditVolCurve::Type::Price;
-						QL_FAIL("unknown credit volatility type '" << s << "' (Spread or Price)");
-				}
-		}
 
 		QleCreditVolCurveWrapper::QleCreditVolCurveWrapper(const QleProps& properties, const QleBlackVolHandle& vol, bool permanent)
 		: CreditVolCurve(properties, permanent) {
@@ -681,7 +620,7 @@ namespace QuantLibAddin {
 				const QuantLib::Calendar& calendar, QuantLib::BusinessDayConvention bdc, const QuantLib::DayCounter& dayCounter,
 				const std::vector<QuantLib::Date>& expiries, const std::vector<QuantLib::Period>& terms,
 				const std::vector<QuantLib::Real>& strikes, const std::vector<QleQuoteHandle>& vols,
-				const std::string& type, bool permanent)
+				QuantExt::CreditVolCurve::Type type, bool permanent)
 		: CreditVolCurve(properties, permanent) {
 				QL_REQUIRE(expiries.size() == terms.size() && expiries.size() == strikes.size() && expiries.size() == vols.size(),
 						"expiries (" << expiries.size() << "), terms (" << terms.size() << "), strikes (" << strikes.size()
@@ -691,7 +630,7 @@ namespace QuantLibAddin {
 						quotes[std::make_tuple(expiries[i], terms[i], strikes[i])] = vols[i];
 				libraryObject_ = ExtPtr(new QuantExt::InterpolatingCreditVolCurve(referenceDate, calendar, bdc, dayCounter,
 						std::vector<QuantLib::Period>(), std::vector<QuantLib::Handle<QuantExt::CreditCurve> >(), quotes,
-						qleCreditVolType(type)));
+						type));
 		}
 
 		QleSpreadedCreditVolCurve::QleSpreadedCreditVolCurve(const QleProps& properties, const QleCreditVolHandle& baseCurve,
@@ -713,9 +652,9 @@ namespace QuantLibAddin {
 		}
 
 		QuantLib::Real qleCreditVolCurveVolatility(const QleCreditVolHandle& curve, const QuantLib::Date& expiry,
-				QuantLib::Real underlyingLength, QuantLib::Real strike, const std::string& type) {
+				QuantLib::Real underlyingLength, QuantLib::Real strike, QuantExt::CreditVolCurve::Type type) {
 				QL_REQUIRE(!curve.empty(), "empty credit volatility curve");
-				return curve->volatility(expiry, underlyingLength, strike, qleCreditVolType(type));
+				return curve->volatility(expiry, underlyingLength, strike, type);
 		}
 
 }

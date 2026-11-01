@@ -44,24 +44,14 @@ namespace QuantLibAddin {
 						const std::string& fractionSymbol,
 						QuantLib::Integer fractionsPerUnit,
 						QuantLib::Integer roundingPrecision,
-						const std::string& currencyType) {
+						QuantExt::ConfigurableCurrency::Type currencyType) {
 				OH_REQUIRE(!code.empty(), "currency code must not be empty");
-				std::string t = boost::algorithm::to_upper_copy(currencyType);
-				QuantExt::ConfigurableCurrency::Type type;
-				if (t == "MAJOR")
-						type = QuantExt::ConfigurableCurrency::Type::Major;
-				else if (t == "METAL")
-						type = QuantExt::ConfigurableCurrency::Type::Metal;
-				else if (t == "CRYPTO")
-						type = QuantExt::ConfigurableCurrency::Type::Crypto;
-				else
-						OH_FAIL("unknown currency type '" << currencyType << "' (expected Major, Metal or Crypto)");
 				QuantLib::Rounding rounding = roundingPrecision < 0 ?
 						QuantLib::Rounding() : QuantLib::Rounding(QuantLib::ClosestRounding(roundingPrecision));
 				ObjectHandler::Create<QuantLib::Currency> create;
 				create.registerType(code, new QuantExt::ConfigurableCurrency(
 						name, code, numericCode, symbol, fractionSymbol, fractionsPerUnit,
-						rounding, std::set<std::string>(), type));
+						rounding, std::set<std::string>(), currencyType));
 				return code;
 		}
 

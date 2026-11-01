@@ -2303,6 +2303,401 @@
       </EnumeratedTypes>
     </EnumeratedTypeGroup>
 
+    <EnumeratedTypeGroup type='QuantExt::ConfigurableCurrency::Type'>
+      <includeFile>qle/currencies/configurablecurrency.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Major</string>
+          <value>QuantExt::ConfigurableCurrency::Type::Major</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Metal</string>
+          <value>QuantExt::ConfigurableCurrency::Type::Metal</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Crypto</string>
+          <value>QuantExt::ConfigurableCurrency::Type::Crypto</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::TypedCashFlow::Type'>
+      <includeFile>qle/cashflows/typedcashflow.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Interest</string>
+          <value>QuantExt::TypedCashFlow::Type::Interest</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Notional</string>
+          <value>QuantExt::TypedCashFlow::Type::Notional</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Fee</string>
+          <value>QuantExt::TypedCashFlow::Type::Fee</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Premium</string>
+          <value>QuantExt::TypedCashFlow::Type::Premium</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Unspecified</string>
+          <value>QuantExt::TypedCashFlow::Type::Unspecified</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantLib::CPI::InterpolationType'>
+      <includeFile>ql/indexes/inflationindex.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>AsIndex</string>
+          <value>QuantLib::CPI::AsIndex</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Flat</string>
+          <value>QuantLib::CPI::Flat</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Linear</string>
+          <value>QuantLib::CPI::Linear</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantLib::YoYInflationCapFloor::Type'>
+      <includeFile>ql/instruments/inflationcapfloor.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Cap</string>
+          <value>QuantLib::YoYInflationCapFloor::Cap</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Floor</string>
+          <value>QuantLib::YoYInflationCapFloor::Floor</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Collar</string>
+          <value>QuantLib::YoYInflationCapFloor::Collar</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::AverageONIndexedCouponPricer::Approximation'>
+      <includeFile>qle/cashflows/averageonindexedcouponpricer.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Takada</string>
+          <value>QuantExt::AverageONIndexedCouponPricer::Takada</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>None</string>
+          <value>QuantExt::AverageONIndexedCouponPricer::None</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::BlackInterpolatedIborCouponPricer::TimingAdjustment'>
+      <includeFile>qle/cashflows/interpolatediborcouponpricer.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Black76</string>
+          <value>QuantExt::BlackInterpolatedIborCouponPricer::Black76</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>BivariateLognormal</string>
+          <value>QuantExt::BlackInterpolatedIborCouponPricer::BivariateLognormal</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::CdsOption::StrikeType'>
+      <includeFile>qle/instruments/cdsoption.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Price</string>
+          <value>QuantExt::CdsOption::Price</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Spread</string>
+          <value>QuantExt::CdsOption::Spread</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::CreditLinkedSwap::LegType'>
+      <includeFile>qle/instruments/creditlinkedswap.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>IndependentPayments</string>
+          <value>QuantExt::CreditLinkedSwap::LegType::IndependentPayments</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ContingentPayments</string>
+          <value>QuantExt::CreditLinkedSwap::LegType::ContingentPayments</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>DefaultPayments</string>
+          <value>QuantExt::CreditLinkedSwap::LegType::DefaultPayments</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>RecoveryPayments</string>
+          <value>QuantExt::CreditLinkedSwap::LegType::RecoveryPayments</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantLib::CreditDefaultSwap::ProtectionPaymentTime'>
+      <includeFile>ql/instruments/creditdefaultswap.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>atDefault</string>
+          <value>QuantLib::CreditDefaultSwap::ProtectionPaymentTime::atDefault</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>atPeriodEnd</string>
+          <value>QuantLib::CreditDefaultSwap::ProtectionPaymentTime::atPeriodEnd</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>atMaturity</string>
+          <value>QuantLib::CreditDefaultSwap::ProtectionPaymentTime::atMaturity</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::ReactionToTimeDecay'>
+      <includeFile>qle/termstructures/dynamicstype.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>ConstantVariance</string>
+          <value>QuantExt::ConstantVariance</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>ForwardForwardVariance</string>
+          <value>QuantExt::ForwardForwardVariance</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::PriceCurveRollDown'>
+      <includeFile>qle/termstructures/dynamicstype.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Forward</string>
+          <value>QuantExt::PriceCurveRollDown::Forward</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Spot</string>
+          <value>QuantExt::PriceCurveRollDown::Spot</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::PriceQuotePreference'>
+      <includeFile>qle/termstructures/strippedcpivolatilitystructure.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Cap</string>
+          <value>QuantExt::Cap</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Floor</string>
+          <value>QuantExt::Floor</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>CapFloor</string>
+          <value>QuantExt::CapFloor</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantLib::DeltaVolQuote::DeltaType'>
+      <includeFile>ql/quotes/deltavolquote.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Spot</string>
+          <value>QuantLib::DeltaVolQuote::Spot</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Fwd</string>
+          <value>QuantLib::DeltaVolQuote::Fwd</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>PaSpot</string>
+          <value>QuantLib::DeltaVolQuote::PaSpot</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>PaFwd</string>
+          <value>QuantLib::DeltaVolQuote::PaFwd</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantLib::DeltaVolQuote::AtmType'>
+      <includeFile>ql/quotes/deltavolquote.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>AtmNull</string>
+          <value>QuantLib::DeltaVolQuote::AtmNull</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>AtmSpot</string>
+          <value>QuantLib::DeltaVolQuote::AtmSpot</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>AtmFwd</string>
+          <value>QuantLib::DeltaVolQuote::AtmFwd</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>AtmDeltaNeutral</string>
+          <value>QuantLib::DeltaVolQuote::AtmDeltaNeutral</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>AtmVegaMax</string>
+          <value>QuantLib::DeltaVolQuote::AtmVegaMax</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>AtmGammaMax</string>
+          <value>QuantLib::DeltaVolQuote::AtmGammaMax</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>AtmPutCall50</string>
+          <value>QuantLib::DeltaVolQuote::AtmPutCall50</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::GeneratorDefaultProbabilityTermStructure::MatrixType'>
+      <includeFile>qle/termstructures/generatordefaulttermstructure.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Transition</string>
+          <value>QuantExt::GeneratorDefaultProbabilityTermStructure::MatrixType::Transition</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Generator</string>
+          <value>QuantExt::GeneratorDefaultProbabilityTermStructure::MatrixType::Generator</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::CapFloorTermVolSurfaceExact::InterpolationMethod'>
+      <includeFile>qle/termstructures/capfloortermvolsurface.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>BicubicSpline</string>
+          <value>QuantExt::CapFloorTermVolSurfaceExact::BicubicSpline</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Bilinear</string>
+          <value>QuantExt::CapFloorTermVolSurfaceExact::Bilinear</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation'>
+      <includeFile>qle/termstructures/blackvolsurfaceabsolute.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Linear</string>
+          <value>QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation::Linear</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Cubic</string>
+          <value>QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation::Cubic</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation'>
+      <includeFile>qle/termstructures/blackvolsurfacebfrr.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Linear</string>
+          <value>QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation::Linear</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Cubic</string>
+          <value>QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation::Cubic</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::InterpolatedSmileSection::InterpolationMethod'>
+      <includeFile>qle/termstructures/blackvolsurfacedelta.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Linear</string>
+          <value>QuantExt::InterpolatedSmileSection::InterpolationMethod::Linear</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>NaturalCubic</string>
+          <value>QuantExt::InterpolatedSmileSection::InterpolationMethod::NaturalCubic</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>FinancialCubic</string>
+          <value>QuantExt::InterpolatedSmileSection::InterpolationMethod::FinancialCubic</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>CubicSpline</string>
+          <value>QuantExt::InterpolatedSmileSection::InterpolationMethod::CubicSpline</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantLib::Exercise::Type'>
+      <includeFile>ql/exercise.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>European</string>
+          <value>QuantLib::Exercise::European</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Bermudan</string>
+          <value>QuantLib::Exercise::Bermudan</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>American</string>
+          <value>QuantLib::Exercise::American</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
+    <EnumeratedTypeGroup type='QuantExt::CreditVolCurve::Type'>
+      <includeFile>qle/termstructures/creditvolcurve.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>Price</string>
+          <value>QuantExt::CreditVolCurve::Type::Price</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>Spread</string>
+          <value>QuantExt::CreditVolCurve::Type::Spread</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
   </EnumeratedTypeGroups>
 
 </root>

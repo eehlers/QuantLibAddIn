@@ -533,7 +533,7 @@
 						<description>calendar.</description>
 					</Parameter>
 					<Parameter name='VolatilityType' default='"Normal"'>
-						<type>string</type>
+						<type>QuantLib::VolatilityType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Normal or ShiftedLognormal.</description>
 					</Parameter>
@@ -860,7 +860,7 @@
 						<description>day counter.</description>
 					</Parameter>
 					<Parameter name='Interpolation' default='"BicubicSpline"'>
-						<type>string</type>
+						<type>QuantExt::CapFloorTermVolSurfaceExact::InterpolationMethod</type>
 						<tensorRank>scalar</tensorRank>
 						<description>BicubicSpline or Bilinear.</description>
 					</Parameter>
@@ -909,7 +909,7 @@
 						<description>discount curve (default index forwarding curve).</description>
 					</Parameter>
 					<Parameter name='VolatilityType' default='"ShiftedLognormal"'>
-						<type>string</type>
+						<type>QuantLib::VolatilityType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Normal or ShiftedLognormal.</description>
 					</Parameter>
@@ -1017,12 +1017,12 @@
 						<description>foreign discount curve.</description>
 					</Parameter>
 					<Parameter name='DeltaType' default='"Spot"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Spot, Fwd, PaSpot or PaFwd.</description>
 					</Parameter>
 					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>AtmSpot, AtmFwd, AtmDeltaNeutral, ...</description>
 					</Parameter>
@@ -1032,17 +1032,17 @@
 						<description>tenor switching to long term conventions.</description>
 					</Parameter>
 					<Parameter name='LtDeltaType' default='"Fwd"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>long term delta type.</description>
 					</Parameter>
 					<Parameter name='LtAtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>long term ATM type.</description>
 					</Parameter>
 					<Parameter name='SmileInterp' default='"Cubic"'>
-						<type>string</type>
+						<type>QuantExt::BlackVolatilitySurfaceAbsolute::SmileInterpolation</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Linear or Cubic.</description>
 					</Parameter>
@@ -1122,12 +1122,12 @@
 						<description>foreign discount curve.</description>
 					</Parameter>
 					<Parameter name='DeltaType' default='"Spot"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Spot, Fwd, PaSpot or PaFwd.</description>
 					</Parameter>
 					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>AtmSpot, AtmFwd, AtmDeltaNeutral, ...</description>
 					</Parameter>
@@ -1137,17 +1137,17 @@
 						<description>tenor switching to long term conventions.</description>
 					</Parameter>
 					<Parameter name='LtDeltaType' default='"Fwd"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>long term delta type.</description>
 					</Parameter>
 					<Parameter name='LtAtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>long term ATM type.</description>
 					</Parameter>
 					<Parameter name='Interp' default='"Linear"'>
-						<type>string</type>
+						<type>QuantExt::InterpolatedSmileSection::InterpolationMethod</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Linear, NaturalCubic, FinancialCubic or CubicSpline.</description>
 					</Parameter>
@@ -1237,12 +1237,12 @@
 						<description>foreign discount curve.</description>
 					</Parameter>
 					<Parameter name='DeltaType' default='"Spot"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Spot, Fwd, PaSpot or PaFwd.</description>
 					</Parameter>
 					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>AtmSpot, AtmFwd, AtmDeltaNeutral, ...</description>
 					</Parameter>
@@ -1252,17 +1252,17 @@
 						<description>tenor switching to long term conventions.</description>
 					</Parameter>
 					<Parameter name='LtDeltaType' default='"Fwd"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>long term delta type.</description>
 					</Parameter>
 					<Parameter name='LtAtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>long term ATM type.</description>
 					</Parameter>
 					<Parameter name='RrInFavorOf' default='"Call"'>
-						<type>string</type>
+						<type>QuantLib::Option::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Call or Put.</description>
 					</Parameter>
@@ -1272,7 +1272,7 @@
 						<description>butterfly is broker style.</description>
 					</Parameter>
 					<Parameter name='SmileInterp' default='"Cubic"'>
-						<type>string</type>
+						<type>QuantExt::BlackVolatilitySurfaceBFRR::SmileInterpolation</type>
 						<tensorRank>scalar</tensorRank>
 						<description>Linear or Cubic.</description>
 					</Parameter>
@@ -1601,7 +1601,7 @@
 						<description>day counter.</description>
 					</Parameter>
 					<Parameter name='ExerciseType' default='"European"'>
-						<type>string</type>
+						<type>QuantLib::Exercise::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>European or American.</description>
 					</Parameter>
@@ -1679,7 +1679,7 @@
 						<description>equity spot quote.</description>
 					</Parameter>
 					<Parameter name='ExerciseType' default='"European"'>
-						<type>string</type>
+						<type>QuantLib::Exercise::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>European or American.</description>
 					</Parameter>
@@ -1745,12 +1745,12 @@
 						<description>use first order approximation.</description>
 					</Parameter>
 					<Parameter name='AtmType' default='"AtmDeltaNeutral"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::AtmType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>ATM type.</description>
 					</Parameter>
 					<Parameter name='DeltaType' default='"Spot"'>
-						<type>string</type>
+						<type>QuantLib::DeltaVolQuote::DeltaType</type>
 						<tensorRank>scalar</tensorRank>
 						<description>delta type.</description>
 					</Parameter>
@@ -1955,7 +1955,7 @@
 						<description>volatility quotes (IDs or numbers).</description>
 					</Parameter>
 					<Parameter name='StrikeType' default='"Spread"'>
-						<type>string</type>
+						<type>QuantExt::CreditVolCurve::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>strike type: Spread or Price.</description>
 					</Parameter>
@@ -2068,7 +2068,7 @@
 						<description>strike; omit for ATM.</description>
 					</Parameter>
 					<Parameter name='StrikeType' default='"Spread"'>
-						<type>string</type>
+						<type>QuantExt::CreditVolCurve::Type</type>
 						<tensorRank>scalar</tensorRank>
 						<description>strike type: Spread or Price.</description>
 					</Parameter>

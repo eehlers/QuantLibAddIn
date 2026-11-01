@@ -133,16 +133,12 @@ namespace QuantLibAddin {
 
 		QleSpreadedPriceTermStructure::QleSpreadedPriceTermStructure(const QleProps& properties,
 				const QlePriceHandle& reference, const std::vector<QuantLib::Date>& dates,
-				const std::vector<QleQuoteHandle>& spreads, const std::string& rollDown,
+				const std::vector<QleQuoteHandle>& spreads, QuantExt::PriceCurveRollDown rollDown,
 				const std::string& interpolation, bool permanent)
 		: PriceTermStructure(properties, permanent) {
 				QL_REQUIRE(!reference.empty(), "empty reference price curve");
-				QuantExt::PriceCurveRollDown rd;
-				if (rollDown == "Forward") rd = QuantExt::PriceCurveRollDown::Forward;
-				else if (rollDown == "Spot") rd = QuantExt::PriceCurveRollDown::Spot;
-				else QL_FAIL("unknown roll down '" << rollDown << "' (Forward, Spot)");
 				std::vector<QuantLib::Time> times = toTimes(dates, reference->dayCounter(), reference->referenceDate());
-				libraryObject_ = ExtPtr(new QuantExt::SpreadedPriceTermStructure(reference, times, spreads, rd, interpolation));
+				libraryObject_ = ExtPtr(new QuantExt::SpreadedPriceTermStructure(reference, times, spreads, rollDown, interpolation));
 		}
 
 		QleCrossCurrencyPriceTermStructure::QleCrossCurrencyPriceTermStructure(const QleProps& properties,

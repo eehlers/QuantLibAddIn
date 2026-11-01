@@ -56,42 +56,15 @@ namespace QuantLibAddin {
 						QL_REQUIRE(r, "instrument is not a " << what);
 						return r;
 				}
-				QuantExt::CdsOption::StrikeType strikeTypeFor(const std::string& s) {
-						if (s == "Spread")
-								return QuantExt::CdsOption::Spread;
-						if (s == "Price")
-								return QuantExt::CdsOption::Price;
-						QL_FAIL("unknown strike type '" << s << "', expected Spread or Price");
-				}
-				QuantLib::CreditDefaultSwap::ProtectionPaymentTime paymentTimeFor(const std::string& s) {
-						if (s == "atDefault")
-								return QuantLib::CreditDefaultSwap::ProtectionPaymentTime::atDefault;
-						if (s == "atPeriodEnd")
-								return QuantLib::CreditDefaultSwap::ProtectionPaymentTime::atPeriodEnd;
-						if (s == "atMaturity")
-								return QuantLib::CreditDefaultSwap::ProtectionPaymentTime::atMaturity;
-						QL_FAIL("unknown protection payment time '" << s << "', expected atDefault, atPeriodEnd or atMaturity");
-				}
-				QuantExt::CreditLinkedSwap::LegType legTypeFor(const std::string& s) {
-						if (s == "IndependentPayments")
-								return QuantExt::CreditLinkedSwap::LegType::IndependentPayments;
-						if (s == "ContingentPayments")
-								return QuantExt::CreditLinkedSwap::LegType::ContingentPayments;
-						if (s == "DefaultPayments")
-								return QuantExt::CreditLinkedSwap::LegType::DefaultPayments;
-						if (s == "RecoveryPayments")
-								return QuantExt::CreditLinkedSwap::LegType::RecoveryPayments;
-						QL_FAIL("unknown leg type '" << s << "'");
-				}
 		}
 
 		QleCdsOption::QleCdsOption(const QleCProps& properties, const shared_ptr<QuantLib::CreditDefaultSwap>& swap,
 															 const shared_ptr<QuantLib::Exercise>& exercise, bool knocksOut, QuantLib::Real strike,
-															 const std::string& strikeType, QuantLib::Settlement::Type settlementType,
+															 QuantExt::CdsOption::StrikeType strikeType, QuantLib::Settlement::Type settlementType,
 															 bool permanent)
 		: Instrument(properties, permanent) {
 				libraryObject_ = InstPtr(
-						new QuantExt::CdsOption(swap, exercise, knocksOut, strike, strikeTypeFor(strikeType), settlementType));
+						new QuantExt::CdsOption(swap, exercise, knocksOut, strike, strikeType, settlementType));
 		}
 
 		QleIndexCreditDefaultSwap::QleIndexCreditDefaultSwap(
@@ -111,13 +84,13 @@ namespace QuantLibAddin {
 
 		QleIndexCdsOption::QleIndexCdsOption(const QleCProps& properties, const shared_ptr<QuantLib::Instrument>& swap,
 																				 const shared_ptr<QuantLib::Exercise>& exercise, QuantLib::Real strike,
-																				 const std::string& strikeType, QuantLib::Settlement::Type settlementType,
+																				 QuantExt::CdsOption::StrikeType strikeType, QuantLib::Settlement::Type settlementType,
 																				 QuantLib::Real tradeDateNotional, QuantLib::Real realisedFep,
 																				 const QuantLib::Period& indexTerm, bool permanent)
 		: Instrument(properties, permanent) {
 				shared_ptr<QuantExt::IndexCreditDefaultSwap> cds =
 						castTo<QuantExt::IndexCreditDefaultSwap>(swap, "IndexCreditDefaultSwap");
-				libraryObject_ = InstPtr(new QuantExt::IndexCdsOption(cds, exercise, strike, strikeTypeFor(strikeType),
+				libraryObject_ = InstPtr(new QuantExt::IndexCdsOption(cds, exercise, strike, strikeType,
 																															settlementType, tradeDateNotional, realisedFep,
 																															indexTerm));
 		}
@@ -160,23 +133,21 @@ namespace QuantLibAddin {
 
 		QleCreditLinkedSwap::QleCreditLinkedSwap(const QleCProps& properties, const std::vector<shared_ptr<Leg> >& legs,
 																						 const std::vector<bool>& legPayers,
-																						 const std::vector<std::string>& legTypes, bool settlesAccrual,
-																						 QuantLib::Real fixedRecoveryRate, const std::string& defaultPaymentTime,
+																						 const std::vector<QuantExt::CreditLinkedSwap::LegType>& legTypes, bool settlesAccrual,
+																						 QuantLib::Real fixedRecoveryRate, QuantLib::CreditDefaultSwap::ProtectionPaymentTime defaultPaymentTime,
 																						 const QuantLib::Currency& currency, bool permanent)
 		: Instrument(properties, permanent) {
 				QL_REQUIRE(legs.size() == legPayers.size() && legs.size() == legTypes.size(),
 									 "legs, payers and leg types must have the same size");
 				std::vector<QuantLib::Leg> qlLegs;
-				std::vector<QuantExt::CreditLinkedSwap::LegType> types;
 				for (QuantLib::Size i = 0; i < legs.size(); ++i) {
 						shared_ptr<QuantLib::Leg> l;
 						legs[i]->getLibraryObject(l);
 						qlLegs.push_back(*l);
-						types.push_back(legTypeFor(legTypes[i]));
 				}
-				libraryObject_ = InstPtr(new QuantExt::CreditLinkedSwap(qlLegs, legPayers, types, settlesAccrual,
+				libraryObject_ = InstPtr(new QuantExt::CreditLinkedSwap(qlLegs, legPayers, legTypes, settlesAccrual,
 																																fixedRecoveryRate,
-																																paymentTimeFor(defaultPaymentTime), currency));
+																																defaultPaymentTime, currency));
 		}
 
 		QleCreditBasket::QleCreditBasket(const QleCProps& properties, const QuantLib::Date& refDate,
@@ -229,13 +200,13 @@ namespace QuantLibAddin {
 				QuantLib::Protection::Side side, const shared_ptr<QuantLib::Schedule>& schedule, QuantLib::Rate upfrontRate,
 				QuantLib::Rate runningRate, const QuantLib::DayCounter& dayCounter,
 				QuantLib::BusinessDayConvention paymentConvention, bool settlesAccrual,
-				const std::string& protectionPaymentTime, const QuantLib::Date& protectionStart,
+				QuantLib::CreditDefaultSwap::ProtectionPaymentTime protectionPaymentTime, const QuantLib::Date& protectionStart,
 				const QuantLib::Date& upfrontDate, QuantLib::Real recoveryRate, bool permanent)
 		: Instrument(properties, permanent) {
 				shared_ptr<QuantExt::Basket> b;
 				basket->getLibraryObject(b);
 				libraryObject_ = InstPtr(new QuantExt::SyntheticCDO(b, side, *schedule, upfrontRate, runningRate, dayCounter,
-						paymentConvention, settlesAccrual, paymentTimeFor(protectionPaymentTime), protectionStart, upfrontDate,
+						paymentConvention, settlesAccrual, protectionPaymentTime, protectionStart, upfrontDate,
 						QuantLib::ext::nullopt, recoveryRate));
 		}
 

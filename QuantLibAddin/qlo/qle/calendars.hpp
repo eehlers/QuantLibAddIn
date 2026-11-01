@@ -6,6 +6,7 @@
 #include <ql/time/calendar.hpp>
 #include <ql/types.hpp>
 #include <string>
+#include <qle/currencies/configurablecurrency.hpp>
 
 namespace QuantLibAddin {
 
@@ -22,7 +23,7 @@ namespace QuantLibAddin {
 				const std::string& fractionSymbol,
 				QuantLib::Integer fractionsPerUnit,
 				QuantLib::Integer roundingPrecision,
-				const std::string& currencyType);
+				QuantExt::ConfigurableCurrency::Type currencyType);
 
 }
 

@@ -42,6 +42,9 @@
 
 #include <string>
 #include <vector>
+#include <qle/instruments/cdsoption.hpp>
+#include <qle/instruments/creditlinkedswap.hpp>
+#include <ql/instruments/creditdefaultswap.hpp>
 
 namespace QuantExt {
 		class Basket;
@@ -63,7 +66,7 @@ namespace QuantLibAddin {
 			public:
 				QleCdsOption(const QleCProps& properties, const boost::shared_ptr<QuantLib::CreditDefaultSwap>& swap,
 										 const boost::shared_ptr<QuantLib::Exercise>& exercise, bool knocksOut, QuantLib::Real strike,
-										 const std::string& strikeType, QuantLib::Settlement::Type settlementType, bool permanent);
+										 QuantExt::CdsOption::StrikeType strikeType, QuantLib::Settlement::Type settlementType, bool permanent);
 		};
 
 		class QleIndexCreditDefaultSwap : public Instrument {
@@ -81,7 +84,7 @@ namespace QuantLibAddin {
 			public:
 				QleIndexCdsOption(const QleCProps& properties, const boost::shared_ptr<QuantLib::Instrument>& swap,
 													const boost::shared_ptr<QuantLib::Exercise>& exercise, QuantLib::Real strike,
-													const std::string& strikeType, QuantLib::Settlement::Type settlementType,
+													QuantExt::CdsOption::StrikeType strikeType, QuantLib::Settlement::Type settlementType,
 													QuantLib::Real tradeDateNotional, QuantLib::Real realisedFep,
 													const QuantLib::Period& indexTerm, bool permanent);
 		};
@@ -105,9 +108,9 @@ namespace QuantLibAddin {
 		class QleCreditLinkedSwap : public Instrument {
 			public:
 				QleCreditLinkedSwap(const QleCProps& properties, const std::vector<boost::shared_ptr<Leg> >& legs,
-														const std::vector<bool>& legPayers, const std::vector<std::string>& legTypes,
+														const std::vector<bool>& legPayers, const std::vector<QuantExt::CreditLinkedSwap::LegType>& legTypes,
 														bool settlesAccrual, QuantLib::Real fixedRecoveryRate,
-														const std::string& defaultPaymentTime, const QuantLib::Currency& currency, bool permanent);
+														QuantLib::CreditDefaultSwap::ProtectionPaymentTime defaultPaymentTime, const QuantLib::Currency& currency, bool permanent);
 		};
 
 		// credit basket
@@ -145,7 +148,7 @@ namespace QuantLibAddin {
 						QuantLib::Protection::Side side, const boost::shared_ptr<QuantLib::Schedule>& schedule,
 						QuantLib::Rate upfrontRate, QuantLib::Rate runningRate, const QuantLib::DayCounter& dayCounter,
 						QuantLib::BusinessDayConvention paymentConvention, bool settlesAccrual,
-						const std::string& protectionPaymentTime, const QuantLib::Date& protectionStart,
+						QuantLib::CreditDefaultSwap::ProtectionPaymentTime protectionPaymentTime, const QuantLib::Date& protectionStart,
 						const QuantLib::Date& upfrontDate, QuantLib::Real recoveryRate, bool permanent);
 		};
 

@@ -26,6 +26,11 @@
 #include <ql/termstructures/volatility/inflation/cpivolatilitystructure.hpp>
 #include <vector>
 #include <string>
+#include <qle/cashflows/typedcashflow.hpp>
+#include <ql/instruments/inflationcapfloor.hpp>
+#include <qle/cashflows/averageonindexedcouponpricer.hpp>
+#include <qle/cashflows/interpolatediborcouponpricer.hpp>
+#include <qle/cashflows/subperiodscoupon.hpp>
 
 namespace QuantLib {
 		class Schedule;
@@ -147,7 +152,7 @@ namespace QuantLibAddin {
 												 const std::vector<QuantLib::Real>& nominals,
 												 const QuantLib::DayCounter& paymentDayCounter,
 												 QuantLib::BusinessDayConvention paymentConvention,
-												 const std::string& type,
+												 QuantExt::SubPeriodsCoupon1::Type type,
 												 const std::vector<QuantLib::Real>& gearings,
 												 const std::vector<QuantLib::Real>& spreads,
 												 const QuantLib::Calendar& paymentCalendar,
@@ -264,7 +269,7 @@ namespace QuantLibAddin {
 				QleTypedCashFlowLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 														const std::vector<QuantLib::Real>& amounts,
 														const std::vector<QuantLib::Date>& dates,
-														const std::string& type,
+														QuantExt::TypedCashFlow::Type type,
 														bool permanent);
 		};
 
@@ -303,7 +308,7 @@ namespace QuantLibAddin {
 								QuantLib::Real notional,
 								QuantLib::Real fixedRate,
 								const QuantLib::DayCounter& paymentDayCounter,
-								const std::string& interpolation,
+								QuantLib::CPI::InterpolationType interpolation,
 								bool subtractInflationNominal,
 								QuantLib::Real cap,
 								QuantLib::Real floor,
@@ -317,7 +322,7 @@ namespace QuantLibAddin {
 				QleYoYInflationLeg(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 						const boost::shared_ptr<QuantLib::Schedule>& schedule, const QuantLib::Calendar& paymentCalendar,
 						const boost::shared_ptr<QuantLib::Index>& index, const QuantLib::Period& observationLag,
-						const std::string& interpolation, const std::vector<QuantLib::Real>& notionals,
+						QuantLib::CPI::InterpolationType interpolation, const std::vector<QuantLib::Real>& notionals,
 						const QuantLib::DayCounter& paymentDayCounter, QuantLib::BusinessDayConvention paymentAdjustment,
 						QuantLib::Natural fixingDays, QuantLib::Real gearing, QuantLib::Real spread,
 						QuantLib::Real cap, QuantLib::Real floor, const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
@@ -328,7 +333,7 @@ namespace QuantLibAddin {
 		class QleYoYInflationCapFloor : public Instrument {
 			public:
 				QleYoYInflationCapFloor(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-						const std::string& capFloorType, const QuantLib::Leg& yoyLeg,
+						QuantLib::YoYInflationCapFloor::Type capFloorType, const QuantLib::Leg& yoyLeg,
 						const std::vector<QuantLib::Rate>& capRates, const std::vector<QuantLib::Rate>& floorRates, bool permanent);
 		};
 
@@ -367,7 +372,7 @@ namespace QuantLibAddin {
 		class QleAverageONIndexedCouponPricer : public FloatingRateCouponPricer {
 			public:
 				QleAverageONIndexedCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
-																				const std::string& approximation, bool permanent);
+																				QuantExt::AverageONIndexedCouponPricer::Approximation approximation, bool permanent);
 		};
 
 		class QleBlackOvernightIndexedCouponPricer : public FloatingRateCouponPricer {
@@ -410,7 +415,7 @@ namespace QuantLibAddin {
 			public:
 				QleBlackInterpolatedIborCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
 																						 const QuantLib::Handle<QuantLib::OptionletVolatilityStructure>& vol,
-																						 const std::string& timingAdjustment,
+																						 QuantExt::BlackInterpolatedIborCouponPricer::TimingAdjustment timingAdjustment,
 																						 const QuantLib::Handle<QuantLib::Quote>& correlation,
 																						 bool permanent);
 		};
