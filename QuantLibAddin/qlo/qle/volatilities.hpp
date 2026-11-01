@@ -427,8 +427,9 @@ namespace QuantLibAddin {
 				const boost::shared_ptr<QuantLib::BlackVolTermStructure>& surface);
 		std::vector<QuantLib::Real> qleBlackVolatilitySurfaceBFRRCurrentDeltas(
 				const boost::shared_ptr<QuantLib::BlackVolTermStructure>& surface);
-		QuantLib::Matrix qleOptionletStripper1Results(const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
-				const std::string& result);
+		QuantLib::Matrix qleOptionletStripper1CapFloorPrices(const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper);
+		QuantLib::Matrix qleOptionletStripper1CapFloorVolatilities(const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper);
+		QuantLib::Matrix qleOptionletStripper1OptionletPrices(const boost::shared_ptr<QuantLib::StrippedOptionletBase>& stripper);
 		std::vector<QuantLib::Date> qleCapFloorTermVolSurfaceExactOptionDates(
 				const boost::shared_ptr<QuantLib::CapFloorTermVolatilityStructure>& surface);
 		QuantLib::Matrix qleSwaptionVolCube2VolSpreads(const boost::shared_ptr<QuantLib::SwaptionVolatilityStructure>& cube,

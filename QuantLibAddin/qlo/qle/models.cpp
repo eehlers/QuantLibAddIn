@@ -453,38 +453,156 @@ namespace QuantLibAddin {
 				}
 		}
 
-		std::vector<QuantLib::Real> qleLgmCalibrate(const QleModPtr& model, const std::string& method,
+		std::vector<QuantLib::Real> qleLgmCalibrateVolatilities(const QleModPtr& model, 
 				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
 				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
 				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
 				boost::shared_ptr<QuantExt::LinearGaussMarkovModel> m = qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel");
-				std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> > h = qlePrepHelpers(helpers, engine, weights);
-				QuantLib::Constraint c;
-				if (method == "Volatilities") m->calibrateVolatilities(h, *optimizer, *endCriteria, c, weights);
-				else if (method == "VolatilitiesIterative") m->calibrateVolatilitiesIterative(h, *optimizer, *endCriteria, c, weights);
-				else if (method == "Reversions") m->calibrateReversions(h, *optimizer, *endCriteria, c, weights);
-				else if (method == "ReversionsIterative") m->calibrateReversionsIterative(h, *optimizer, *endCriteria, c, weights);
-				else QL_FAIL("unknown method '" << method << "' (Volatilities, VolatilitiesIterative, Reversions, ReversionsIterative)");
+				m->calibrateVolatilities(qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
 				return qleParams(*m);
 		}
 
-		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIr(const QleModPtr& model, const std::string& method, long ccy,
+		std::vector<QuantLib::Real> qleLgmCalibrateVolatilitiesIterative(const QleModPtr& model, 
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::LinearGaussMarkovModel> m = qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel");
+				m->calibrateVolatilitiesIterative(qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleLgmCalibrateReversions(const QleModPtr& model, 
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::LinearGaussMarkovModel> m = qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel");
+				m->calibrateReversions(qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleLgmCalibrateReversionsIterative(const QleModPtr& model, 
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::LinearGaussMarkovModel> m = qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel");
+				m->calibrateReversionsIterative(qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrLgm1fVolatilitiesIterative(const QleModPtr& model, long ccy,
 				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
 				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
 				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
 				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
-				QL_REQUIRE(ccy >= 0, "Currency must be non-negative");
-				QuantLib::Size i = static_cast<QuantLib::Size>(ccy);
-				std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> > h = qlePrepHelpers(helpers, engine, weights);
-				QuantLib::Constraint c;
-				if (method == "IrLgm1fVolatilitiesIterative") m->calibrateIrLgm1fVolatilitiesIterative(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "IrLgm1fReversionsIterative") m->calibrateIrLgm1fReversionsIterative(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "IrLgm1fGlobal") m->calibrateIrLgm1fGlobal(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "IrHwVolatilitiesIterativeStatistical")
-						m->calibrateIrHwVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "IrQGVolatilitiesIterativeStatistical")
-						m->calibrateIrQGVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(i, h, *optimizer, *endCriteria, c, weights);
-				else QL_FAIL("unknown method '" << method << "'");
+				m->calibrateIrLgm1fVolatilitiesIterative(static_cast<QuantLib::Size>(ccy), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrLgm1fReversionsIterative(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateIrLgm1fReversionsIterative(static_cast<QuantLib::Size>(ccy), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrLgm1fGlobal(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateIrLgm1fGlobal(static_cast<QuantLib::Size>(ccy), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrHwVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateIrHwVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(static_cast<QuantLib::Size>(ccy), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrQGVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateIrQGVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(static_cast<QuantLib::Size>(ccy), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateBsVolatilitiesIterative(const QleModPtr& model, QuantExt::CrossAssetModel::AssetType assetType, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateBsVolatilitiesIterative(assetType, static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateBsVolatilitiesGlobal(const QleModPtr& model, QuantExt::CrossAssetModel::AssetType assetType, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateBsVolatilitiesGlobal(assetType, static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkVolatilitiesIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateInfDkVolatilitiesIterative(static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkReversionsIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateInfDkReversionsIterative(static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkVolatilitiesGlobal(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateInfDkVolatilitiesGlobal(static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkReversionsGlobal(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateInfDkReversionsGlobal(static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateCrLgm1fVolatilitiesIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateCrLgm1fVolatilitiesIterative(static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
+				return qleParams(*m);
+		}
+
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateCrLgm1fReversionsIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
+				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
+				m->calibrateCrLgm1fReversionsIterative(static_cast<QuantLib::Size>(index), qlePrepHelpers(helpers, engine, weights), *optimizer, *endCriteria, QuantLib::Constraint(), weights);
 				return qleParams(*m);
 		}
 
@@ -564,30 +682,6 @@ namespace QuantLibAddin {
 
 		QuantLib::Real qleLinkableCalibratedModelEndCriteria(const QleModPtr& model) {
 				return static_cast<QuantLib::Real>(model->endCriteria());
-		}
-
-		std::vector<QuantLib::Real> qleCrossAssetModelCalibrate(const QleModPtr& model, const std::string& method,
-				long assetType, long index, const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
-				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
-				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights) {
-				boost::shared_ptr<QuantExt::CrossAssetModel> m = qleCast<QuantExt::CrossAssetModel>(model, "CrossAssetModel");
-				QL_REQUIRE(index >= 0, "Index must be non-negative");
-				QL_REQUIRE(assetType >= 0 && assetType <= 5, "AssetType must be between 0 and 5");
-				QuantLib::Size i = static_cast<QuantLib::Size>(index);
-				QuantExt::CrossAssetModel::AssetType at = static_cast<QuantExt::CrossAssetModel::AssetType>(assetType);
-				std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> > h = qlePrepHelpers(helpers, engine, weights);
-				QuantLib::Constraint c;
-				if (method == "BsVolatilitiesIterative") m->calibrateBsVolatilitiesIterative(at, i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "BsVolatilitiesGlobal") m->calibrateBsVolatilitiesGlobal(at, i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "InfDkVolatilitiesIterative") m->calibrateInfDkVolatilitiesIterative(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "InfDkReversionsIterative") m->calibrateInfDkReversionsIterative(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "InfDkVolatilitiesGlobal") m->calibrateInfDkVolatilitiesGlobal(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "InfDkReversionsGlobal") m->calibrateInfDkReversionsGlobal(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "CrLgm1fVolatilitiesIterative") m->calibrateCrLgm1fVolatilitiesIterative(i, h, *optimizer, *endCriteria, c, weights);
-				else if (method == "CrLgm1fReversionsIterative") m->calibrateCrLgm1fReversionsIterative(i, h, *optimizer, *endCriteria, c, weights);
-				else QL_FAIL("unknown method '" << method << "' (BsVolatilitiesIterative, BsVolatilitiesGlobal, InfDkVolatilitiesIterative, "
-						"InfDkReversionsIterative, InfDkVolatilitiesGlobal, InfDkReversionsGlobal, CrLgm1fVolatilitiesIterative, CrLgm1fReversionsIterative)");
-				return qleParams(*m);
 		}
 
 		namespace {

@@ -285,15 +285,16 @@
 						<tensorRank>vector</tensorRank>
 						<description>component Instrument object IDs.</description>
 					</Parameter>
-					<Parameter name='Multipliers' default='std::vector&lt;double&gt;()'>
+					<Parameter name='Multipliers'>
 						<type>double</type>
 						<tensorRank>vector</tensorRank>
-						<description>multiplier, one or one per instrument.</description>
+						<description>multiplier, one per instrument.</description>
 					</Parameter>
-					<Parameter name='FxRates' default='std::vector&lt;double&gt;()'>
-						<type>double</type>
+					<Parameter name='FxRates'>
+						<type>QuantLib::Quote</type>
+						<superType>libToHandle</superType>
 						<tensorRank>vector</tensorRank>
-						<description>FX conversion rate, one or one per instrument.</description>
+						<description>FX conversion quotes (IDs or numbers), one per instrument.</description>
 					</Parameter>
 				</Parameters>
 			</ParameterList>

@@ -251,11 +251,71 @@ namespace QuantLibAddin {
 		QuantLib::Real qleCrossAssetModelCorrelationAsset(const QleModPtr& model, long s, QuantLib::Size i, long t,
 				QuantLib::Size j, QuantLib::Size iOffset, QuantLib::Size jOffset);
 		QuantLib::Matrix qleCrossAssetModelCorrelation(const QleModPtr& model);
-		std::vector<QuantLib::Real> qleLgmCalibrate(const QleModPtr& model, const std::string& method,
+		std::vector<QuantLib::Real> qleLgmCalibrateVolatilities(const QleModPtr& model, 
 				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
 				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
 				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
-		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIr(const QleModPtr& model, const std::string& method, long ccy,
+		std::vector<QuantLib::Real> qleLgmCalibrateVolatilitiesIterative(const QleModPtr& model, 
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleLgmCalibrateReversions(const QleModPtr& model, 
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleLgmCalibrateReversionsIterative(const QleModPtr& model, 
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrLgm1fVolatilitiesIterative(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrLgm1fReversionsIterative(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrLgm1fGlobal(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrHwVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateIrQGVolatilitiesIterativeStatisticalWithRiskNeutralVolatility(const QleModPtr& model, long ccy,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateBsVolatilitiesIterative(const QleModPtr& model, QuantExt::CrossAssetModel::AssetType assetType, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateBsVolatilitiesGlobal(const QleModPtr& model, QuantExt::CrossAssetModel::AssetType assetType, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkVolatilitiesIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkReversionsIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkVolatilitiesGlobal(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateInfDkReversionsGlobal(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateCrLgm1fVolatilitiesIterative(const QleModPtr& model, long index,
+				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
+				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
+				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
+		std::vector<QuantLib::Real> qleCrossAssetModelCalibrateCrLgm1fReversionsIterative(const QleModPtr& model, long index,
 				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
 				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
 				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
@@ -307,10 +367,6 @@ namespace QuantLibAddin {
 				const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers);
 		QuantLib::Real qleLinkableCalibratedModelEndCriteria(const QleModPtr& model);
 
-		std::vector<QuantLib::Real> qleCrossAssetModelCalibrate(const QleModPtr& model, const std::string& method,
-				long assetType, long index, const std::vector<boost::shared_ptr<QuantLib::BlackCalibrationHelper> >& helpers,
-				const boost::shared_ptr<QuantLib::PricingEngine>& engine, const boost::shared_ptr<QuantLib::OptimizationMethod>& optimizer,
-				const boost::shared_ptr<QuantLib::EndCriteria>& endCriteria, const std::vector<QuantLib::Real>& weights);
 
 		class QleNormalSabrSmileSection : public SmileSection {
 			public:

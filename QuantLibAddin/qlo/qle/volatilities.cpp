@@ -584,14 +584,22 @@ namespace QuantLibAddin {
 				return s->currentDeltas();
 		}
 
-		QuantLib::Matrix qleOptionletStripper1Results(const shared_ptr<QuantLib::StrippedOptionletBase>& stripper,
-				const std::string& result) {
+		QuantLib::Matrix qleOptionletStripper1CapFloorPrices(const shared_ptr<QuantLib::StrippedOptionletBase>& stripper) {
 				shared_ptr<QuantExt::OptionletStripper1> s = boost::dynamic_pointer_cast<QuantExt::OptionletStripper1>(stripper);
 				QL_REQUIRE(s, "object is not an OptionletStripper1 (use qleOptionletStripper1)");
-				if (result == "CapFloorPrices") return s->capFloorPrices();
-				if (result == "CapFloorVolatilities") return s->capFloorVolatilities();
-				if (result == "OptionletPrices") return s->optionletPrices();
-				QL_FAIL("unknown result '" << result << "' (CapFloorPrices, CapFloorVolatilities, OptionletPrices)");
+				return s->capFloorPrices();
+		}
+
+		QuantLib::Matrix qleOptionletStripper1CapFloorVolatilities(const shared_ptr<QuantLib::StrippedOptionletBase>& stripper) {
+				shared_ptr<QuantExt::OptionletStripper1> s = boost::dynamic_pointer_cast<QuantExt::OptionletStripper1>(stripper);
+				QL_REQUIRE(s, "object is not an OptionletStripper1 (use qleOptionletStripper1)");
+				return s->capFloorVolatilities();
+		}
+
+		QuantLib::Matrix qleOptionletStripper1OptionletPrices(const shared_ptr<QuantLib::StrippedOptionletBase>& stripper) {
+				shared_ptr<QuantExt::OptionletStripper1> s = boost::dynamic_pointer_cast<QuantExt::OptionletStripper1>(stripper);
+				QL_REQUIRE(s, "object is not an OptionletStripper1 (use qleOptionletStripper1)");
+				return s->optionletPrices();
 		}
 
 		std::vector<QuantLib::Date> qleCapFloorTermVolSurfaceExactOptionDates(

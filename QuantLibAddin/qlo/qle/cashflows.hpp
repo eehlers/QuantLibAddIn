@@ -27,6 +27,7 @@
 #include <vector>
 #include <string>
 #include <qle/cashflows/typedcashflow.hpp>
+#include <ql/cashflows/inflationcouponpricer.hpp>
 #include <ql/instruments/inflationcapfloor.hpp>
 #include <qle/cashflows/averageonindexedcouponpricer.hpp>
 #include <qle/cashflows/interpolatediborcouponpricer.hpp>
@@ -326,8 +327,35 @@ namespace QuantLibAddin {
 						const QuantLib::DayCounter& paymentDayCounter, QuantLib::BusinessDayConvention paymentAdjustment,
 						QuantLib::Natural fixingDays, QuantLib::Real gearing, QuantLib::Real spread,
 						QuantLib::Real cap, QuantLib::Real floor, const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
-						bool addInflationNotional, const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
-						const std::string& pricerType, bool permanent);
+						bool addInflationNotional,
+						const boost::shared_ptr<QuantLib::YoYInflationCouponPricer>& pricer, bool permanent);
+		};
+
+		class YoYInflationCouponPricer : public ObjectHandler::LibraryObject<QuantLib::YoYInflationCouponPricer> {
+			protected:
+				YoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties, bool permanent)
+				: ObjectHandler::LibraryObject<QuantLib::YoYInflationCouponPricer>(properties, permanent) {}
+		};
+
+		class QleBlackYoYInflationCouponPricer : public YoYInflationCouponPricer {
+			public:
+				QleBlackYoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve, bool permanent);
+		};
+
+		class QleUnitDisplacedBlackYoYInflationCouponPricer : public YoYInflationCouponPricer {
+			public:
+				QleUnitDisplacedBlackYoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve, bool permanent);
+		};
+
+		class QleBachelierYoYInflationCouponPricer : public YoYInflationCouponPricer {
+			public:
+				QleBachelierYoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+						const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+						const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve, bool permanent);
 		};
 
 		class QleYoYInflationCapFloor : public Instrument {

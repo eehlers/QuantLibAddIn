@@ -45,15 +45,6 @@ namespace QuantLibAddin {
 						QL_REQUIRE(r, "instrument is not a " << what);
 						return r;
 				}
-				std::vector<QuantLib::Real> expand(const std::vector<QuantLib::Real>& v, QuantLib::Size n, QuantLib::Real dflt,
-																					 const char* what) {
-						if (v.empty())
-								return std::vector<QuantLib::Real>(n, dflt);
-						if (v.size() == 1)
-								return std::vector<QuantLib::Real>(n, v[0]);
-						QL_REQUIRE(v.size() == n, what << " has size " << v.size() << ", expected 1 or " << n);
-						return v;
-				}
 				// Excel cannot express Null<Real> inside an array, so an omitted cap/floor vector means none
 				std::vector<QuantLib::Real> nullIfOmitted(const std::vector<QuantLib::Real>& v, QuantLib::Size n) {
 						return v.empty() ? std::vector<QuantLib::Real>(n, QuantLib::Null<QuantLib::Real>()) : v;
@@ -135,14 +126,14 @@ namespace QuantLibAddin {
 
 		QleMultiCcyCompositeInstrument::QleMultiCcyCompositeInstrument(
 				const QleSProps& properties, const std::vector<shared_ptr<QuantLib::Instrument> >& instruments,
-				const std::vector<QuantLib::Real>& multipliers, const std::vector<QuantLib::Real>& fxRates, bool permanent)
+				const std::vector<QuantLib::Real>& multipliers, const std::vector<QuantLib::Handle<QuantLib::Quote> >& fxRates, bool permanent)
 		: Instrument(properties, permanent) {
-				std::vector<QuantLib::Real> m = expand(multipliers, instruments.size(), 1.0, "Multipliers");
-				std::vector<QuantLib::Real> fx = expand(fxRates, instruments.size(), 1.0, "FxRates");
+				QL_REQUIRE(multipliers.size() == instruments.size() && fxRates.size() == instruments.size(),
+									 "Multipliers (" << multipliers.size() << ") and FxRates (" << fxRates.size()
+									 << ") must have one entry per instrument (" << instruments.size() << ")");
 				shared_ptr<QuantExt::MultiCcyCompositeInstrument> c(new QuantExt::MultiCcyCompositeInstrument());
 				for (QuantLib::Size i = 0; i < instruments.size(); ++i)
-						c->add(instruments[i], m[i],
-									 QuantLib::Handle<QuantLib::Quote>(shared_ptr<QuantLib::Quote>(new QuantLib::SimpleQuote(fx[i]))));
+						c->add(instruments[i], multipliers[i], fxRates[i]);
 				libraryObject_ = c;
 		}
 

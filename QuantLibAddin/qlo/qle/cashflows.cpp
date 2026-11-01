@@ -560,8 +560,8 @@ namespace QuantLibAddin {
 				const QuantLib::DayCounter& paymentDayCounter, QuantLib::BusinessDayConvention paymentAdjustment,
 				QuantLib::Natural fixingDays, QuantLib::Real gearing, QuantLib::Real spread,
 				QuantLib::Real cap, QuantLib::Real floor, const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve,
-				bool addInflationNotional, const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
-				const std::string& pricerType, bool permanent)
+				bool addInflationNotional,
+				const boost::shared_ptr<QuantLib::YoYInflationCouponPricer>& pricer, bool permanent)
 		: Leg(properties, permanent)
 		{
 				boost::shared_ptr<QuantLib::YoYInflationIndex> yi = boost::dynamic_pointer_cast<QuantLib::YoYInflationIndex>(index);
@@ -575,21 +575,33 @@ namespace QuantLibAddin {
 				if (floor != QuantLib::Null<QuantLib::Real>()) builder.withFloors(floor);
 				libraryObject_ = boost::shared_ptr<QuantLib::Leg>(new QuantLib::Leg(builder));
 				if (hasOption) {
-						QL_REQUIRE(!vol.empty(), "a YoY optionlet volatility surface is required when a cap or floor is given");
-						boost::shared_ptr<QuantLib::YoYInflationCouponPricer> pricer;
-						if (pricerType == "Black")
-								pricer.reset(new QuantLib::BlackYoYInflationCouponPricer(vol, rateCurve));
-						else if (pricerType == "UnitDisplacedBlack")
-								pricer.reset(new QuantLib::UnitDisplacedBlackYoYInflationCouponPricer(vol, rateCurve));
-						else if (pricerType == "Bachelier")
-								pricer.reset(new QuantLib::BachelierYoYInflationCouponPricer(vol, rateCurve));
-						else
-								QL_FAIL("YoY coupon pricer '" << pricerType << "' not recognised (Black, UnitDisplacedBlack, Bachelier)");
+						QL_REQUIRE(pricer, "a YoY coupon pricer is required when a cap or floor is given");
 						for (QuantLib::Size i = 0; i < libraryObject_->size(); ++i) {
 								if (auto c = boost::dynamic_pointer_cast<QuantLib::CappedFlooredYoYInflationCoupon>((*libraryObject_)[i]))
 										c->setPricer(pricer);
 						}
 				}
+		}
+
+		QleBlackYoYInflationCouponPricer::QleBlackYoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve, bool permanent)
+		: YoYInflationCouponPricer(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::YoYInflationCouponPricer>(new QuantLib::BlackYoYInflationCouponPricer(vol, rateCurve));
+		}
+
+		QleUnitDisplacedBlackYoYInflationCouponPricer::QleUnitDisplacedBlackYoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve, bool permanent)
+		: YoYInflationCouponPricer(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::YoYInflationCouponPricer>(new QuantLib::UnitDisplacedBlackYoYInflationCouponPricer(vol, rateCurve));
+		}
+
+		QleBachelierYoYInflationCouponPricer::QleBachelierYoYInflationCouponPricer(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,
+				const QuantLib::Handle<QuantLib::YoYOptionletVolatilitySurface>& vol,
+				const QuantLib::Handle<QuantLib::YieldTermStructure>& rateCurve, bool permanent)
+		: YoYInflationCouponPricer(properties, permanent) {
+				libraryObject_ = boost::shared_ptr<QuantLib::YoYInflationCouponPricer>(new QuantLib::BachelierYoYInflationCouponPricer(vol, rateCurve));
 		}
 
 		QleYoYInflationCapFloor::QleYoYInflationCapFloor(const boost::shared_ptr<ObjectHandler::ValueObject>& properties,

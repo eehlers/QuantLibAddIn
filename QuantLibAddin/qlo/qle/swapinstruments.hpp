@@ -107,7 +107,7 @@ namespace QuantLibAddin {
 				QleMultiCcyCompositeInstrument(const QleSProps& properties,
 																			 const std::vector<boost::shared_ptr<QuantLib::Instrument> >& instruments,
 																			 const std::vector<QuantLib::Real>& multipliers,
-																			 const std::vector<QuantLib::Real>& fxRates, bool permanent);
+																			 const std::vector<QuantLib::Handle<QuantLib::Quote> >& fxRates, bool permanent);
 		};
 
 		class QleMakeAverageOIS : public Instrument {

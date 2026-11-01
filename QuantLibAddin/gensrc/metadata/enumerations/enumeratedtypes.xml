@@ -2698,6 +2698,41 @@
       </EnumeratedTypes>
     </EnumeratedTypeGroup>
 
+    <EnumeratedTypeGroup type='QuantExt::CrossAssetModel::AssetType'>
+      <includeFile>qle/models/crossassetmodel.hpp</includeFile>
+      <constructor>true</constructor>
+      <EnumeratedTypes>
+        <EnumeratedType>
+          <string>IR</string>
+          <value>QuantExt::CrossAssetModel::AssetType::IR</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>FX</string>
+          <value>QuantExt::CrossAssetModel::AssetType::FX</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>INF</string>
+          <value>QuantExt::CrossAssetModel::AssetType::INF</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>CR</string>
+          <value>QuantExt::CrossAssetModel::AssetType::CR</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>EQ</string>
+          <value>QuantExt::CrossAssetModel::AssetType::EQ</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>COM</string>
+          <value>QuantExt::CrossAssetModel::AssetType::COM</value>
+        </EnumeratedType>
+        <EnumeratedType>
+          <string>CrState</string>
+          <value>QuantExt::CrossAssetModel::AssetType::CrState</value>
+        </EnumeratedType>
+      </EnumeratedTypes>
+    </EnumeratedTypeGroup>
+
   </EnumeratedTypeGroups>
 
 </root>

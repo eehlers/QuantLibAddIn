@@ -25,6 +25,7 @@
     <DataType defaultSuperType='enumeration'>QuantLib::Position::Type</DataType>
     <DataType defaultSuperType='enumeration'>QuantLib::RateAveraging::Type</DataType>
     <DataType defaultSuperType='enumeration'>QuantExt::SubPeriodsCoupon1::Type</DataType>
+    <DataType defaultSuperType='enumeration'>QuantExt::CrossAssetModel::AssetType</DataType>
     <DataType defaultSuperType='enumeration'>QuantExt::ConfigurableCurrency::Type</DataType>
     <DataType defaultSuperType='enumeration'>QuantExt::TypedCashFlow::Type</DataType>
     <DataType defaultSuperType='enumeration'>QuantLib::CPI::InterpolationType</DataType>
@@ -120,6 +121,7 @@
     <DataType defaultSuperType='libraryClass'>QuantLib::FixedRateBond</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::FloatingRateBond</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::FloatingRateCouponPricer</DataType>
+    <DataType defaultSuperType='libraryClass'>QuantLib::YoYInflationCouponPricer</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::ForwardRateAgreement</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::FuturesRateHelper</DataType>
     <DataType defaultSuperType='libraryClass'>QuantLib::FxForward</DataType>

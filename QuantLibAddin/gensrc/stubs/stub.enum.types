@@ -56,6 +56,7 @@
 #include <qle/currencies/metals.hpp>
 #include <qle/time/monthcounter.hpp>
 #include <qle/time/yearcounter.hpp>
+#include <qle/models/crossassetmodel.hpp>
 #include <ql/exercise.hpp>
 #include <ql/indexes/inflationindex.hpp>
 #include <ql/instruments/creditdefaultswap.hpp>
