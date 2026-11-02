@@ -118,7 +118,7 @@ namespace QuantLibAddin {
 		long qleCrossAssetModelStateVariablesAsset(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t, QuantLib::Size i);
 		long qleCrossAssetModelComponents(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, long t);
 		bool qleIrModelSupportsCache(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj);
-		QuantLib::Date qleLgmImpliedYieldTermStructureReferenceDate(const boost::shared_ptr<QuantLib::YieldTermStructure>& obj);
+		QuantLib::Date qleModelImpliedYieldTermStructureReferenceDate(const boost::shared_ptr<QuantLib::YieldTermStructure>& obj);
 		std::vector<bool> qleLinearGaussMarkovModelMoveVolatility(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI);
 		std::vector<bool> qleLinearGaussMarkovModelMoveReversion(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI);
 		QuantLib::Currency qleCrossCcySwapEngineCurrency1(const boost::shared_ptr<QuantLib::PricingEngine>& obj);

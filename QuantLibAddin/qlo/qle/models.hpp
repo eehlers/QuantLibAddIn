@@ -141,21 +141,9 @@ namespace QuantLibAddin {
 		QLE_MODEL(QleCommoditySchwartzModel, const QleParPtr& parametrization)
 		QLE_MODEL(QleCrossAssetModel, const std::vector<QleParPtr>& parametrizations, const QuantLib::Matrix& correlation)
 
-		class QleLgmImpliedYieldTermStructure : public YieldTermStructure {
+		class QleModelImpliedYieldTermStructure : public YieldTermStructure {
 			public:
-				QleLgmImpliedYieldTermStructure(const QleMProps& properties, const QleModPtr& model,
-						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
-		};
-
-		class QleLgmImpliedYtsFwdFwdCorrected : public YieldTermStructure {
-			public:
-				QleLgmImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model, const QleMYTS& targetCurve,
-						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
-		};
-
-		class QleLgmImpliedYtsSpotCorrected : public YieldTermStructure {
-			public:
-				QleLgmImpliedYtsSpotCorrected(const QleMProps& properties, const QleModPtr& model, const QleMYTS& targetCurve,
+				QleModelImpliedYieldTermStructure(const QleMProps& properties, const QleModPtr& model,
 						const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent);
 		};
 
@@ -245,7 +233,7 @@ namespace QuantLibAddin {
 		std::vector<QuantLib::Real> qleLgmParametrizationZeta(const QleParPtr& parametrization, const std::vector<QuantLib::Real>& times);
 		std::vector<QuantLib::Real> qleLgmParametrizationH(const QleParPtr& parametrization, const std::vector<QuantLib::Real>& times);
 		std::vector<QuantLib::Real> qleFxBsParametrizationVariance(const QleParPtr& parametrization, const std::vector<QuantLib::Real>& times);
-		QuantLib::Real qleLgmNumeraire(const QleModPtr& model, QuantLib::Real t, QuantLib::Real x);
+		QuantLib::Real qleLgmNumeraireRatio(const QleModPtr& model, QuantLib::Real t, QuantLib::Real x);
 		QuantLib::Real qleLgmDiscountBond(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real x);
 		long qleCrossAssetModelDimension(const QleModPtr& model);
 		QuantLib::Real qleCrossAssetModelCorrelationAsset(const QleModPtr& model, long s, QuantLib::Size i, long t,

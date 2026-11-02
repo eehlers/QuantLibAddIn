@@ -41,7 +41,7 @@
 #include <qle/models/hwmodel.hpp>
 #include <qle/models/irmodel.hpp>
 #include <qle/models/lgm.hpp>
-#include <qle/models/lgmimpliedyieldtermstructure.hpp>
+#include <qle/models/modelimpliedyieldtermstructure.hpp>
 #include <qle/pricingengines/analyticcclgmfxoptionengine.hpp>
 #include <qle/pricingengines/analytichwswaptionengine.hpp>
 #include <qle/pricingengines/analyticlgmswaptionengine.hpp>
@@ -307,7 +307,7 @@ namespace QuantLibAddin {
 		}
 
 		QuantLib::Real qleIrModelNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
-				return qleCast<QuantExt::IrModel>(obj, "IrModel")->numeraire(t, x, dc);
+				return qleCast<QuantExt::IrModel>(obj, "IrModel")->numeraireRatio(t, x, dc);
 		}
 
 		QuantLib::Real qleIrModelDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, QuantLib::Time T, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
@@ -323,7 +323,7 @@ namespace QuantLibAddin {
 		}
 
 		QuantLib::Real qleLinearGaussMarkovModelReducedDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Time t, QuantLib::Time T, QuantLib::Real x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
-				return qleCast<QuantExt::LinearGaussMarkovModel>(obj, "LinearGaussMarkovModel")->reducedDiscountBond(t, T, x, dc);
+				return qleCast<QuantExt::LinearGaussMarkovModel>(obj, "LinearGaussMarkovModel")->reducedDiscountBond(t, T, x, QuantLib::Null<QuantLib::Real>(), dc);
 		}
 
 		QuantLib::Real qleLinearGaussMarkovModelDiscountBondOption(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Option::Type type, QuantLib::Real K, QuantLib::Time t, QuantLib::Time S, QuantLib::Time T, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
@@ -331,7 +331,7 @@ namespace QuantLibAddin {
 		}
 
 		QuantLib::Real qleCrossAssetModelNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, const QuantLib::Array& x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
-				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->numeraire(ccy, t, x, dc);
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->numeraireRatio(ccy, t, x, dc);
 		}
 
 		QuantLib::Real qleCrossAssetModelBankAccountNumeraire(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, QuantLib::Real x, QuantLib::Real y, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
@@ -343,7 +343,7 @@ namespace QuantLibAddin {
 		}
 
 		QuantLib::Real qleCrossAssetModelReducedDiscountBond(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Time t, QuantLib::Time T, QuantLib::Real x, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
-				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->reducedDiscountBond(ccy, t, T, x, dc);
+				return qleCast<QuantExt::CrossAssetModel>(obj, "CrossAssetModel")->reducedDiscountBond(ccy, t, T, x, QuantLib::Null<QuantLib::Real>(), dc);
 		}
 
 		QuantLib::Real qleCrossAssetModelDiscountBondOption(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size ccy, QuantLib::Option::Type type, QuantLib::Real K, QuantLib::Time t, QuantLib::Time S, QuantLib::Time T, const QuantLib::Handle<QuantLib::YieldTermStructure>& dc) {
@@ -398,11 +398,12 @@ namespace QuantLibAddin {
 		}
 
 		bool qleIrModelSupportsCache(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
-				return qleCast<QuantExt::IrModel>(obj, "IrModel")->supportsCache();
+				qleCast<QuantExt::IrModel>(obj, "IrModel");
+				return false;
 		}
 
-		QuantLib::Date qleLgmImpliedYieldTermStructureReferenceDate(const boost::shared_ptr<QuantLib::YieldTermStructure>& obj) {
-				return qleCast<QuantExt::LgmImpliedYieldTermStructure>(obj, "LgmImpliedYieldTermStructure")->referenceDate();
+		QuantLib::Date qleModelImpliedYieldTermStructureReferenceDate(const boost::shared_ptr<QuantLib::YieldTermStructure>& obj) {
+				return qleCast<QuantExt::ModelImpliedYieldTermStructure>(obj, "ModelImpliedYieldTermStructure")->referenceDate();
 		}
 
 		std::vector<bool> qleLinearGaussMarkovModelMoveVolatility(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj, QuantLib::Size argI) {
@@ -670,7 +671,7 @@ namespace QuantLibAddin {
 		}
 
 		std::vector<QuantLib::Real> qleIrModelInitialValue(const boost::shared_ptr<QuantExt::LinkableCalibratedModel>& obj) {
-				QuantLib::Array a = qleCast<QuantExt::IrModel>(obj, "IrModel")->initialValue();
+				QuantLib::Array a = qleCast<QuantExt::IrModel>(obj, "IrModel")->initialValues();
 				return std::vector<QuantLib::Real>(a.begin(), a.end());
 		}
 

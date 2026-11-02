@@ -58,7 +58,6 @@
 #include <qle/models/futureoptionhelper.hpp>
 #include <ql/indexes/inflationindex.hpp>
 #include <ql/math/optimization/constraint.hpp>
-#include <qle/models/lgmimpliedyieldtermstructure.hpp>
 #include <qle/models/normalsabr.hpp>
 #include <qle/models/transitionmatrix.hpp>
 #include <qle/pricingengines/analyticcclgmfxoptionengine.hpp>
@@ -255,29 +254,12 @@ namespace QuantLibAddin {
 				const QuantLib::Matrix& correlation, bool permanent)
 		QLE_MSET(new QuantExt::CrossAssetModel(parametrizations, correlation))
 
-		QleLgmImpliedYieldTermStructure::QleLgmImpliedYieldTermStructure(const QleMProps& properties, const QleModPtr& model,
+		QleModelImpliedYieldTermStructure::QleModelImpliedYieldTermStructure(const QleMProps& properties, const QleModPtr& model,
 				const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
 		: YieldTermStructure(properties, permanent) {
-				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::LgmImpliedYieldTermStructure(
-						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(
-								qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
+				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::ModelImpliedYieldTermStructure(
+						QuantLib::Handle<QuantExt::IrModel>(qleCast<QuantExt::IrModel>(model, "IrModel")),
 						dayCounter, purelyTimeBased));
-		}
-
-		QleLgmImpliedYtsFwdFwdCorrected::QleLgmImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model,
-				const QleMYTS& targetCurve, const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
-		: YieldTermStructure(properties, permanent) {
-				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::LgmImpliedYtsFwdFwdCorrected(
-						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
-						targetCurve, dayCounter, purelyTimeBased));
-		}
-
-		QleLgmImpliedYtsSpotCorrected::QleLgmImpliedYtsSpotCorrected(const QleMProps& properties, const QleModPtr& model,
-				const QleMYTS& targetCurve, const QuantLib::DayCounter& dayCounter, bool purelyTimeBased, bool permanent)
-		: YieldTermStructure(properties, permanent) {
-				libraryObject_ = boost::shared_ptr<QuantLib::Extrapolator>(new QuantExt::LgmImpliedYtsSpotCorrected(
-						QuantLib::Handle<QuantExt::LinearGaussMarkovModel>(qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")),
-						targetCurve, dayCounter, purelyTimeBased));
 		}
 
 		QleModelImpliedYtsFwdFwdCorrected::QleModelImpliedYtsFwdFwdCorrected(const QleMProps& properties, const QleModPtr& model,
@@ -416,8 +398,8 @@ namespace QuantLibAddin {
 				return r;
 		}
 
-		QuantLib::Real qleLgmNumeraire(const QleModPtr& model, QuantLib::Real t, QuantLib::Real x) {
-				return qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")->numeraire(t, x);
+		QuantLib::Real qleLgmNumeraireRatio(const QleModPtr& model, QuantLib::Real t, QuantLib::Real x) {
+				return qleCast<QuantExt::LinearGaussMarkovModel>(model, "LinearGaussMarkovModel")->numeraireRatio(t, x);
 		}
 
 		QuantLib::Real qleLgmDiscountBond(const QleModPtr& model, QuantLib::Real t, QuantLib::Real maturity, QuantLib::Real x) {

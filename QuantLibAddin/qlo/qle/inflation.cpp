@@ -160,7 +160,7 @@ namespace QuantLibAddin {
 						"vols matrix must be option tenors x strikes");
 				libraryObject_ = ExtPtr(new QuantExt::InterpolatedCPIVolatilitySurface<QuantLib::Bilinear>(
 						optionTenors, strikes, toQuotes(vols), zii, false, settlementDays, calendar, bdc, dayCounter,
-						observationLag, capFloorStartDate, QuantLib::Bilinear(), volatilityType, displacement));
+						observationLag, true, capFloorStartDate, QuantLib::Bilinear(), volatilityType, displacement));
 		}
 
 		QleCPIPriceVolatilitySurface::QleCPIPriceVolatilitySurface(const QleProps& properties,
