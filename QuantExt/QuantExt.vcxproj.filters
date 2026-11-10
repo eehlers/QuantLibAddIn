@@ -681,10 +681,22 @@
     <ClCompile Include="..\ore\QuantExt\qle\models\cmscaphelper.cpp">
       <Filter>models</Filter>
     </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodelcalibrationinfo.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartz2fandersenparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzconstantparametrization.cpp">
       <Filter>models</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartznfmodel.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartznfconstantparametrizationwithseasonality.cpp">
       <Filter>models</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\commodityschwartzparametrization.cpp">
@@ -729,6 +741,21 @@
     <ClCompile Include="..\ore\QuantExt\qle\models\eqbsparametrization.cpp">
       <Filter>models</Filter>
     </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxbsparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxhestonparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxlvparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqhestonparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqlvparametrization.cpp">
+      <Filter>models</Filter>
+    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\eqbspiecewiseconstantparametrization.cpp">
       <Filter>models</Filter>
     </ClCompile>
@@ -753,10 +780,10 @@
     <ClCompile Include="..\ore\QuantExt\qle\models\fxeqoptionhelper.cpp">
       <Filter>models</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\fxhestonmodel.cpp">
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxhestonmodelbase.cpp">
       <Filter>models</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\fxlvmodel.cpp">
+    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxlvmodelbase.cpp">
       <Filter>models</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\fxlvparametrization.cpp">
@@ -808,9 +835,6 @@
       <Filter>models</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\lgmimplieddefaulttermstructure.cpp">
-      <Filter>models</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\lgmimpliedyieldtermstructure.cpp">
       <Filter>models</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\lgmvectorised.cpp">
@@ -966,6 +990,9 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityschwartzfutureoptionengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityschwartznffutureoptionengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\commodityspreadoptionengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
@@ -1089,10 +1116,10 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccamfxoptionengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcenginecashflowinfo.cpp">
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mccashflowinfo.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcengineregression.cpp">
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mcregressionmodel.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\mclgmbondengine.cpp">
@@ -1154,6 +1181,9 @@
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapgeneralreplicationengine.cpp">
       <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\processes\commodityschwartznfstateprocess.cpp">
+      <Filter>processes</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\processes\commodityschwartzstateprocess.cpp">
       <Filter>processes</Filter>
@@ -1413,6 +1443,9 @@
     <ClCompile Include="..\ore\QuantExt\qle\termstructures\proxyswaptionvolatility.cpp">
       <Filter>termstructures</Filter>
     </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\termstructures\rolleddownyieldtermstructure.cpp">
+      <Filter>termstructures</Filter>
+    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\termstructures\sabrparametricvolatility.cpp">
       <Filter>termstructures</Filter>
     </ClCompile>
@@ -1546,6 +1579,9 @@
       <Filter>utilities</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\utilities\intradaypower.cpp">
+      <Filter>utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\utilities\osutils.cpp">
       <Filter>utilities</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\utilities\ratehelpers.cpp">
@@ -2445,6 +2481,9 @@
     <ClInclude Include="..\ore\QuantExt\qle\models\cmscaphelper.hpp">
       <Filter>models</Filter>
     </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodelcalibrationinfo.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\commoditymodel.hpp">
       <Filter>models</Filter>
     </ClInclude>
@@ -2452,6 +2491,24 @@
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartzmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartz2fandersenparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartznfconstantparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartznfconstantparametrizationwithseasonality.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartznfmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartznfparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartznfpiecewiseparametrization.hpp">
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\commodityschwartzparametrization.hpp">
@@ -2514,7 +2571,49 @@
     <ClInclude Include="..\ore\QuantExt\qle\models\eqbsconstantparametrization.hpp">
       <Filter>models</Filter>
     </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqbsmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxmodelbase.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxbsmodelbase.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxhestonmodelbase.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxlvmodelbase.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqhestonmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqlvmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqmodel.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\eqbsparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxbsparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxhestonparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxlvparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqhestonparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqlvparametrization.hpp">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\models\eqparametrizationdata.hpp">
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\eqbspiecewiseconstantparametrization.hpp">
@@ -2647,9 +2746,6 @@
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\lgmimplieddefaulttermstructure.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\lgmimpliedyieldtermstructure.hpp">
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\lgmvectorised.hpp">
@@ -2841,6 +2937,9 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityschwartzfutureoptionengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityschwartznffutureoptionengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\commodityspreadoptionengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
@@ -2961,10 +3060,10 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccamfxoptionengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcenginecashflowinfo.hpp">
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mccashflowinfo.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcengineregression.hpp">
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mcregressionmodel.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\mclgmbondengine.hpp">
@@ -3032,6 +3131,9 @@
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\varianceswapgeneralreplicationengine.hpp">
       <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\processes\commodityschwartznfstateprocess.hpp">
+      <Filter>processes</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\processes\commodityschwartzstateprocess.hpp">
       <Filter>processes</Filter>
@@ -3423,6 +3525,9 @@
     <ClInclude Include="..\ore\QuantExt\qle\termstructures\proxyswaptionvolatility.hpp">
       <Filter>termstructures</Filter>
     </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\termstructures\rolleddownyieldtermstructure.hpp">
+      <Filter>termstructures</Filter>
+    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\termstructures\sabrparametricvolatility.hpp">
       <Filter>termstructures</Filter>
     </ClInclude>
@@ -3594,10 +3699,10 @@
     <ClInclude Include="..\ore\QuantExt\qle\utilities\intradaypower.hpp">
       <Filter>utilities</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\utilities\localiborcouponsettings.hpp">
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\osutils.hpp">
       <Filter>utilities</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\utilities\mcstats.hpp">
+    <ClInclude Include="..\ore\QuantExt\qle\utilities\localiborcouponsettings.hpp">
       <Filter>utilities</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\utilities\ratehelpers.hpp">
