@@ -9,8 +9,8 @@ import argparse
 import re
 
 QLXL = "QuantLibXL"
-VERSION = "1.42.0"
-VERSION_ = "1_42_0"
+VERSION = "1.42.1"
+VERSION_ = "1_42_1"
 VC_VERSION = "v142"
 QLXL_VERSION = QLXL + "-" + VERSION
 ROOT_DIR = QLXL_VERSION + "\\"

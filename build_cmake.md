@@ -460,10 +460,10 @@ Equivalently, point `cmake --build` at the preset's build directory and choose
 the configuration with `--config`:
 
 ```powershell
-# Release static  ->  QuantLibXL-v145-x64-mt-s-1_42_0.xll
+# Release static  ->  QuantLibXL-v145-x64-mt-s-1_42_1.xll
 cmake --build build\windows-vs2026-x64-static --config Release --target QuantLibXL
 
-# Debug static    ->  QuantLibXL-v145-x64-mt-sgd-1_42_0.xll
+# Debug static    ->  QuantLibXL-v145-x64-mt-sgd-1_42_1.xll
 cmake --build build\windows-vs2026-x64-static --config Debug   --target QuantLibXL
 ```
 
@@ -510,16 +510,16 @@ platform, the runtime variant and the version:
 
 | Preset | Config | Output file (under `build\<preset>\xll\`) |
 |---|---|---|
-| `windows-vs2026-x64-static`  | Release | `QuantLibXL-v145-x64-mt-s-1_42_0.xll` |
-| `windows-vs2026-x64-static`  | Debug   | `QuantLibXL-v145-x64-mt-sgd-1_42_0.xll` |
-| `windows-vs2026-x64-dynamic` | Release | `QuantLibXL-v145-x64-mt-1_42_0.xll` |
-| `windows-vs2026-x64-dynamic` | Debug   | `QuantLibXL-v145-x64-mt-gd-1_42_0.xll` |
-| `windows-vs2022-x64-static`  | Release | `QuantLibXL-v143-x64-mt-s-1_42_0.xll` |
-| `windows-vs2022-x64-static`  | Debug   | `QuantLibXL-v143-x64-mt-sgd-1_42_0.xll` |
-| `windows-vs2022-x64-dynamic` | Release | `QuantLibXL-v143-x64-mt-1_42_0.xll` |
-| `windows-vs2022-x64-dynamic` | Debug   | `QuantLibXL-v143-x64-mt-gd-1_42_0.xll` |
-| `windows-vs2026-Win32-static` | Release | `QuantLibXL-v145-mt-s-1_42_0.xll` |
-| `windows-vs2026-Win32-static` | Debug   | `QuantLibXL-v145-mt-sgd-1_42_0.xll` |
+| `windows-vs2026-x64-static`  | Release | `QuantLibXL-v145-x64-mt-s-1_42_1.xll` |
+| `windows-vs2026-x64-static`  | Debug   | `QuantLibXL-v145-x64-mt-sgd-1_42_1.xll` |
+| `windows-vs2026-x64-dynamic` | Release | `QuantLibXL-v145-x64-mt-1_42_1.xll` |
+| `windows-vs2026-x64-dynamic` | Debug   | `QuantLibXL-v145-x64-mt-gd-1_42_1.xll` |
+| `windows-vs2022-x64-static`  | Release | `QuantLibXL-v143-x64-mt-s-1_42_1.xll` |
+| `windows-vs2022-x64-static`  | Debug   | `QuantLibXL-v143-x64-mt-sgd-1_42_1.xll` |
+| `windows-vs2022-x64-dynamic` | Release | `QuantLibXL-v143-x64-mt-1_42_1.xll` |
+| `windows-vs2022-x64-dynamic` | Debug   | `QuantLibXL-v143-x64-mt-gd-1_42_1.xll` |
+| `windows-vs2026-Win32-static` | Release | `QuantLibXL-v145-mt-s-1_42_1.xll` |
+| `windows-vs2026-Win32-static` | Debug   | `QuantLibXL-v145-mt-sgd-1_42_1.xll` |
 
 Win32 builds omit the `-x64` platform tag. A 32-bit XLL can only be loaded by a
 32-bit Excel.
@@ -533,7 +533,7 @@ usually what you want for distribution.
 
 **On Linux** there is no XLL. The build produces the `QLADemo` C++ demo client
 under `build/<preset>/cpp/`. With gcc there is no MSVC toolset tag, so the name
-has no `v143` / `v145` segment - for example `QLADemo-x64-mt-1_42_0` (an ELF
+has no `v143` / `v145` segment - for example `QLADemo-x64-mt-1_42_1` (an ELF
 executable, with no file extension).
 
 ---

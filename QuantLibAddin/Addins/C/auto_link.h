@@ -68,8 +68,8 @@
 #  endif
 #endif
 
-#define OH_LIB_NAME "ObjectHandler-" LIB_TOOLSET LIB_THREAD_OPT LIB_RT_OPT "-1_42_0.lib"
-#define QL_LIB_NAME "QuantLib-" LIB_TOOLSET LIB_THREAD_OPT LIB_RT_OPT "-1_42_0.lib"
+#define OH_LIB_NAME "ObjectHandler-" LIB_TOOLSET LIB_THREAD_OPT LIB_RT_OPT "-1_42_1.lib"
+#define QL_LIB_NAME "QuantLib-" LIB_TOOLSET LIB_THREAD_OPT LIB_RT_OPT "-1_42_1.lib"
 
 #pragma message("Linking to lib file: " OH_LIB_NAME)
 #pragma comment(lib, OH_LIB_NAME)

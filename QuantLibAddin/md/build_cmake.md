@@ -411,10 +411,10 @@ Equivalently, point `cmake --build` at the preset's build directory and choose
 the configuration with `--config`:
 
 ```powershell
-# Release static  ->  QLADemo-v145-x64-mt-s-1_42_0.exe
+# Release static  ->  QLADemo-v145-x64-mt-s-1_42_1.exe
 cmake --build build\windows-vs2026-x64-static --config Release --target QLADemo
 
-# Debug static    ->  QLADemo-v145-x64-mt-sgd-1_42_0.exe
+# Debug static    ->  QLADemo-v145-x64-mt-sgd-1_42_1.exe
 cmake --build build\windows-vs2026-x64-static --config Debug   --target QLADemo
 ```
 
@@ -443,14 +443,14 @@ platform, the runtime variant and the version, and it is written to
 
 | Preset | Config | Output file (under `build\<preset>\cpp\`) |
 |---|---|---|
-| `windows-vs2026-x64-static`  | Release | `QLADemo-v145-x64-mt-s-1_42_0.exe` |
-| `windows-vs2026-x64-static`  | Debug   | `QLADemo-v145-x64-mt-sgd-1_42_0.exe` |
-| `windows-vs2026-x64-dynamic` | Release | `QLADemo-v145-x64-mt-1_42_0.exe` |
-| `windows-vs2026-x64-dynamic` | Debug   | `QLADemo-v145-x64-mt-gd-1_42_0.exe` |
-| `windows-vs2022-x64-static`  | Release | `QLADemo-v143-x64-mt-s-1_42_0.exe` |
-| `windows-vs2022-x64-static`  | Debug   | `QLADemo-v143-x64-mt-sgd-1_42_0.exe` |
-| `windows-vs2022-x64-dynamic` | Release | `QLADemo-v143-x64-mt-1_42_0.exe` |
-| `windows-vs2022-x64-dynamic` | Debug   | `QLADemo-v143-x64-mt-gd-1_42_0.exe` |
+| `windows-vs2026-x64-static`  | Release | `QLADemo-v145-x64-mt-s-1_42_1.exe` |
+| `windows-vs2026-x64-static`  | Debug   | `QLADemo-v145-x64-mt-sgd-1_42_1.exe` |
+| `windows-vs2026-x64-dynamic` | Release | `QLADemo-v145-x64-mt-1_42_1.exe` |
+| `windows-vs2026-x64-dynamic` | Debug   | `QLADemo-v145-x64-mt-gd-1_42_1.exe` |
+| `windows-vs2022-x64-static`  | Release | `QLADemo-v143-x64-mt-s-1_42_1.exe` |
+| `windows-vs2022-x64-static`  | Debug   | `QLADemo-v143-x64-mt-sgd-1_42_1.exe` |
+| `windows-vs2022-x64-dynamic` | Release | `QLADemo-v143-x64-mt-1_42_1.exe` |
+| `windows-vs2022-x64-dynamic` | Debug   | `QLADemo-v143-x64-mt-gd-1_42_1.exe` |
 
 The static-runtime (`-mt-s` / `-mt-sgd`) executable is self-contained and does
 not require the Visual C++ runtime to be installed on the target machine.
@@ -531,7 +531,7 @@ exercises a cross-section of the wrapped QuantLib objects.
 Run the executable produced in section 8, for example (VS 2026, Release static):
 
 ```powershell
-build\windows-vs2026-x64-static\cpp\QLADemo-v145-x64-mt-s-1_42_0.exe
+build\windows-vs2026-x64-static\cpp\QLADemo-v145-x64-mt-s-1_42_1.exe
 ```
 
 If it runs to completion and prints its results without error, the QuantLibAddin

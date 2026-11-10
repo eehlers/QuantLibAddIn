@@ -311,7 +311,7 @@ Visual Studio version you built with (e.g. `v143` for VS 2022):
 
 | Component | Output file |
 |---|---|
-| QuantLibAddin wrapper library | `QuantLibAddin\lib\QuantLibObjects-v145-x64-mt-s-1_42_0.lib` |
+| QuantLibAddin wrapper library | `QuantLibAddin\lib\QuantLibObjects-v145-x64-mt-s-1_42_1.lib` |
 
 The C++ add-in (`AddinCpp`) and the client demos (`ClientCppDemo`,
 `ClientCppInstrumentIn`, `ClientCppSwapOut`) are also produced; they link against

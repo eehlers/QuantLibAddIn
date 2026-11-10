@@ -155,34 +155,34 @@ only need to add ORE in the <tt>ore</tt> folder.
 
 Choose a parent directory on your hard drive under which the build tree will
 live.  You can use any path; for purposes of this tutorial the parent directory
-is <tt>C:\\</tt>, so the build root becomes <tt>C:\\QuantLibAddin-1.42.0</tt>.
-The archive already includes the <tt>QuantLibAddin-1.42.0</tt> folder, so you
+is <tt>C:\\</tt>, so the build root becomes <tt>C:\\QuantLibAddin-1.42.1</tt>.
+The archive already includes the <tt>QuantLibAddin-1.42.1</tt> folder, so you
 uncompress it <i>into the parent</i> rather than into a folder that is itself
-named <tt>QuantLibAddin-1.42.0</tt>.  After unpacking (below) you should
+named <tt>QuantLibAddin-1.42.1</tt>.  After unpacking (below) you should
 have the following directory structure:
 \verbatim
-C:\QuantLibAddin-1.42.0\gensrc
-C:\QuantLibAddin-1.42.0\ObjectHandler
-C:\QuantLibAddin-1.42.0\ore\QuantLib
-C:\QuantLibAddin-1.42.0\ore\QuantExt
-C:\QuantLibAddin-1.42.0\QuantLibAddin
+C:\QuantLibAddin-1.42.1\gensrc
+C:\QuantLibAddin-1.42.1\ObjectHandler
+C:\QuantLibAddin-1.42.1\ore\QuantLib
+C:\QuantLibAddin-1.42.1\ore\QuantExt
+C:\QuantLibAddin-1.42.1\QuantLibAddin
 \endverbatim
 
 \subsubsection build_cpp_vs_uncompress 2.1.2 Uncompress the Source Code
 
 Download the combined source-code archive from:
 
-https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.0
+https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
-The archive already contains a single top-level <tt>QuantLibAddin-1.42.0</tt>
+The archive already contains a single top-level <tt>QuantLibAddin-1.42.1</tt>
 folder holding gensrc, ObjectHandler and %QuantLibAddin side by side, so
 uncompress it into the <i>parent</i> directory (e.g. <tt>C:\\</tt>) to obtain
-<tt>C:\\QuantLibAddin-1.42.0</tt>; do not uncompress it into a folder that is
-itself named <tt>QuantLibAddin-1.42.0</tt> or the projects will end up
+<tt>C:\\QuantLibAddin-1.42.1</tt>; do not uncompress it into a folder that is
+itself named <tt>QuantLibAddin-1.42.1</tt> or the projects will end up
 double-nested.  No separate per-project download of those projects is required.
 
 Then obtain ORE as described in \ref build_cpp_ore, placing it in
-<tt>C:\\QuantLibAddin-1.42.0\\ore</tt>.
+<tt>C:\\QuantLibAddin-1.42.1\\ore</tt>.
 
 \subsection build_cpp_vs_boostprops 2.2 Configure Boost
 
@@ -251,15 +251,15 @@ dependency order.
 
 Open a DOS prompt in directory
 \verbatim
-C:\QuantLibAddin-1.42.0\QuantLibAddin\Clients\Cpp\bin
+C:\QuantLibAddin-1.42.1\QuantLibAddin\Clients\Cpp\bin
 \endverbatim
 
 Execute the example program.  The output should appear similar
 to the following:
 \verbatim
 Begin example program.
-QuantLibAddin version = 1.42.0
-ObjectHandler version = 1.42.0
+QuantLibAddin version = 1.42.1
+ObjectHandler version = 1.42.1
 option PV = 3.84431
 End example program.
 \endverbatim
@@ -286,7 +286,7 @@ The name of the library depends on your compiler and configuration.
 For example, if you're using VS 2026 (v145), platform x64, configuration
 Release (static runtime), the library is called
 \verbatim
-QuantLibAddin\lib\QuantLibObjects-v145-x64-mt-s-1_42_0.lib
+QuantLibAddin\lib\QuantLibObjects-v145-x64-mt-s-1_42_1.lib
 \endverbatim
 
 \section build_cpp_cmake 3 CMake
@@ -318,26 +318,26 @@ is:
 
 Download the combined source-code archive from:
 
-https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.0
+https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 and uncompress it under <tt>/home/username/build</tt>.  This single archive
 contains gensrc, ObjectHandler and %QuantLibAddin, already laid out side by side
-under a top-level <tt>%QuantLibAddin-1.42.0</tt> folder, so unpack it into
+under a top-level <tt>%QuantLibAddin-1.42.1</tt> folder, so unpack it into
 <tt>/home/username/build</tt> itself (not into a subfolder already named
-<tt>QuantLibAddin-1.42.0</tt>) to obtain
-<tt>/home/username/build/QuantLibAddin-1.42.0</tt>.
+<tt>QuantLibAddin-1.42.1</tt>) to obtain
+<tt>/home/username/build/QuantLibAddin-1.42.1</tt>.
 
 Then obtain ORE as described in \ref build_cpp_ore, placing it in
-<tt>/home/username/build/QuantLibAddin-1.42.0/ore</tt>.
+<tt>/home/username/build/QuantLibAddin-1.42.1/ore</tt>.
 
 After unpacking you will have, among others:
 \verbatim
-/home/username/build/QuantLibAddin-1.42.0/CMakeLists.txt
-/home/username/build/QuantLibAddin-1.42.0/gensrc
-/home/username/build/QuantLibAddin-1.42.0/ObjectHandler
-/home/username/build/QuantLibAddin-1.42.0/ore/QuantLib
-/home/username/build/QuantLibAddin-1.42.0/ore/QuantExt
-/home/username/build/QuantLibAddin-1.42.0/QuantLibAddin
+/home/username/build/QuantLibAddin-1.42.1/CMakeLists.txt
+/home/username/build/QuantLibAddin-1.42.1/gensrc
+/home/username/build/QuantLibAddin-1.42.1/ObjectHandler
+/home/username/build/QuantLibAddin-1.42.1/ore/QuantLib
+/home/username/build/QuantLibAddin-1.42.1/ore/QuantExt
+/home/username/build/QuantLibAddin-1.42.1/QuantLibAddin
 \endverbatim
 
 \subsection build_cpp_cmake_build 3.2 Build
@@ -349,7 +349,7 @@ are required).  The <tt>-DRUN_GENSRC=ON</tt> option runs gensrc (a Python 3
 script) to regenerate the auto-generated source code:
 
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.0
+cd /home/username/build/QuantLibAddin-1.42.1
 cmake --preset linux-gcc -DRUN_GENSRC=ON
 cmake --build --preset linux-gcc --target QLADemo -j 2
 \endverbatim
@@ -385,7 +385,7 @@ and the corresponding <tt>windows-vs2022-...</tt> presets.  For a Win32 preset,
 point <tt>BOOST_LIBRARYDIR</tt> at 32-bit Boost libraries.  Then configure and
 build:
 \verbatim
-cd C:\QuantLibAddin-1.42.0
+cd C:\QuantLibAddin-1.42.1
 cmake --preset windows-vs2026-x64-static -DRUN_GENSRC=ON
 cmake --build build\windows-vs2026-x64-static --config Release --target QLADemo
 \endverbatim
@@ -395,16 +395,16 @@ cmake --build build\windows-vs2026-x64-static --config Release --target QLADemo
 The demo client is written to the preset's build tree under <tt>cpp/</tt>:
 
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.0/build/linux-gcc/cpp
-./QLADemo-x64-mt-1_42_0
+cd /home/username/build/QuantLibAddin-1.42.1/build/linux-gcc/cpp
+./QLADemo-x64-mt-1_42_1
 \endverbatim
 
 This should generate output similar to the following:
 
 \verbatim
 Begin example program.
-QuantLibAddin version = 1.42.0
-ObjectHandler version = 1.42.0
+QuantLibAddin version = 1.42.1
+ObjectHandler version = 1.42.1
 option PV = 3.84431
 End example program.
 \endverbatim

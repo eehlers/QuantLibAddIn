@@ -28,7 +28,7 @@ stages:
   - package
 
 variables:
-  QLXL_VERSION: "1.42.0"
+  QLXL_VERSION: "1.42.1"
   # gcc 14.2 (Debian) image from the DX1 image library.  It is pulled from
   # the DX1 GitLab registry, so no Vault/Artifactory credentials are needed
   # and the pipeline also runs in personal forks.

@@ -14,7 +14,7 @@ https://www.gensrc.org
 
 Compiled XLLs, example spreadsheets, and documentation are available for download at this link:
 
-https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.0
+https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 Below are instructions for building QuantLibXL (and other incarnations of QuantLibAddin) from source code.
 

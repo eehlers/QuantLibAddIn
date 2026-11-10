@@ -24,7 +24,7 @@
 /*! \page installation Installation
 
 Download 
-<a href="https://github.com/eehlers/QuantLibAddIn/releases/download/v1.42.0/QuantLibXL-1.42.0.zip">QuantLibXL-1.42.0.zip</a>.
+<a href="https://github.com/eehlers/QuantLibAddIn/releases/download/v1.42.1/QuantLibXL-1.42.1.zip">QuantLibXL-1.42.1.zip</a>.
 
 Copy the zip file to your hard drive and uncompress it.
 
@@ -35,8 +35,8 @@ To use QuantLibXL:
 \li Load the addin.  Two XLLs are provided, one 32-bit and one 64-bit, please
 open the one that is appropriate for your version of Excel:
 \verbatim
-Addins\Win32\QuantLibXL-vc142-mt-s-1_42_0.xll
-Addins\x64\QuantLibXL-vc142-x64-mt-s-1_42_0.xll
+Addins\Win32\QuantLibXL-vc142-mt-s-1_42_1.xll
+Addins\x64\QuantLibXL-vc142-x64-mt-s-1_42_1.xll
 \endverbatim
 \li Load the example workbooks:
 \verbatim

@@ -364,12 +364,12 @@ with the toolset, platform and runtime:
 
 | Preset | Config | Output file (under `build\<preset>\examples\`) |
 |---|---|---|
-| `windows-vs2026-x64-static`  | Release | `ExampleCpp-v145-x64-mt-s-1_42_0.exe` |
-| `windows-vs2026-x64-static`  | Debug   | `ExampleCpp-v145-x64-mt-sgd-1_42_0.exe` |
-| `windows-vs2026-x64-dynamic` | Release | `ExampleCpp-v145-x64-mt-1_42_0.exe` |
-| `windows-vs2026-x64-dynamic` | Debug   | `ExampleCpp-v145-x64-mt-gd-1_42_0.exe` |
-| `windows-vs2022-x64-static`  | Release | `ExampleCpp-v143-x64-mt-s-1_42_0.exe` |
-| `windows-vs2022-x64-static`  | Debug   | `ExampleCpp-v143-x64-mt-sgd-1_42_0.exe` |
+| `windows-vs2026-x64-static`  | Release | `ExampleCpp-v145-x64-mt-s-1_42_1.exe` |
+| `windows-vs2026-x64-static`  | Debug   | `ExampleCpp-v145-x64-mt-sgd-1_42_1.exe` |
+| `windows-vs2026-x64-dynamic` | Release | `ExampleCpp-v145-x64-mt-1_42_1.exe` |
+| `windows-vs2026-x64-dynamic` | Debug   | `ExampleCpp-v145-x64-mt-gd-1_42_1.exe` |
+| `windows-vs2022-x64-static`  | Release | `ExampleCpp-v143-x64-mt-s-1_42_1.exe` |
+| `windows-vs2022-x64-static`  | Debug   | `ExampleCpp-v143-x64-mt-sgd-1_42_1.exe` |
 
 The `ExampleObjects.lib` helper library is written next to the other libraries
 in the per-config sub-folder.
@@ -431,7 +431,7 @@ which stores, retrieves, serializes and deletes objects in the repository. Run
 the executable produced in section 8, for example (VS 2026, Release static):
 
 ```powershell
-build\windows-vs2026-x64-static\examples\ExampleCpp-v145-x64-mt-s-1_42_0.exe
+build\windows-vs2026-x64-static\examples\ExampleCpp-v145-x64-mt-s-1_42_1.exe
 ```
 
 It finishes with `End example program` and exit code `0`, and writes a

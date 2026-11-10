@@ -50,7 +50,7 @@ The source code is distributed as a single archive that bundles %ObjectHandler
 together with gensrc and the other projects in the distribution.  It is
 available from the link below:
 
-https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.0
+https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 No binary installer is provided for the standalone %ObjectHandler library.
 However %ObjectHandler functionality is compiled into the binary
@@ -132,26 +132,26 @@ it.
 
 Choose a parent directory on your hard drive under which the build tree will
 live.  You can use any path; for purposes of this tutorial the parent directory
-is <tt>C:\\</tt>, so the build root becomes <tt>C:\\QuantLibAddin-1.42.0</tt>.
-The archive already expands to a single top-level <tt>QuantLibAddin-1.42.0</tt>
+is <tt>C:\\</tt>, so the build root becomes <tt>C:\\QuantLibAddin-1.42.1</tt>.
+The archive already expands to a single top-level <tt>QuantLibAddin-1.42.1</tt>
 folder containing all of the projects, so unpack it <i>into the parent</i>
 (e.g. <tt>C:\\</tt>), not into a folder that is itself named
-<tt>QuantLibAddin-1.42.0</tt>.  After unpacking you should have at
+<tt>QuantLibAddin-1.42.1</tt>.  After unpacking you should have at
 least the following directory structure (the archive also contains the other
 projects in the distribution):
 \verbatim
-C:\QuantLibAddin-1.42.0\gensrc
-C:\QuantLibAddin-1.42.0\ObjectHandler
+C:\QuantLibAddin-1.42.1\gensrc
+C:\QuantLibAddin-1.42.1\ObjectHandler
 \endverbatim
 
 \subsubsection inst_vs_uncompress 2.1.2 Uncompress the Source Code
 
 Download the source-code distribution archive from:
 
-https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.0
+https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 and uncompress it into the <i>parent</i> directory (e.g. <tt>C:\\</tt>) to obtain
-<tt>C:\\QuantLibAddin-1.42.0</tt>.  This single archive contains
+<tt>C:\\QuantLibAddin-1.42.1</tt>.  This single archive contains
 gensrc, %ObjectHandler and the other projects in the distribution; no separate
 per-project download is required.
 
@@ -188,13 +188,13 @@ To build all available configurations and related examples - open solution
 
 Open a DOS prompt in directory 
 \verbatim
-C:\QuantLibAddin-1.42.0\ObjectHandler\Examples\C++\bin
+C:\QuantLibAddin-1.42.1\ObjectHandler\Examples\C++\bin
 \endverbatim
 
 Execute the example program.  The output should appear similar
 to the following:
 \verbatim
-C:\QuantLibAddin-1.42.0\ObjectHandler\Examples\C++\bin>ExampleCpp-v145-x64-mt-1_42_0.exe
+C:\QuantLibAddin-1.42.1\ObjectHandler\Examples\C++\bin>ExampleCpp-v145-x64-mt-1_42_1.exe
 INFO - begin example program
 INFO - High level interrogation - after constructor
 INFO - log dump of object with ID = account2
@@ -250,7 +250,7 @@ INFO - End example program
 \li Start Excel
 \li Load the following files:
 \verbatim
-ObjectHandler\Examples\xl\xll\ExampleXLLStatic-v145-x64-mt-1_42_0.xll
+ObjectHandler\Examples\xl\xll\ExampleXLLStatic-v145-x64-mt-1_42_1.xll
 ObjectHandler\Examples\xl\exampleStatic.xls
 \endverbatim
 \li Hit <tt>Ctrl-Alt-F9</tt> to recalculate
@@ -260,9 +260,9 @@ ObjectHandler\Examples\xl\exampleStatic.xls
 \li Start Excel
 \li Load the following files:
 \verbatim
-ObjectHandler\xll\ObjectHandler-xll-v145-x64-mt-1_42_0.xll
-ObjectHandler\Examples\xl\xll\ExampleXLLDynamic1-v145-x64-mt-1_42_0.xll
-ObjectHandler\Examples\xl\xll\ExampleXLLDynamic2-v145-x64-mt-1_42_0.xll
+ObjectHandler\xll\ObjectHandler-xll-v145-x64-mt-1_42_1.xll
+ObjectHandler\Examples\xl\xll\ExampleXLLDynamic1-v145-x64-mt-1_42_1.xll
+ObjectHandler\Examples\xl\xll\ExampleXLLDynamic2-v145-x64-mt-1_42_1.xll
 ObjectHandler\Examples\xl\exampleDynamic.xls
 \endverbatim
 \li Hit <tt>Ctrl-Alt-F9</tt> to recalculate
@@ -393,7 +393,7 @@ The name of the library depends on your compiler and configuration.
 For example, if you're using VS 2026 (v145), platform x64, configuration
 Release (static runtime), the library is called
 \verbatim
-ObjectHandler-v145-x64-mt-s-1_42_0.lib
+ObjectHandler-v145-x64-mt-s-1_42_1.lib
 \endverbatim
 
 The location of the library depends on which project you're using
@@ -429,16 +429,16 @@ is:
 
 Download the source-code distribution archive from:
 
-https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.0
+https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 and uncompress it under <tt>/home/username/build</tt>.  This single archive contains
 gensrc, %ObjectHandler and the other projects in the distribution, already laid
-out side by side under a single top-level <tt>QuantLibAddin-1.42.0</tt> folder; no
+out side by side under a single top-level <tt>QuantLibAddin-1.42.1</tt> folder; no
 separate per-project download is required.  After unpacking you will have, among
 others:
 \verbatim
-/home/username/build/QuantLibAddin-1.42.0/gensrc
-/home/username/build/QuantLibAddin-1.42.0/ObjectHandler
+/home/username/build/QuantLibAddin-1.42.1/gensrc
+/home/username/build/QuantLibAddin-1.42.1/ObjectHandler
 \endverbatim
 
 \subsection inst_cmake_build 3.2 Build
@@ -447,7 +447,7 @@ The %ObjectHandler cmake build is driven by presets.  Configure and build the
 library and example with:
 
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.0/ObjectHandler
+cd /home/username/build/QuantLibAddin-1.42.1/ObjectHandler
 cmake --preset linux-gcc -DRUN_GENSRC=ON
 cmake --build --preset linux-gcc
 \endverbatim
@@ -460,7 +460,7 @@ from a fresh release.  On POSIX systems the build produces the core C++ library
 \subsection inst_cmake_test 3.3 Test
 
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.0/ObjectHandler/Examples/C++
+cd /home/username/build/QuantLibAddin-1.42.1/ObjectHandler/Examples/C++
 ./ExampleCpp
 \endverbatim
 
@@ -531,7 +531,7 @@ To compile your program, ensure that the path containing the %ObjectHandler
 header is among those searched by your compiler, e.g:
 
 \verbatim
-g++ -I/home/username/build/QuantLibAddin-1.42.0/ObjectHandler -c -o yourapp.o yourapp.cpp
+g++ -I/home/username/build/QuantLibAddin-1.42.1/ObjectHandler -c -o yourapp.o yourapp.cpp
 \endverbatim
 
 When linking your program use the -l option to tell gcc to link to the
@@ -539,7 +539,7 @@ When linking your program use the -l option to tell gcc to link to the
 containing those libraries, e.g:
 
 \verbatim
-g++ -o yourapp yourapp.o -L/home/username/build/QuantLibAddin-1.42.0/ObjectHandler/lib \
+g++ -o yourapp yourapp.o -L/home/username/build/QuantLibAddin-1.42.1/ObjectHandler/lib \
     -lObjectHandler
 \endverbatim
 
@@ -547,7 +547,7 @@ Finally before invoking your executable you need to ensure that your
 loader knows where to find the %ObjectHandler libraries, e.g:
 
 \verbatim
-export LD_LIBRARY_PATH=/home/username/build/QuantLibAddin-1.42.0/ObjectHandler/lib
+export LD_LIBRARY_PATH=/home/username/build/QuantLibAddin-1.42.1/ObjectHandler/lib
 \endverbatim
 
 */

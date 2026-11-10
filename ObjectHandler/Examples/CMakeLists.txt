@@ -39,7 +39,7 @@ target_link_libraries(ExampleObjects PUBLIC ohlib)
 # ExampleCpp  (console program exercising the ObjectHandler repository)
 #
 # Output naming mirrors the other cmake client executables (e.g. QLADemo):
-#   ExampleCpp-v<toolset>-x64-mt[-s|-gd|-sgd]-1_42_0.exe
+#   ExampleCpp-v<toolset>-x64-mt[-s|-gd|-sgd]-1_42_1.exe
 # written to  <build>/examples/.
 # -----------------------------------------------------------------------
 if(MSVC)
@@ -62,7 +62,7 @@ else()
 	set(_ohex_debug_runtime_tag   "-mt-sgd")
 endif()
 
-set(_ohex_version_tag "1_42_0")
+set(_ohex_version_tag "1_42_1")
 set(_ohex_base_name "ExampleCpp-${_ohex_toolset_tag}${_ohex_platform_tag}")
 
 add_executable(ExampleCpp "C++/example.cpp")

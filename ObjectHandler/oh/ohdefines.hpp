@@ -34,15 +34,15 @@
 
 //! Version string.
 #ifdef _DEBUG
-    #define OBJHANDLER_VERSION "1.42.0-debug"
+    #define OBJHANDLER_VERSION "1.42.1-debug"
 #else
-    #define OBJHANDLER_VERSION "1.42.0"
+    #define OBJHANDLER_VERSION "1.42.1"
 #endif
 
 //! Version hexadecimal number.
-#define OBJHANDLER_HEX_VERSION 0x014200f0
+#define OBJHANDLER_HEX_VERSION 0x014201f0
 //! Version string for output lib name.
-#define OBJHANDLER_LIB_VERSION "1_42_0"
+#define OBJHANDLER_LIB_VERSION "1_42_1"
 
 #include <cctype>
 #if defined(BOOST_NO_STDC_NAMESPACE)

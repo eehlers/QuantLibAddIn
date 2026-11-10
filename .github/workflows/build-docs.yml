@@ -22,16 +22,16 @@ on:
         type: boolean
         default: false
       release_tag:
-        description: "Tag of the GitHub Release to attach the docs zip to (e.g. v1.42.0). Required when publishing."
+        description: "Tag of the GitHub Release to attach the docs zip to (e.g. v1.42.1). Required when publishing."
         required: false
-        default: "v1.42.0"
+        default: "v1.42.1"
 
 permissions:
   contents: write
 
 env:
   # Release/package version. Matches the version used by the XLL workflow.
-  QLXL_VERSION: "1.42.0"
+  QLXL_VERSION: "1.42.1"
 
 jobs:
   build-docs:

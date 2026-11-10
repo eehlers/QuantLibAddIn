@@ -238,10 +238,10 @@ for VS 2022):
 
 | Component | Output file |
 |---|---|
-| ObjectHandler core library | `ObjectHandler\lib\ObjectHandler-v145-x64-mt-s-1_42_0.lib` |
-| ObjectHandler XLL library | `ObjectHandler\lib\ObjectHandler-xllib-v145-x64-mt-s-1_42_0.lib` |
+| ObjectHandler core library | `ObjectHandler\lib\ObjectHandler-v145-x64-mt-s-1_42_1.lib` |
+| ObjectHandler XLL library | `ObjectHandler\lib\ObjectHandler-xllib-v145-x64-mt-s-1_42_1.lib` |
 | Excel SDK library | `ObjectHandler\lib\xlsdk-v145-x64-mt-s.lib` |
-| Example add-in | `ObjectHandler\Examples\xl\xll\ExampleXllStatic-v145-x64-mt-s-1_42_0.xll` |
+| Example add-in | `ObjectHandler\Examples\xl\xll\ExampleXllStatic-v145-x64-mt-s-1_42_1.xll` |
 
 ---
 

@@ -257,14 +257,14 @@ encodes the toolset, platform, configuration and version:
 
 | Configuration | Platform | Output filename |
 |---|---|---|
-| Release | x64 | `QuantLibXL-v145-x64-mt-1_42_0.xll` |
-| Release (static runtime) | x64 | `QuantLibXL-v145-x64-mt-s-1_42_0.xll` |
-| Debug | x64 | `QuantLibXL-v145-x64-mt-gd-1_42_0.xll` |
-| Debug (static runtime) | x64 | `QuantLibXL-v145-x64-mt-sgd-1_42_0.xll` |
-| Release | Win32 | `QuantLibXL-v145-mt-1_42_0.xll` |
-| Release (static runtime) | Win32 | `QuantLibXL-v145-mt-s-1_42_0.xll` |
-| Debug | Win32 | `QuantLibXL-v145-mt-gd-1_42_0.xll` |
-| Debug (static runtime) | Win32 | `QuantLibXL-v145-mt-sgd-1_42_0.xll` |
+| Release | x64 | `QuantLibXL-v145-x64-mt-1_42_1.xll` |
+| Release (static runtime) | x64 | `QuantLibXL-v145-x64-mt-s-1_42_1.xll` |
+| Debug | x64 | `QuantLibXL-v145-x64-mt-gd-1_42_1.xll` |
+| Debug (static runtime) | x64 | `QuantLibXL-v145-x64-mt-sgd-1_42_1.xll` |
+| Release | Win32 | `QuantLibXL-v145-mt-1_42_1.xll` |
+| Release (static runtime) | Win32 | `QuantLibXL-v145-mt-s-1_42_1.xll` |
+| Debug | Win32 | `QuantLibXL-v145-mt-gd-1_42_1.xll` |
+| Debug (static runtime) | Win32 | `QuantLibXL-v145-mt-sgd-1_42_1.xll` |
 
 The toolset tag (`v145`, `v143`, …) is determined automatically from the
 Visual Studio version used to open the solution. Building with VS 2022

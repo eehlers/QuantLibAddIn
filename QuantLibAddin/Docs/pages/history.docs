@@ -23,7 +23,7 @@
 
 /*! \page history Version History
 
-<strong>Release X.YZ - MMMM YYYY</strong>
+<strong>Release 1.42.1 - MMMM YYYY</strong>
 
 - C++20 is now the minimum language standard (the same as ORE), on Windows and
   Linux; %QuantLib, %QuantExt and the addin are built uniformly as C++20 and older
