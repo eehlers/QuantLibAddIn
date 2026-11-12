@@ -87,20 +87,15 @@
 						<tensorRank>scalar</tensorRank>
 						<description>BondFuturesIndex object ID.</description>
 					</Parameter>
-					<Parameter name='ContractNotional'>
+					<Parameter name='Notional'>
 						<type>double</type>
 						<tensorRank>scalar</tensorRank>
-						<description>contract notional.</description>
+						<description>notional.</description>
 					</Parameter>
 					<Parameter name='IsLong' default='true'>
 						<type>bool</type>
 						<tensorRank>scalar</tensorRank>
 						<description>TRUE for a long position.</description>
-					</Parameter>
-					<Parameter name='FutureSettlement'>
-						<type>QuantLib::Date</type>
-						<tensorRank>scalar</tensorRank>
-						<description>future settlement date.</description>
 					</Parameter>
 					<Parameter name='PhysicalSettlement' default='true'>
 						<type>bool</type>
@@ -476,9 +471,9 @@
 			</ReturnValue>
 		</Procedure>
 
-		<Procedure name='qleBondFutureContractNotional'>
-			<description>Contract notional of a BondFuture.</description>
-			<alias>QuantLibAddin::qleBondFutureContractNotional</alias>
+		<Procedure name='qleBondFutureNotional'>
+			<description>Notional of a BondFuture.</description>
+			<alias>QuantLibAddin::qleBondFutureNotional</alias>
 			<SupportedPlatforms>
 				<SupportedPlatform name='Excel'/>
 			</SupportedPlatforms>

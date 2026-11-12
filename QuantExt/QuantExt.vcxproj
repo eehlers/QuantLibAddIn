@@ -226,6 +226,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\currencies\configurablecurrency.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\currencies\europe.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\currencies\metals.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\bondfuturesindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\bondindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\commoditybasisfutureindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\commodityindex.cpp" />
@@ -237,6 +238,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\indexes\fallbackiborindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\fallbackovernightindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\formulabasedindex.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\futuresindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\fxindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\genericiborindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\ibor\ameribor.cpp" />
@@ -249,6 +251,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\indexes\interpolatediborindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\offpeakpowerindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\indexes\region.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\indexes\stirfuturesindex.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\ascot.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\averageois.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\balanceguaranteedswap.cpp" />
@@ -286,6 +289,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\instruments\flexiswap.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\flexiswapreplication.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\forwardbond.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\future.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\fxforward.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\fxforwardoptimized.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\genericswaption.cpp" />
@@ -308,6 +312,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\instruments\subperiodsswap.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\swapoptimized.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\syntheticcdo.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\instruments\stirfuture.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\tenorbasisswap.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\instruments\varianceswap.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\math\basiccpuenvironment.cpp" />
@@ -449,6 +454,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackindexcdsoptionengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackmultilegoptionengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackswaptionenginedeltagamma.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\bondfutureengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cashsettledamericanengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cboengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cbomcengine.cpp" />
@@ -463,7 +469,6 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cpicapfloorengines.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\crossccyswapengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\depositengine.cpp" />
-    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondfutureengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondrepoengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondtrsengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingcommoditycurrencyswapengine.cpp" />
@@ -486,6 +491,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\fddefaultableequityjumpdiffusionconvertiblebondengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\forwardenabledbondengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\forwardriskyannuitystrike.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\genericfutureengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\genericmcirfxoptionengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\indexcdsoptionbaseengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\indexcdstrancheengine.cpp" />
@@ -516,6 +522,7 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\pairwisevarianceswapengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\paymentdiscountingengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\ratedigitalcallspreadengine.cpp" />
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\stirfutureengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapbaseengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapanalyticalhestonengine.cpp" />
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapgeneralreplicationengine.cpp" />
@@ -753,6 +760,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\currencies\metals.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\behicp.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\bmaindexwrapper.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\bondfuturesindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\bondindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\cacpi.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\commoditybasisfutureindex.hpp" />
@@ -769,6 +777,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\indexes\fallbackovernightindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\formulabasedindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\frcpi.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\futuresindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\fxindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\genericiborindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\genericindex.hpp" />
@@ -831,6 +840,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\indexes\offpeakpowerindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\region.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\indexes\secpi.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\indexes\stirfuturesindex.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\ascot.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\averageois.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\balanceguaranteedswap.hpp" />
@@ -868,6 +878,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\instruments\flexiswap.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\flexiswapreplication.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\forwardbond.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\future.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\fxforward.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\fxforwardoptimized.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\genericswaption.hpp" />
@@ -893,6 +904,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\instruments\subperiodsswap.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\swapoptimized.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\syntheticcdo.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\instruments\stirfuture.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\tenorbasisswap.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\vanillaforwardoption.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\instruments\varianceswap.hpp" />
@@ -1103,6 +1115,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackindexcdsoptionengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackmultilegoptionengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackswaptionenginedeltagamma.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\bondfutureengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cashpositionengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cashsettledamericanengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cboengine.hpp" />
@@ -1118,7 +1131,6 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cpicapfloorengines.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\crossccyswapengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\depositengine.hpp" />
-    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondfutureengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondrepoengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondtrsengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingcommoditycurrencyswapengine.hpp" />
@@ -1140,6 +1152,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\fddefaultableequityjumpdiffusionconvertiblebondengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\forwardenabledbondengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\forwardriskyannuitystrike.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\genericfutureengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\genericmcirfxoptionengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\indexcdsoptionbaseengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\indexcdstrancheengine.hpp" />
@@ -1171,6 +1184,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\pairwisevarianceswapengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\paymentdiscountingengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\ratedigitalcallspreadengine.hpp" />
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\stirfutureengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\tflattice.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\varianceswapbaseengine.hpp" />
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\varianceswapanalyticalhestonengine.hpp" />

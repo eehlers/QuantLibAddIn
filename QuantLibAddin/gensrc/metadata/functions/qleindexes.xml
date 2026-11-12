@@ -20,6 +20,7 @@
 		<include>qle/indexes/fxindex.hpp</include>
 		<include>qle/indexes/equityindex.hpp</include>
 		<include>qle/indexes/bondindex.hpp</include>
+		<include>qle/indexes/bondfuturesindex.hpp</include>
 		<include>qle/indexes/fallbackiborindex.hpp</include>
 		<include>qle/indexes/interpolatediborindex.hpp</include>
 	</serializationIncludes>
@@ -40,6 +41,7 @@
 		<include>qle/indexes/fxindex.hpp</include>
 		<include>qle/indexes/equityindex.hpp</include>
 		<include>qle/indexes/bondindex.hpp</include>
+		<include>qle/indexes/bondfuturesindex.hpp</include>
 		<include>qle/indexes/fallbackiborindex.hpp</include>
 		<include>qle/indexes/interpolatediborindex.hpp</include>
 	</addinIncludes>

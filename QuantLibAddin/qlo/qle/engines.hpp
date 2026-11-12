@@ -78,7 +78,7 @@ namespace QuantLibAddin {
 							 const QleQ& conversionFactor)
 		QLE_ENGINE(QleDiscountingBondTRSEngine, const QleYTS& discountCurve, bool treatSecuritySpreadAsCreditSpread,
 							 bool survivalWeightedFundingReturnCashflows)
-		QLE_ENGINE(QleDiscountingBondFutureEngine, const QleYTS& discountCurve, const QleQ& conversionFactor)
+		QLE_ENGINE(QleBondFutureEngine, const QleQ& conversionFactor)
 		QLE_ENGINE(QleDiscountingBondRepoEngine, const QleYTS& repoCurve, bool includeSecurityLeg)
 		QLE_ENGINE(QleAccrualBondRepoEngine, bool includeSecurityLeg)
 		QLE_ENGINE(QlePaymentDiscountingEngine, const QleYTS& discountCurve, const QleQ& spotFx)

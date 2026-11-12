@@ -54,8 +54,7 @@ namespace QuantLibAddin {
 		class QleBondFuture : public Instrument {
 			public:
 				QleBondFuture(const QleBProps& properties, const boost::shared_ptr<QuantLib::Index>& index,
-											QuantLib::Real contractNotional, bool isLong, const QuantLib::Date& futureSettlement,
-											bool physicalSettlement, bool permanent);
+											QuantLib::Real notional, bool isLong, bool physicalSettlement, bool permanent);
 		};
 
 		class QleBondFutureOption : public Instrument {
@@ -128,7 +127,7 @@ namespace QuantLibAddin {
 		};
 
 		std::vector<QuantLib::Date> qleMoneyMarketFutureDates(const boost::shared_ptr<QuantLib::Instrument>& future);
-		std::vector<QuantLib::Real> qleBondFutureContractNotional(const boost::shared_ptr<QuantLib::Instrument>& future);
+		std::vector<QuantLib::Real> qleBondFutureNotional(const boost::shared_ptr<QuantLib::Instrument>& future);
 		std::vector<QuantLib::Real> qleBondRepoSecurityMultiplier(const boost::shared_ptr<QuantLib::Instrument>& repo);
 		std::vector<QuantLib::Real> qleBondTRSPriceNotional(const boost::shared_ptr<QuantLib::Instrument>& trs);
 		std::vector<QuantLib::Date> qleCallableBondCallDates(const boost::shared_ptr<QuantLib::Instrument>& bond);

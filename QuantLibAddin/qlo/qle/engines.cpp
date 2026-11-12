@@ -48,7 +48,7 @@
 #include <qle/pricingengines/cpiblackcapfloorengine.hpp>
 #include <qle/pricingengines/crossccyswapengine.hpp>
 #include <qle/pricingengines/depositengine.hpp>
-#include <qle/pricingengines/discountingbondfutureengine.hpp>
+#include <qle/pricingengines/bondfutureengine.hpp>
 #include <qle/pricingengines/discountingbondrepoengine.hpp>
 #include <qle/pricingengines/discountingbondtrsengine.hpp>
 #include <qle/pricingengines/discountingcommodityforwardengine.hpp>
@@ -117,9 +117,9 @@ namespace QuantLibAddin {
 		QLE_SET(new QuantExt::DiscountingBondTRSEngine(discountCurve, treatSecuritySpreadAsCreditSpread,
 																									 survivalWeightedFundingReturnCashflows))
 
-		QleDiscountingBondFutureEngine::QleDiscountingBondFutureEngine(const QleEProps& properties,
-				const QleYTS& discountCurve, const QleQ& conversionFactor, bool permanent)
-		QLE_SET(new QuantExt::DiscountingBondFutureEngine(discountCurve, conversionFactor))
+		QleBondFutureEngine::QleBondFutureEngine(const QleEProps& properties,
+				const QleQ& conversionFactor, bool permanent)
+		QLE_SET(new QuantExt::BondFutureEngine(conversionFactor))
 
 		QleDiscountingBondRepoEngine::QleDiscountingBondRepoEngine(const QleEProps& properties,
 				const QleYTS& repoCurve, bool includeSecurityLeg, bool permanent)
