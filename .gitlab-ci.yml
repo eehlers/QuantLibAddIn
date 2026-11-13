@@ -1,14 +1,13 @@
 ---
 # QuantLibAddin CI on the DX1 GitLab.
 #
-# The release XLL is built by the GitHub Actions workflow
-# .github/workflows/build-xll.yml.  The windows-xll job below is an optional
-# (off by default) attempt to build it on a DX1 Windows runner.
+# The DX1 runners are Linux/Docker only, so this pipeline covers the Linux
+# side of the release checks.  The Excel XLL (Windows/MSVC) is built by the
+# GitHub Actions workflow .github/workflows/build-xll.yml.
 #
 # Jobs:
 #   linux-build  : gensrc + cmake build (QuantLib, QuantExt, ObjectHandler,
 #                  QuantLibAddin, QLADemo) and a QLADemo run.
-#   windows-xll  : VS 2026 / v145 x64 static XLL (ci/windows-xll.ps1).
 #   docs         : Doxygen HTML for gensrc, ObjectHandler, QuantLibAddin and
 #                  QuantLibXL (mirrors .github/workflows/build-docs.yml).
 #   source-tar   : source tarball with pre-generated gensrc output
@@ -54,14 +53,6 @@ variables:
       - "TRUE"
       - "FALSE"
     description: "Build the source tarball"
-  BUILD_WINDOWS_XLL:
-    value: "FALSE"
-    options:
-      - "TRUE"
-      - "FALSE"
-    description: "Build the x64 XLL on the DX1 Windows runner (experimental)"
-  WINDOWS_IMAGE: "artifactory.lseg.com/app-51172-docker-dev/windows_base:latest"
-  WINDOWS_RUNNER_TAG: "acadia_windows"
 
 .linux-image:
   image:
@@ -119,31 +110,6 @@ linux-build:
     - if: $RUN_LINUX_BUILD == "FALSE"
       when: never
     - when: on_success
-
-windows-xll:
-  stage: build
-  image:
-    name: "${WINDOWS_IMAGE}"
-  tags:
-    - ${WINDOWS_RUNNER_TAG}
-  timeout: 4 hours
-  variables:
-    GIT_DEPTH: 0
-    GIT_SUBMODULE_STRATEGY: none
-    # Set BOOST_ROOT to a prebuilt Boost (with stage\lib) to skip the
-    # download and build.
-    BOOST_VERSION: "1.89.0"
-    BOOST_URL_BASE: "https://archives.boost.io/release"
-  script:
-    - powershell -NoProfile -ExecutionPolicy Bypass -File ci/windows-xll.ps1
-  artifacts:
-    when: always
-    expire_in: 1 week
-    paths:
-      - dist/
-  rules:
-    - if: $BUILD_WINDOWS_XLL == "TRUE"
-    - when: never
 
 docs:
   stage: build
