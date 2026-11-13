@@ -23,7 +23,7 @@
 
 /*! \page history Version History
 
-<strong>Release X.YZ - MMMM YYYY</strong>
+<strong>Release 1.42.1 - November 2026</strong>
 
 - C++20 is now the minimum language standard (the same as ORE), on Windows and
   Linux; the code now compiles under strict standard conformance (no /permissive)

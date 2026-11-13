@@ -23,7 +23,7 @@
 
 /*! \page history Version History
 
-<strong>Release 1.42.1 - MMMM YYYY</strong>
+<strong>Release 1.42.1 - November 2026</strong>
 
 - C++20 is now the minimum language standard (the same as ORE); the XLL builds
   under strict standard conformance (no /permissive)
@@ -59,7 +59,7 @@
 
 - Added the 30/360 (USA) day counter
 
-<strong>Release 1.42
+<strong>Release 1.42 - September 2026</strong>
 
 - Added qlRiskyBondEngine pricing engine, qlFraAmount FRA payoff function, and renamed qlFRAforwardRate
   to qlFraForwardRate; removed qlFixedRateBond2: deleted the %QuantLibAddin wrapper constructor that accepted
