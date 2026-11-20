@@ -261,6 +261,8 @@ jobs:
           done
           cp "QuantLibXL/StandaloneExamples/Analytics/InterestRateDerivatives.xlsx" "$root/Examples/"
           cp "QuantLibXL/StandaloneExamples/Analytics/YieldCurveBootstrapping.xlsx" "$root/Examples/"
+          mkdir -p "$root/Examples/QuantExt"
+          cp QuantLibXL/StandaloneExamples/QuantExt/*.xlsx "$root/Examples/QuantExt/"
           echo "Package tree:"
           find dist -type f
 
