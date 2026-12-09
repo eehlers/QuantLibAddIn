@@ -1,5 +1,9 @@
-<!-- HTML footer for doxygen 1.8.7-->
+<!-- HTML footer for doxygen 1.15 (pinned in .github/workflows/build-docs.yml).
+     Doxygen 1.15 opens <div id="doc-content"> after the header, so the first
+     </div> below closes it.  Doxygen 1.9.8 does not open that div: with 1.9.8,
+     remove that line or the page layout breaks. -->
 <!-- start footer part -->
+</div><!-- doc-content -->
             </div>
             <div class='clearfix'></div>
 <div id="footer">reposit logo <a href="http://www.reposit.be">copyright &#169; 2015 reposit Ltd Dublin</a><br>all other content <a href="license.html">copyright &#169; 2004-2026 The QuantLib Group</a></div>

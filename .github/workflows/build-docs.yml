@@ -32,6 +32,8 @@ permissions:
 env:
   # Release/package version. Matches the version used by the XLL workflow.
   QLXL_VERSION: "1.42.1"
+  # Doxygen release used for the docs (see the comment in the *_footer.html files).
+  DOXYGEN_VERSION: "1.15.0"
 
 jobs:
   build-docs:
@@ -45,8 +47,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Doxygen is pinned (not taken from apt, whose version changes with the
+      # runner image) because the custom *_footer.html files depend on the HTML
+      # structure that Doxygen generates.
       - name: Install Doxygen and Graphviz
-        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+        shell: bash
+        run: |
+          set -e
+          sudo apt-get update && sudo apt-get install -y graphviz
+          v="${DOXYGEN_VERSION}"
+          curl -fsSL -o doxygen.tar.gz \
+            "https://github.com/doxygen/doxygen/releases/download/Release_${v//./_}/doxygen-${v}.linux.bin.tar.gz"
+          mkdir -p "$RUNNER_TEMP/doxygen"
+          tar -xzf doxygen.tar.gz -C "$RUNNER_TEMP/doxygen" --strip-components=1
+          rm doxygen.tar.gz
+          echo "$RUNNER_TEMP/doxygen/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/doxygen/bin/doxygen" --version
 
       - name: Build documentation (standalone per project)
         shell: bash

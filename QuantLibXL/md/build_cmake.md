@@ -637,6 +637,11 @@ not when you build:
 So install Doxygen (and optionally Graphviz) and make sure they are on `PATH`
 *before* you re-configure.
 
+Use **Doxygen 1.15** (the version pinned in `.github/workflows/build-docs.yml`).
+The custom page footers (`*/Docs/*_footer.html`) match the HTML that Doxygen 1.15
+generates. With an older Doxygen such as 1.9.8, the page layout breaks: the footer
+is drawn in the wrong place.
+
 ### A.9.4 Output
 
 The HTML is written under the build tree (the source tree stays clean), one
