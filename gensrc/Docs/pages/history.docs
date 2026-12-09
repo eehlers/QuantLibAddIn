@@ -23,7 +23,7 @@
 
 /*! \page history Version History
 
-<strong>Release 1.42.1 - November 2026</strong>
+<strong>Release 1.42.1 - December 2026</strong>
 
 - C++20 is now the minimum language standard (the same as ORE); the cmake build
   defaults to C++20 and rejects older standards at configure time, including in
