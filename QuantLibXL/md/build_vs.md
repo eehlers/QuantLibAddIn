@@ -28,10 +28,13 @@ in whether the auto-generated source code is regenerated.
 
 | Build | Solution file | Description |
 |---|---|---|
-| Basic | `QuantLibXL\QuantLibXL_basic.sln` | Compiles the auto-generated source files that are already present in the clone. Does **not** require Python or gensrc. Use this for normal compilation. |
-| Full  | `QuantLibXL\QuantLibXL_full.sln`  | Runs gensrc first to regenerate all auto-generated source files, then compiles. Requires Python 3 and `nmake`. Use this only if you have changed the gensrc metadata (the XML files under `ObjectHandler\gensrc\metadata` or `QuantLibAddin\gensrc\metadata`). |
+| Basic | `QuantLibXL\QuantLibXL_basic.sln` | Compiles the auto-generated source files without regenerating them. Requires that they already exist - they are present in the source-code archive and after a previous Full build, but **not** in a fresh git clone. Does **not** require Python or gensrc. Use this for normal compilation. |
+| Full  | `QuantLibXL\QuantLibXL_full.sln`  | Runs gensrc first to regenerate all auto-generated source files, then compiles. Requires Python 3 and `nmake`. Use this on a fresh clone, or after you have changed the gensrc metadata (the XML files under `ObjectHandler\gensrc\metadata` or `QuantLibAddin\gensrc\metadata`). |
 
-Unless you are editing the add-in's metadata, use the **Basic** build.
+Unless you are editing the add-in's metadata, use the **Basic** build. On a
+**fresh clone the first build must use `QuantLibXL_full.sln`**, because the
+auto-generated sources are not committed to the repository; afterwards you can
+switch to `QuantLibXL_basic.sln`.
 
 ---
 
@@ -337,6 +340,10 @@ Notes:
    | `Debug` | dynamic (`/MDd`) | debug XLL, dynamic CRT |
    | `Release (static runtime)` | static (`/MT`) | release XLL, static CRT |
    | `Debug (static runtime)` | static (`/MTd`) | debug XLL, static CRT |
+
+   `QuantLibXL_full.sln` additionally lists an `All` solution configuration,
+   which comes from the gensrc projects (whose only project configuration is
+   `All`); use one of the four configurations above instead.
 
    The static-runtime configurations produce a self-contained XLL that does not
    require the Visual C++ runtime to be installed on the target machine, which

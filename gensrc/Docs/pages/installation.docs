@@ -45,18 +45,18 @@ your project - functions, enumerations, etc.  You then invoke \c gensrc.py as
 follows:
 
 \verbatim
-$python path/to/gensrc/gensrc.py -[flags]
+python path/to/gensrc/gensrc.py -[flags] --oh_dir=path/to/ObjectHandler
     where [flags] specify that source code is to be generated for any of:
         x - Excel addin
         o - OpenOffice.org Calc addin
-        g - Guile addin
-        c - C addin
+        p - C++ addin
         v - ValueObjects code
         e - Enumerations
         l - Loop typedefs
+        s - Serialization
         d - Doxygen documentation files
     or
-        a - All of the above
+        a - All of the above except o
     or
         h - display this help message
 \endverbatim

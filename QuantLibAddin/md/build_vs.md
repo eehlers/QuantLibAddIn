@@ -178,7 +178,9 @@ After this step the layout in section 3 should be in place.
 There are **two** machine-local Boost configuration points, because this
 solution builds two layers: QuantLib (the lowest layer) configures Boost for
 itself, and ObjectHandler / QuantLibAddin share a separate sheet. Neither file
-is part of the clone - you create both by hand - and both are git-ignored.
+is part of the clone - you create both by hand. `ObjectHandler\boost.props` is
+git-ignored. The QuantLib sheets live inside the `ore` submodule, where they are
+untracked (they show up as untracked content in `git status`).
 
 | Layer | File you create | Used by |
 |---|---|---|

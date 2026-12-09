@@ -142,6 +142,7 @@ C:\QuantLibAddin-1.42.1\gensrc (required only for the Full build)
 C:\QuantLibAddin-1.42.1\ObjectHandler
 C:\QuantLibAddin-1.42.1\ore\QuantLib
 C:\QuantLibAddin-1.42.1\ore\QuantExt
+C:\QuantLibAddin-1.42.1\QuantExt (Visual Studio project for ore\QuantExt)
 C:\QuantLibAddin-1.42.1\QuantLibAddin
 C:\QuantLibAddin-1.42.1\QuantLibXL
 \endverbatim
@@ -203,7 +204,7 @@ The build process creates the %QuantLibXL XLL file
 <tt>QuantLibXL\\xll\\QuantLibXL-v145-x64-mt-s-1_42_1.xll</tt> (the exact name
 reflects your toolset and platform).  Instructions for loading the addin are
 provided in the QuantLibXL installation document:
-<a href="https://www.quantlibxl.org/installation.html">https://www.quantlibxl.org/installation.html</a>
+<a href="https://www.quantlib.org/quantlibxl/installation.html">https://www.quantlib.org/quantlibxl/installation.html</a>
 
 \section build_qlxl_cmake 6 Build QuantLibXL with CMake
 

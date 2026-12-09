@@ -125,7 +125,7 @@ documentation for use with Microsoft Excel, visit
 <a href="http://www.quantlibxl.org">www.quantlibxl.org</a>.
 \li If you want to compile %QuantLibAddin/QuantLibXL from source code for Excel
 or other platforms, visit
-<a href="http://www.quantlibaddin.org/tutorials.html">http://www.quantlibaddin.org/tutorials.html</a>.
+<a href="https://www.quantlib.org/quantlibaddin/tutorials.html">https://www.quantlib.org/quantlibaddin/tutorials.html</a>.
 
 \section faq_sec_compilation 3. Compilation
 
@@ -143,7 +143,7 @@ Visual Studio Express.
 
 \subsection faq_item_start 4.1 How do I start QuantLibXL?
 
-See <a href="http://www.quantlibxl.org/installation.html">http://www.quantlibxl.org/installation.html</a>.
+See <a href="https://www.quantlib.org/quantlibxl/installation.html">https://www.quantlib.org/quantlibxl/installation.html</a>.
 
 \subsection faq_item_vba 4.2 How do I call QuantLibXL functions from Excel VBA?
 

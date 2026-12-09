@@ -61,7 +61,7 @@ choice is a single cmake cache variable, `RUN_GENSRC`, set at configure time.
 
 | Build | Configure with | Description |
 |---|---|---|
-| Basic | (default - `RUN_GENSRC` is `OFF`) | Compiles the auto-generated source files that are already present in the clone. Does **not** require Python. Use this for normal compilation. |
+| Basic | (default - `RUN_GENSRC` is `OFF`) | Compiles the auto-generated source files without regenerating them. Requires that they already exist - they are present in the source-code archive and after a previous Full build, but **not** in a fresh git clone. Does **not** require Python. Use this for normal compilation. |
 | Full  | `-DRUN_GENSRC=ON` | Runs gensrc first to (re)generate the auto-generated source files, then compiles. Requires Python 3. Use this on a fresh clone, or after you have changed the gensrc metadata (the XML files under `ObjectHandler\gensrc\metadata`). |
 
 On a **fresh clone the first build must be a Full build** (`-DRUN_GENSRC=ON`) so
@@ -86,7 +86,8 @@ files exist, and subsequent Basic builds compile them without needing Python.
   workload, so if you installed that workload you already have it. Check with
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
-  workload. This build is **x64 only**.
+  workload. On Windows both **x64** and **Win32** are supported; on Linux use
+  the `linux-gcc` preset.
 
 The platform toolset is selected automatically by the generator named in the
 preset you choose (section 5); no manual toolset configuration is required:
@@ -298,15 +299,15 @@ cmake --preset windows-vs2026-x64-static
 After a successful configure you can build (section 7); unless you change the
 gensrc metadata, you only need a Full configure once.
 
-> Unlike the QuantLibAddin and QuantLibXL presets (which live at the repository
-> root and configure the whole add-in stack), the ObjectHandler presets live in
+> Like the standalone QuantLibAddin and QuantLibXL presets (and unlike the
+> whole-stack presets at the repository root), the ObjectHandler presets live in
 > the `ObjectHandler` directory and configure ObjectHandler **on its own** - no
 > QuantLib clone is required. Run `cmake --preset` from the `ObjectHandler`
 > folder so cmake finds these presets.
 
-> ObjectHandler is also built automatically as part of the QuantLibAddin and
-> QuantLibXL cmake builds, which use the repository-root presets. If you are
-> building the whole stack, follow Part A of
+> ObjectHandler is also built automatically as part of the whole-stack root
+> build (repository-root presets). If you are building the whole stack, follow
+> Part A of
 > [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root) and
 > you do not need the standalone configure above.
 
@@ -372,8 +373,8 @@ with the toolset, platform and runtime:
 | `windows-vs2022-x64-static`  | Release | `ExampleCpp-v143-x64-mt-s-1_42_1.exe` |
 | `windows-vs2022-x64-static`  | Debug   | `ExampleCpp-v143-x64-mt-sgd-1_42_1.exe` |
 
-The `ExampleObjects.lib` helper library is written next to the other libraries
-in the per-config sub-folder.
+The `ExampleObjects.lib` helper library is written to
+`build\<preset>\Examples\<Config>\`.
 
 ---
 

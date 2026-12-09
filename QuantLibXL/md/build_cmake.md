@@ -101,7 +101,7 @@ build in Part B as well - see section B.2 for its differences.)
 
 | Build | Configure with | Description |
 |---|---|---|
-| Basic | (default - `RUN_GENSRC` is `OFF`) | Compiles the auto-generated source files that are already present in the clone. Does **not** require Python. Use this for normal compilation. |
+| Basic | (default - `RUN_GENSRC` is `OFF`) | Compiles the auto-generated source files without regenerating them. Requires that they already exist - they are present in the source-code archive and after a previous Full build, but **not** in a fresh git clone. Does **not** require Python. Use this for normal compilation. |
 | Full  | `-DRUN_GENSRC=ON` | Runs gensrc first to (re)generate all auto-generated source files, then compiles. Requires Python 3. Use this on a fresh clone, or after you have changed the gensrc metadata (the XML files under `ObjectHandler\gensrc\metadata` or `QuantLibAddin\gensrc\metadata`). |
 
 On a **fresh clone the first build must be a Full build** (`-DRUN_GENSRC=ON`)
@@ -219,7 +219,7 @@ folder. It is supplied as a nested submodule of ORE (the OpenSourceRisk
 fork of QuantLib) at `ore\QuantLib`, and QuantExt is supplied by the same
 ORE submodule at `ore\QuantExt`. The root `CMakeLists.txt` adds QuantLib
 via `add_subdirectory(ore/QuantLib ...)` and pulls QuantExt in through the
-shim `cmake/quantext.cmake`.
+shim `QuantLibAddin/cmake/quantext.cmake`.
 
 ### A.4.1 Clone the main repository
 
@@ -254,8 +254,9 @@ git submodule update --init --recursive
 
 This populates `ore\` and, nested inside it, `ore\QuantLib\` and
 `ore\QuantExt\`. The root `CMakeLists.txt` consumes them by relative path
-(`add_subdirectory(ore/QuantLib ...)` for QuantLib and `include(cmake/quantext.cmake)`
-for QuantExt), so no manual renaming is required.
+(`add_subdirectory(ore/QuantLib ...)` for QuantLib and
+`include(QuantLibAddin/cmake/quantext.cmake)` for QuantExt), so no manual
+renaming is required.
 
 After this step the layout in section A.4 should be in place.
 
@@ -639,14 +640,16 @@ So install Doxygen (and optionally Graphviz) and make sure they are on `PATH`
 ### A.9.4 Output
 
 The HTML is written under the build tree (the source tree stays clean), one
-folder per target:
+folder per target, inside each project's `Docs` build folder:
 
 ```
-build/<preset>/<target>/html/index.html
+build/<preset>/gensrc/Docs/gensrc-docs/html/index.html
+build/<preset>/ObjectHandler/Docs/ObjectHandler-docs/html/index.html
+build/<preset>/QuantLibAddin/Docs/QuantLibAddin-docs/html/index.html
+build/<preset>/QuantLibXL/Docs/QuantLibXL-docs/html/index.html
 ```
 
-for example `build/<preset>/gensrc-docs/html/index.html`. Open `index.html` in a
-browser to read the generated documentation.
+Open `index.html` in a browser to read the generated documentation.
 
 ---
 
@@ -901,10 +904,10 @@ VS 2026 x64 static-CRT Release build:
 
 ```powershell
 cd QuantLibAddin\ore\QuantLib
-cmake -S . -B build\windows-vs2026-x64-static -G "Visual Studio 18 2026" -A x64 ^
-      -DMSVC_LINK_DYNAMIC_RUNTIME=OFF ^
-      -DBOOST_INCLUDEDIR=C:/repos/boost_1_83_0 ^
-      -DBOOST_LIBRARYDIR=C:/repos/boost_1_83_0/stage/lib ^
+cmake -S . -B build\windows-vs2026-x64-static -G "Visual Studio 18 2026" -A x64 `
+      -DMSVC_LINK_DYNAMIC_RUNTIME=OFF `
+      -DBOOST_INCLUDEDIR=C:/repos/boost_1_83_0 `
+      -DBOOST_LIBRARYDIR=C:/repos/boost_1_83_0/stage/lib `
       -DQL_BUILD_EXAMPLES=OFF -DQL_BUILD_TEST_SUITE=OFF -DQL_ENABLE_SESSIONS=ON
 cmake --build build\windows-vs2026-x64-static --config Release --target ql_library
 ```

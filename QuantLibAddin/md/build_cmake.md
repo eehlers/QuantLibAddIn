@@ -67,7 +67,7 @@ variable, `RUN_GENSRC`, set at configure time.
 
 | Build | Configure with | Description |
 |---|---|---|
-| Basic | (default - `RUN_GENSRC` is `OFF`) | Compiles the auto-generated source files that are already present in the clone. Does **not** require Python. Use this for normal compilation. |
+| Basic | (default - `RUN_GENSRC` is `OFF`) | Compiles the auto-generated source files without regenerating them. Requires that they already exist - they are present in the source-code archive and after a previous Full build, but **not** in a fresh git clone. Does **not** require Python. Use this for normal compilation. |
 | Full  | `-DRUN_GENSRC=ON` | Runs gensrc first to (re)generate all auto-generated source files, then compiles. Requires Python 3. Use this on a fresh clone, or after you have changed the gensrc metadata (the XML files under `QuantLibAddin\gensrc\metadata`). |
 
 On a **fresh clone the first build must be a Full build** (`-DRUN_GENSRC=ON`) so
@@ -210,10 +210,10 @@ VS 2026 x64 static-CRT Release build:
 
 ```powershell
 cd QuantLibAddin\ore\QuantLib
-cmake -S . -B build\windows-vs2026-x64-static -G "Visual Studio 18 2026" -A x64 ^
-      -DMSVC_LINK_DYNAMIC_RUNTIME=OFF ^
-      -DBOOST_INCLUDEDIR=C:/repos/boost_1_83_0 ^
-      -DBOOST_LIBRARYDIR=C:/repos/boost_1_83_0/stage/lib ^
+cmake -S . -B build\windows-vs2026-x64-static -G "Visual Studio 18 2026" -A x64 `
+      -DMSVC_LINK_DYNAMIC_RUNTIME=OFF `
+      -DBOOST_INCLUDEDIR=C:/repos/boost_1_83_0 `
+      -DBOOST_LIBRARYDIR=C:/repos/boost_1_83_0/stage/lib `
       -DQL_BUILD_EXAMPLES=OFF -DQL_BUILD_TEST_SUITE=OFF -DQL_ENABLE_SESSIONS=ON
 cmake --build build\windows-vs2026-x64-static --config Release --target ql_library
 ```
@@ -322,8 +322,8 @@ Notes:
   sub-folder (so that `#include <boost/config.hpp>` resolves).
 - `BOOST_LIBRARYDIR` is the directory that contains the compiled `.lib` files.
   Boost auto-linking is disabled in this build, so cmake selects the correct
-  libraries (`filesystem` and `serialization`) from that directory; you do not
-  list individual libraries.
+  libraries (`filesystem`, `serialization`, `timer` and `thread`) from that
+  directory; you do not list individual libraries.
 - Paths in JSON use **forward slashes** (or escaped `\\`). The `static` presets
   request the static-runtime Boost libraries (`/MT`) and the `dynamic` presets
   the dynamic-runtime ones (`/MD`); this **must** match the runtime of the Boost
@@ -353,7 +353,7 @@ cd QuantLibAddin\QuantLibAddin
 
 # Full build: regenerate the auto-generated qlo / Addins\Cpp sources, then configure
 cmake --preset windows-vs2026-x64-static `
-      "-DCMAKE_PREFIX_PATH=../QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static" `
+      "-DCMAKE_PREFIX_PATH=../ore/QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static" `
       -DRUN_GENSRC=ON
 ```
 
@@ -371,7 +371,7 @@ a **Basic** build (section 2) - the default - which skips gensrc:
 
 ```powershell
 cmake --preset windows-vs2026-x64-static `
-      "-DCMAKE_PREFIX_PATH=../QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static"
+      "-DCMAKE_PREFIX_PATH=../ore/QuantLib/build/windows-vs2026-x64-static;../ObjectHandler/build/windows-vs2026-x64-static"
 ```
 
 After a successful configure you can build (section 7); unless you change the
@@ -383,9 +383,8 @@ gensrc metadata, you only need a Full configure once.
 > `QuantLibAddin\QuantLibAddin` folder so cmake finds these presets.
 
 > QuantLibAddin is also built automatically as part of the whole-stack root
-> build and the QuantLibXL cmake build, which use the repository-root presets
-> and need no `CMAKE_PREFIX_PATH`. If you are building the whole stack, follow
-> Part A of
+> build (repository-root presets), which needs no `CMAKE_PREFIX_PATH`. If you
+> are building the whole stack, follow Part A of
 > [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root)
 > and you do not need the standalone configure above.
 

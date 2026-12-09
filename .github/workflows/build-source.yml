@@ -16,8 +16,8 @@ name: Build QuantLibAddin source archives
 # identical files and differ only in line endings (CRLF in the zip, LF in the
 # tarball).
 #
-# QuantLib itself is NOT bundled - users obtain the matching QuantLib release
-# separately.
+# ORE (the `ore` submodule, which supplies ore/QuantLib and ore/QuantExt) is
+# NOT bundled - users obtain the matching ORE release separately.
 
 on:
   workflow_dispatch:
@@ -78,7 +78,7 @@ jobs:
             --exclude='./.git' \
             --exclude='./dist' \
             --exclude='./QuantLib' \
-                        --exclude='./ore' \
+            --exclude='./ore' \
             --exclude='./build' \
             --exclude='./build*' \
             --exclude='./out' \
@@ -160,15 +160,17 @@ jobs:
           set -e
           root="dist/QuantLibAddin-${QLXL_VERSION}"
           mkdir -p "$root"
+          # Anchor the top-level excludes with a leading '/': unanchored rsync
+          # patterns match at any depth and would also drop e.g. md/build_*.md.
           rsync -a \
             --exclude '.git' \
-            --exclude 'dist' \
-            --exclude 'QuantLib' \
-                        --exclude '/ore' \
-            --exclude 'build' \
-            --exclude 'build*' \
-            --exclude 'out' \
-            --exclude '.vs' \
+            --exclude '/dist' \
+            --exclude '/QuantLib' \
+            --exclude '/ore' \
+            --exclude '/build' \
+            --exclude '/build*' \
+            --exclude '/out' \
+            --exclude '/.vs' \
             --exclude '__pycache__' \
             --exclude '*.pyc' \
             ./ "$root/"

@@ -35,8 +35,8 @@ To use QuantLibXL:
 \li Load the addin.  Two XLLs are provided, one 32-bit and one 64-bit, please
 open the one that is appropriate for your version of Excel:
 \verbatim
-Addins\Win32\QuantLibXL-vc142-mt-s-1_42_1.xll
-Addins\x64\QuantLibXL-vc142-x64-mt-s-1_42_1.xll
+Addins\Win32\QuantLibXL-v145-mt-s-1_42_1.xll
+Addins\x64\QuantLibXL-v145-x64-mt-s-1_42_1.xll
 \endverbatim
 \li Load the example workbooks:
 \verbatim

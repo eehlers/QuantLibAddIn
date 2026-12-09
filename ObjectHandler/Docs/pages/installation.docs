@@ -250,7 +250,7 @@ INFO - End example program
 \li Start Excel
 \li Load the following files:
 \verbatim
-ObjectHandler\Examples\xl\xll\ExampleXLLStatic-v145-x64-mt-1_42_1.xll
+ObjectHandler\Examples\xl\xll\ExampleXllStatic-v145-x64-mt-1_42_1.xll
 ObjectHandler\Examples\xl\exampleStatic.xls
 \endverbatim
 \li Hit <tt>Ctrl-Alt-F9</tt> to recalculate
@@ -261,8 +261,8 @@ ObjectHandler\Examples\xl\exampleStatic.xls
 \li Load the following files:
 \verbatim
 ObjectHandler\xll\ObjectHandler-xll-v145-x64-mt-1_42_1.xll
-ObjectHandler\Examples\xl\xll\ExampleXLLDynamic1-v145-x64-mt-1_42_1.xll
-ObjectHandler\Examples\xl\xll\ExampleXLLDynamic2-v145-x64-mt-1_42_1.xll
+ObjectHandler\Examples\xl\xll\ExampleXllDynamic1-v145-x64-mt-1_42_1.xll
+ObjectHandler\Examples\xl\xll\ExampleXllDynamic2-v145-x64-mt-1_42_1.xll
 ObjectHandler\Examples\xl\exampleDynamic.xls
 \endverbatim
 \li Hit <tt>Ctrl-Alt-F9</tt> to recalculate
@@ -331,7 +331,7 @@ the tables below.  Please refer to the example application indicated.
 </tr>
 <tr>
 <td><b>Link Directories</b></td>
-<td>\$(OBJECT_HANDLER_DIR)\\xlsdk\\lib<br>\$(OBJECT_HANDLER_DIR)\\ohxl\\ohxllib\\lib</td>
+<td>\$(OBJECT_HANDLER_DIR)\\lib</td>
 </tr>
 <tr>
 <td><b>Link Libraries</b></td>
@@ -364,7 +364,7 @@ the tables below.  Please refer to the example application indicated.
 </tr>
 <tr>
 <td><b>Link Directories</b></td>
-<td>\$(OBJECT_HANDLER_DIR)\\xlsdk\\lib<br>\$(OBJECT_HANDLER_DIR)\\ohxl\\ohxl\\xll</td>
+<td>\$(OBJECT_HANDLER_DIR)\\lib<br>\$(OBJECT_HANDLER_DIR)\\xll</td>
 </tr>
 <tr>
 <td><b>Link Libraries</b></td>
@@ -459,15 +459,18 @@ from a fresh release.  On POSIX systems the build produces the core C++ library
 
 \subsection inst_cmake_test 3.3 Test
 
+The example program is written to the preset's build tree under
+<tt>examples/</tt>:
+
 \verbatim
-cd /home/username/build/QuantLibAddin-1.42.1/ObjectHandler/Examples/C++
-./ExampleCpp
+cd /home/username/build/QuantLibAddin-1.42.1/ObjectHandler/build/linux-gcc/examples
+./ExampleCpp-x64-mt-1_42_1
 \endverbatim
 
 This should generate output similar to the following:
 
 \verbatim
-[username@client2 C++]$ ./ExampleCpp 
+[username@client2 examples]$ ./ExampleCpp-x64-mt-1_42_1
 INFO - begin example program
 INFO - High level interrogation - after constructor
 INFO - log dump of object with ID = account2
@@ -534,21 +537,22 @@ header is among those searched by your compiler, e.g:
 g++ -I/home/username/build/QuantLibAddin-1.42.1/ObjectHandler -c -o yourapp.o yourapp.cpp
 \endverbatim
 
-When linking your program use the -l option to tell gcc to link to the
-%ObjectHandler libraries, and use -L to specify the path
-containing those libraries, e.g:
+The cmake build produces the static library <tt>libohlib.a</tt> in the
+preset's build tree.  When linking your program, link that library together
+with the Boost libraries that it depends on, e.g:
 
 \verbatim
-g++ -o yourapp yourapp.o -L/home/username/build/QuantLibAddin-1.42.1/ObjectHandler/lib \
-    -lObjectHandler
+g++ -o yourapp yourapp.o \
+    /home/username/build/QuantLibAddin-1.42.1/ObjectHandler/build/linux-gcc/libohlib.a \
+    -lboost_serialization -lboost_filesystem
 \endverbatim
 
-Finally before invoking your executable you need to ensure that your
-loader knows where to find the %ObjectHandler libraries, e.g:
-
-\verbatim
-export LD_LIBRARY_PATH=/home/username/build/QuantLibAddin-1.42.1/ObjectHandler/lib
-\endverbatim
+Because %ObjectHandler is a static library, no loader configuration (e.g.
+<tt>LD_LIBRARY_PATH</tt>) is required to run your executable.  Alternatively,
+if your application is built with cmake, use
+<tt>find_package(ObjectHandler CONFIG)</tt> (with <tt>CMAKE_PREFIX_PATH</tt>
+pointing at the %ObjectHandler build directory) and link the target
+<tt>ObjectHandler::ohlib</tt>.
 
 */
 
