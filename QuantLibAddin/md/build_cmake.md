@@ -1,4 +1,4 @@
-﻿﻿# Build QuantLibAddin from a git clone using cmake
+﻿# Build QuantLibAddin from a git clone using cmake
 
 This document explains how to build QuantLibAddin - the QuantLib wrapper layer
 (`QuantLibObjects`), its C++ add-in (`AddinCpp`) and the C++ demo client

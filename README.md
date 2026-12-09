@@ -30,7 +30,7 @@ Throughout this documentation:
 
 ## Building using GitHub Actions
 
-- Fork <owner>/QuantLibAddin.  There is no need to fork QuantLib or ORE: the workflow fetches the `ore` submodule (and its nested QuantLib submodule) from the public ORE repository, by default https://github.com/OpenSourceRisk/Engine.git (input `ore_url`), at the commit pinned in this repository (or at the ref given in input `ore_ref`)
+- Fork <owner>/QuantLibAddIn.  There is no need to fork QuantLib or ORE: the workflow fetches the `ore` submodule (and its nested QuantLib submodule) from the public ORE repository, by default https://github.com/OpenSourceRisk/Engine.git (input `ore_url`), at the commit pinned in this repository (or at the ref given in input `ore_ref`)
 - In your copy of QuantLibAddin, under Actions, run "Build QuantLibXL XLL"
 - If all goes well, the job should produce a zip file containing compiled XLLs and example spreadsheets
 
