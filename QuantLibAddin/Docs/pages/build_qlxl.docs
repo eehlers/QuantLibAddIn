@@ -83,7 +83,7 @@ See the following document regarding naming conventions in use for the project:
 \subsection build_qlxl_boost 2.2 Boost
 
 %QuantLibXL depends on Boost.  You will need the compiled Boost libraries, the
-Boost header files alone are not sufficient.  The build requires Boost 1.58 or
+Boost header files alone are not sufficient.  The build requires Boost 1.75 or
 later; this release was tested using Boost 1.83.
 
 \subsection build_qlxl_python 2.3 Python 3.x
@@ -209,8 +209,10 @@ provided in the QuantLibXL installation document:
 
 The cmake build configures and builds the whole stack - %QuantLib, QuantExt,
 ObjectHandler, %QuantLibAddin and %QuantLibXL - in a single step from the build
-root.  (Each project can also be built on its own against prebuilt
-prerequisites; see the <tt>md/build_cmake.md</tt> file in each project folder.)
+root.  (This whole-stack build is also described in Part A of
+<tt>QuantLibXL\\md\\build_cmake.md</tt>.  Each project can also be built on its
+own against prebuilt prerequisites; see the <tt>md/build_cmake.md</tt> file in
+each project folder.)
 
 The presets that you select are defined in a file <tt>CMakeUserPresets.json</tt>
 that you create in the build root, <tt>C:\\QuantLibAddin-1.42.1</tt>.  Each

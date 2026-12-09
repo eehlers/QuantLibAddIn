@@ -78,7 +78,7 @@ to open it, so there is no longer a separate solution file per compiler version.
 \section conv_boost Boost
 
 All of the projects depend on Boost.  The minimum version of Boost required by
-QuantLib is <b>1.58.0</b>.  This release of QuantLibAddin was tested using Boost
+QuantLib is <b>1.75.0</b>.  This release of QuantLibAddin was tested using Boost
 <b>1.83.0</b>.
 
 \section conv_runtime Visual C++ Runtime Libraries

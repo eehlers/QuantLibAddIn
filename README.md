@@ -18,7 +18,7 @@ https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 Below are instructions for building QuantLibXL (and other incarnations of QuantLibAddin) from source code.
 
-NB: QuantLibAddin now depends not on the official QuantLib repo but on the OpenSourceRisk fork of QuantLib.
+NB: QuantLibAddin depends on ORE (Open Source Risk Engine), which is included as the git submodule `ore`.  QuantLib is taken not from the official QuantLib repo but from the OpenSourceRisk fork of QuantLib, which is a nested submodule of ORE (`ore/QuantLib`).  QuantExt is taken from `ore/QuantExt`.
 
 ## Repository references
 
@@ -30,9 +30,7 @@ Throughout this documentation:
 
 ## Building using GitHub Actions
 
-- Fork <owner>/QuantLib (NB: This is derived not from the official QuantLib repo but from the OpenSourceRisk fork of QuantLib)
-- Fork <owner>/QuantLibAddin
-- The two forks must be named exactly `QuantLib` and `QuantLibAddin` (this is what the "Build QuantLibXL XLL" workflow expects)
+- Fork <owner>/QuantLibAddin.  There is no need to fork QuantLib or ORE: the workflow fetches the `ore` submodule (and its nested QuantLib submodule) from the public ORE repository, by default https://github.com/OpenSourceRisk/Engine.git (input `ore_url`), at the commit pinned in this repository (or at the ref given in input `ore_ref`)
 - In your copy of QuantLibAddin, under Actions, run "Build QuantLibXL XLL"
 - If all goes well, the job should produce a zip file containing compiled XLLs and example spreadsheets
 
@@ -54,11 +52,11 @@ Here are the instructions to build the various projects from Visual Studio solut
 
 There are two ways to build the projects with cmake:
 
-1) Invoke the build from here in the root directory, which configures and builds the whole stack (QuantLib, ObjectHandler, QuantLibAddin, and QuantLibXL) together in a single step: [./build_cmake.md](./build_cmake.md)
+1) Invoke the build from here in the root directory, which configures and builds the whole stack (QuantLib, ObjectHandler, QuantLibAddin, and QuantLibXL) together in a single step: [./QuantLibXL/md/build_cmake.md](./QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root) (Part A)
 
 2) Build the subprojects individually, as described in their respective documentation. Each subproject builds against the prebuilt prerequisites above it in the dependency chain (gensrc &lt;- ObjectHandler &lt;- QuantLibAddin &lt;- QuantLibXL):
 
    - ObjectHandler: [./ObjectHandler/md/build_cmake.md](./ObjectHandler/md/build_cmake.md)
    - QuantLibAddin (against prebuilt QuantLib and ObjectHandler): [./QuantLibAddin/md/build_cmake.md](./QuantLibAddin/md/build_cmake.md)
-   - QuantLibXL (against prebuilt QuantLib, ObjectHandler, and QuantLibAddin): [./QuantLibXL/md/build_cmake.md](./QuantLibXL/md/build_cmake.md)
+   - QuantLibXL (against prebuilt QuantLib, ObjectHandler, and QuantLibAddin): [./QuantLibXL/md/build_cmake.md](./QuantLibXL/md/build_cmake.md#part-b---build-quantlibxl-on-its-own-standalone) (Part B)
 

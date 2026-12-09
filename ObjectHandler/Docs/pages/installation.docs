@@ -91,7 +91,7 @@ See the following document regarding naming conventions in use for the project:
 
 %ObjectHandler depends on Boost.  You will need the compiled Boost libraries,
 the Boost header files alone are not sufficient.  The build requires Boost
-1.58 or later; this release was tested using Boost 1.83.
+1.75 or later; this release was tested using Boost 1.83.
 
 \subsection inst_pre_python 1.3 Python 3.x
 

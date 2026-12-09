@@ -1,4 +1,4 @@
-﻿# Build QuantLibAddin from a git clone using cmake
+﻿﻿# Build QuantLibAddin from a git clone using cmake
 
 This document explains how to build QuantLibAddin - the QuantLib wrapper layer
 (`QuantLibObjects`), its C++ add-in (`AddinCpp`) and the C++ demo client
@@ -20,10 +20,9 @@ There are two ways to build the cmake projects in this repository:
    ObjectHandler first, then QuantLibAddin against them. Use this when you want
    to build or test just the QuantLibAddin layer (or its C++ client).
 2. **The whole stack from the repository root** - a single configure builds
-   QuantLib, ObjectHandler, QuantLibAddin and QuantLibXL together. See the root
-   [../../build_cmake.md](../../build_cmake.md). If your goal is
-   the QuantLibXL Excel add-in, follow
-   [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md).
+   QuantLib, ObjectHandler, QuantLibAddin and QuantLibXL together. See Part A
+   of [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root),
+   which is also the place to start if your goal is the QuantLibXL Excel add-in.
 
 For other options:
 
@@ -140,7 +139,7 @@ QuantLib, ObjectHandler and QuantLibAddin all depend on Boost. You need the
 of this document; these instructions assume you already have a Boost build
 available.
 
-The build requires **Boost 1.58 or later**. It was tested using **Boost 1.83**.
+The build requires **Boost 1.75 or later**. It was tested using **Boost 1.83**.
 
 For purposes of this HOWTO, it is assumed that you have installed Boost to:
 
@@ -386,9 +385,9 @@ gensrc metadata, you only need a Full configure once.
 > QuantLibAddin is also built automatically as part of the whole-stack root
 > build and the QuantLibXL cmake build, which use the repository-root presets
 > and need no `CMAKE_PREFIX_PATH`. If you are building the whole stack, follow
-> [../../build_cmake.md](../../build_cmake.md) or
-> [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md) and
-> you do not need the standalone configure above.
+> Part A of
+> [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root)
+> and you do not need the standalone configure above.
 
 ---
 

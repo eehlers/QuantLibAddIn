@@ -13,8 +13,9 @@ instead - it builds ObjectHandler for you as part of the dependency chain. Use
 this document when you want to build or test ObjectHandler on its own.
 
 To build the whole stack - QuantLib, ObjectHandler, QuantLibAddin and
-QuantLibXL - in a single configure from the repository root, see
-[../../build_cmake.md](../../build_cmake.md). This HOWTO covers the common case:
+QuantLibXL - in a single configure from the repository root, see Part A of
+[../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root).
+This HOWTO covers the common case:
 building the ObjectHandler libraries standalone from a clone.
 
 ---
@@ -102,7 +103,7 @@ just the headers (the build links the Boost `filesystem` and `serialization`
 components). Building Boost is outside the scope of this document; these
 instructions assume you already have a Boost build available.
 
-The build requires **Boost 1.58 or later**. It was tested using **Boost 1.83**.
+The build requires **Boost 1.75 or later**. It was tested using **Boost 1.83**.
 
 For purposes of this HOWTO, it is assumed that you have installed Boost to:
 
@@ -305,8 +306,8 @@ gensrc metadata, you only need a Full configure once.
 
 > ObjectHandler is also built automatically as part of the QuantLibAddin and
 > QuantLibXL cmake builds, which use the repository-root presets. If you are
-> building the whole stack, follow
-> [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md) and
+> building the whole stack, follow Part A of
+> [../../QuantLibXL/md/build_cmake.md](../../QuantLibXL/md/build_cmake.md#part-a---build-the-whole-stack-from-the-repository-root) and
 > you do not need the standalone configure above.
 
 ---

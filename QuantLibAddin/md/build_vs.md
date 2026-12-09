@@ -63,7 +63,7 @@ QuantLib and QuantLibAddin both depend on Boost. You need the **compiled** Boost
 libraries, not just the headers. Building Boost is outside the scope of this
 document; these instructions assume you already have a Boost build available.
 
-The build requires **Boost 1.58 or later**. It was tested using **Boost 1.83**.
+The build requires **Boost 1.75 or later**. It was tested using **Boost 1.83**.
 
 For purposes of this HOWTO, it is assumed that you have installed Boost to:
 
@@ -149,9 +149,25 @@ git submodule update --init ore
 ```
 
 The solutions build `ore\QuantLib\QuantLib.vcxproj` (shipped by ORE) and
-`QuantExt\QuantExt.vcxproj`, which is generated from
-`ore\QuantExt\qle\CMakeLists.txt` by `QuantExt\generate_vcxproj.ps1` (re-run it
-after updating the submodule). See `README_vs_build.md` section 3.
+`QuantExt\QuantExt.vcxproj`. ORE does not ship a Visual Studio project for
+QuantExt, so `QuantExt.vcxproj` is generated from the source lists in
+`ore\QuantExt\qle\CMakeLists.txt` by `QuantExt\generate_vcxproj.ps1`. After
+updating the `ore` submodule, regenerate it and commit the result:
+
+```
+powershell -NoProfile -File QuantExt\generate_vcxproj.ps1
+```
+
+A pre-build step (`QuantExt\gitversion.ps1`) writes `qle\gitversion.hpp` (the
+ORE commit hash) into the intermediate directory. The QuantExt libraries are
+written to `QuantExt\lib` and are named as `qle\auto_link.hpp` expects (e.g.
+`QuantExt-x64-mt-s.lib`); the QuantLibObjects projects define
+`QLA_AUTOLINK_QUANTEXT` so that QuantExt is linked automatically.
+
+The source lists of the add-in projects (`QuantLibAddin\QuantLibObjects*.vcxproj`
+and `QuantLibAddin\Addins\Cpp\AddinCpp.vcxproj`) are maintained by hand and must
+match the cmake source lists in `QuantLibAddin\CMakeLists.txt`; when gensrc
+produces a new category of functions, add the generated `.cpp` files to both.
 
 After this step the layout in section 3 should be in place.
 

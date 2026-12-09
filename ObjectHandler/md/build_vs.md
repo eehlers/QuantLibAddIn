@@ -60,7 +60,7 @@ ObjectHandler depends on Boost. You need the **compiled** Boost libraries, not
 just the headers. Building Boost is outside the scope of this document; these
 instructions assume you already have a Boost build available.
 
-The build requires **Boost 1.58 or later**. It was tested using **Boost 1.83**.
+The build requires **Boost 1.75 or later**. It was tested using **Boost 1.83**.
 
 For purposes of this HOWTO, it is assumed that you have installed Boost to:
 
