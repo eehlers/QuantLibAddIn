@@ -30,7 +30,6 @@
 #include <ql/exercise.hpp>
 #include <ql/quotes/simplequote.hpp>
 #include <qle/indexes/bondindex.hpp>
-#include <qle/indexes/bondfuturesindex.hpp>
 #include <qle/instruments/moneymarketfuture.hpp>
 #include <qle/instruments/bondfuture.hpp>
 #include <qle/instruments/bondfutureoption.hpp>
@@ -108,10 +107,12 @@ namespace QuantLibAddin {
 		}
 
 		QleBondFuture::QleBondFuture(const QleBProps& properties, const shared_ptr<QuantLib::Index>& index,
-																 QuantLib::Real notional, bool isLong, bool physicalSettlement, bool permanent)
+																 QuantLib::Real contractNotional, bool isLong, const QuantLib::Date& futureSettlement,
+																 bool physicalSettlement, bool permanent)
 		: Instrument(properties, permanent) {
 				libraryObject_ = InstPtr(new QuantExt::BondFuture(castIndex<QuantExt::BondFuturesIndex>(index, "BondFuturesIndex"),
-																													notional, isLong, physicalSettlement));
+																													contractNotional, isLong, futureSettlement,
+																													physicalSettlement));
 		}
 
 		QleBondFutureOption::QleBondFutureOption(const QleBProps& properties,
@@ -212,8 +213,8 @@ namespace QuantLibAddin {
 				return r;
 		}
 
-		std::vector<QuantLib::Real> qleBondFutureNotional(const InstPtr& future) {
-				return std::vector<QuantLib::Real>(1, castTo<QuantExt::BondFuture>(future, "BondFuture")->notional());
+		std::vector<QuantLib::Real> qleBondFutureContractNotional(const InstPtr& future) {
+				return std::vector<QuantLib::Real>(1, castTo<QuantExt::BondFuture>(future, "BondFuture")->contractNotional());
 		}
 
 		std::vector<QuantLib::Real> qleBondRepoSecurityMultiplier(const InstPtr& repo) {

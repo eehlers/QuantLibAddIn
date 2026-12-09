@@ -44,7 +44,6 @@
 #include <qle/indexes/interpolatediborindex.hpp>
 #include <qle/indexes/fallbackiborindex.hpp>
 #include <qle/indexes/bondindex.hpp>
-#include <qle/indexes/bondfuturesindex.hpp>
 #include <qle/time/fxdategeneration.hpp>
 #include <oh/property.hpp>
 #include <boost/shared_ptr.hpp>

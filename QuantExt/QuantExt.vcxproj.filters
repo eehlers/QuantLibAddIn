@@ -309,9 +309,6 @@
     <ClCompile Include="..\ore\QuantExt\qle\currencies\metals.cpp">
       <Filter>currencies</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\indexes\bondfuturesindex.cpp">
-      <Filter>indexes</Filter>
-    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\indexes\bondindex.cpp">
       <Filter>indexes</Filter>
     </ClCompile>
@@ -343,9 +340,6 @@
       <Filter>indexes</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\indexes\formulabasedindex.cpp">
-      <Filter>indexes</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\indexes\futuresindex.cpp">
       <Filter>indexes</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\indexes\fxindex.cpp">
@@ -382,9 +376,6 @@
       <Filter>indexes</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\indexes\region.cpp">
-      <Filter>indexes</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\indexes\stirfuturesindex.cpp">
       <Filter>indexes</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\instruments\ascot.cpp">
@@ -492,9 +483,6 @@
     <ClCompile Include="..\ore\QuantExt\qle\instruments\forwardbond.cpp">
       <Filter>instruments</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\instruments\future.cpp">
-      <Filter>instruments</Filter>
-    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\instruments\fxforward.cpp">
       <Filter>instruments</Filter>
     </ClCompile>
@@ -559,9 +547,6 @@
       <Filter>instruments</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\instruments\syntheticcdo.cpp">
-      <Filter>instruments</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\instruments\stirfuture.cpp">
       <Filter>instruments</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\instruments\tenorbasisswap.cpp">
@@ -756,21 +741,6 @@
     <ClCompile Include="..\ore\QuantExt\qle\models\eqbsparametrization.cpp">
       <Filter>models</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxbsparametrization.cpp">
-      <Filter>models</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxhestonparametrization.cpp">
-      <Filter>models</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxlvparametrization.cpp">
-      <Filter>models</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqhestonparametrization.cpp">
-      <Filter>models</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqlvparametrization.cpp">
-      <Filter>models</Filter>
-    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\eqbspiecewiseconstantparametrization.cpp">
       <Filter>models</Filter>
     </ClCompile>
@@ -795,10 +765,10 @@
     <ClCompile Include="..\ore\QuantExt\qle\models\fxeqoptionhelper.cpp">
       <Filter>models</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxhestonmodelbase.cpp">
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxhestonmodel.cpp">
       <Filter>models</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\models\eqfxlvmodelbase.cpp">
+    <ClCompile Include="..\ore\QuantExt\qle\models\fxlvmodel.cpp">
       <Filter>models</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\models\fxlvparametrization.cpp">
@@ -987,9 +957,6 @@
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\blackswaptionenginedeltagamma.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\bondfutureengine.cpp">
-      <Filter>pricingengines</Filter>
-    </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\cashsettledamericanengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
@@ -1030,6 +997,9 @@
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\depositengine.cpp">
+      <Filter>pricingengines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondfutureengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\discountingbondrepoengine.cpp">
@@ -1096,9 +1066,6 @@
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\forwardriskyannuitystrike.cpp">
-      <Filter>pricingengines</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\genericfutureengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\genericmcirfxoptionengine.cpp">
@@ -1189,9 +1156,6 @@
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\ratedigitalcallspreadengine.cpp">
-      <Filter>pricingengines</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ore\QuantExt\qle\pricingengines\stirfutureengine.cpp">
       <Filter>pricingengines</Filter>
     </ClCompile>
     <ClCompile Include="..\ore\QuantExt\qle\pricingengines\varianceswapbaseengine.cpp">
@@ -1887,9 +1851,6 @@
     <ClInclude Include="..\ore\QuantExt\qle\indexes\bmaindexwrapper.hpp">
       <Filter>indexes</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\indexes\bondfuturesindex.hpp">
-      <Filter>indexes</Filter>
-    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\indexes\bondindex.hpp">
       <Filter>indexes</Filter>
     </ClInclude>
@@ -1936,9 +1897,6 @@
       <Filter>indexes</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\indexes\frcpi.hpp">
-      <Filter>indexes</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\indexes\futuresindex.hpp">
       <Filter>indexes</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\indexes\fxindex.hpp">
@@ -2127,9 +2085,6 @@
     <ClInclude Include="..\ore\QuantExt\qle\indexes\secpi.hpp">
       <Filter>indexes</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\indexes\stirfuturesindex.hpp">
-      <Filter>indexes</Filter>
-    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\instruments\ascot.hpp">
       <Filter>instruments</Filter>
     </ClInclude>
@@ -2241,9 +2196,6 @@
     <ClInclude Include="..\ore\QuantExt\qle\instruments\forwardbond.hpp">
       <Filter>instruments</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\instruments\future.hpp">
-      <Filter>instruments</Filter>
-    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\instruments\fxforward.hpp">
       <Filter>instruments</Filter>
     </ClInclude>
@@ -2317,9 +2269,6 @@
       <Filter>instruments</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\instruments\syntheticcdo.hpp">
-      <Filter>instruments</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\instruments\stirfuture.hpp">
       <Filter>instruments</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\instruments\tenorbasisswap.hpp">
@@ -2607,49 +2556,7 @@
     <ClInclude Include="..\ore\QuantExt\qle\models\eqbsconstantparametrization.hpp">
       <Filter>models</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqbsmodel.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxmodelbase.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxbsmodelbase.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxhestonmodelbase.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxlvmodelbase.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqhestonmodel.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqlvmodel.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqmodel.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\eqbsparametrization.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxbsparametrization.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxhestonparametrization.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqfxlvparametrization.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqhestonparametrization.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqlvparametrization.hpp">
-      <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\models\eqparametrizationdata.hpp">
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\models\eqbspiecewiseconstantparametrization.hpp">
@@ -2952,9 +2859,6 @@
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\blackswaptionenginedeltagamma.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\bondfutureengine.hpp">
-      <Filter>pricingengines</Filter>
-    </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\cashpositionengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
@@ -2998,6 +2902,9 @@
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\depositengine.hpp">
+      <Filter>pricingengines</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondfutureengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\discountingbondrepoengine.hpp">
@@ -3061,9 +2968,6 @@
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\forwardriskyannuitystrike.hpp">
-      <Filter>pricingengines</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\genericfutureengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\genericmcirfxoptionengine.hpp">
@@ -3157,9 +3061,6 @@
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\ratedigitalcallspreadengine.hpp">
-      <Filter>pricingengines</Filter>
-    </ClInclude>
-    <ClInclude Include="..\ore\QuantExt\qle\pricingengines\stirfutureengine.hpp">
       <Filter>pricingengines</Filter>
     </ClInclude>
     <ClInclude Include="..\ore\QuantExt\qle\pricingengines\tflattice.hpp">

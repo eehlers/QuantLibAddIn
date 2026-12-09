@@ -306,14 +306,20 @@
 			</ParameterList>
 		</Constructor>
 
-		<Constructor name='qleBondFutureEngine'>
-			<libraryFunction>QleBondFutureEngine</libraryFunction>
+		<Constructor name='qleDiscountingBondFutureEngine'>
+			<libraryFunction>QleDiscountingBondFutureEngine</libraryFunction>
 			<SupportedPlatforms>
 				<SupportedPlatform name='Excel'/>
 				<SupportedPlatform name='Cpp'/>
 			</SupportedPlatforms>
 			<ParameterList>
 				<Parameters>
+					<Parameter name='DiscountCurve'>
+						<type>QuantLib::YieldTermStructure</type>
+						<superType>libToHandle</superType>
+						<tensorRank>scalar</tensorRank>
+						<description>discounting YieldTermStructure object ID.</description>
+					</Parameter>
 					<Parameter name='ConversionFactor'>
 						<type>QuantLib::Quote</type>
 						<superType>libToHandle</superType>
