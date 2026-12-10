@@ -18,7 +18,7 @@ https://github.com/eehlers/QuantLibAddIn/releases/tag/v1.42.1
 
 Below are instructions for building QuantLibXL (and other incarnations of QuantLibAddin) from source code.
 
-NB: QuantLibAddin depends on ORE (Open Source Risk Engine), which is included as the git submodule `ore`.  QuantLib is taken not from the official QuantLib repo but from the OpenSourceRisk fork of QuantLib, which is a nested submodule of ORE (`ore/QuantLib`).  QuantExt is taken from `ore/QuantExt`.
+NB: QuantLibAddin depends on ORE (Open Source Risk Engine), which is included as the git submodule `ore`.  QuantLib is taken not from the official QuantLib repo but from the ORE fork of QuantLib, which is a nested submodule of ORE (`ore/QuantLib`).  This release uses ORE v1.8.18.0 as published in https://github.com/eehlers/Engine (tag `v1.8.18.0-qla1.42.1`, identical to ORE v1.8.18.0 except that its QuantLib submodule points to https://github.com/eehlers/QuantLib), so everything can be built from the eehlers repositories alone.  QuantExt is taken from `ore/QuantExt`.
 
 ## Repository references
 
@@ -30,7 +30,7 @@ Throughout this documentation:
 
 ## Building using GitHub Actions
 
-- Fork <owner>/QuantLibAddIn.  There is no need to fork QuantLib or ORE: the workflow fetches the `ore` submodule (and its nested QuantLib submodule) from the public ORE repository, by default https://github.com/OpenSourceRisk/Engine.git (input `ore_url`), at the commit pinned in this repository (or at the ref given in input `ore_ref`)
+- Fork <owner>/QuantLibAddIn.  There is no need to fork QuantLib or ORE: the workflow fetches the `ore` submodule (and its nested QuantLib submodule) from the ORE repository given by input `ore_url`, by default https://github.com/eehlers/Engine.git, at the commit pinned in this repository (or at the ref given in input `ore_ref`)
 - In your copy of QuantLibAddin, under Actions, run "Build QuantLibXL XLL"
 - If all goes well, the job should produce a zip file containing compiled XLLs and example spreadsheets
 

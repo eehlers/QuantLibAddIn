@@ -18,7 +18,7 @@ on:
       ore_url:
         description: "ORE repository URL used for the ore submodule"
         required: true
-        default: "https://github.com/OpenSourceRisk/Engine.git"
+        default: "https://github.com/eehlers/Engine.git"
       ore_ref:
         description: "ORE git ref (branch, tag or SHA). Leave empty to use the commit pinned in this repository."
         required: false
@@ -100,9 +100,9 @@ jobs:
           set -e
           ore_url="${{ inputs.ore_url }}"
           ore_ref="${{ inputs.ore_ref }}"
-          # Repoint the ore submodule at the public ORE repository.  ORE's own
-          # submodule URLs are relative (../QuantLib), so ore/QuantLib then
-          # resolves next to it on the same host.
+          # Point the ore submodule at the ORE repository given by ore_url.
+          # ore/QuantLib is then fetched from the URL in ORE's own .gitmodules
+          # (absolute); only the QuantLib submodule of ORE is needed.
           git submodule init ore
           git config submodule.ore.url "$ore_url"
           if [ -z "$ore_ref" ]; then

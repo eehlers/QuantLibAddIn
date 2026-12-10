@@ -37,8 +37,8 @@ Linux.  On Windows both builds support the x64 and Win32 platforms.
 
 The source code is distributed as a single archive that bundles %QuantLibAddin
 together with gensrc and ObjectHandler.  %QuantLibAddin also depends on
-<a href="https://github.com/OpenSourceRisk/Engine">ORE</a> (Open Source Risk
-Engine), which supplies both the %QuantLib library (the OpenSourceRisk fork of
+<a href="https://github.com/eehlers/Engine">ORE</a> (Open Source Risk
+Engine), which supplies both the %QuantLib library (the ORE fork of
 %QuantLib) and the QuantExt library.  ORE is released separately and must be
 downloaded and unpacked into a folder named <tt>ore</tt> inside the build root
 (see \ref build_cpp_ore).
@@ -138,31 +138,35 @@ Visual Studio, e.g:
 
 %QuantLib and QuantExt are obtained from ORE, the Open Source Risk Engine:
 
-https://github.com/OpenSourceRisk/Engine
+https://github.com/eehlers/Engine
 
-This release was built and tested against ORE v1.8.18.0.  ORE carries the
-OpenSourceRisk fork of %QuantLib as a git submodule, so a source download of ORE
-does not by itself contain %QuantLib.  The simplest approach is to clone ORE at
-tag <tt>v1.8.18.0</tt> with its submodules directly into the build root, in a
+This release was built and tested against ORE v1.8.18.0, as published in
+https://github.com/eehlers/Engine under tag <tt>v1.8.18.0-qla1.42.1</tt> (identical to
+ORE v1.8.18.0 except that its %QuantLib submodule points to
+https://github.com/eehlers/QuantLib).  ORE carries the ORE fork of %QuantLib as
+a git submodule, so a source download of ORE does not by itself contain
+%QuantLib.  The simplest approach is to clone ORE at tag
+<tt>v1.8.18.0-qla1.42.1</tt> with its submodules directly into the build root, in a
 folder named <tt>ore</tt>:
 
 \verbatim
-git clone --recurse-submodules --branch v1.8.18.0 https://github.com/OpenSourceRisk/Engine.git ore
+git clone --recurse-submodules --branch v1.8.18.0-qla1.42.1 https://github.com/eehlers/Engine.git ore
 \endverbatim
 
-If you download source archives instead, you need ORE v1.8.18.0 and the
-matching OpenSourceRisk fork of %QuantLib, i.e. commit 5e7598467 (the commit
-that ORE v1.8.18.0 pins as its <tt>QuantLib</tt> submodule):
+If you download source archives instead, you need ORE and the matching ORE
+fork of %QuantLib, i.e. commit 5e7598467 (tag <tt>v1.8.18.0</tt> of
+https://github.com/eehlers/QuantLib, the commit that ORE v1.8.18.0 pins as its
+<tt>QuantLib</tt> submodule):
 
 \verbatim
-https://github.com/OpenSourceRisk/Engine/archive/refs/tags/v1.8.18.0.zip
-https://github.com/OpenSourceRisk/QuantLib/archive/5e7598467121d3752db44a7c450d3d03ccaf9106.zip
+https://github.com/eehlers/Engine/archive/refs/tags/v1.8.18.0-qla1.42.1.zip
+https://github.com/eehlers/QuantLib/archive/refs/tags/v1.8.18.0.zip
 \endverbatim
 
-Unpack ORE into <tt>ore</tt> and %QuantLib into <tt>ore\\QuantLib</tt>
+Unpack ORE into <tt>ore</tt> and %QuantLib into <tt>ore\\%QuantLib</tt>
 (replacing the empty <tt>QuantLib</tt> folder of the ORE archive, if present),
-renaming the unpacked folders: <tt>Engine-1.8.18.0</tt> becomes <tt>ore</tt> and
-<tt>QuantLib-5e7598467121d3752db44a7c450d3d03ccaf9106</tt> becomes
+renaming the unpacked folders: <tt>Engine-1.8.18.0-qla1.42.1</tt> becomes <tt>ore</tt> and
+<tt>QuantLib-1.8.18.0</tt> becomes
 <tt>QuantLib</tt>.
 
 After this step the build root contains:

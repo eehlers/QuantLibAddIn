@@ -222,7 +222,7 @@ QuantLibAddin\         (the repository root - the outer folder)
 ```
 
 QuantLib is **no longer cloned standalone** into a top-level `QuantLib\`
-folder. It is supplied as a nested submodule of ORE (the OpenSourceRisk
+folder. It is supplied as a nested submodule of ORE (the ORE
 fork of QuantLib) at `ore\QuantLib`, and QuantExt is supplied by the same
 ORE submodule at `ore\QuantExt`. The root `CMakeLists.txt` adds QuantLib
 via `add_subdirectory(ore/QuantLib ...)` and pulls QuantExt in through the
@@ -245,8 +245,8 @@ as described in section A.4.2.
 ### A.4.2 Fetch the ORE submodule (QuantLib + QuantExt)
 
 QuantLib and QuantExt are supplied together by the **ORE** submodule at
-`ore\`. ORE carries QuantLib as its own nested submodule (via a relative URL,
-so it resolves to the OpenSourceRisk fork automatically), so a single
+`ore\`. ORE carries QuantLib as its own nested submodule (the URL is set in
+ORE's own `.gitmodules`), so a single
 **recursive** submodule update brings in the whole dependency chain.
 
 If you cloned the main repository with `--recurse-submodules`, `ore\`,

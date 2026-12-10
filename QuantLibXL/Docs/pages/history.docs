@@ -37,7 +37,8 @@
   ORE fork of %QuantLib, and the %QuantExt module, using the qle prefix.
 
 - This public release is built against the public ORE release v1.8.18.0
-  (https://github.com/OpenSourceRisk/Engine, tag v1.8.18.0).  That ORE release
+  (https://github.com/eehlers/Engine, tag v1.8.18.0-qla1.42.1, which is ORE v1.8.18.0
+  with its %QuantLib submodule pointing to https://github.com/eehlers/QuantLib).  That ORE release
   predates a redesign of the %QuantExt bond future classes, so the bond future
   functions take their earlier form: qleBondFuture takes ContractNotional and
   FutureSettlement parameters, the notional inspector is
