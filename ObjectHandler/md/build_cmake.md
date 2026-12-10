@@ -81,9 +81,16 @@ files exist, and subsequent Basic builds compile them without needing Python.
 
 ### 3.1 CMake and a C++ compiler
 
-- **CMake 3.15 or later.** CMake ships with the **"C++ CMake tools for
-  Windows"** component of the Visual Studio **"Desktop development with C++"**
-  workload, so if you installed that workload you already have it. Check with
+- **CMake 3.25 or later.** The presets (`CMakePresets.json`) use preset schema
+  version 6, which requires CMake 3.25 (the `cmake_minimum_required` in
+  `CMakeLists.txt` is lower, but the presets cannot be used with an older
+  CMake). CMake ships with the **"C++ CMake tools for Windows"** component of
+  the Visual Studio **"Desktop development with C++"** workload, so if you
+  installed that workload you already have it. The bundled `cmake` is on the
+  `PATH` only in a **Developer PowerShell / Developer Command Prompt for VS**;
+  in a plain shell, add
+  `<VS install dir>\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin` to
+  the `PATH` or invoke `cmake.exe` by its full path. Check with
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
   workload. On Windows both **x64** and **Win32** are supported; on Linux use

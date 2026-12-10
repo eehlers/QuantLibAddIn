@@ -73,6 +73,26 @@ with headers under `C:\repos\boost_1_83_0` (i.e. the folder that contains the
 `C:\repos\boost_1_83_0\stage\lib`. Modify that path as necessary for your own
 environment.
 
+The Boost libraries must match the configuration and platform you build. The
+`Release (static runtime)` / `Debug (static runtime)` configurations need Boost
+static libraries built against the **static** C++ runtime
+(`libboost_*-mt-s-x64-*.lib` / `libboost_*-mt-sgd-x64-*.lib` for x64); the
+`Release` / `Debug` configurations need Boost static libraries built against
+the **dynamic** runtime (`libboost_*-mt-x64-*.lib` / `libboost_*-mt-gd-x64-*.lib`).
+The Boost components used are `filesystem` and `serialization` (plus the
+components they depend on, which `b2` builds automatically). For example, for
+x64 `Release (static runtime)`:
+
+```
+b2 toolset=msvc address-model=64 link=static runtime-link=static threading=multi variant=release --with-filesystem --with-serialization stage
+```
+
+Use `runtime-link=static,shared` and/or `variant=release,debug` to build the
+libraries for the other configurations too. Boost releases older than your
+Visual Studio may not recognise it: for example Boost 1.83's `bootstrap.bat`
+fails under VS 2026 ("Unknown toolset: vcunk"); run `bootstrap.bat vc143` from
+a VS 2026 x64 Native Tools prompt instead.
+
 How Boost is wired into the build is described in section 4.
 
 > **Boost library / toolset compatibility.** ObjectHandler and Boost use Boost's
@@ -91,18 +111,20 @@ The `ohgensrc` project runs gensrc, which is a Python 3 script. Install Python 3
 and make sure `python` is on the `PATH` (i.e. `python --version` works from a
 command prompt). See <https://www.python.org/>.
 
-If `.py` files are associated with the Python executable, gensrc builds with no
-further configuration. Otherwise, edit this file...
+The gensrc makefile (`ObjectHandler\gensrc\Makefile.vc`) runs
+`"$(PYTHON)" gensrc.py`, where the `PYTHON` macro defaults to `python`. So
+`python` on the `PATH` is all that is needed; a `.py` file association is not
+used. To use a Python executable that is not on the `PATH`, set the environment
+variable `PYTHON` to its full path before you start Visual Studio (or run
+MSBuild), e.g:
 
 ```
-ObjectHandler\gensrc\Makefile.vc
+set PYTHON=C:\Program Files\Python312\python.exe
 ```
 
-...and set the `PYTHON` variable to the full path of the Python executable, e.g:
-
-```
-PYTHON=C:\Program Files\Python312\python.exe
-```
+(in PowerShell: `$env:PYTHON = "C:\Program Files\Python312\python.exe"`).
+`nmake` picks the value up from the environment, so the makefile needs no
+editing.
 
 ---
 

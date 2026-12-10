@@ -100,22 +100,20 @@ Before rebuilding %ObjectHandler you need to have Python 3.x installed on your
 machine.  Here is the link to the Python website:
 <a href="https://www.python.org/">https://www.python.org/</a>.
 
-On Windows, if Python is installed on your machine so that .py files are
-associated with the Python executable, then the gensrc scripts should build OK
-with no modification required.
-
-Otherwise, after you install gensrc (below), you might need to edit this
-file...
+On Windows, the Visual Studio build runs gensrc from the makefile...
 
 \verbatim
     ObjectHandler\gensrc\Makefile.vc
 \endverbatim
 
-...and set the PYTHON variable equal to the location of the Python executable
-on your machine, e.g:
+...which invokes the command <tt>python</tt>, so the Python executable must be
+on the <tt>PATH</tt> (an association of .py files with Python is not
+sufficient).  To use a Python executable that is not on the <tt>PATH</tt>, set
+the environment variable <tt>PYTHON</tt> to its full path before starting
+Visual Studio, e.g:
 
 \verbatim
-    PYTHON=C:\Program Files\Python312\python.exe
+    set PYTHON=C:\Program Files\Python312\python.exe
 \endverbatim
 
 \section inst_vs 2 Visual Studio

@@ -90,6 +90,26 @@ with headers under `C:\repos\boost_1_83_0` (i.e. the folder that contains the
 `C:\repos\boost_1_83_0\stage\lib`. Modify that path as necessary for your own
 environment.
 
+The Boost libraries must match the configuration and platform you build. The
+`Release (static runtime)` / `Debug (static runtime)` configurations need Boost
+static libraries built against the **static** C++ runtime
+(`libboost_*-mt-s-x64-*.lib` / `libboost_*-mt-sgd-x64-*.lib` for x64); the
+`Release` / `Debug` configurations need Boost static libraries built against
+the **dynamic** runtime (`libboost_*-mt-x64-*.lib` / `libboost_*-mt-gd-x64-*.lib`).
+The Boost components used are `filesystem`, `serialization`, `timer` and
+`thread` (plus the components they depend on, which `b2` builds
+automatically). For example, for x64 `Release (static runtime)`:
+
+```
+b2 toolset=msvc address-model=64 link=static runtime-link=static threading=multi variant=release --with-filesystem --with-serialization --with-timer --with-thread stage
+```
+
+Use `runtime-link=static,shared` and/or `variant=release,debug` to build the
+libraries for the other configurations too. Boost releases older than your
+Visual Studio may not recognise it: for example Boost 1.83's `bootstrap.bat`
+fails under VS 2026 ("Unknown toolset: vcunk"); run `bootstrap.bat vc143` from
+a VS 2026 x64 Native Tools prompt instead.
+
 How Boost is wired into the build is described in section 4 - this is the step
 most likely to trip you up, so read it carefully.
 
@@ -109,19 +129,20 @@ The **Full** build runs gensrc, which is a Python 3 script. Install Python 3
 and make sure `python` is on the `PATH` (i.e. `python --version` works from a
 command prompt). See <https://www.python.org/>.
 
-If `.py` files are associated with the Python executable, gensrc builds with no
-further configuration. Otherwise, edit both of these files...
+The gensrc makefiles (`ObjectHandler\gensrc\Makefile.vc` and
+`QuantLibAddin\gensrc\Makefile.vc`) run `"$(PYTHON)" gensrc.py`, where the
+`PYTHON` macro defaults to `python`. So `python` on the `PATH` is all that is
+needed; a `.py` file association is not used. To use a Python executable that
+is not on the `PATH`, set the environment variable `PYTHON` to its full path
+before you start Visual Studio (or run MSBuild), e.g:
 
 ```
-ObjectHandler\gensrc\Makefile.vc
-QuantLibAddin\gensrc\Makefile.vc
+set PYTHON=C:\Program Files\Python312\python.exe
 ```
 
-...and set the `PYTHON` variable to the full path of the Python executable, e.g:
-
-```
-PYTHON=C:\Program Files\Python312\python.exe
-```
+(in PowerShell: `$env:PYTHON = "C:\Program Files\Python312\python.exe"`).
+`nmake` picks the value up from the environment, so the makefiles need no
+editing.
 
 The **Basic** build does not use Python or gensrc, so you can skip this section
 for a Basic build.
@@ -209,7 +230,7 @@ Neither file is part of the clone - you create both by hand:
 
 | Layer | File you create | Used by |
 |---|---|---|
-| QuantLib | `ore\QuantLib\MSVC\quantlib.x64.user.props` and `quantlib.Win32.user.props` | QuantLib only |
+| QuantLib | `ore\QuantLib\MSVC\quantlib.x64.user.props` and/or `quantlib.Win32.user.props` (one per platform you build) | QuantLib only |
 | Add-in stack | `ObjectHandler\boost.props` | QuantExt, ObjectHandler, QuantLibAddin, QuantLibXL |
 
 `ObjectHandler\boost.props` is git-ignored. The QuantLib sheets live inside the
@@ -224,23 +245,28 @@ sits below ObjectHandler - never references it either.
 
 ### 4.1 Configure Boost for QuantLib
 
-`QuantLib.vcxproj` imports two per-platform property sheets **unconditionally**:
+`QuantLib.vcxproj` imports a per-platform property sheet in every configuration:
 
 ```
-ore\QuantLib\MSVC\quantlib.Win32.user.props
-ore\QuantLib\MSVC\quantlib.x64.user.props
+ore\QuantLib\MSVC\quantlib.x64.user.props     (x64 configurations)
+ore\QuantLib\MSVC\quantlib.Win32.user.props   (Win32 configurations)
 ```
 
-The `MSVC` folder is not part of the ore submodule, so if the files are absent
-the build stops immediately - before any compilation - with:
+Each import sits in an `ImportGroup` conditioned on the configuration and
+platform, so only the sheet for the platform you build is imported. The `MSVC`
+folder is not part of the ore submodule, so if the sheet for the platform you
+build is absent the build stops immediately - before any compilation - with
+(for an x64 build):
 
 ```
 error MSB4019: The imported project "...\ore\QuantLib\MSVC\quantlib.x64.user.props"
 was not found.
 ```
 
-Create the `ore\QuantLib\MSVC` folder and both files, pointing them at your Boost
-build. `quantlib.x64.user.props` (used for both **x64** configurations):
+(or `quantlib.Win32.user.props` for a Win32 build). Create the
+`ore\QuantLib\MSVC` folder and the sheet for **each platform you build**,
+pointing it at your Boost build. `quantlib.x64.user.props` (used for all
+**x64** configurations):
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -252,7 +278,7 @@ build. `quantlib.x64.user.props` (used for both **x64** configurations):
 </Project>
 ```
 
-`quantlib.Win32.user.props` (used for both **Win32** configurations - point
+`quantlib.Win32.user.props` (used for all **Win32** configurations - point
 `LibraryPath` at your 32-bit Boost libraries):
 
 ```xml
@@ -267,9 +293,8 @@ build. `quantlib.x64.user.props` (used for both **x64** configurations):
 
 `IncludePath` points at the directory that **contains** the `boost\` header
 sub-folder; `LibraryPath` points at the directory that contains the compiled
-`.lib` files. Even if you build x64 only, create `quantlib.Win32.user.props`
-too (with any valid content) - it is imported unconditionally, so its absence
-also triggers the MSB4019 error above.
+`.lib` files. A sheet for a platform you do not build is not needed; for
+example an x64-only build needs only `quantlib.x64.user.props`.
 
 ### 4.2 Configure Boost for QuantExt, ObjectHandler, QuantLibAddin and QuantLibXL
 
@@ -467,8 +492,9 @@ Re-check section 4.2: the file must be named `boost.props`, sit in the
 the folder that contains the `boost\` sub-directory.
 
 **`error MSB4019: The imported project "...\ore\QuantLib\MSVC\quantlib.x64.user.props"
-was not found`** before compilation starts. The QuantLib Boost sheets are
-missing. Create them as described in section 4.1.
+was not found`** (or `quantlib.Win32.user.props`) before compilation starts.
+The QuantLib Boost sheet for the platform you are building is missing. Create
+it as described in section 4.1.
 
 **`error LNK1104: cannot open file 'libboost_...lib'`** at the link stage. The
 Boost library directory is missing or wrong, or the auto-linked library name

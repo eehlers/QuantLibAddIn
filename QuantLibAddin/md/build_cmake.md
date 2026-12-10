@@ -116,9 +116,16 @@ time - section 6 shows the exact command.
 
 ### 4.1 CMake and a C++ compiler
 
-- **CMake 3.15 or later.** CMake ships with the **"C++ CMake tools for
-  Windows"** component of the Visual Studio **"Desktop development with C++"**
-  workload, so if you installed that workload you already have it. Check with
+- **CMake 3.25 or later.** The presets (`CMakePresets.json`) use preset schema
+  version 6, which requires CMake 3.25 (the `cmake_minimum_required` in
+  `CMakeLists.txt` is lower, but the presets cannot be used with an older
+  CMake). CMake ships with the **"C++ CMake tools for Windows"** component of
+  the Visual Studio **"Desktop development with C++"** workload, so if you
+  installed that workload you already have it. The bundled `cmake` is on the
+  `PATH` only in a **Developer PowerShell / Developer Command Prompt for VS**;
+  in a plain shell, add
+  `<VS install dir>\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin` to
+  the `PATH` or invoke `cmake.exe` by its full path. Check with
   `cmake --version`.
 - **Visual Studio 2026 or 2022** with the **"Desktop development with C++"**
   workload. Both **x64** and **Win32** (32-bit) are supported.
@@ -376,6 +383,13 @@ cmake --preset windows-vs2026-x64-static `
 
 After a successful configure you can build (section 7); unless you change the
 gensrc metadata, you only need a Full configure once.
+
+> **Expected configure messages.** On Windows the configure output normally
+> includes `Could not find Eigen3. Building without Eigen3.` (from QuantExt,
+> which does not need Eigen3 for this build) and one or more `CMake Warning
+> (dev) ... Policy CMP0167 is not set: The FindBoost module is removed`
+> warnings. Both are harmless and can be ignored; the configure has succeeded
+> if it ends with `Build files have been written to: ...`.
 
 > Use the **same** preset name (`windows-vs2026-x64-static` above) you used to
 > build QuantLib and ObjectHandler, and point `CMAKE_PREFIX_PATH` at the build

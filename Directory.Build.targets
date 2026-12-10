@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Imported automatically by MSBuild, after the project body, for every project
-  under this directory, including
+  under this directory, including ore\QuantLib\QuantLib.vcxproj, which is
   maintained upstream and hard-codes stdcpp17.  C++20 is the minimum language
   standard for QuantLibAddin, the same as ORE, so it is enforced here rather
   than by editing the ORE submodule.
